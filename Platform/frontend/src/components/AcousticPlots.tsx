@@ -46,7 +46,7 @@ function ResourcePlots({ environmentId, buildId }: { environmentId?: string; bui
         {matchingRay && <label>发射角（已计算声线）<select value={rayAngle} onChange={e => setRayAngle(e.target.value)}><option value="all">全部（{ray!.rays.length} 条）</option>{[...new Set(ray!.rays.map(r => r.angle_degrees))].sort((a, b) => a - b).map(angle => <option key={angle} value={String(angle)}>{compactNumber(angle, 3)}°</option>)}</select></label>}
       </div>
       {matchingRay ? <><Rays data={ray!} selectedRays={selectedRays} /><p>发射深度 {ray!.source_depth_m} m · {compactNumber(ray!.frequency_hz / 1000)} kHz · 显示 {selectedRays.length} / {ray!.rays.length} 条真实声线。</p><div className="ray-legend"><span>红色：初始朝海面</span><span>蓝色：初始水平或朝海底</span><small>颜色区分发射方向，不表示声强。</small></div></> : <p>{ray?.available ? `未保存发射深度 ${data.source_depths_m[source]} m 的声线；请另存并重新计算，不以其他深度的声线替代。` : ray?.reason}</p>}
-      <details><summary>计算说明与数据来源</summary><p>仅绘制已保存的声线；筛选角度不重算、不改变坐标轴范围。修改频率、环境或采样范围后需要重新计算。</p>{ray?.display_sampling && ray.display_sampling.displayed_points < ray.display_sampling.original_points && <p>显示已抽稀：保留原始端点和转折点，未修改计算数据。</p>}<code>声场构建记录 SHA256 {data.arrivals_sha256}</code>{matchingRay && <p><code>声线数据 SHA256 {ray!.sha256}</code></p>}</details>
+      <details><summary>计算说明与数据来源</summary><p>仅绘制已保存的声线；筛选角度不重算、不改变坐标轴范围。修改频率、环境或采样范围后需要重新计算。</p>{ray?.display_sampling && ray.display_sampling.displayed_points < ray.display_sampling.original_points && <p>显示已抽稀：保留原始端点和转折点，未修改计算数据。</p>}</details>
     </>}
   </section>;
 }

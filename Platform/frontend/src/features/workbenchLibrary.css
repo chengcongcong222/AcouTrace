@@ -44,15 +44,10 @@
 .wb-recent-content small { font-family: ui-monospace, monospace; font-size: 12px; color: #243b50; }
 .wb-recent-content > div > span { font-size: 13px; color: #243b50; }
 .wb-recent-content > a { font-size: 14px; white-space: nowrap; }
-.wb-case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-.wb-case-card { padding: 16px; border: 1px solid #cbd5df; border-radius: 6px; background: #f5f8fb; min-width: 0; }
-.wb-case-card > header { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #243b50; padding: 0; background: transparent; border: 0; }
-.wb-case-card h2 { font-size: 18px; margin: 10px 0 6px; }
-.wb-case-card p { font-size: 14px; color: #243b50; margin: 0 0 12px; }
-.wb-case-card dl, .wb-case-settings dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 12px 0; }
-.wb-case-card dl > div, .wb-case-settings dl > div { min-width: 0; }
-.wb-case-card dt, .wb-case-settings dt { font-size: 12px; color: #243b50; }
-.wb-case-card dd, .wb-case-settings dd { font-size: 14px; color: #243b50; margin: 2px 0 0; overflow-wrap: anywhere; }
+.wb-case-settings dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 12px 0; }
+.wb-case-settings dl > div { min-width: 0; }
+.wb-case-settings dt { font-size: 12px; color: #243b50; }
+.wb-case-settings dd { font-size: 14px; color: #243b50; margin: 2px 0 0; overflow-wrap: anywhere; }
 .wb-case-launch { display: grid; justify-items: end; gap: 8px; flex-shrink: 0; }
 .wb-case-launch > span { font-size: 13px; color: #243b50; }
 .wb-case-launch > button { padding: 9px 18px; background: #19bdd6; color: #032130; font-size: 14px; border-radius: 5px; font-weight: 650; }

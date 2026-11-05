@@ -28,7 +28,7 @@ fi
 export PLATFORM_NS3_PREFIX="${PLATFORM_NS3_PREFIX:-/home/ccc/.local/ns3/3.47}"
 
 usage() {
-  echo "usage: ./start-platform.sh [start|stop|restart|status|prepare]" >&2
+  echo "usage: ./start-platform.sh [start|stop|restart|restart-frontend|status|prepare]" >&2
   exit 64
 }
 
@@ -48,7 +48,7 @@ case "${command}" in
     "${launcher}" start
     echo "请在 Windows 浏览器打开：http://127.0.0.1:${PLATFORM_FRONTEND_PORT:-4173}"
     ;;
-  stop|restart|status|prepare)
+  stop|restart|restart-frontend|status|prepare)
     "${launcher}" "${command}"
     ;;
   *) usage ;;

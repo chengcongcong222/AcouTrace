@@ -1,0 +1,63 @@
+{
+  "status": "CORE_VERIFIED_NOT_DEPLOYED",
+  "baseline_commit": "ed1a4ddf99e121ab7ce1aa2ba9fec21d96b99453",
+  "branch": "feature/c-file-workbench",
+  "source_state": "uncommitted changes, identified below; not a new tested commit SHA",
+  "source_files_sha256": {
+    "Platform/adapters/tools/prepare_recorded_noise.py": "820f591f389d34be5b25506edbddad70e4b2a5c2fba035b1418c56c6d587b2d4",
+    "Platform/application/include/ns3_factory/application/result.hpp": "ab3383352d433cc94675db49309cc794c235cd944ce7d5b8151fdb2530f71891",
+    "Platform/application/internal/acceptance_run_executor.hpp": "7f80732e2078d29834ab8b21429c203e1a22f926db61bef8a1b765dc37f55467",
+    "Platform/assembly/CMakeLists.txt": "3f83ea7d967580a07d2574a43f6d521f37a644a8d726ad787c906b99006e80bb",
+    "Platform/assembly/internal/communication_traffic_application.hpp": "a3023b669844ee62ff8a24d337acb4f1c4a428507097e79f13dcfbd11eb30fe8",
+    "Platform/assembly/internal/file_transfer.hpp": "f15b1763dfc2bb6754d4a82c908558f67d1854860a44e6666241960450659b21",
+    "Platform/assembly/tests/file_transfer_test.cpp": "cceedff9401c83a784352e021e70ea0f8a2a8205737d2ab2219d3ecfccee170a",
+    "Platform/backend/src/ns3_factory_backend/api.py": "7049a6397e54616ee528f9df84aa6fb832a15489d1c5318bfb1864492bc66a44",
+    "Platform/backend/src/ns3_factory_backend/catalog.py": "1bcce42146748139a8a75ab47c187a13c73e496756f268cb404b2ca83e591340",
+    "Platform/backend/src/ns3_factory_backend/file_experiments.py": "f7279d80184ae89bf7c528d446320555765dfce9dbb7ce9af05ef0fbf2e17a04",
+    "Platform/backend/src/ns3_factory_backend/recorded_channels.py": "ec5c1c4626b4e6bb1c06cb2f8018024cb3be6590da22629ff74fe77a4c3215df",
+    "Platform/backend/src/ns3_factory_backend/run_context.py": "947219744cf4ea91e059eb5343f4ea3356123189eadacb79e7a8c5a8e17a3251",
+    "Platform/backend/src/ns3_factory_backend/run_groups.py": "eaea46c388bfbcb9e753019d0f596cdc71c7e55e313dbd3fc33f518bbc660b88",
+    "Platform/backend/src/ns3_factory_backend/wire.py": "a3c0bedd588c8071f75b9a05d9d0b9296f9ea554ec3d27916c4ea79b407613e1",
+    "Platform/backend/tests/file_browser_fixture.py": "1f6674b633ff67e26964678697fe6f21fe6954776f9e462e73650c35c566fdf7",
+    "Platform/backend/tests/file_experiments_test.py": "29e3e8b2f16a625472f7f732f251d93e7b4579490f351ea98fc193325393ae83",
+    "Platform/backend/tests/run_groups_test.py": "416cd6288119594e21d0f1b33f5b93a268ad911db05f525a636147bdbf7f6e7f",
+    "Platform/frontend/scripts/file-browser-check.mjs": "02ab63ec9dd7c7542e4871ab389c79d923ca4a7e88022f7cd0dbf9699fd91c6a",
+    "Platform/frontend/src/api/client.ts": "7c0e8bfe1356ecb11c4ba89239da1d69f0fe810a256def2c42a8f3f4f1e90b53",
+    "Platform/frontend/src/api/fileTypes.ts": "06f06a8b1b95840914b7ee80df2e95cad1f2835f9a25a9711cc76487518b6596",
+    "Platform/frontend/src/api/types.ts": "f0646a8693a12d6371d35e998c3c0763d297d9a6470e07a39cdd3a6905ef3933",
+    "Platform/frontend/src/app/App.tsx": "129cebb4bc8da3042ccaddd9a79d313f4a2e35790e2e2be68edbf4222bfb8677",
+    "Platform/frontend/src/components/common.tsx": "ca402ab241e1713b605fca59c0f0cafbde257c9e1c58cfe89ee36f08323d7ad0",
+    "Platform/frontend/src/features/UnifiedExperimentEditor.tsx": "c4147908a1c081fdc9c41791d7853089b5e38309225930246e8e2864d6cb92b8",
+    "Platform/frontend/src/features/fileWorkbench.css": "480e92254ac17beae04d6a2ee34693a8ab6b6a4a113f9641a4df5838fd279a0b",
+    "Platform/frontend/src/features/fileWorkbench.tsx": "72e484abacedc514912686fc44ef5b8f11e47003da3a79c7f317a289473c5376",
+    "Platform/frontend/src/features/runGroups.tsx": "64393ec9d5b8a0a17542d78ea083c42b8ce7e877e3f98f009fbaf568454185af",
+    "Platform/frontend/src/test/fileWorkbench.test.tsx": "e804248fbd14d2a0bbbb0069036fcbd20aef75f272711f0413f3c47d83722326",
+    "Platform/worker/adapter/authored_run_definition.hpp": "2e43bd29da65236c433ffea4d9c720117b84cd900d0afe3881b232c8f841fc47",
+    "Platform/worker/codec/json_codec.cpp": "9748139b210573a01b4dfe6e8973dff5cbe29892f4cb4b75c1f12edbd97481f1",
+    "Platform/worker/internal/simulation_worker.hpp": "a1a4f46df6e5659ac7bb8d254e3c52a57b9f4bfd840d68dbe438697454b9c73d"
+  },
+  "artifacts_sha256": {
+    "/tmp/c-file-build/worker/platform_sim_worker": "9226d0606b0acdab07acff2ca01fc9281ef86810c5496f832187959691101351",
+    "Platform/frontend/dist/index.html": "3cc66b8ff36105703af4be9122efd02f93d27afab4b985ed7f3f39d7e98d4219",
+    "Platform/frontend/dist/assets/index-BVdpP4T2.css": "65f96e6984887765cc26da5c22f890bebfeb9be754d35971adbcd811de9ee05e",
+    "Platform/frontend/dist/assets/index-WnouwLuw.js": "bcb96e6de537ac5593e8f0a31428cb356eefdfa9478b074def4139d0204eb80e"
+  },
+  "evidence_scope": "Source paths relative to c-file-workbench. Documentation/evidence excluded from the source list.",
+  "service_unchanged": {
+    "frontend": "http://127.0.0.1:4182",
+    "backend": "http://127.0.0.1:8012",
+    "release_id": "DUAL-WORKBENCH-ed1a4dd-MANUAL-REVIEW",
+    "health_http_status": 200,
+    "source_worktree_clean": true
+  },
+  "tests": {
+    "ctest_passed": 127,
+    "ctest_failed": 0,
+    "backend_pytest_passed": 397,
+    "backend_pytest_skipped": 8,
+    "frontend_vitest_passed": 292,
+    "frontend_vitest_failed": 0,
+    "frontend_test_files": 36,
+    "browser": "Chromium CDP, page upload/preflight/run/rerun; read-only API result verification"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "status": "CHANNEL_ANALYSIS_VERIFIED_RECEIVER_PERFORMANCE_OPEN",
+  "created_at": "2026-10-21T09:17:59.034Z",
+  "baseline_commit": "ed1a4ddf99e121ab7ce1aa2ba9fec21d96b99453",
+  "branch": "feature/c-file-workbench",
+  "source_state": "uncommitted working tree; receiver candidate v3 not deployed",
+  "health": {
+    "status": "ok",
+    "backend_alive": true,
+    "worker_executable_ready": true
+  },
+  "ready": {
+    "status": "ready",
+    "backend_alive": true,
+    "worker_executable_ready": true,
+    "resource_catalog_ready": true,
+    "acceptance_baseline_ready": true
+  },
+  "system_info": {
+    "schema_version": 1,
+    "platform_name": "NS3-BELLHOP Platform",
+    "platform_version": "0.1.0",
+    "product_baseline": "P0-S5-05",
+    "release_id": "CHANNEL-ANALYSIS-20261021",
+    "build_target": "linux-x86_64",
+    "reference_environment_asset_id": "reference-shallow-water-v1",
+    "reference_environment_checksum": "fb64e543f9042c52",
+    "build": {
+      "source_revision": "working-tree@ed1a4ddf99e121ab7ce1aa2ba9fec21d96b99453+channel-analysis-20261021",
+      "configuration": "ns3-on-offline-demo",
+      "cxx_standard": "23"
+    },
+    "simulation": {
+      "engine": "ns-3",
+      "version": "3.47",
+      "time_authority": "ns3::Simulator",
+      "scheduler_authority": "ns3::Simulator",
+      "scheduling_gateway": "M1 / Ns3KernelGateway"
+    },
+    "interfaces": {
+      "api_schema_version": "1",
+      "worker_wire_schema_version": "1",
+      "acceptance_evidence_schema_version": "1",
+      "frontend_release": "index-BaTe1jy0.js"
+    },
+    "runtime_mode": "single-active-run-process-local-catalog"
+  },
+  "environment_tools": {
+    "woa_online_available": true,
+    "terrain_authoring_available": false,
+    "hydrology_cache_available": true,
+    "woa_unavailable_reason": null,
+    "bellhop_available": true
+  },
+  "algorithms": [
+    "platform.adaptive-tdma",
+    "user.integration_multifile",
+    "user.integration_probe",
+    "example.flow-round-robin",
+    "user.closeout_probe"
+  ],
+  "recorded_channels": [
+    "uwa-blue-1-element-0",
+    "uwa-yellow-1-element-0",
+    "uwa-yellow-4-element-0",
+    "uwa-yellow-6-element-0"
+  ],
+  "preserved_group_count": 15,
+  "post_restart_browser": {
+    "method": "Chromium CDP, actual 4182/8012 main entry; automated, not manual acceptance",
+    "errors": [],
+    "passed": true,
+    "savedTextReopened": true,
+    "coverageErrorRecovered": true
+  },
+  "tests": {
+    "ctest_passed": 128,
+    "frontend_passed": 299,
+    "frontend_files": 37,
+    "deployed_worker_api_passed": 13,
+    "deployed_worker_api_skipped": 3,
+    "official_reference_cases": 16
+  },
+  "source_sha256": {
+    "Platform/backend/src/ns3_factory_backend/api.py": "879bdd390dad60f1bfe6f5cd5c5a0ec3b92048e6c62a5c1788c3289ca9fcdf71",
+    "Platform/backend/src/ns3_factory_backend/channel_analysis.py": "a320c1b619ea5f3e3fc7d17e65e9e59e6d937d02db0819df5f47339c279e3b2e",
+    "Platform/backend/src/ns3_factory_backend/file_experiments.py": "2df4bd162733ec19411006ad550f63bab9c7f1e9c2e4e66aac9d3541c8f2d074",
+    "Platform/worker/adapter/channel_analysis_adapter.cpp": "2b2f44ef764a9fcaca2d300fc5243d0da51da382dab9afdaa0cb6e0ac2d69d55",
+    "Platform/phy/internal/recorded_channel_analysis.hpp": "62f97bf13a8d9d9efa556cf3669a6310cd37412f84746a8894a153747b8419b9",
+    "Platform/phy/internal/osdm_tracked_receiver.hpp": "79963450df3189e37f3f0ba243508e66e20d0f0964d3b496760916ae6644a260",
+    "Platform/frontend/src/features/channelAnalysis.tsx": "bc9b88f744dad1c6e969bc4c626bdd36e4697a1c481df7f80abad4ec3a29eceb",
+    "Platform/frontend/src/features/channelAnalysis.css": "5da83891b59233331eacf2c05146f499bfa9d43f1985f96f86d027b7e136da73",
+    "Platform/frontend/src/features/fileDataInput.tsx": "5adcdd4f4f6ed2d6df4cdb666ab5c815309b1feda4764193bc27246a17ad0708",
+    "Platform/frontend/src/features/fileWorkbench.tsx": "247395bc02f357a2d8687cc73134e530768bc41819cb4a5f091eb7bb16684fe3",
+    "Platform/frontend/src/components/common.tsx": "bd0694151e475f7621066f8ec20260aee224c940407034468abe5e1bff12aab7",
+    "Platform/frontend/src/api/channelAnalysisTypes.ts": "9e04f4d1eba684a4a5496f4865f86418cfb1e75b161f94a7f19b086223a3f6e1"
+  },
+  "artifacts_sha256": {
+    "worker": "49f52569a4805d04962e30724d9955ff913d19b66269653080d6c412b907d030",
+    "analysis_adapter": "48a873c10ec0baf6e214b1275bc6dd492cd0600587195f1a49440f191686eb34",
+    "frontend": "58e9fd0ead7589879ddba8a3d02825ddec6db4608bb98f1d84d3a459132c3f1f"
+  }
+}

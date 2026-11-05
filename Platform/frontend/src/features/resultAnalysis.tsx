@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { queries } from "../api/queries";
 import { emptyProjection, RunEventProjection } from "../api/runEvents";
-import type { ExperimentDto, ResultDto, RunEventDto } from "../api/types";
+import type { ExperimentDto, ResultDto, RunEventDto, ScenarioDto } from "../api/types";
+import { detectionRounds } from "../domain/detectionRounds";
 import { ErrorState, LoadingState } from "../components/common";
 import { formatNanoseconds } from "../domain/format";
 import { acceptanceReference, matchingRunExperiment, physicalMode, resultEventStatistics, sampleSummary, targetBerReference, waveformSummary, type BerEvidenceSource } from "../domain/resultAnalysis";
@@ -18,8 +19,10 @@ export interface ResultAnalysisProps {
   result: ResultDto;
   events?: readonly RunEventDto[];
   experiment?: ExperimentDto | null;
+  scenario?: ScenarioDto | null;
   physicalLayer?: string | null;
   eventStreamComplete?: boolean;
+  modeControl?: ReactNode;
 }
 
 export function StudioResultPage() {
@@ -40,7 +43,7 @@ export function StudioResultPage() {
   return <div className="analysis-page"><header className="analysis-page-toolbar"><h1>仿真结果分析</h1><Link to={`/runs/${encodeURIComponent(runId)}`}>返回运行与回放</Link></header>
     {context.error && <p className="analysis-page-warning">本次运行的配置快照暂未读取；结果仍可查看，不从其他实验补用配置。</p>}
     {eventIssue && <p className="analysis-page-warning">事件明细连接暂不可用；保留已有事件与正式结果汇总，不把缺失记录计为零。</p>}
-    <ResultAnalysis result={result.data} events={projection.timeline} experiment={context.data?.experiment} physicalLayer={typeof implementation === "string" ? implementation : context.data?.experiment.phy.physical_layer} eventStreamComplete={run.data?.event_stream_complete === true} />
+    <ResultAnalysis result={result.data} events={projection.timeline} experiment={context.data?.experiment} scenario={context.data?.scenario} physicalLayer={typeof implementation === "string" ? implementation : context.data?.experiment.phy.physical_layer} eventStreamComplete={run.data?.event_stream_complete === true} />
   </div>;
 }
 
@@ -84,11 +87,12 @@ function ObservedChart({ title, unit, points, step = false }: { title: string; u
   </svg></figure>;
 }
 
-export function ResultAnalysis({ result, events = [], experiment: experimentInput, physicalLayer, eventStreamComplete = false }: ResultAnalysisProps) {
+export function ResultAnalysis({ result, events = [], experiment: experimentInput, scenario, physicalLayer, eventStreamComplete = false, modeControl }: ResultAnalysisProps) {
   const [fusionId, selectFusion] = useState<string | null>(null);
   const stats = useMemo(() => resultEventStatistics(result, events, eventStreamComplete), [result, events, eventStreamComplete]);
   const trends = useMemo(() => cumulativeTrends(stats.events), [stats.events]);
   const experiment = matchingRunExperiment(result, experimentInput);
+  const rounds = useMemo(() => detectionRounds(result, stats, experiment, scenario), [result, stats, experiment, scenario]);
   const mode = physicalMode(result, physicalLayer ?? experiment?.phy.physical_layer), waveform = waveformSummary(result), p = result.projection;
   const referenceBer = useMemo(() => targetBerReference(result, stats, mode), [result, stats, mode]);
   const fused = result.fusion_results.find(item => item.fusion_sequence === fusionId) ?? result.fusion_results[0];
@@ -102,7 +106,7 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
   const modeled = stats.events.flatMap(event => event.trace.kind === "Reception" && event.trace.payload.quality?.source === "Modeled" ? [{ timeNs: event.trace.occurred_at_ns, value: event.trace.payload.quality.bit_error_rate }] : []);
   const sections = [["overview", "运行概览"], ["network", "网络性能"], ["acoustic", mode === "C" ? "录音依据" : "水声链路"], ...((mode === "B" || mode === "C") ? [["waveform", "波形通信"]] : []), ["fusion", "探测与融合"], ["reference", "参考要求"]];
   return <article className="result-analysis-paper">
-    <header className="analysis-heading"><h2>{experiment?.name ?? "本次仿真结果"}</h2><div className="analysis-mode">{mode === "A" ? "模式 A · 快速抽象仿真" : mode === "C" ? result.provenance?.recorded_proxy ? "模式 C · 实录样本代理网络" : "模式 C · 实测信道回放" : mode === "B" ? "模式 B · 波形级仿真" : "物理模式未随结果提供"}</div></header>
+    <header className="analysis-heading"><h2>{experiment?.name ?? "本次仿真结果"}</h2>{modeControl ?? <div className="analysis-mode">{mode === "A" ? "模式 A · 快速抽象仿真" : mode === "C" ? result.provenance?.recorded_proxy ? "模式 C · 实录样本代理网络" : "模式 C · 实测信道回放" : mode === "B" ? "模式 B · 波形级仿真" : "物理模式未随结果提供"}</div>}</header>
     <nav className="analysis-nav" aria-label="结果分区">{sections.map(([id, title]) => <a key={id} href={`#analysis-${id}`}>{title}</a>)}</nav>
     <section id="analysis-overview" className="analysis-section"><h3><span aria-hidden="true">01</span>运行概览</h3><div className="analysis-summary">
       <div><small>仿真时长</small><strong title={formatNanoseconds(p.simulation_duration_ns)}>{seconds(p.simulation_duration_ns)}</strong></div><div><small>参与节点</small><strong>{p.node_count}<em> 个</em></strong></div><div><small>发送次数</small><strong>{p.transmission_count}<em> 次</em></strong></div><div><small>数据送达</small><strong>{p.local_delivery_count}<em> 次</em></strong></div>
@@ -118,7 +122,7 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
     </section>}
     <div className="analysis-layout">
       <section id="analysis-network" className="analysis-section"><h3><span aria-hidden="true">02</span>网络性能</h3><div className="analysis-two-column"><ExplainedValues rows={[
-        { label: "节点发送速率", value: (result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "逐节点配置，见录音依据" : experiment?.phy.bit_rate_bits_per_second ?? "配置快照未提供", unit: experiment && !(result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "bit/s" : undefined, explanation: "本次运行冻结的实验配置：节点发送时每秒传出的数据位数，不是整场实验的有效吞吐量。" },
+        { label: "通信传输速率", value: (result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "逐节点配置，见录音依据" : experiment?.phy.bit_rate_bits_per_second ?? "配置快照未提供", unit: experiment && !(result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "bit/s" : undefined, explanation: "本次运行冻结的实验配置：节点发送时每秒传出的数据位数，不是整场实验的有效吞吐量。" },
         { label: "发出了多少次？", value: p.transmission_count, unit: "次", explanation: "所有节点实际发出的次数。一次广播也只记一次；它不是新建业务消息的数量。" },
         { label: "有多少次数据真正送达？", value: p.local_delivery_count, unit: "次", explanation: "接收的数据交给了目标节点的业务程序。不含旁听或等待中继转发；同一数据再次送达仍可能再计一次。" },
       ]} /><ObservedChart title="发送次数随时间增加" unit="次" points={trends.transmissions} step /></div>
@@ -159,8 +163,8 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
         { label: "数据完整性检查", value: `${waveform.crcPassed} 次通过 / ${waveform.crcFailed} 次未通过`, explanation: "使用随数据携带的校验码（CRC）检查是否损坏。通过只表示校验未检出问题，不表示已交给业务程序。" },
       ]} /><p className="analysis-note">这里统计所有接收节点，包括旁听。因此校验通过次数与上面的“数据送达”次数可能不同。</p>
       <details className="analysis-diagnostic"><summary>查看逐次接收的数据校验记录</summary><Facts rows={[
-        ["接收帧记录", waveform.frames, "每次发送 × 接收节点，含旁听"], ["实际误码数 / 比较比特数", `${waveform.errors} / ${waveform.bits}`, "各接收帧相加"], ["加权实际误码率 BER", waveform.ber === null ? "—" : berNumber(waveform.ber), "Σ 误码数 / Σ 比较比特数"], ["帧 CRC 通过 / 失败", `${waveform.crcPassed} / ${waveform.crcFailed}`, "帧完整性检查，不等于上层交付"], ["帧 CRC 通过比例", percent(waveform.crcPassed / waveform.frames), "已记录接收帧"],
-      ]} /><h4>逐帧误码与校验</h4><p className="analysis-note">一帧是一次接收的数据块；同一次发送在两个节点被接收，会留下两行记录。</p><div className="analysis-scroll"><table><thead><tr><th>发送 / 接收节点</th><th>实际误码数 / 比较比特数（bit）</th><th>实际 BER</th><th>帧 CRC</th></tr></thead><tbody>{result.visualization?.waveform.map((item, index) => <tr key={`${item.transmission_id}-${item.receiver_node_id}-${index}`}><td>{item.transmission_id} / N{item.receiver_node_id}</td><td>{item.bit_error_count} / {item.payload_bit_count}</td><td>{BigInt(item.payload_bit_count) ? berNumber(Number(item.bit_error_count) / Number(item.payload_bit_count)) : "—"}</td><td><span className={item.crc_ok ? "crc-intact" : "crc-damaged"}>{item.crc_ok ? "通过" : "失败"}</span></td></tr>)}</tbody></table></div></details></> : <p className="analysis-note">本次选择模式 {mode}，但结果未保存波形接收帧；没有记录不表示误码为零。</p>}<p className="analysis-note">这些数值来自接收波形解调与发送比特比较，不是硬件实测。</p></section>}
+        ["接收帧记录", waveform.frames, "每次发送 × 接收节点，含旁听"], ["实际误码数 / 比较比特数", `${waveform.errors} / ${waveform.bits}`, "各接收帧相加"], ["通信误码率 BER（加权）", waveform.ber === null ? "—" : berNumber(waveform.ber), "Σ 误码数 / Σ 比较比特数"], ["帧 CRC 通过 / 失败", `${waveform.crcPassed} / ${waveform.crcFailed}`, "帧完整性检查，不等于上层交付"], ["帧 CRC 通过比例", percent(waveform.crcPassed / waveform.frames), "已记录接收帧"],
+      ]} /><h4>逐帧误码与校验</h4><p className="analysis-note">一帧是一次接收的数据块；同一次发送在两个节点被接收，会留下两行记录。</p><div className="analysis-scroll"><table><thead><tr><th>发送 / 接收节点</th><th>实际误码数 / 比较比特数（bit）</th><th>通信误码率 BER</th><th>帧 CRC</th></tr></thead><tbody>{result.visualization?.waveform.map((item, index) => <tr key={`${item.transmission_id}-${item.receiver_node_id}-${index}`}><td>{item.transmission_id} / N{item.receiver_node_id}</td><td>{item.bit_error_count} / {item.payload_bit_count}</td><td>{BigInt(item.payload_bit_count) ? berNumber(Number(item.bit_error_count) / Number(item.payload_bit_count)) : "—"}</td><td><span className={item.crc_ok ? "crc-intact" : "crc-damaged"}>{item.crc_ok ? "通过" : "失败"}</span></td></tr>)}</tbody></table></div></details></> : <p className="analysis-note">本次选择模式 {mode}，但结果未保存波形接收帧；没有记录不表示误码为零。</p>}<p className="analysis-note">这些数值来自接收波形解调与发送比特比较，不是硬件实测。</p></section>}
       <section id="analysis-fusion" className="analysis-section"><h3><span aria-hidden="true">{(mode === "B" || mode === "C") ? "05" : "04"}</span>探测与融合</h3>{communicationOnly ? <p className="analysis-note">本实验未启用融合业务。网络、声学与适用模式的波形统计正常展示，无融合不代表运行失败。</p> : <>
         <div className="analysis-process"><span>产生特征报告 <b>{result.visualization?.generated_feature_count ?? "—"}</b></span><i>→</i><span>网络交付后筛选有效观测</span><i>→</i><span>形成融合结果 <b>{result.fusion_results.length}</b> 轮</span></div>
         {fused ? <div className="analysis-fusion-layout"><div className="analysis-fusion-list">{result.fusion_results.map(item => <button key={item.fusion_sequence} type="button" aria-pressed={item.fusion_sequence === fused.fusion_sequence} onClick={() => selectFusion(item.fusion_sequence)}><strong>第 {item.fusion_sequence} 轮结果</strong><span title={formatNanoseconds(item.completed_at_ns)}>{seconds(item.completed_at_ns)} · {item.observation_count} 条观测</span></button>)}</div><div><ExplainedValues rows={[
@@ -171,19 +175,24 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
         ]} /><details className="analysis-diagnostic"><summary>查看本轮观测来源与时间记录</summary><p className="analysis-note">观测窗口开始：{fused.started_at_ns} ns；完成：{fused.completed_at_ns} ns；耗时：{fused.fusion_period_ns} ns。</p>{sources?.length ? <p className="analysis-note">采用的观测身份：{sources.map(source => `N${source.node_id} / #${source.observation_sequence}`).join("，")}</p> : null}<p className="analysis-note">逐条方位值、采样时间和无效观测未保存在当前结果中，不从发送端报告补造。</p></details></div></div> : <p className="analysis-note">尚未形成融合结果；有效交付数量或观测几何可能不足，不能据此推断具体失败原因。</p>}
       </>}</section>
     </div>
+    {rounds && <section className="analysis-section" aria-label="分布式探测逐轮核对"><h3>分布式探测 · 逐轮核对</h3>
+      <p className="analysis-note">{rounds.expected.map(id => `N${id}`).join("、")} → N{rounds.receiver}。周期结束不等于收齐报告；有效观测只取本轮完成且采样起点不早于本轮的融合结果。</p>
+      <div className="analysis-scroll"><table><thead><tr><th>轮次</th><th>起止 / s</th><th>周期耗时</th><th>已发送节点</th><th>已交付节点</th><th>有效观测 / 来源节点</th><th>记录状态</th></tr></thead><tbody>{rounds.rows.map(r => <tr key={r.number}><td>第 {r.number} 轮</td><td>{seconds(r.startNs)} – {seconds(r.endNs)}</td><td>{seconds(r.durationNs)}</td><td>{r.sent} / {rounds.expected.length}</td><td>{r.delivered} / {rounds.expected.length}</td><td>{r.observations} / {r.sources ?? "未记录"}</td><td>{r.complete ? "本轮来源齐备" : rounds.eventCoverageComplete ? "未收齐本轮观测" : "事件证据未载全"}</td></tr>)}</tbody></table></div>
+      <p className="analysis-note">参考：一轮不超过 180 s；每轮至少 5 条有效方位观测。表格核对记录，不代替第三方验收结论。</p>
+    </section>}
     <section id="analysis-reference" className="analysis-section analysis-reference"><h3>参考要求对照</h3><p className="analysis-note">参考项目验收基线，供实验人员核对；普通实验不会因此被改成验收案例，页面不生成自动结论。</p>
       <div className="analysis-reference-table"><table aria-label="参考要求与本次记录"><thead><tr><th>对照内容</th><th>参考要求</th><th>本次记录与含义</th></tr></thead><tbody>
-        <tr><th scope="row">多节点协同</th><td>{acceptanceReference.network_node_count_minimum}–{acceptanceReference.network_node_count_maximum} 个节点</td><td>{p.node_count} 个节点<small>来自本次运行结果，不代表每个节点都已成功交付数据。</small></td></tr>
-        <tr><th scope="row">节点发送速率</th><td>{acceptanceReference.communication_rate_bits_per_second} bit/s</td><td>{experiment ? `${experiment.phy.bit_rate_bits_per_second} bit/s` : "本次配置快照未提供"}<small>来自本次运行冻结的实验配置，不用接收数量或吞吐量替代。</small></td></tr>
-        <tr><th scope="row">误码率</th><td>BER ≤ {acceptanceReference.maximum_bit_error_rate.toExponential()}</td><td>{referenceBer.groups.length ? referenceBer.groups.map(group => <div key={group.source}>{berSourceLabel[group.source]}：最大 <b>{berNumber(group.maximum)}</b><small>{group.count} 个已记录目标接收；不含旁听。</small></div>) : "尚无可核对的目标接收误码记录"}{!referenceBer.complete && <small>目标接收证据尚不完整，已有样本不能代表整次运行。</small>}</td></tr>
+        <tr><th scope="row">多节点协同</th><td>{experiment?.fusion.acceptance_profile === "Acceptance4Node" ? "旧案例：3–4 个节点" : "本次布设与实际交付分别核对"}</td><td>{p.node_count} 个节点<small>来自本次运行结果，不代表每个节点都已成功交付数据。</small></td></tr>
+        <tr><th scope="row">通信传输速率</th><td>{acceptanceReference.communication_rate_bits_per_second} bit/s</td><td>{experiment ? `${experiment.phy.bit_rate_bits_per_second} bit/s` : "本次配置快照未提供"}<small>来自本次运行冻结的实验配置，不用接收数量或吞吐量替代。</small></td></tr>
+        <tr><th scope="row">通信误码率 BER</th><td>BER ≤ {acceptanceReference.maximum_bit_error_rate.toExponential()}</td><td>{referenceBer.groups.length ? referenceBer.groups.map(group => <div key={group.source}>{berSourceLabel[group.source]}：最大 <b>{berNumber(group.maximum)}</b><small>{group.count} 个已记录目标接收；不含旁听。</small></div>) : "尚无可核对的目标接收误码记录"}{!referenceBer.complete && <small>目标接收证据尚不完整，已有样本不能代表整次运行。</small>}</td></tr>
         <tr><th scope="row">特征级融合</th><td>网络传输后融合特征</td><td>{communicationOnly ? "本实验未启用融合业务" : result.fusion_results.length ? `已形成 ${result.fusion_results.length} 轮结果` : "尚未形成融合结果"}<small>输入是成功送达融合中心的方位与位置特征，不是直接把各节点的原始波形合并。</small></td></tr>
-        <tr><th scope="row">有效方位观测</th><td>每轮不少于 {acceptanceReference.minimum_bearing_points} 点</td><td>{result.fusion_results.length ? <div className="analysis-reference-rounds">{result.fusion_results.map(item => <span key={item.fusion_sequence}>第 {item.fusion_sequence} 轮：{item.observation_count} 条</span>)}</div> : communicationOnly ? "本实验未启用" : "尚无已完成窗口"}<small>“点”按节点编号与观测序号去重；同一节点不同时刻可以贡献多点，不要求五个不同节点。</small></td></tr>
-        <tr><th scope="row">完整探测周期</th><td>≤ {String(BigInt(acceptanceReference.maximum_fusion_period_ns) / 60_000_000_000n)} min（{seconds(acceptanceReference.maximum_fusion_period_ns)}）</td><td>{communicationOnly ? "本实验未启用融合业务" : "尚未单独保存完整探测周期"}{result.fusion_results.length > 0 && <small>已记录的是融合窗口耗时：{result.fusion_results.map(item => `第 ${item.fusion_sequence} 轮 ${seconds(item.fusion_period_ns)}`).join("；")}。</small>}</td></tr>
+        <tr><th scope="row">有效方位观测</th><td>每轮不少于 {acceptanceReference.minimum_bearing_points} 点</td><td>{result.fusion_results.length ? <div className="analysis-reference-rounds">{result.fusion_results.map(item => <span key={item.fusion_sequence}>第 {item.fusion_sequence} 轮：{item.observation_count} 条</span>)}</div> : communicationOnly ? "本实验未启用" : "尚无已完成窗口"}<small>观测点按节点与观测序号去重；本案例同时核对每轮的不同来源节点数。</small></td></tr>
+        <tr><th scope="row">完整探测周期</th><td>≤ {String(BigInt(acceptanceReference.maximum_fusion_period_ns) / 60_000_000_000n)} min（{seconds(acceptanceReference.maximum_fusion_period_ns)}）</td><td>{communicationOnly ? "本实验未启用融合业务" : rounds ? `见上方逐轮核对：${rounds.rows.filter(r => r.complete).length} 轮来源齐备 / ${rounds.rows.length} 轮已结束` : "缺少逐轮布设或事件证据"}{result.fusion_results.length > 0 && <small>已记录的是融合窗口耗时：{result.fusion_results.map(item => `第 ${item.fusion_sequence} 轮 ${seconds(item.fusion_period_ns)}`).join("；")}。</small>}</td></tr>
       </tbody></table></div>
-      <p className="analysis-note">融合窗口耗时从本轮最早的有效观测采样时刻算起，到通信周期结束时产生融合结果为止，包含传输和等待；不是算法计算耗时。当前没有独立的完整探测周期记录，不能把上述时间或相邻结果的时间差冒充探测周期。</p>
+      <p className="analysis-note">融合窗口耗时从本轮最早的有效观测采样时刻算起，到通信周期结束时产生融合结果为止，包含传输和等待；不是算法计算耗时。通信轮次按正式 CycleCommit 边界核对发送、交付与本轮融合来源；只结束周期而未收齐报告，不计作来源齐备。</p>
     </section>
     <details className="analysis-methods"><summary>统计口径与当前数据覆盖</summary><p>业务交付率、业务丢包率、端到端时延和有效吞吐量需要业务包产生总数、产生时间、有效字节及最终去重交付；当前记录不齐全，因此暂不计算。这是业务统计缺口，与选择模式 A 或 B 无关。</p><p>未发送的排队数据不会出现在发送事件中。重传与多跳转发也不能仅凭重复数据包编号区分；不从未解码次数推导碰撞。最大多径时延扩展、完整波形样本目前未随结果提供。</p><p>各类信道与接收统计覆盖已保存的真实接收节点，包括旁听。只有累计计数绘制阶梯线；来自不同链路的观测使用散点，不冒充单条链路的连续变化。模式 C 回放实测信道估计；不将仿真解调统计称为海试实测误码。</p>
-      <p>参考要求读取版本化项目基线（Acceptance4Node v1）。误码对照按每次单播的目标接收分组，展示各证据来源的最大值，不把模型估计、仿真逐比特结果或实测记录混为同一种证据；没有路径或没有解码证据时不补零。</p>
+      <p>参考要求读取 2026-11-04 项目指标（CooperativeBearingV2）；旧 Acceptance4Node 的内部判定保持不变。误码对照按每次单播的目标接收分组，展示各证据来源的最大值，不把模型估计、仿真逐比特结果或实测记录混为同一种证据；没有路径或没有解码证据时不补零。</p>
     </details>
     <details className="analysis-methods"><summary>本次实验的资源版本</summary><Facts rows={[["实验", result.experiment_id, `版本 ${result.experiment_version}`], ["场景", result.scenario_id, `版本 ${result.scenario_version}`], ["环境", result.environment_asset_id, `格式版本 ${result.environment_format_version}`], ["最终状态快照", p.final_snapshot_version], ["运行编号", result.run_id], ["仿真时长原始值", p.simulation_duration_ns, "ns"]]} /></details>
   </article>;

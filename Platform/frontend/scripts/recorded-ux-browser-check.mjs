@@ -1,0 +1,52 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const out=process.argv[2],base="http://127.0.0.1:4182";
+const target=(await(await fetch("http://127.0.0.1:9228/json/list")).json()).find(t=>t.type==='page');
+const ws=new WebSocket(target.webSocketDebuggerUrl);
+await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+let seq=0;const pending=new Map(),errors=[],checks=[];
+const send=(method,params={})=>new Promise((ok,no)=>{const id=++seq;pending.set(id,[ok,no]);ws.send(JSON.stringify({id,method,params}));});
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params);if(m.method==='Page.javascriptDialogOpening')void send('Page.handleJavaScriptDialog',{accept:true});if(pending.has(m.id)){const[ok,no]=pending.get(m.id);pending.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}});
+const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+const wait=async expression=>{for(let i=0;i<500;i++){if(await ev(expression))return;await new Promise(r=>setTimeout(r,100));}throw Error('Timeout '+expression);};
+const click=name=>ev(`(()=>{const e=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(name)}&&!e.disabled);if(!e)throw Error('Missing ${name}');e.click()})()`);
+const shot=async name=>{const r=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(`${out}/${name}.png`,Buffer.from(r.data,'base64'));};
+try {
+ await send('Page.enable');await send('Runtime.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:1600,height:1000,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:base+'/workspace/experiment?mode=C'});
+ await wait("document.querySelector('.recorded-parameters select')?.options.length===5");
+ assert(await ev("!document.querySelector('.resource-experiment-bar')"));
+ await shot('single-link');
+ await click('代理网络画布');await wait("!!document.querySelector('.proxy-network-canvas')");
+ assert(await ev("document.querySelector('.proxy-network-canvas').getBoundingClientRect().top<320"));
+ assert(await ev("document.querySelector('.proxy-network-canvas').getBoundingClientRect().bottom<=innerHeight"));
+ await ev("(()=>{const e=[...document.querySelectorAll('.proxy-controls select')].find(e=>e.parentElement.textContent.startsWith('主资源'));e.value='uwa-blue-1-element-0';e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+ await wait("!![...document.querySelectorAll('.proxy-controls select option')].find(e=>e.value==='blue-noise-seed23')");
+ assert(await ev("[...document.querySelectorAll('.proxy-controls select option')].find(e=>e.value==='blue-noise-seed23').disabled"));
+ assert(await ev("![...document.querySelectorAll('.proxy-controls select option')].find(e=>e.value==='blue-noise-seed23-60s').disabled"));
+ await shot('proxy-network');checks.push('Channel selector moved to right; direct proxy tab; canvas within viewport; short noise disabled, 60s noise compatible with defaults');
+ await send('Page.navigate',{url:base+'/workspace/channel-test'});
+ await wait("document.querySelectorAll('.file-channels input[type=checkbox]').length===4");
+ const {root}=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'input[type=file]'});
+ await send('DOM.setFileInputFiles',{nodeId,files:[out+'/upload.txt']});
+ await wait("document.body.innerText.includes('字节 · 已保存')");
+ await ev("(()=>{const e=[...document.querySelectorAll('label')].find(e=>e.textContent.startsWith('实验名称')).querySelector('input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'部署验证-四CIR-20261021');e.dispatchEvent(new Event('input',{bubbles:true}));document.querySelectorAll('.file-channels input[type=checkbox]').forEach(e=>e.click())})()");
+ await click('推荐可运行配置');await wait("[...document.querySelectorAll('button')].some(e=>e.textContent==='应用推荐配置')");
+ await click('应用推荐配置');await shot('four-cir-plan');
+ if (process.env.REUSE_RESULT) {
+   const previous=JSON.parse(fs.readFileSync(out+'/four-cir-result.json','utf8'));
+   await send('Page.navigate',{url:base+'/channel-tests/'+previous.group_id});
+ } else await click('开始文件传输测试');
+ await wait("location.pathname.startsWith('/channel-tests/')");
+ await wait("document.body.innerText.includes('执行完成')&&!document.body.innerText.includes('待接收')");
+ const id=await ev("location.pathname.split('/').pop()");
+ const report=await(await fetch('http://127.0.0.1:8012/file-experiments/'+id)).json();
+ assert.equal(report.members.length,4);assert(report.members.every(m=>m.state==='Completed'&&m.metrics.arrived_frames>0));
+ fs.writeFileSync(out+'/four-cir-result.json',JSON.stringify(report,null,2));
+ await shot('four-cir-results');
+ checks.push('Uploaded labeled small test file through page; selected 4 genuine CIRs; recommendation applied explicitly; all 4 actual Worker runs completed with arrivals; measured failures preserved');
+ assert(!await ev("document.body.innerText.includes('SHA-256：')"));assert.equal(errors.length,0);
+ fs.writeFileSync(out+'/browser.json',JSON.stringify({method:'Chromium CDP, main 4182; not human signoff',reused_previous_worker_result:!!process.env.REUSE_RESULT,checks,errors,passed:true},null,2));
+} catch(e){fs.writeFileSync(out+'/browser-failure.json',JSON.stringify({error:String(e),checks,errors},null,2));throw e;}
+finally{ws.close();}

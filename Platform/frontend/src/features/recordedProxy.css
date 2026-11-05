@@ -1,4 +1,19 @@
-.proxy-mode-switch { padding: .6rem 1rem; border: 1px solid #c4d5e2; background: #eef5fa; margin-bottom: .5rem; }
+.proxy-mode-switch { display:flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid #c4d5e2; background:#fff; margin-bottom:6px; flex:none; }
+.proxy-mode-switch button[aria-pressed=true] { background:#dceef1; border-color:#136d77; font-weight:700; }
+.proxy-mode-switch a { margin-left:auto; }
+.resource-experiment-shell .proxy-mode-switch { min-height:0; height:auto; padding:4px 10px; overflow:visible; }
+.resource-experiment-shell .proxy-mode-switch a { padding:0; }
+.resource-experiment-shell .experiment-family-tabs { min-height:0; padding:0; }
+.resource-experiment-shell .experiment-family-tabs button { flex-direction:row; align-items:center; padding:8px 12px; }
+.resource-experiment-shell > div:not([hidden]) { display:flex; flex-direction:column; }
+.proxy-editor { flex:1; min-height:0; display:flex; flex-direction:column; }
+.proxy-editor > .proxy-toolbar { flex:none; margin:0 0 6px; padding:6px 10px; }
+.proxy-editor > .proxy-toolbar label { flex:1; display:flex; align-items:center; gap:8px; margin:0; }
+.proxy-editor > .proxy-toolbar input { width:min(320px,100%); }
+.proxy-editor .proxy-columns { flex:1; min-height:0; }
+.proxy-editor .proxy-columns > main { overflow:auto; }
+.proxy-editor .proxy-controls { max-height:none; min-height:0; }
+.proxy-editor .proxy-network-canvas { height:calc(100% - 155px); min-height:260px; max-height:none; }
 .proxy-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; padding: .75rem; }
 .proxy-toolbar h2 { margin: 0; flex: 1; }
 .proxy-toolbar > span { flex: 1; }
@@ -15,3 +30,4 @@
 .proxy-controls h3 { border-top: 1px solid #cfdae3; padding-top: .8rem; }
 .proxy-editor table { width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 1050px) { .proxy-columns { grid-template-columns: 1fr; } .proxy-controls { max-height: none; } }
+@media (max-width: 1050px) { .proxy-editor .proxy-columns { overflow:auto; } .proxy-editor .proxy-columns > main { min-height:450px; } .proxy-editor .proxy-controls { overflow:visible; } .proxy-mode-switch { flex-wrap:wrap; height:auto !important; } }

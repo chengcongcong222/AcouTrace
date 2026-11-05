@@ -1,0 +1,573 @@
+{
+  "method": "Chromium CDP, actual 4182/8012 main entry; automated, not manual acceptance",
+  "errors": [],
+  "widths": [
+    {
+      "width": 1600,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "width": 1000,
+      "overflow": false
+    },
+    {
+      "width": 800,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "text": {
+    "group_id": "group-8e04437f5a254f61bc450b535dc55555",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-659496661803425dabe098bc7172f759",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Verified",
+          "expected_frames": 1,
+          "accepted_frames": 1,
+          "missing_frames": [],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 20,
+          "expected_bytes": 20,
+          "received_sha256": "892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d",
+          "expected_sha256": "892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d"
+        },
+        "metrics": {
+          "compared_bits": 1472,
+          "error_bits": 0,
+          "ber": 0,
+          "crc_pass": 1,
+          "crc_fail": 0,
+          "no_decision": 0,
+          "arrived_frames": 1,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7562521022498143,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "文件传输测试",
+      "file_sha256": "892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d",
+      "filename": "文字测试.txt",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 20,
+      "packet_count": 1,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.845,
+      "duration_per_channel_s": 0.845,
+      "channel_count": 1,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  "image": {
+    "group_id": "group-edb53ac1a61d4f518459b9e4f6fdbbf4",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-d6b7209ce47a4019a0988c167ddee3d9",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 25,
+          "accepted_frames": 18,
+          "missing_frames": [
+            2,
+            3,
+            8,
+            9,
+            10,
+            14,
+            24
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 2304,
+          "expected_bytes": 3126,
+          "received_sha256": null,
+          "expected_sha256": "a4d398200d76757ec59ebd19ab8d7e310bc1e5f096a26ac38cbe15bed93bd30a"
+        },
+        "metrics": {
+          "compared_bits": 36800,
+          "error_bits": 59,
+          "ber": 0.0016032608695652174,
+          "crc_pass": 18,
+          "crc_fail": 7,
+          "no_decision": 0,
+          "arrived_frames": 25,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7418767153336957,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7148496552118627,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1002",
+            "receiver_node_id": "1",
+            "at_ns": "2335000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "8",
+              "crc_ok": false,
+              "signal_power_relative": 0.5457440807770959,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1003",
+            "receiver_node_id": "1",
+            "at_ns": "3180000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "7",
+              "crc_ok": false,
+              "signal_power_relative": 0.3924172391123727,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1004",
+            "receiver_node_id": "1",
+            "at_ns": "4025000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5856560563491449,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1005",
+            "receiver_node_id": "1",
+            "at_ns": "4870000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5005724706564673,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1006",
+            "receiver_node_id": "1",
+            "at_ns": "5715000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.4821657529255331,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1007",
+            "receiver_node_id": "1",
+            "at_ns": "6560000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.501506338980526,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1008",
+            "receiver_node_id": "1",
+            "at_ns": "7405000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "15",
+              "crc_ok": false,
+              "signal_power_relative": 0.6384827244189688,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1009",
+            "receiver_node_id": "1",
+            "at_ns": "8250000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "27",
+              "crc_ok": false,
+              "signal_power_relative": 0.6539288618157735,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1010",
+            "receiver_node_id": "1",
+            "at_ns": "9095000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": false,
+              "signal_power_relative": 0.6184114388154497,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1011",
+            "receiver_node_id": "1",
+            "at_ns": "9940000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5482298120738517,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1012",
+            "receiver_node_id": "1",
+            "at_ns": "10785000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5613410675338949,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1013",
+            "receiver_node_id": "1",
+            "at_ns": "11630000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.4668370880199451,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1014",
+            "receiver_node_id": "1",
+            "at_ns": "12475000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "2",
+              "crc_ok": false,
+              "signal_power_relative": 0.4236043422063944,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1015",
+            "receiver_node_id": "1",
+            "at_ns": "13320000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5274389426811434,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1016",
+            "receiver_node_id": "1",
+            "at_ns": "14165000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5411821524581323,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1017",
+            "receiver_node_id": "1",
+            "at_ns": "15010000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.772516672816679,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1018",
+            "receiver_node_id": "1",
+            "at_ns": "15855000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7076604461022491,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1019",
+            "receiver_node_id": "1",
+            "at_ns": "16700000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6973426147808599,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1020",
+            "receiver_node_id": "1",
+            "at_ns": "17545000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7024054383739059,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1021",
+            "receiver_node_id": "1",
+            "at_ns": "18390000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6969402419108901,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1022",
+            "receiver_node_id": "1",
+            "at_ns": "19235000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6867962603646347,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1023",
+            "receiver_node_id": "1",
+            "at_ns": "20080000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5869781436025117,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1024",
+            "receiver_node_id": "1",
+            "at_ns": "20925000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": false,
+              "signal_power_relative": 0.5121981353601383,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "文件传输测试",
+      "file_sha256": "a4d398200d76757ec59ebd19ab8d7e310bc1e5f096a26ac38cbe15bed93bd30a",
+      "filename": "信道测试图.bmp",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 3126,
+      "packet_count": 25,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.845,
+      "duration_per_channel_s": 21.125,
+      "channel_count": 1,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  "passed": true
+}

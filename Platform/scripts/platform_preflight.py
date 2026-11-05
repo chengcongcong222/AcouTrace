@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -61,7 +62,8 @@ def main() -> None:
     build = args.build_dir.resolve()
     repository = args.environment_repository.resolve()
     worker = build / "worker" / "platform_sim_worker"
-    adapter = build / "worker" / "platform_resource_catalog_adapter"
+    adapter = Path(os.environ.get("PLATFORM_RESOURCE_CATALOG_ADAPTER",
+                                  build / "worker" / "platform_resource_catalog_adapter"))
     trajectory_generator = build / "worker" / "platform_trajectory_generator_bridge"
     environment_publisher = build / "worker" / "platform_environment_asset_publisher"
     backend_python = build / "backend" / "venv" / "bin" / "python"
@@ -130,7 +132,9 @@ def main() -> None:
         fail("NODE_VERSION", f"expected v24.20.0, got {node_version}")
 
     catalog = run(
-        [str(adapter), str(repository), args.acceptance_environment_asset_id],
+        ([str(adapter), "--environments-only", str(repository)]
+         if os.environ.get("PLATFORM_LEGACY_PRESETS") == "0" else
+         [str(adapter), str(repository), args.acceptance_environment_asset_id]),
         "ENVIRONMENT_VALIDATION",
     )
     try:
@@ -138,7 +142,7 @@ def main() -> None:
         experiment_ids = {item["experiment_id"] for item in document["experiments"]}
     except (KeyError, TypeError, json.JSONDecodeError) as error:
         fail("RESOURCE_CATALOG_SCHEMA", str(error))
-    if "acceptance4-experiment" not in experiment_ids:
+    if os.environ.get("PLATFORM_LEGACY_PRESETS") != "0" and "acceptance4-experiment" not in experiment_ids:
         fail("ACCEPTANCE_RESOURCE_MISSING", "acceptance4-experiment")
 
     port_available("127.0.0.1", args.backend_port)

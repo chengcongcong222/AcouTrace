@@ -14,7 +14,7 @@ pid_dir="${state_dir}/pids"
 log_dir="${state_dir}/logs"
 
 worker="${build_dir}/worker/platform_sim_worker"
-adapter="${build_dir}/worker/platform_resource_catalog_adapter"
+adapter="${PLATFORM_RESOURCE_CATALOG_ADAPTER:-${build_dir}/worker/platform_resource_catalog_adapter}"
 trajectory_generator="${build_dir}/worker/platform_trajectory_generator_bridge"
 environment_publisher="${build_dir}/worker/platform_environment_asset_publisher"
 asset_builder="${build_dir}/environment/platform_reference_environment_builder"
@@ -24,7 +24,7 @@ backend_python="${build_dir}/backend/venv/bin/python"
 npm="${platform_root}/frontend/scripts/npm.sh"
 
 usage() {
-  echo "usage: $0 {prepare|preflight|start|stop|restart|status}" >&2
+  echo "usage: $0 {prepare|preflight|start|stop|restart|restart-frontend|status}" >&2
   exit 64
 }
 
@@ -80,6 +80,15 @@ prepare() {
   preflight
 }
 
+start_frontend() {
+  (
+    cd "${platform_root}/frontend"
+    nohup setsid "${npm}" run preview -- --host 127.0.0.1 --port "${frontend_port}" --strictPort --outDir "${frontend_dist}" \
+      >"${log_dir}/frontend.log" 2>&1 &
+    echo "$!" >"${pid_dir}/frontend.pid"
+  )
+}
+
 start() {
   mkdir -p "${pid_dir}" "${log_dir}"
   if pid_alive "${pid_dir}/backend.pid" || pid_alive "${pid_dir}/frontend.pid"; then
@@ -124,13 +133,7 @@ start() {
       --host 127.0.0.1 --port "${backend_port}" \
       >"${log_dir}/backend.log" 2>&1 &
   echo "$!" >"${pid_dir}/backend.pid"
-
-  (
-    cd "${platform_root}/frontend"
-    nohup setsid "${npm}" run preview -- --host 127.0.0.1 --port "${frontend_port}" --strictPort --outDir "${frontend_dist}" \
-      >"${log_dir}/frontend.log" 2>&1 &
-    echo "$!" >"${pid_dir}/frontend.pid"
-  )
+  start_frontend
 
   if ! "${backend_python}" - "${backend_port}" <<'PY'
 import json, sys, time, urllib.request
@@ -154,7 +157,9 @@ PY
 
 stop() {
   local name pid file
-  for name in frontend backend; do
+  local names=("$@")
+  if [[ ${#names[@]} -eq 0 ]]; then names=(frontend backend); fi
+  for name in "${names[@]}"; do
     file="${pid_dir}/${name}.pid"
     if [[ -f "${file}" ]]; then
       pid="$(<"${file}")"
@@ -172,7 +177,15 @@ stop() {
       : >"${file}"
     fi
   done
-  echo "PLATFORM_DEMO_STOPPED"
+  echo "PLATFORM_DEMO_STOPPED ${names[*]}"
+}
+
+restart_frontend() {
+  # A UI-only snapshot update must not discard process-local Run events.
+  [[ -f "${frontend_dist}/index.html" ]] || { echo "FRONTEND_DIST_UNAVAILABLE" >&2; exit 2; }
+  pid_alive "${pid_dir}/backend.pid" || { echo "BACKEND_NOT_RUNNING" >&2; exit 2; }
+  stop frontend
+  start_frontend
 }
 
 status() {
@@ -190,6 +203,7 @@ case "${1:-}" in
   start) start ;;
   stop) stop ;;
   restart) stop; start ;;
+  restart-frontend) restart_frontend ;;
   status) status ;;
   *) usage ;;
 esac

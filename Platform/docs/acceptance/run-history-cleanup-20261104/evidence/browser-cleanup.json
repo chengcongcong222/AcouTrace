@@ -1,0 +1,11 @@
+{
+  "method": "Chromium CDP, existing main 4182/8012; API readback verifies real results",
+  "errors": [],
+  "created": [
+    "run-625fd2069cbe4d418c26c5fa9da5b4df",
+    "run-8313e84f2df74bb895b47e6b22bb4a0e",
+    "run-4eeae5dc9dd5484493897f91d453f73a"
+  ],
+  "exact_restart_restore": true,
+  "failure": "Error: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":92,\"scriptId\":\"24\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"24\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":92}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: Cannot read properties of null (reading 'querySelector')\\n    at <anonymous>:1:93\",\"objectId\":\"-8886205224025932528.6.2\"}}"
+}

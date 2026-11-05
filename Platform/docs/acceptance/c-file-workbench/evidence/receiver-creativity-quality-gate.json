@@ -1,0 +1,52 @@
+{
+  "scope": "Selected uncoded file experiments, not universal channel reliability",
+  "status": "BLOCKED",
+  "experiments": 1,
+  "channel_cases": 4,
+  "failures": [
+    {
+      "group": "group-d9084ea9d7534daa81fa59eff4eb7b35",
+      "member": "C01",
+      "channel": "Blue 1 · 第1阵元",
+      "reasons": [
+        "FileNotVerified",
+        "MissingFrames",
+        "FileIdentityMismatch",
+        "UncodedReceptionIncomplete"
+      ]
+    },
+    {
+      "group": "group-d9084ea9d7534daa81fa59eff4eb7b35",
+      "member": "C02",
+      "channel": "Yellow 1 · 第1阵元",
+      "reasons": [
+        "FileNotVerified",
+        "MissingFrames",
+        "FileIdentityMismatch",
+        "UncodedReceptionIncomplete"
+      ]
+    },
+    {
+      "group": "group-d9084ea9d7534daa81fa59eff4eb7b35",
+      "member": "C03",
+      "channel": "Yellow 4 · 第1阵元",
+      "reasons": [
+        "FileNotVerified",
+        "MissingFrames",
+        "FileIdentityMismatch",
+        "UncodedReceptionIncomplete"
+      ]
+    },
+    {
+      "group": "group-d9084ea9d7534daa81fa59eff4eb7b35",
+      "member": "C04",
+      "channel": "Yellow 6 · 第1阵元",
+      "reasons": [
+        "FileNotVerified",
+        "MissingFrames",
+        "FileIdentityMismatch",
+        "UncodedReceptionIncomplete"
+      ]
+    }
+  ]
+}

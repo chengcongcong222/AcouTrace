@@ -1,0 +1,5 @@
+{
+  "method": "Chromium CDP operations on main 4182/8012; API reads verify frozen inputs and actual results",
+  "errors": [],
+  "failure": "Error: Timeout: !!document.querySelector('svg[aria-label=\"可编辑场景画布\"]') && document.querySelectorAll('button[aria-label^=\"选择节点 N\"]').length===6"
+}

@@ -109,6 +109,7 @@ def main():
                     "amplitude_scale": args.scale, "alpha": alpha,
                     "reference": "normalized-library-noise-not-calibrated-pressure",
                     "power_semantics": "variance" if alpha == 2 else "alpha-stable-pseudo-power",
+                    "source_name": args.noise.name,
                     "noise_input_sha256": sha256(args.noise), "samples_sha256": sha256(binary),
                     "samples_fnv1a64": f"{fnv:016x}", "bytes": binary.stat().st_size,
                     "center_frequency_hz": float(np.asarray(noise["fc"]).ravel()[0]),

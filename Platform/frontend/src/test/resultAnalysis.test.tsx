@@ -192,7 +192,7 @@ describe("mode-aware scientific result presentation", () => {
       { transmission_id: "7", receiver_node_id: "3", payload_bit_count: "120", bit_error_count: "0", crc_ok: true },
     ] } };
     render(<ResultAnalysis result={item} />);
-    const row = screen.getByText("加权实际误码率 BER").closest("tr")!;
+    const row = screen.getByText("通信误码率 BER（加权）").closest("tr")!;
     expect(within(row).getByText("0.025")).toBeTruthy();
     expect(screen.getByText("每次发送 × 接收节点，含旁听")).toBeTruthy();
     expect(screen.getByText("6 / 120")).toBeTruthy();
@@ -221,7 +221,7 @@ describe("mode-aware scientific result presentation", () => {
   it("places reference requirements beside actual frozen settings without inventing a verdict", () => {
     render(<ResultAnalysis result={result} experiment={{ ...experiment, phy: { ...experiment.phy, bit_rate_bits_per_second: "120" } }} physicalLayer="Channel1Abstract" events={events} />);
     const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
-    const rate = within(reference).getByRole("rowheader", { name: "节点发送速率" }).closest("tr")!;
+    const rate = within(reference).getByRole("rowheader", { name: "通信传输速率" }).closest("tr")!;
     expect(within(rate).getByText("60 bit/s")).toBeTruthy();
     expect(within(rate).getByText("120 bit/s")).toBeTruthy();
     expect(within(rate).getByText(/不.*吞吐量替代/)).toBeTruthy();
@@ -232,7 +232,7 @@ describe("mode-aware scientific result presentation", () => {
   it("never replaces missing frozen settings with the 60 bit/s reference", () => {
     render(<ResultAnalysis result={result} experiment={{ ...experiment, version: "999" }} />);
     const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
-    const row = within(reference).getByRole("rowheader", { name: "节点发送速率" }).closest("tr")!;
+    const row = within(reference).getByRole("rowheader", { name: "通信传输速率" }).closest("tr")!;
     expect(within(row).getByText("本次配置快照未提供")).toBeTruthy();
     expect(within(row).getAllByText("60 bit/s")).toHaveLength(1);
   });
@@ -241,11 +241,11 @@ describe("mode-aware scientific result presentation", () => {
     const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
     expect(within(reference).getByText("每轮不少于 5 点")).toBeTruthy();
     expect(within(reference).getByText("第 1 轮：5 条")).toBeTruthy();
-    expect(within(reference).getByText(/不要求五个不同节点/)).toBeTruthy();
+    expect(within(reference).getByText(/不同来源节点数/)).toBeTruthy();
     const period = within(reference).getByRole("rowheader", { name: "完整探测周期" }).closest("tr")!;
     expect(within(period).getByText("≤ 3 min（180 s）")).toBeTruthy();
-    expect(within(period).getByText("尚未单独保存完整探测周期")).toBeTruthy();
+    expect(within(period).getByText("缺少逐轮布设或事件证据")).toBeTruthy();
     expect(within(period).getByText(/已记录的是融合窗口耗时：第 1 轮 120 s/)).toBeTruthy();
-    expect(screen.getByText(/不能把上述时间或相邻结果的时间差冒充探测周期/)).toBeTruthy();
+    expect(screen.getByText(/未收齐报告，不计作来源齐备/)).toBeTruthy();
   });
 });

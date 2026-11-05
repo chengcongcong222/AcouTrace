@@ -31,6 +31,9 @@ struct CommunicationTrafficFlow final {
 // deliberately has no feature decoding or fusion behavior.
 class CommunicationTrafficApplication final : public IScenarioCycleApplication {
  public:
+  void BindFileFrames(std::vector<std::vector<std::byte>> frames) {
+    file_frames_=std::move(frames);
+  }
   auto forecast_flows(contracts::PlanningCycleId) const
       -> contracts::Result<std::vector<contracts::FlowInputForecast>> override {
     std::vector<contracts::FlowInputForecast> result;
@@ -127,6 +130,13 @@ class CommunicationTrafficApplication final : public IScenarioCycleApplication {
       for(std::size_t i = 0; i < flow.packets_per_cycle; ++i) {
         std::vector<std::byte> payload{kCommunicationTrafficPayload.begin(),
                                        kCommunicationTrafficPayload.end()};
+        if(!file_frames_.empty()) {
+          if(flows_.size()!=1 || flow.packets_per_cycle!=1 ||
+             cycle_id.value()>=file_frames_.size())
+            return std::unexpected(contracts::Error{contracts::ErrorCode::kInvalidArgument,
+                "File frame cycle or directed flow mismatch"});
+          payload=file_frames_[cycle_id.value()];
+        }
         const auto status = queues_.get().Enqueue(
             node_id, contracts::DigitalPacket{
                 contracts::PacketId{next_packet_id_++}, node_id,
@@ -144,6 +154,7 @@ class CommunicationTrafficApplication final : public IScenarioCycleApplication {
       -> contracts::Status override { return {}; }
 
  private:
+  std::vector<std::vector<std::byte>> file_frames_;
   std::vector<contracts::NodeId> sources_;
   std::vector<CommunicationTrafficFlow> flows_;
   std::reference_wrapper<runtime::internal::PacketQueueStore> queues_;

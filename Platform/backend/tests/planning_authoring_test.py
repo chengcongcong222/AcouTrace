@@ -200,6 +200,12 @@ def test_bearing_receiver_is_explicit_and_independent_of_scenario_center(tmp_pat
             assert definition["experiment"]["fusion_receiver_node_id"] == 2
             context = (await client.get(f"/runs/{response.json()['run_id']}/definition-context")).json()
             assert context["experiment"]["fusion_receiver_node_id"] == "2"
+            assert context["experiment"]["fusion"]["target_reference"] == {"x_meters": 200.0, "y_meters": 150.0}
+            edited = {**experiment["payload"], "target_x_m": 999.0}
+            assert (await client.put(f"/authoring/drafts/experiment/{experiment['draft_id']}",
+                headers={"If-Match": "1"}, json={"kind": "experiment", "name": experiment["name"], "payload": edited})).status_code == 200
+            frozen = (await client.get(f"/runs/{response.json()['run_id']}/definition-context")).json()
+            assert frozen["experiment"]["fusion"]["target_reference"] == context["experiment"]["fusion"]["target_reference"]
             assert context["experiment"]["mac"]["slot_duration_ns"] == "6000000000"
             assert context["actions"]["timing"]["planned_payload_bytes"] == "15"
     asyncio.run(run())

@@ -1,0 +1,12 @@
+{
+  "method": "Chromium CDP, existing main 4182/8012; API readback verifies real results",
+  "errors": [],
+  "created": [
+    "run-625fd2069cbe4d418c26c5fa9da5b4df",
+    "run-8313e84f2df74bb895b47e6b22bb4a0e",
+    "run-4eeae5dc9dd5484493897f91d453f73a"
+  ],
+  "exact_restart_restore": true,
+  "single_and_bulk_delete": true,
+  "passed": true
+}

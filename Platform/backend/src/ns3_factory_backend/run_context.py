@@ -76,6 +76,7 @@ class RunPhySummary(PhySummary):
 class RunFusionSummary(FusionSummary):
     workload: Literal["AcceptanceBearingFusion", "BearingFusion", "CommunicationOnly"]
     acceptance_profile: Literal["Acceptance4Node", "Extended6Node"] | None
+    target_reference: dict[str, float] | None = None
 
 
 class RunExperimentResource(ExperimentResource):
@@ -114,8 +115,8 @@ def load_captured_definition(snapshot: RunSnapshot) -> dict:
         if hashlib.sha256(encoded).hexdigest() != snapshot.authored_definition_sha256:
             raise ValueError("definition checksum mismatch")
         definition = json.loads(encoded)
-        if (definition["schema"] not in {"ns3-factory-authored-run-v1", "ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5"}
-                or (definition["schema"] in {"ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5"}
+        if (definition["schema"] not in {"ns3-factory-authored-run-v1", "ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5", "ns3-factory-authored-run-v6"}
+                or (definition["schema"] in {"ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5", "ns3-factory-authored-run-v6"}
                     and definition.get("execution_mode") != "PlanningV1")
                 or definition["scenario_id"] != snapshot.scenario_id
                 or definition["experiment_id"] != snapshot.experiment_id
@@ -196,7 +197,7 @@ def make_run_context(snapshot: RunSnapshot, execution: Execution | None,
     definition = load_captured_definition(snapshot)
     try:
         config = definition["experiment"]
-        planning = definition["schema"] in {"ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5"}
+        planning = definition["schema"] in {"ns3-factory-authored-run-v2", "ns3-factory-authored-run-v3", "ns3-factory-authored-run-v4", "ns3-factory-authored-run-v5", "ns3-factory-authored-run-v6"}
         # These fields occur in both the definition and the command. They must
         # agree; read endpoints must not repair or silently select either one.
         for key in ("physical_layer", "waveform_modulation", "waveform_noise",
@@ -241,7 +242,9 @@ def make_run_context(snapshot: RunSnapshot, execution: Execution | None,
             "fusion": {"workload": config["workload"], "acceptance_profile": None,
                        "minimum_bearing_points": str(config["minimum_bearing_points"]),
                        "maximum_fusion_period_ns": str(config["maximum_fusion_period_ns"]),
-                       "maximum_ber": config["maximum_ber"]},
+                       "maximum_ber": config["maximum_ber"],
+                       "target_reference": ({"x_meters": config["target_x_m"], "y_meters": config["target_y_m"]}
+                                            if config["workload"] == "BearingFusion" else None)},
             "network_update_interval_cycles": str(config["network_update_interval_cycles"]),
             "simulation_cycle_count": execution.simulation_cycle_count,
             "deterministic_seed": execution.deterministic_seed,

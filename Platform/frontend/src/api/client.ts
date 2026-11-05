@@ -23,6 +23,8 @@ import type {
 import { acquireWithProgress, type AcquisitionProgress } from "./acquisition";
 import { isAlgorithmCatalog } from "../domain/algorithms";
 import { isExperimentPresets } from "../domain/experimentPresets";
+import { fileInput, filePlan, fileRecord, fileResources, fileHistory, fileDiagnostic, type FileRequest } from "./fileTypes";
+import { channelAnalysis, type AnalysisRequest } from "./channelAnalysisTypes";
 
 export type ApiFailureKind =
   | "NotFound"
@@ -186,6 +188,40 @@ export class ApiClient {
   }
 
   listEnvironments = () => this.request("/environments", isArrayOf(environment));
+  fileResources = () => this.request("/file-experiments/resources", fileResources);
+  receivedFile = async (group: string, member: string): Promise<Blob> => {
+    const response = await fetch(this.url(`/file-experiments/${encodeURIComponent(group)}/members/${encodeURIComponent(member)}/download`));
+    if (!response.ok) throw new Error("接收文件未通过完整性校验，不能预览。");
+    const blob = await response.blob();
+    if (blob.size > 65536) throw new Error("接收文件超出预览上限。");
+    return blob;
+  };
+  analyzeChannel = (body: AnalysisRequest) => this.request("/recorded-channels/analyze", channelAnalysis,
+    {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  uploadFile = (file: File) => this.request(`/file-experiments/inputs?name=${encodeURIComponent(file.name)}`, fileInput,
+    { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file });
+  previewFile = (body: FileRequest) => this.request("/file-experiments/preview", filePlan,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  createFile = (body: FileRequest) => this.request("/file-experiments", fileRecord,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  listFiles = () => this.request("/file-experiments", isArrayOf(fileRecord));
+  fileHistory = (params: URLSearchParams) => this.request(`/file-experiments/history?${params}`, fileHistory);
+  trashFile = (id: string, restore = false) => this.request(`/file-experiments/${encodeURIComponent(id)}${restore ? "/restore" : ""}`,
+    (v: unknown): v is {deleted:boolean} => !!v && typeof v === "object" && "deleted" in v && typeof v.deleted === "boolean", {method:restore ? "POST" : "DELETE"});
+  fileDiagnostic = (group:string, member:string) => this.request(`/file-experiments/${encodeURIComponent(group)}/members/${encodeURIComponent(member)}/diagnostic`, fileDiagnostic);
+  fileBytes = async (group:string, member?:string): Promise<Blob> => {
+    const path = member ? `members/${encodeURIComponent(member)}/diagnostic?output=bytes` : "source";
+    const response = await fetch(this.url(`/file-experiments/${encodeURIComponent(group)}/${path}`));
+    if (!response.ok) throw new Error("接收诊断或原文件暂时不可读取。");
+    const blob = await response.blob();
+    if (blob.size > 65536) throw new Error("文件超出预览上限。");
+    return blob;
+  };
+  getFile = (id: string) => this.request(`/file-experiments/${encodeURIComponent(id)}`, fileRecord);
+  cancelFilePending = (id: string) => this.request(`/file-experiments/${encodeURIComponent(id)}/cancel-pending`, fileRecord, {method:"POST"});
+  retryFileArchive = (id: string) => this.request(`/file-experiments/${encodeURIComponent(id)}/retry-archive`, fileRecord, {method:"POST"});
+  repeatFile = (id: string, key: string) => this.request(`/file-experiments/${encodeURIComponent(id)}/rerun`, fileRecord,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({request_key: key}) });
   listRunGroups = () => this.request("/run-groups", isArrayOf(runGroup));
   getRunGroup = (id: string) => this.request(`/run-groups/${encodeURIComponent(id)}`, runGroup);
   cancelPendingGroup = (id: string) => this.request(`/run-groups/${encodeURIComponent(id)}/cancel-pending`, runGroup, { method: "POST" });
@@ -226,6 +262,10 @@ export class ApiClient {
       experiment,
     );
   listRuns = () => this.request("/runs", isArrayOf(runSummary));
+  deleteRuns = (ids: string[]) => this.request('/runs/delete',
+    (value: unknown): value is { deleted_run_ids: string[] } => isObject(value) && Array.isArray(value.deleted_run_ids),
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ run_ids: ids }) });
+  retryRunArchive = (id: string) => this.request(`/runs/${encodeURIComponent(id)}/retry-archive`, anyObject, { method: 'POST' });
   getRun = (id: string) => this.request(`/runs/${encodeURIComponent(id)}`, run);
   getRunActions = (id: string) => this.request(`/runs/${encodeURIComponent(id)}/actions`,
     (value: unknown): value is RunActionsDto => isObject(value) && isString(value.run_id) &&

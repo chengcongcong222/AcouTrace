@@ -13,20 +13,21 @@ const fixture = { "/environments": { body: [environment] }, "/scenarios": { body
   "/experiments": { body: [experiment] }, "/trajectories": { body: [trajectory] },
   "/authoring/drafts?kind=scenario": { body: [] }, "/authoring/drafts?kind=experiment": { body: [] } };
 
-it("cancels a cross-source switch and preserves unsaved inputs when switching back", async () => {
+it("switches directly and preserves unsaved inputs without duplicate environment or mode controls", async () => {
   const mock = installApi({ ...fixture, "/recorded-noise": { body: [] } });
   renderRoute("/workspace/experiment");
   fireEvent.change(await screen.findByLabelText("实验名称"), { target: { value: "未保存的节点实验" } });
-  expect(within(screen.getByLabelText("信道资源 / 实验环境")).queryByRole("option", { name: "打开实录链路配置" })).toBeNull();
+  expect(screen.queryByLabelText("信道资源 / 实验环境")).toBeNull();
+  expect(screen.queryByLabelText("通信接收")).toBeNull();
+  expect(screen.queryByLabelText("执行方式")).toBeNull();
+  expect(screen.queryByText("研究设置")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "实录信道通信" }));
-  await userEvent.click(screen.getByRole("button", { name: "取消" }));
-  expect((screen.getByLabelText("实验名称") as HTMLInputElement).value).toBe("未保存的节点实验");
-  await userEvent.click(screen.getByRole("button", { name: "实录信道通信" }));
-  await userEvent.click(screen.getByRole("button", { name: "保留当前输入，打开另一类实验" }));
+  expect(screen.queryByRole("alertdialog")).toBeNull();
   await screen.findByRole("img", { name: "录音链路画布" });
-  expect(within(screen.getByLabelText("信道资源 / 实验环境")).queryByRole("option", { name: "打开 Bellhop 场景配置" })).toBeNull();
+  expect(screen.queryByLabelText("信道资源 / 实验环境")).toBeNull();
+  expect(screen.getByLabelText("录音资源")).toBeTruthy();
   await userEvent.click(screen.getByRole("button", { name: "几何声场网络" }));
-  await userEvent.click(screen.getByRole("button", { name: "保留当前输入，打开另一类实验" }));
+  expect(screen.queryByRole("alertdialog")).toBeNull();
   await screen.findByRole("img", { name: "可编辑场景画布" });
   const visible = screen.getByRole("region", { name: "实验操作" });
   expect((within(visible).getByLabelText("实验名称") as HTMLInputElement).value).toBe("未保存的节点实验");
@@ -168,7 +169,6 @@ it("saves scene then experiment and freezes the exact scene revision before a re
   expect(records.get("scenario")?.payload.trajectory_bindings).toEqual([0, 1, 2].map(node_id => ({ node_id: String(node_id), asset_id: "chosen-track", version: 3, track_id: "N0", placement_mode: "RelativeToNodeStart" })));
   expect((records.get("scenario")?.payload.nodes as typeof scenario.nodes)[0].initial_position.x_meters).toBe(0);
   await userEvent.selectOptions(screen.getByLabelText("物理层实现"), "Channel2Waveform");
-  await userEvent.selectOptions(screen.getByLabelText("执行方式"), "Single");
   await userEvent.click(screen.getByRole("button", { name: "保存并运行" }));
   await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url) === "/authoring/experiments/experiment-exact/runs")).toBe(true));
   expect(records.get("experiment")?.payload.scenario_revision).toBe(2);

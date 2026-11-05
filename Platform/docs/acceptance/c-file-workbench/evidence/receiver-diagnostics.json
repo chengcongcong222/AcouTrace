@@ -1,0 +1,327 @@
+{
+  "kind": "synthetic_ablation_not_official_measurement",
+  "original_sha256": "11dc8eae246f44782fe1a4909af380d8f4da642f802fdcb17e083c63d0be07d1",
+  "result": {
+    "group_id": "group-3549a978fa074affb79d2e73e0bf8f9e",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-1e885374b6a94437abceaf2968bfec73",
+        "state": "Completed",
+        "channel": "diagnostic-varying-tracking · 合成消融，非实测",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 953,
+          "ber": 0.32370923913043476,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "953",
+              "crc_ok": false,
+              "signal_power_relative": 0.6375330042966454,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": false,
+              "signal_power_relative": 0.7551808425556262,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-83b7361209204cd8b8ef4358d31b74c0",
+        "state": "Completed",
+        "channel": "diagnostic-frozen-tracking · 合成消融，非实测",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 1,
+          "missing_frames": [
+            0
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 72,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1113,
+          "ber": 0.3780570652173913,
+          "crc_pass": 1,
+          "crc_fail": 1,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "1113",
+              "crc_ok": false,
+              "signal_power_relative": 0.5966516396241147,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.614282879657373,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-c92e32db648d4949a7dbe8659c1101f1",
+        "state": "Completed",
+        "channel": "diagnostic-varying-untracked · 合成消融，非实测",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 1,
+          "missing_frames": [
+            0
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 72,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 85,
+          "ber": 0.028872282608695652,
+          "crc_pass": 1,
+          "crc_fail": 1,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "85",
+              "crc_ok": false,
+              "signal_power_relative": 0.6348993038614567,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7535396227273569,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-1728c573657c42e69686d4b008b550b8",
+        "state": "Completed",
+        "channel": "diagnostic-frozen-untracked · 合成消融，非实测",
+        "failure": null,
+        "report": {
+          "status": "Verified",
+          "expected_frames": 2,
+          "accepted_frames": 2,
+          "missing_frames": [],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 200,
+          "expected_bytes": 200,
+          "received_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 0,
+          "ber": 0.0,
+          "crc_pass": 2,
+          "crc_fail": 0,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.5946317074316472,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6164503966202777,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "接收机消融诊断（不是实测性能）",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "diagnostic.bin",
+      "channels": [
+        {
+          "asset_id": "diagnostic-varying-tracking",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "diagnostic-frozen-tracking",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "diagnostic-varying-untracked",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "diagnostic-frozen-untracked",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.845,
+      "duration_per_channel_s": 1.69,
+      "channel_count": 4,
+      "preset": "osdm-file-v1",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  }
+}

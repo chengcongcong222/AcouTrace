@@ -260,14 +260,16 @@ class ResourceCatalog:
         executable: Path,
         repository_root: Path,
         acceptance_environment_asset_id: str,
+        *, include_legacy_presets: bool = True,
     ) -> "ResourceCatalog":
         try:
             process = subprocess.run(
-                [
+                ([
                     str(executable),
                     str(repository_root),
                     acceptance_environment_asset_id,
-                ],
+                ] if include_legacy_presets else
+                 [str(executable), "--environments-only", str(repository_root)]),
                 check=False,
                 capture_output=True,
                 timeout=120,

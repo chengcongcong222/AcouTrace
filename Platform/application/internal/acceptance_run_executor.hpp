@@ -368,6 +368,9 @@ class RunExecutionExecutor final : public IRunExecutor {
   void BindFrozenBearingInputs(std::vector<assembly::internal::GeneratedFeatureReport> inputs) {
     frozen_bearing_inputs_=std::move(inputs);
   }
+  void BindFileFrames(std::vector<std::vector<std::byte>> frames) {
+    file_frames_=std::move(frames);
+  }
   void BindPlanningEvidence(contracts::IPlanningEvidenceSink* sink) noexcept { planning_evidence_=sink; }
   explicit RunExecutionExecutor(
       const environment::internal::EnvironmentAssetRepository& environments)
@@ -424,7 +427,7 @@ class RunExecutionExecutor final : public IRunExecutor {
         asset->source_depth_m().back(), asset->receiver_depth_m().back());
     const auto workload_payload_bytes =
         experiment.fusion().workload == ApplicationWorkload::kCommunicationOnly
-            ? assembly::internal::kCommunicationTrafficPayload.size()
+            ? (file_frames_.empty() ? assembly::internal::kCommunicationTrafficPayload.size() : file_frames_.front().size())
             : assembly::internal::kDetectionFeatureV1PayloadBytes;
     const bool planning_execution = experiment.planning().has_value();
     const bool flow_scoped = planning_execution && experiment.planning()->mac_algorithm &&
@@ -491,6 +494,17 @@ class RunExecutionExecutor final : public IRunExecutor {
       std::vector<WaveformSummary> rows;
       std::vector<phy::internal::WaveformReceptionSummary> measurements;
       std::vector<phy::internal::RecordedMixtureSummary> mixtures;
+      bool capture_file_bytes = false;
+      std::map<std::uint64_t, std::pair<bool, std::vector<std::uint8_t>>> decisions;
+      void ObserveBytes(contracts::TransmissionId id, contracts::NodeId,
+                        std::span<const std::byte> data, bool crc) noexcept override {
+        if(!capture_file_bytes || decisions.size() >= 512 || data.size() > 2104) return;
+        try {
+          std::vector<std::uint8_t> bytes;
+          for(const auto b : data) bytes.push_back(std::to_integer<std::uint8_t>(b));
+          decisions.emplace(id.value(), std::make_pair(crc, std::move(bytes)));
+        } catch(...) { /* Observation failure cannot change decoded outcomes. */ }
+      }
       void ObserveMixture(const phy::internal::RecordedMixtureSummary& row) noexcept override {
         if(downstream)downstream->ObserveMixture(row);
         try { mixtures.push_back(row); } catch(...) {}
@@ -505,6 +519,7 @@ class RunExecutionExecutor final : public IRunExecutor {
       }
     } result_observer;
     result_observer.downstream = waveform_ ? waveform_->observer : nullptr;
+    result_observer.capture_file_bytes = !file_frames_.empty();
     if(waveform_) {
       const auto& modulation = waveform_->phy.modulation;
       if(experiment.phy().quality_mode != RxQualityMode::kNone) {
@@ -595,6 +610,13 @@ class RunExecutionExecutor final : public IRunExecutor {
         for(const auto& flow : experiment.planning()->flows)
           flows.push_back({flow.source_node_id, flow.destination_node_id, flow.packets_per_cycle,flow.flow_id});
         traffic_application.emplace(std::move(flows), *queues);
+        if(!file_frames_.empty()) {
+          if(!recorded_ || flow_scoped || experiment.planning()->flows.size()!=1 ||
+             experiment.planning()->flows.front().packets_per_cycle!=1 ||
+             experiment.simulation_cycle_count()!=file_frames_.size())
+            return std::unexpected(Error{ErrorCode::kInvalidArgument,"Invalid file transfer execution contract"});
+          traffic_application->BindFileFrames(file_frames_);
+        }
       } else {
       traffic_application.emplace(
           std::vector<contracts::NodeId>{config->sensor_node_ids().begin(),
@@ -836,12 +858,32 @@ class RunExecutionExecutor final : public IRunExecutor {
       }
       if(!visualization.positions_complete) break;
     }
+    std::optional<std::vector<std::vector<std::uint8_t>>> received_files;
+    std::optional<std::vector<FileDecision>> file_decisions;
+    if(!file_frames_.empty()) {
+      received_files.emplace();
+      file_decisions.emplace();
+      std::size_t index = 0;
+      for(const auto& event : trace.events) {
+        if(const auto* tx = std::get_if<contracts::TransmissionTrace>(&event.payload())) {
+          const auto found = result_observer.decisions.find(tx->transmission_id.value());
+          if(found != result_observer.decisions.end())
+            file_decisions->push_back({index, found->second.first, found->second.second});
+          ++index;
+        }
+      }
+      for(const auto& delivery:deliveries->deliveries()) {
+        std::vector<std::uint8_t> bytes;
+        for(const auto b:delivery.packet.payload) bytes.push_back(std::to_integer<std::uint8_t>(b));
+        received_files->push_back(std::move(bytes));
+      }
+    }
     return RunResult{
         run_id,
         summary,
         report ? std::optional{ToAcceptanceSummary(*report)} : std::nullopt,
         std::move(fusion_results),
-        std::move(nodes), std::move(visualization)};
+        std::move(nodes), std::move(visualization),std::move(received_files),std::move(file_decisions)};
   }
 
  private:
@@ -850,6 +892,7 @@ class RunExecutionExecutor final : public IRunExecutor {
       environments_;
   std::optional<WaveformExecutionOptions> waveform_;
   std::vector<assembly::internal::GeneratedFeatureReport> frozen_bearing_inputs_;
+  std::vector<std::vector<std::byte>> file_frames_;
   std::shared_ptr<const contracts::INodeTrajectory> trajectories_;
   std::shared_ptr<const phy::internal::RecordedWaveformChannel> recorded_;
   contracts::IPlanningEvidenceSink* planning_evidence_{};

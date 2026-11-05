@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { ErrorState, LoadingState } from "../components/common";
 import { ResultAnalysis } from "./resultAnalysis";
@@ -18,7 +18,7 @@ export function RunGroupCatalogPage() {
   return <section className="panel"><h1>A/B 对照与 C 代理实验归档</h1><Link to="/runs">返回运行列表</Link>
     {!query.data.length && <p>尚无对照实验。在几何声场工作台中选择“A+B 顺序对照”。</p>}
     <table><thead><tr><th>实验归档</th><th>状态</th><th>运行成员</th></tr></thead><tbody>{query.data.map(group =>
-      <tr key={group.group_id}><td><Link to={`/run-groups/${group.group_id}`}>{group.group_id}</Link></td>
+      <tr key={group.group_id}><td><Link to={`/${group.common_snapshot?.family === "CFileTransfer" ? "channel-tests" : "run-groups"}/${group.group_id}`}>{group.group_id}</Link></td>
         <td>{label(group.state)}</td><td>{group.members.map(m => `${m.member}：${label(m.state)}`).join(" / ")}</td></tr>)}</tbody></table>
   </section>;
 }
@@ -39,6 +39,7 @@ export function RunGroupPage() {
   if (query.error) return <ErrorState error={query.error} />;
   if (!query.data) return <LoadingState />;
   const group = query.data;
+  if (group.common_snapshot?.family === "CFileTransfer") return <Navigate replace to={`/channel-tests/${id}`} />;
   if (group.members.length === 1 && group.members[0].member === "C") {
     const member = group.members[0];
     return <div className="analysis-page"><header className="analysis-page-toolbar"><h1>实录样本代理网络归档</h1>
@@ -71,7 +72,7 @@ export function RunGroupPage() {
       {group.archive_failure && !group.archived && <button disabled={archive.isPending} onClick={() => archive.mutate()}>重试保存归档</button>}
       {(repeat.error || archive.error) && <ErrorState error={repeat.error || archive.error} />}
       {cancel.error && <ErrorState error={cancel.error} />}{group.archive_failure && <p role="alert">{group.archive_failure.message}</p>}
-      <details><summary>冻结输入与结果导出</summary><p>共同输入：{group.common_snapshot_sha256}</p><p>业务清单：{group.workload_sha256}</p>
+      <details><summary>冻结输入与结果导出</summary>
         <a href={apiClient.url(`/run-groups/${encodeURIComponent(id)}/export`)} download={`${id}.json`}>下载对照组归档</a></details>
     </section>
     <nav aria-label="对照结果视图">{[["Compare", "对照"], ["A", "A 结果"], ["B", "B 结果"]].map(([key, name]) =>

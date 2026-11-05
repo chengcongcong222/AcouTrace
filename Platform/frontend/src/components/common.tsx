@@ -13,11 +13,13 @@ export function AppShell({ children }: PropsWithChildren) {
     ["/", "⌂", "工作台"],
     ["/environments", "≈", "环境建设"],
     ["/workspace/experiment", "⚙", "实验工作台"],
+    ["/workspace/channel-test", "⇢", "实录信道测试"],
     ["/runs", "▶", "运行与结果"],
     ["/cases", "▤", "预置案例"],
     ["/system", "i", "系统信息"],
   ];
   const workspaceSection = location.pathname.startsWith("/workspace/environment") ? "/environments"
+    : location.pathname.startsWith("/workspace/channel-test") || location.pathname.startsWith("/workspace/channel-analysis") || location.pathname.startsWith("/workspace/channel-history") || location.pathname.startsWith("/channel-tests") ? "/workspace/channel-test"
     : location.pathname.startsWith("/workspace/scenario") ? "/workspace/experiment"
     : location.pathname.startsWith("/workspace/experiment") ? "/workspace/experiment" : null;
   const routeSection = location.pathname.startsWith("/results") || location.pathname.startsWith("/run-groups") ? "/runs"
@@ -45,13 +47,13 @@ export function AppShell({ children }: PropsWithChildren) {
       </header>
       <nav aria-label="主导航">
         <span className="nav-section">仿真工作流</span>
-        {links.slice(0, 4).map(([to, icon, label]) => (
+        {links.slice(0, 5).map(([to, icon, label]) => (
           <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => isActive || to === workspaceSection ? "active" : undefined}>
             <b>{icon}</b><span>{label}</span>
           </NavLink>
         ))}
         <span className="nav-section nav-secondary">平台</span>
-        {links.slice(4).map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? "active" : undefined}><b>{icon}</b><span>{label}</span></NavLink>)}
+        {links.slice(5).map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? "active" : undefined}><b>{icon}</b><span>{label}</span></NavLink>)}
       </nav>
       <main>{children}</main>
       <footer>
@@ -101,7 +103,9 @@ export function ErrorState({ error }: { error: unknown }) {
   }[failure?.kind ?? "ApiFailure"];
   // API diagnostics may contain implementation names and paths. Keep them
   // available for support without making them the user's primary instruction.
-  const localValidation = (!failure || failure.code === "RecordedProxyInvalid") && message && /[\u3400-\u9fff]/.test(message) ? message : null;
+  const userFacingCodes = ["RecordedProxyInvalid", "AnalysisCoverage", "AnalysisBusy",
+    "AnalysisTimeout", "AnalysisUnavailable", "AnalysisFailed"];
+  const localValidation = (!failure || userFacingCodes.includes(failure.code)) && message && /[\u3400-\u9fff]/.test(message) ? message : null;
   return (
     <div className="state-panel error" role="alert">
       <strong>{title}</strong>

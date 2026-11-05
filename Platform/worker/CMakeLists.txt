@@ -50,6 +50,9 @@ add_executable(
   adapter/resource_catalog_adapter.cpp
 )
 
+add_executable(platform_channel_analysis_adapter adapter/channel_analysis_adapter.cpp)
+target_link_libraries(platform_channel_analysis_adapter PRIVATE Platform::phy Platform::third_party_nlohmann_json)
+
 add_executable(
   platform_trajectory_generator_bridge
   adapter/trajectory_generator_bridge.cpp

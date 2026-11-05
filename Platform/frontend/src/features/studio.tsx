@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { apiClient, ApiFailure } from "../api/client";
 import { queries } from "../api/queries";
 import { emptyProjection, RunEventProjection } from "../api/runEvents";
-import type { ExperimentDto, PositionSample, ResultDto, RunEventDto } from "../api/types";
+import type { ExperimentDto, PositionSample, ResultDto, RunEventDto, RunGroupDto, ScenarioDto } from "../api/types";
+import { RunModeSelect, useRunPair } from "./runModeSelection";
 import { ErrorState, LoadingState, Status } from "../components/common";
 import { RunFailure } from "../components/RunFailure";
 import { RunActions } from "../components/RunActions";
@@ -67,10 +68,11 @@ function useEvents(runId: string) {
   return { projection, error, streamEnded };
 }
 
-function StudioCanvas({ scenario, samples, row, events, selected, select, environmentInputs, shown }: {
+function StudioCanvas({ scenario, samples, row, events, selected, select, environmentInputs, shown, targetReference }: {
   scenario: RunScene; samples: PositionSample[]; row?: StudioEvent; events: readonly RunEventDto[];
   selected: string | null; select: (id: string) => void;
   environmentInputs?: unknown; shown: readonly RunEventDto[];
+  targetReference?: { x_meters: number; y_meters: number } | null;
 }) {
   const canvas = useRef<SVGSVGElement>(null);
   const [viewportHeight, setViewportHeight] = useState(320);
@@ -94,7 +96,9 @@ function StudioCanvas({ scenario, samples, row, events, selected, select, enviro
   const viewport = { width: 980, height: viewportHeight, padding: 45, paddingY: 28 };
   const plotBottom = viewportHeight - viewport.paddingY;
   const transform = domain ? createBoundedSceneView(domain, viewport)
-    : createRecordedSceneView([...scenario.nodes.map(n => n.initial_position), ...samples], viewport);
+    : createRecordedSceneView([...scenario.nodes.map(n => n.initial_position), ...samples,
+      ...(targetReference ? [{ ...targetReference, z_meters: 0 }] : [])], viewport);
+  const targetPoint = targetReference ? transform.point(targetReference) : null;
   const domainTopLeft = domain ? transform.point({ x_meters: domain.x_min_m, y_meters: domain.y_max_m }) : null;
   const domainBottomRight = domain ? transform.point({ x_meters: domain.x_max_m, y_meters: domain.y_min_m }) : null;
   const points = new Map(positions.map(({ node, p }) => [node.node_id, transform.point(p ?? node.initial_position)]));
@@ -118,6 +122,10 @@ function StudioCanvas({ scenario, samples, row, events, selected, select, enviro
       {ticks.map(fraction => { const xValue = transform.xDomain[0] + fraction * (transform.xDomain[1] - transform.xDomain[0]); const yValue = transform.yDomain[0] + fraction * (transform.yDomain[1] - transform.yDomain[0]); const x = transform.point({ x_meters: xValue, y_meters: 0 }).x; const y = transform.point({ x_meters: 0, y_meters: yValue }).y;
         return <g key={fraction}><line x1={x} y1="28" x2={x} y2={plotBottom} stroke="#ccdce7" /><text x={x} y={plotBottom + 19} textAnchor="middle" fill="#bcd2df" fontSize="13">{Math.round(xValue)}</text><line x1="45" y1={y} x2="935" y2={y} stroke="#ccdce7" /><text x="39" y={y + 4} textAnchor="end" fill="#bcd2df" fontSize="13">{Math.round(yValue)}</text></g>; })}
       <text x="935" y="16" textAnchor="end" fill="#c4d8e3" fontSize="13">X / m</text><text x="10" y="16" fill="#c4d8e3" fontSize="13">Y / m</text><text x="60" y="16" fill="#b3c9d6" fontSize="12">{domain ? "局部坐标 · XY 等比例 · 固定试验域" : "局部坐标 · XY 等比例 · 视野由节点及已记录轨迹确定"}</text>
+      {targetPoint && <g transform={`translate(${targetPoint.x} ${targetPoint.y})`} aria-label="固定探测目标：仿真参考位置，不是定位算法输入">
+        <circle r="12" fill="#fff8e7" stroke="#a65c13" strokeWidth="2" /><path d="M-18 0H18M0 -18V18" stroke="#a65c13" strokeWidth="2" />
+        <text x="20" y="-5" fill="#8a4810" fontSize="12">固定探测目标</text><text x="20" y="12" fill="#8a4810" fontSize="11">仿真参考 · 非定位输入</text>
+      </g>}
       {scenario.nodes.map(node => <polyline key={`track-${node.node_id}`} data-testid={`track-${node.node_id}`} points={samples.filter(p => p.node_id === node.node_id && row && BigInt(p.at_ns) <= BigInt(row.at)).map(p => { const xy = transform.point(p); return `${xy.x},${xy.y}`; }).join(" ")} fill="none" stroke="#5a829a" strokeDasharray="4 4" strokeWidth="2" />)}
       {links.map((link, i) => { const tx = points.get(link.sender), rx = points.get(link.receiver); return tx && rx ? <path key={i} data-testid="communication-arrow" d={eventCurve(tx, rx)} fill="none" stroke={link.failed ? "#b42318" : link.phase === "Reception" ? "#168052" : link.phase === "SignalArrival" ? "#a76305" : "#1670aa"} strokeWidth="3" markerEnd="url(#studio-arrow)" /> : null; })}
       {positions.map(({ node, p }) => { const xy = points.get(node.node_id)!; const fusion = fusionVisible && node.node_id === fusionNode;
@@ -138,9 +146,15 @@ function StudioCanvas({ scenario, samples, row, events, selected, select, enviro
     <div className="canvas-caption">虚线：正式轨迹查询样本。{exact ? "端点来自 Runtime 轨迹查询；仅允许在相邻正式样本间做显示插值，不产生仿真状态。" : "当前位置尚未投影，暂显示初始几何；不根据初始速度推算运动。"}</div></>;
 }
 
-function RunResultDrawer({ result, events, experiment, complete, onClose }: { result: ResultDto; events: readonly RunEventDto[]; experiment?: ExperimentDto; complete: boolean; onClose: () => void }) {
+function RunResultDrawer({ result, events, experiment, scenario, complete, onClose, group, runId }: { result: ResultDto; events: readonly RunEventDto[]; experiment?: ExperimentDto; scenario?: ScenarioDto; complete: boolean; onClose: () => void; group?: RunGroupDto; runId: string }) {
+  const [selected, setSelected] = useState(runId);
+  const member = group?.members.find(m => m.run_id === selected);
+  const current = selected === runId;
+  const context = useQuery({ ...queries.runDefinitionContext(selected), enabled: !current, retry: false });
+  const selectedEvents = useEvents(selected);
+  const selectedRun = useQuery({ ...queries.run(selected), enabled: !current, retry: false });
   useEffect(() => { const close = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); }; window.addEventListener("keydown", close); return () => window.removeEventListener("keydown", close); }, [onClose]);
-  return <div className="result-drawer-backdrop" role="presentation" onMouseDown={onClose}><aside className="result-drawer" role="dialog" aria-modal="true" aria-label="本次运行结果" onMouseDown={event => event.stopPropagation()}><header><h2>本次运行分析</h2><button type="button" autoFocus onClick={onClose}>关闭结果</button></header><ResultAnalysis result={result} events={events} experiment={experiment} eventStreamComplete={complete} /></aside></div>;
+  return <div className="result-drawer-backdrop" role="presentation" onMouseDown={onClose}><aside className="result-drawer" role="dialog" aria-modal="true" aria-label="本次运行结果" onMouseDown={event => event.stopPropagation()}><header><h2>本次运行分析</h2><button type="button" autoFocus onClick={onClose}>关闭结果</button></header><ResultAnalysis key={selected} result={current ? result : member!.result!} events={current ? events : selectedEvents.projection.timeline} experiment={current ? experiment : context.data?.experiment} scenario={current ? scenario : context.data?.scenario} physicalLayer={member ? member.member === "A" ? "Channel1Abstract" : "Channel2Waveform" : undefined} eventStreamComplete={current ? complete : selectedRun.data?.event_stream_complete === true} modeControl={group && <RunModeSelect group={group} runId={selected} onChange={setSelected} resultsOnly />} /></aside></div>;
 }
 
 export function StudioRunPage() {
@@ -153,6 +167,8 @@ export function StudioRunPage() {
 }
 
 function StudioRunSession({ runId, livePresentation }: { runId: string; livePresentation: boolean }) {
+  const pair = useRunPair(runId);
+  const navigate = useNavigate();
   const run = useQuery({ ...queries.run(runId), refetchInterval: q => q.state.data?.lifecycle === "Completed" || q.state.data?.lifecycle === "Failed" ? false : 500 });
   const context = useQuery({ ...queries.runDefinitionContext(runId), enabled: !!run.data });
   const environmentInputs = useQuery({ queryKey: ["environment-inputs", run.data?.environment_asset_id], queryFn: () => apiClient.environmentInputs(run.data!.environment_asset_id), enabled: !!context.data && context.data.experiment.phy.physical_layer !== "Channel3Recorded", retry: false });
@@ -274,18 +290,18 @@ function StudioRunSession({ runId, livePresentation }: { runId: string; livePres
       </section> : context.data?.recorded_channel ? <RecordedLinkScene config={context.data.recorded_channel}
         phase={row && shownSequences.has(row.event.sequence) ? row.kind : undefined}
         failed={row?.event.trace.kind === "Reception" && row.event.trace.payload.disposition === "NotDecoded"} />
-        : mode === "C" ? <p role="alert">录音来源未载入，暂不显示链路。不会替换为几何场景。</p> : <StudioCanvas scenario={scene} samples={samples} row={row} events={prefix} shown={shownEvents} selected={selected} select={select} environmentInputs={environmentInputs.data} />}</article>
+        : mode === "C" ? <p role="alert">录音来源未载入，暂不显示链路。不会替换为几何场景。</p> : <StudioCanvas scenario={scene} targetReference={experiment?.fusion.target_reference} samples={samples} row={row} events={prefix} shown={shownEvents} selected={selected} select={select} environmentInputs={environmentInputs.data} />}</article>
       <aside className="studio-inspector link-inspector runtime-observation-panel" aria-label="通信观察与统计">
         <section className="runtime-view-toolbar"><div><strong>通信观察</strong><select aria-label="通信观测层" value={observationLayer} onChange={(event) => changeObservationLayer(event.target.value as "protocol" | "physical")}><option value="protocol">协议目标链路（默认）</option><option value="physical">完整物理信道（含旁听）</option></select></div><details><summary>显示范围与数据说明</summary><p>{observationLayer === "protocol" ? "只突出当前跳目标及其解码结果；真实旁听事件未删除，可切换完整物理信道查看。" : `当前显示共享声学信道全部候选接收：旁听 ${physicalCounts.overheard}，未解码 ${physicalCounts.notDecoded}。`}</p><p>信道计算不是到达事件；“实际到达”来自信号经过传播时延后的正式事件。</p></details></section>
-        <section className="research-panel runtime-metrics-panel" aria-label="运行统计面板"><div className="runtime-stat-heading"><strong>当前进度统计</strong><button type="button" disabled={!result.data} onClick={() => setResultOpen(true)}>查看结果</button></div>
-        <section className="live-metric-strip" aria-label="当前展示进度统计"><span><small>{mode === "C" ? "本次样本功率比（非标定）" : "最近接收信噪比 SNR"}</small><b>{quality.snr}</b></span><span><small>{(mode === "B" || mode === "C") ? "实际误码率 BER" : mode === "A" ? "理论误码率 BER" : "误码率 BER"}</small><b>{quality.ber}</b></span><span><small>节点发送速率</small><b>{context.data?.recorded_proxy?.transmitter_modulations?.length ? "逐节点配置" : <>{experiment?.phy.bit_rate_bits_per_second ?? "—"}<small> bit/s</small></>}</b></span><span><small>累计发送</small><b>{counts.transmissions}</b></span><span><small>目标链路交付</small><b>{counts.localDeliveries}</b></span><span><small>解码失败</small><b>{counts.notDecoded}</b></span><span><small>{mode === "C" ? "建模传播时延" : "最近传播时延"}</small><b>{lastDelay === undefined ? "—" : `${lastDelay.toFixed(3)} s`}</b></span><span><small>{mode === "C" ? "CRC 通过" : "融合轮次"}</small><b>{mode === "C" ? quality.crcPass : visible.filter((event) => event.trace.kind === "Fusion").length}</b></span><span><small>{mode === "C" ? "已比较比特" : "本轮有效观测"}</small><b>{mode === "C" ? quality.bits : visible.flatMap((event) => event.trace.kind === "Fusion" ? [event.trace.payload.observation_count] : []).at(-1) ?? "—"}</b></span></section>
+        <section className="research-panel runtime-metrics-panel" aria-label="运行统计面板"><div className="runtime-stat-heading"><strong>当前进度统计</strong>{pair && <RunModeSelect group={pair} runId={runId} onChange={id => navigate(`/runs/${id}?group=${pair.group_id}`)} />}<button type="button" disabled={!result.data} onClick={() => setResultOpen(true)}>查看结果</button></div>
+        <section className="live-metric-strip" aria-label="当前展示进度统计"><span><small>{mode === "C" ? "本次样本功率比（非标定）" : "最近接收信噪比 SNR"}</small><b>{quality.snr}</b></span><span><small>{(mode === "B" || mode === "C") ? "通信误码率 BER" : mode === "A" ? "通信误码率 BER（模型）" : "误码率 BER"}</small><b>{quality.ber}</b></span><span><small>通信传输速率</small><b>{context.data?.recorded_proxy?.transmitter_modulations?.length ? "逐节点配置" : <>{experiment?.phy.bit_rate_bits_per_second ?? "—"}<small> bit/s</small></>}</b></span><span><small>累计发送</small><b>{counts.transmissions}</b></span><span><small>目标链路交付</small><b>{counts.localDeliveries}</b></span><span><small>解码失败</small><b>{counts.notDecoded}</b></span><span><small>{mode === "C" ? "建模传播时延" : "最近传播时延"}</small><b>{lastDelay === undefined ? "—" : `${lastDelay.toFixed(3)} s`}</b></span><span><small>{mode === "C" ? "CRC 通过" : "融合轮次"}</small><b>{mode === "C" ? quality.crcPass : visible.filter((event) => event.trace.kind === "Fusion").length}</b></span><span><small>{mode === "C" ? "已比较比特" : "本轮有效观测"}</small><b>{mode === "C" ? quality.bits : visible.flatMap((event) => event.trace.kind === "Fusion" ? [event.trace.payload.observation_count] : []).at(-1) ?? "—"}</b></span></section>
         <p className="quality-basis">{quality.basis}{mode === "A" ? "（不代表逐比特实测）" : ""}</p>
         {row?.event.trace.kind === "Reception" && row.event.trace.payload.mixture && <p className="quality-basis">
           本次接收：{row.event.trace.payload.mixture.signal_count} 路信号 · {row.event.trace.payload.mixture.sample_count} 个混合采样点。
           {BigInt(row.event.trace.payload.mixture.signal_count) > 1n ? " 已执行波形叠加；合成功率不作为期望信号 SNR。" : " 单信号接收。"}
           {!row.event.trace.payload.waveform && " 未形成比特判决，BER 不可用。"}
         </p>}
-        <details className="quality-coverage"><summary>统计范围 · {quality.evaluated}/{quality.receptions} 次已处理目标接收有质量记录</summary><p>仅统计当前观看进度；尚未到达、无到达路径和缺失的质量记录不计为零误码。节点发送速率是配置速率，不是网络有效吞吐量。</p>{(mode === "B" || mode === "C") && <p>错误比特 {quality.errors} / 已比较比特 {quality.bits}；校验通过 {quality.crcPass} / 失败 {quality.crcFail}。这是已有样本统计，不代表未观测链路。</p>}</details>
+        <details className="quality-coverage"><summary>统计范围 · {quality.evaluated}/{quality.receptions} 次已处理目标接收有质量记录</summary><p>仅统计当前观看进度；尚未到达、无到达路径和缺失的质量记录不计为零误码。通信传输速率是配置速率，不是网络有效吞吐量。</p>{(mode === "B" || mode === "C") && <p>错误比特 {quality.errors} / 已比较比特 {quality.bits}；校验通过 {quality.crcPass} / 失败 {quality.crcFail}。这是已有样本统计，不代表未观测链路。</p>}</details>
         </section>
         {communication && <section className="communication-progress" aria-label="当前发送的接收进度"><strong>N{communication.sender} → {communication.target.type === "Unicast" ? `N${communication.target.node_id}` : "广播"}</strong><div className="communication-progress-scroll"><table><thead><tr><th>接收节点</th><th>到达时间</th><th>接收结果</th></tr></thead><tbody>{communication.receivers.map(receiver => <tr key={receiver.node}><th>N{receiver.node}</th><td>{receiver.arrivedAt ? secondsLabel(receiver.arrivedAt) : "未显示"}</td><td>{receiver.outcome ?? "已到达 · 未显示接收结果"}{receiver.completedAt && <small>{secondsLabel(receiver.completedAt)}</small>}</td></tr>)}</tbody></table>{!communication.receivers.length && <p>当前进度及筛选下尚无接收记录。</p>}</div></section>}
         {node && mode !== "C" && <section className="runtime-selected-node" aria-label="节点检查器"><div><strong>N{node.node_id} · 当前位置</strong><button onClick={() => select(null)}>返回事件</button></div><p>{p ? `X ${p.x_meters.toFixed(3)} · Y ${p.y_meters.toFixed(3)} · Z ${p.z_meters.toFixed(3)} m` : "该时刻无位置投影"}</p><small>正式轨迹样本之间仅做显示插值。</small></section>}
@@ -305,7 +321,7 @@ function StudioRunSession({ runId, livePresentation }: { runId: string; livePres
       </div>
       <details className="playback-explanation"><summary>观看进度与 ns-3 状态独立 · 暂停和倍速不改变仿真</summary><p className="playback-truth">{livePresentation ? "本次真实运行采用逐步展示。" : "“从头演示运行”只重播本次日志，不重新计算仿真。"} 展示进度与 ns-3 状态独立：后端可以瞬时完成，已收到的真实事件按仿真时间逐步展示；暂停和倍速仅控制观看。完整回放可查看全部已收到事件。</p></details>
     </section>
-    {resultOpen && result.data && <RunResultDrawer result={result.data} events={projection.timeline} experiment={experiment} complete={run.data.event_stream_complete === true} onClose={() => setResultOpen(false)} />}
+    {resultOpen && result.data && <RunResultDrawer result={result.data} events={projection.timeline} experiment={experiment} scenario={context.data?.scenario} complete={run.data.event_stream_complete === true} onClose={() => setResultOpen(false)} group={pair} runId={runId} />}
   </div>;
 }
 

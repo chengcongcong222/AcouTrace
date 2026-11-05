@@ -1,8 +1,8 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { test, expect } from "vitest";
 import { installApi, renderRoute } from "./render";
-import { result } from "./fixtures";
+import { result, run } from "./fixtures";
 
 const group = {
   rerun_available: true,
@@ -49,4 +49,31 @@ test("pending B can be canceled without canceling A", async () => {
   renderRoute("/run-groups/group-test");
   await userEvent.click(await screen.findByRole("button", { name: "取消尚未开始的 B" }));
   expect(fetch.mock.calls.some(([url, init]) => url === "/run-groups/group-test/cancel-pending" && init?.method === "POST")).toBe(true);
+});
+
+test("runtime and result drawer switch only between frozen pair members", async () => {
+  const a = { ...result, run_id: "run-a" };
+  const b = { ...result, run_id: "run-b" };
+  const pair = { ...group, archived: false, state: "Completed", members: [
+    { member: "A", run_id: "run-a", state: "Completed", result: a, failure: null },
+    { member: "B", run_id: "run-b", state: "Completed", result: b, failure: null },
+  ] };
+  const fetch = installApi({
+    "/run-groups/group-test": { body: pair },
+    "/runs/run-a": { body: { ...run, run_id: "run-a", lifecycle: "Completed" } },
+    "/runs/run-b": { body: { ...run, run_id: "run-b", lifecycle: "Completed" } },
+    "/runs/run-a/results": { body: a }, "/runs/run-b/results": { body: b },
+  });
+  renderRoute("/runs/run-a?group=group-test");
+  expect((await screen.findByLabelText("查看运行模式") as HTMLSelectElement).value).toBe("run-a");
+  await userEvent.click(await screen.findByRole("button", { name: "查看结果" }));
+  const drawer = await screen.findByRole("dialog", { name: "本次运行结果" });
+  await userEvent.selectOptions(within(drawer).getByLabelText("结果模式"), "run-b");
+  expect((within(drawer).getByLabelText("结果模式") as HTMLSelectElement).value).toBe("run-b");
+  expect((screen.getByLabelText("查看运行模式") as HTMLSelectElement).value).toBe("run-a");
+  await userEvent.click(within(drawer).getByRole("button", { name: "关闭结果" }));
+  await userEvent.selectOptions(screen.getByLabelText("查看运行模式"), "run-b");
+  expect((await screen.findByLabelText("查看运行模式") as HTMLSelectElement).value).toBe("run-b");
+  expect(fetch.mock.calls.some(([url]) => url === "/runs/run-b/results")).toBe(true);
+  expect(fetch.mock.calls.every(([, init]) => !init?.method || init.method === "GET")).toBe(true);
 });

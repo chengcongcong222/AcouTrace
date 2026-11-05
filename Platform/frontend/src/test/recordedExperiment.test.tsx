@@ -40,8 +40,7 @@ function server(records = new Map<string, AuthoringDraftDto>()) {
 
 async function chooseRecording() {
   await screen.findByRole("option", { name: "Blue 官方录音 · v1" });
-  await userEvent.selectOptions(await screen.findByLabelText("信道资源 / 实验环境"), "Recorded:blue-1");
-  await userEvent.click(screen.getByRole("button", { name: "保留其他输入并更换环境" }));
+  await userEvent.selectOptions(await screen.findByLabelText("录音资源"), "blue-1");
 }
 
 it("opens C without a Bellhop environment or fabricated metric geometry", async () => {

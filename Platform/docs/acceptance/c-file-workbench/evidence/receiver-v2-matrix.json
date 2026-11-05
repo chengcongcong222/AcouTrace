@@ -1,0 +1,1966 @@
+[
+  {
+    "group_id": "group-8d55cc32950740d1895130df1d7ea2d1",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-9ef7b0e581dc4183a352d5cb40958427",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 953,
+          "ber": 0.32370923913043476,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "953",
+              "crc_ok": false,
+              "signal_power_relative": 0.6375330042966454,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": false,
+              "signal_power_relative": 0.7530857453223748,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-b58d53cfe5b144bba58df718b3363d6a",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 342,
+          "ber": 0.11616847826086957,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "185",
+              "crc_ok": false,
+              "signal_power_relative": 1.0370831106047826,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "157",
+              "crc_ok": false,
+              "signal_power_relative": 1.0213138599290315,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-d21a7fa46dbe4b2782ccbaf7032401cd",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 525,
+          "ber": 0.17832880434782608,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "443",
+              "crc_ok": false,
+              "signal_power_relative": 3.4612032897573743,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "82",
+              "crc_ok": false,
+              "signal_power_relative": 4.9088925053283745,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-4df8a3f3e2824417bcddbf4f167874fc",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1771,
+          "ber": 0.6015625,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "837",
+              "crc_ok": false,
+              "signal_power_relative": 0.7349449984124717,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "934",
+              "crc_ok": false,
+              "signal_power_relative": 0.5210741124387136,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "Receiver v1 at 0s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 1,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v1",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  {
+    "group_id": "group-1e0d34012de84842bd9e560f2136572d",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-95a4ecd94bd94219a68ba83a8894b1ab",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Verified",
+          "expected_frames": 2,
+          "accepted_frames": 2,
+          "missing_frames": [],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 200,
+          "expected_bytes": 200,
+          "received_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 0,
+          "ber": 0.0,
+          "crc_pass": 2,
+          "crc_fail": 0,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6375330042966454,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.7530857453223748,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-fec781a4ab2f46239bf51158d11f73af",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 328,
+          "ber": 0.11141304347826086,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "212",
+              "crc_ok": false,
+              "signal_power_relative": 1.0370831106047826,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "116",
+              "crc_ok": false,
+              "signal_power_relative": 1.0213138599290315,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-047117398aa14898820cc90e418e4e52",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 1,
+          "missing_frames": [
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 128,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 8,
+          "ber": 0.002717391304347826,
+          "crc_pass": 1,
+          "crc_fail": 1,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 3.4612032897573743,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "8",
+              "crc_ok": false,
+              "signal_power_relative": 4.9088925053283745,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-8e9caec963c849c7977207e577da2986",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 911,
+          "ber": 0.3094429347826087,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "471",
+              "crc_ok": false,
+              "signal_power_relative": 0.7349449984124717,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "440",
+              "crc_ok": false,
+              "signal_power_relative": 0.5210741124387136,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "Receiver v2 at 0s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 0.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  {
+    "group_id": "group-ae97ea35bcba4d0db330ec9045c09b75",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-23e1509114634d61b14d7c809c90da5b",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1578,
+          "ber": 0.5360054347826086,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "1023",
+              "crc_ok": false,
+              "signal_power_relative": 0.43577536732026523,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "555",
+              "crc_ok": false,
+              "signal_power_relative": 0.3622070720071655,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "39062"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-8d5c0b3435014493871812459a480dc5",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 321,
+          "ber": 0.10903532608695653,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "162",
+              "crc_ok": false,
+              "signal_power_relative": 0.8723968229061069,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "159",
+              "crc_ok": false,
+              "signal_power_relative": 0.849564544410163,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-01a9254a1d4e4fc69a5fa9de186e6e5c",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 374,
+          "ber": 0.12703804347826086,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "304",
+              "crc_ok": false,
+              "signal_power_relative": 4.004706752079701,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "70",
+              "crc_ok": false,
+              "signal_power_relative": 5.0112345593563985,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-57b4384866a648ac873ec16fb262a631",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1002,
+          "ber": 0.34035326086956524,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "748",
+              "crc_ok": false,
+              "signal_power_relative": 0.662813211295316,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "254",
+              "crc_ok": false,
+              "signal_power_relative": 0.582907493299977,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      }
+    ],
+    "request": {
+      "name": "Receiver v1 at 4s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 1,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v1",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  {
+    "group_id": "group-e1da5dfa781445f7a3bb8676943f54b4",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-2403b31018be4962b10efce9cf735ffa",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Verified",
+          "expected_frames": 2,
+          "accepted_frames": 2,
+          "missing_frames": [],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 200,
+          "expected_bytes": 200,
+          "received_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 0,
+          "ber": 0.0,
+          "crc_pass": 2,
+          "crc_fail": 0,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.43577536732026523,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.3622070720071655,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "39062"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-4897819c67f94e749ff4fe4f59f4e694",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 232,
+          "ber": 0.07880434782608696,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "112",
+              "crc_ok": false,
+              "signal_power_relative": 0.8723968229061069,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "120",
+              "crc_ok": false,
+              "signal_power_relative": 0.849564544410163,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-3fe46667b21b4064a1adf9c20b8c564f",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 69,
+          "ber": 0.0234375,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "54",
+              "crc_ok": false,
+              "signal_power_relative": 4.004706752079701,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "15",
+              "crc_ok": false,
+              "signal_power_relative": 5.0112345593563985,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-ea5c955531da428bae2fba81b38888e8",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 781,
+          "ber": 0.26528532608695654,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "306",
+              "crc_ok": false,
+              "signal_power_relative": 0.662813211295316,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "475",
+              "crc_ok": false,
+              "signal_power_relative": 0.582907493299977,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "50000"
+      }
+    ],
+    "request": {
+      "name": "Receiver v2 at 4s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 4.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  {
+    "group_id": "group-cee9a997a6e0446093591045dff74a04",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-12623f886a86492db317182cb05afd79",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1308,
+          "ber": 0.44429347826086957,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "774",
+              "crc_ok": false,
+              "signal_power_relative": 0.6228901570459943,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "534",
+              "crc_ok": false,
+              "signal_power_relative": 0.583634353693638,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "146484"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-c080c5681fad496fac2222045575e1d0",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 341,
+          "ber": 0.11582880434782608,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "149",
+              "crc_ok": false,
+              "signal_power_relative": 1.0567686903252584,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "192",
+              "crc_ok": false,
+              "signal_power_relative": 0.9851914828146677,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-0c671ef5a6d04d5688f3a00c19bb6a77",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 125,
+          "ber": 0.042459239130434784,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "95",
+              "crc_ok": false,
+              "signal_power_relative": 3.4105838931380656,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "30",
+              "crc_ok": false,
+              "signal_power_relative": 4.457887069642334,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-3c09fd2c95884952a643c0d02fd3cdd9",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 708,
+          "ber": 0.24048913043478262,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "544",
+              "crc_ok": false,
+              "signal_power_relative": 0.6931558685462319,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "164",
+              "crc_ok": false,
+              "signal_power_relative": 0.8958015098429726,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      }
+    ],
+    "request": {
+      "name": "Receiver v1 at 15s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 1,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v1",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  {
+    "group_id": "group-b661b11abcc24650954ba3d40ca552a5",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-acee9f931e3e430288326c45d8f60dde",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Verified",
+          "expected_frames": 2,
+          "accepted_frames": 2,
+          "missing_frames": [],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 200,
+          "expected_bytes": 200,
+          "received_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 0,
+          "ber": 0.0,
+          "crc_pass": 2,
+          "crc_fail": 0,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6228901570459943,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1502333334",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.583634353693638,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "146484"
+      },
+      {
+        "member": "C02",
+        "run_id": "run-82143324d26d49b88f70abc629d06ee3",
+        "state": "Completed",
+        "channel": "Yellow 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 115,
+          "ber": 0.0390625,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "657333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "49",
+              "crc_ok": false,
+              "signal_power_relative": 1.0567686903252584,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1514666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "66",
+              "crc_ok": false,
+              "signal_power_relative": 0.9851914828146677,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      },
+      {
+        "member": "C03",
+        "run_id": "run-45f86838cc6848c6ace4b3d0836fc2e9",
+        "state": "Completed",
+        "channel": "Yellow 4 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 34,
+          "ber": 0.01154891304347826,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "627333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "23",
+              "crc_ok": false,
+              "signal_power_relative": 3.4105838931380656,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1484666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "11",
+              "crc_ok": false,
+              "signal_power_relative": 4.457887069642334,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      },
+      {
+        "member": "C04",
+        "run_id": "run-0ba7e797e6d948e2a185c399dc8b49bc",
+        "state": "Completed",
+        "channel": "Yellow 6 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 0,
+          "missing_frames": [
+            0,
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 0,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 739,
+          "ber": 0.25101902173913043,
+          "crc_pass": 0,
+          "crc_fail": 2,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "642333334",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "386",
+              "crc_ok": false,
+              "signal_power_relative": 0.6931558685462319,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1499666668",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "353",
+              "crc_ok": false,
+              "signal_power_relative": 0.8958015098429726,
+              "noise_power_relative": 0.0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "187500"
+      }
+    ],
+    "request": {
+      "name": "Receiver v2 at 15s",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "receiver-control.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-1-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-4-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        },
+        {
+          "asset_id": "uwa-yellow-6-element-0",
+          "version": 1,
+          "start_time_s": 15.0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.857333334,
+      "duration_per_channel_s": 1.714666668,
+      "channel_count": 4,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  }
+]

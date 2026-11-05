@@ -351,6 +351,13 @@ template <typename Enum>
   Json nodes=Json::array(); for(const auto& n:result.nodes) nodes.push_back({{"node_id",Decimal(n.node_id.value())},{"x_meters",n.final_position.x_meters},{"y_meters",n.final_position.y_meters},{"z_meters",n.final_position.z_meters},{"is_fusion_center",n.is_fusion_center}});
   Json encoded = {{"run_id",result.run_id.value()},{"projection",{{"simulation_started_at_ns",TimeJson(p.simulation_started_at)},{"simulation_ended_at_ns",TimeJson(p.simulation_ended_at)},{"simulation_duration_ns",DurationJson(p.simulation_duration)},{"final_snapshot_version",Decimal(p.final_snapshot_version.value())},{"cycle_count",Decimal(p.cycle_count)},{"node_count",Decimal(p.node_count)},{"transmission_count",Decimal(p.transmission_count)},{"channel_signal_count",Decimal(p.channel_signal_count)},{"channel_no_arrival_count",Decimal(p.channel_no_arrival_count)},{"reception_count",Decimal(p.reception_count)},{"local_delivery_count",Decimal(p.local_delivery_count)}}},{"acceptance_report",std::move(report)},{"fusion_results",std::move(fusion)},{"nodes",std::move(nodes)}};
   if(result.visualization) encoded["visualization"]=EncodeVisualization(*result.visualization);
+  if(result.file_frames) encoded["file_frames"]=*result.file_frames;
+  if(result.file_decisions) {
+    encoded["file_decisions"] = Json::array();
+    for(const auto& d : *result.file_decisions)
+      encoded["file_decisions"].push_back({{"frame_index",Decimal(d.frame_index)},
+                                         {"crc_ok",d.crc_ok},{"bytes",d.bytes}});
+  }
   return encoded;
 }
 
@@ -358,6 +365,50 @@ template <typename Integer>
 auto ReadInt(const Json& object, const char* key) -> contracts::Result<Integer> { return ParseDecimal<Integer>(object.at(key),key); }
 
 [[nodiscard]] auto DecodeResult(Json value) -> contracts::Result<application::RunResult> {
+  std::optional<std::vector<application::FileDecision>> decisions;
+  if(value.contains("file_decisions")) {
+    const auto& rows = value.at("file_decisions");
+    if(!rows.is_array() || rows.size() > 512)
+      return std::unexpected(ProtocolError("Invalid diagnostic frame count"));
+    decisions.emplace();
+    for(const auto& d : rows) {
+      if(!RequireKeys(d,{"frame_index","crc_ok","bytes"},"file decision"))
+        return std::unexpected(ProtocolError("Invalid diagnostic fields"));
+      auto index = ReadInt<std::size_t>(d,"frame_index");
+      if(!index || *index >= 512 || !d.at("crc_ok").is_boolean() ||
+         !d.at("bytes").is_array() || d.at("bytes").size() < 72 || d.at("bytes").size() > 2104)
+        return std::unexpected(ProtocolError("Invalid diagnostic frame"));
+      std::vector<std::uint8_t> bytes;
+      for(const auto& b : d.at("bytes")) {
+        if(!b.is_number_unsigned() || b.get<std::uint64_t>() > 255)
+          return std::unexpected(ProtocolError("Invalid diagnostic byte"));
+        bytes.push_back(b.get<std::uint8_t>());
+      }
+      if(std::any_of(decisions->begin(),decisions->end(),[&](const auto& r){return r.frame_index==*index;}))
+        return std::unexpected(ProtocolError("Duplicate diagnostic index"));
+      decisions->push_back({*index,d.at("crc_ok").get<bool>(),std::move(bytes)});
+    }
+    value.erase("file_decisions");
+  }
+  std::optional<std::vector<std::vector<std::uint8_t>>> file_frames;
+  if(value.contains("file_frames")) {
+    const auto& frames=value.at("file_frames");
+    if(!frames.is_array() || frames.size()>512)
+      return std::unexpected(ProtocolError("Invalid file frame count"));
+    file_frames.emplace();
+    for(const auto& frame:frames) {
+      if(!frame.is_array() || frame.size()>2104 || frame.size()<72)
+        return std::unexpected(ProtocolError("Invalid received file frame"));
+      std::vector<std::uint8_t> bytes;
+      for(const auto& v:frame) {
+        if(!v.is_number_unsigned() || v.get<std::uint64_t>()>255)
+          return std::unexpected(ProtocolError("Invalid received byte"));
+        bytes.push_back(v.get<std::uint8_t>());
+      }
+      file_frames->push_back(std::move(bytes));
+    }
+    value.erase("file_frames");
+  }
   std::optional<application::RunVisualization> visualization;
   if(value.contains("visualization")) {
     auto decoded=DecodeVisualization(value.at("visualization"));
@@ -369,7 +420,7 @@ auto ReadInt(const Json& object, const char* key) -> contracts::Result<Integer> 
   auto ps=ReadInt<std::int64_t>(p,"simulation_started_at_ns"),pe=ReadInt<std::int64_t>(p,"simulation_ended_at_ns"),pd=ReadInt<std::int64_t>(p,"simulation_duration_ns"); auto pv=ReadInt<std::uint64_t>(p,"final_snapshot_version"),pc=ReadInt<std::size_t>(p,"cycle_count"),pn=ReadInt<std::size_t>(p,"node_count"),pt=ReadInt<std::size_t>(p,"transmission_count"),pcs=ReadInt<std::size_t>(p,"channel_signal_count"),pcn=ReadInt<std::size_t>(p,"channel_no_arrival_count"),pr=ReadInt<std::size_t>(p,"reception_count"),pl=ReadInt<std::size_t>(p,"local_delivery_count"); if(!ps||!pe||!pd||!pv||!pc||!pn||!pt||!pcs||!pcn||!pr||!pl) return std::unexpected(ProtocolError("projection integer is invalid"));
   application::RunProjectionSummary projection{contracts::SimTime::FromNanoseconds(*ps),contracts::SimTime::FromNanoseconds(*pe),contracts::SimDuration::FromNanoseconds(*pd),contracts::SnapshotVersion{*pv},*pc,*pn,*pt,*pcs,*pcn,*pr,*pl};
   std::optional<application::AcceptanceReportSummary> report; if(!value.at("acceptance_report").is_null()) { const auto&a=value.at("acceptance_report"); auto ak=RequireKeys(a,{"network_node_count","communication_rate","bit_error_rate","feature_level_fusion","bearing_point_count","fusion_period","overall","evaluated_target_receptions","missing_ber_evidence_count","maximum_ber","mean_ber","required_maximum_ber","minimum_bearing_points","required_minimum_bearing_points","maximum_fusion_period_ns","required_maximum_fusion_period_ns","ber_reason"},"acceptance_report"); auto m1=DecodeMetric<application::MetricStatus>(a.at("network_node_count"),"network_node_count"); auto m2=DecodeMetric<application::MetricStatus>(a.at("communication_rate"),"communication_rate"); auto m3=DecodeMetric<application::MetricStatus>(a.at("bit_error_rate"),"bit_error_rate"); auto m4=DecodeMetric<application::MetricStatus>(a.at("feature_level_fusion"),"feature_level_fusion"); auto m5=DecodeMetric<application::MetricStatus>(a.at("bearing_point_count"),"bearing_point_count"); auto m6=DecodeMetric<application::MetricStatus>(a.at("fusion_period"),"fusion_period"); auto ov=DecodeMetric<application::OverallStatus>(a.at("overall"),"overall"); auto er=ReadInt<std::size_t>(a,"evaluated_target_receptions"); auto mb=ReadInt<std::size_t>(a,"missing_ber_evidence_count"); auto rmb=ReadInt<std::size_t>(a,"required_minimum_bearing_points"); auto rfp=ReadInt<std::int64_t>(a,"required_maximum_fusion_period_ns"); if(!ak||!m1||!m2||!m3||!m4||!m5||!m6||!ov||!er||!mb||!rmb||!rfp||!a.at("ber_reason").is_string()) return std::unexpected(ProtocolError("acceptance report is invalid")); std::optional<double> maxber,meanber; if(!a.at("maximum_ber").is_null()){auto d=ParseFiniteDouble(a.at("maximum_ber"),"maximum_ber");if(!d)return std::unexpected(d.error());maxber=*d;} if(!a.at("mean_ber").is_null()){auto d=ParseFiniteDouble(a.at("mean_ber"),"mean_ber");if(!d)return std::unexpected(d.error());meanber=*d;} auto required=ParseFiniteDouble(a.at("required_maximum_ber"),"required_maximum_ber"); if(!required)return std::unexpected(required.error()); std::optional<std::size_t> minpoints; if(!a.at("minimum_bearing_points").is_null()){auto v=ParseDecimal<std::size_t>(a.at("minimum_bearing_points"),"minimum_bearing_points");if(!v)return std::unexpected(v.error());minpoints=*v;} std::optional<contracts::SimDuration> maxperiod; if(!a.at("maximum_fusion_period_ns").is_null()){auto v=ParseDecimal<std::int64_t>(a.at("maximum_fusion_period_ns"),"maximum_fusion_period_ns");if(!v)return std::unexpected(v.error());maxperiod=contracts::SimDuration::FromNanoseconds(*v);} report=application::AcceptanceReportSummary{*m1,*m2,*m3,*m4,*m5,*m6,*ov,*er,*mb,maxber,meanber,*required,minpoints,*rmb,maxperiod,contracts::SimDuration::FromNanoseconds(*rfp),a.at("ber_reason").get<std::string>()}; }
-  if(!value.at("fusion_results").is_array()||!value.at("nodes").is_array()) return std::unexpected(ProtocolError("result arrays are invalid")); std::vector<application::FusionResultSummary> fusion; for(const auto&f:value.at("fusion_results")){auto fk=RequireKeys(f,{"fusion_sequence","started_at_ns","completed_at_ns","fusion_period_ns","observation_count","estimated_target_x_meters","estimated_target_y_meters"},"fusion");auto seq=ReadInt<std::uint64_t>(f,"fusion_sequence"); auto s=ReadInt<std::int64_t>(f,"started_at_ns"); auto e=ReadInt<std::int64_t>(f,"completed_at_ns"); auto d=ReadInt<std::int64_t>(f,"fusion_period_ns"); auto c=ReadInt<std::size_t>(f,"observation_count"); auto x=ParseFiniteDouble(f.at("estimated_target_x_meters"),"x"); auto y=ParseFiniteDouble(f.at("estimated_target_y_meters"),"y");if(!fk||!seq||!s||!e||!d||!c||!x||!y)return std::unexpected(ProtocolError("fusion result is invalid"));fusion.push_back({*seq,contracts::SimTime::FromNanoseconds(*s),contracts::SimTime::FromNanoseconds(*e),contracts::SimDuration::FromNanoseconds(*d),*c,*x,*y});} std::vector<application::NodeSummary> nodes; for(const auto&n:value.at("nodes")){auto nk=RequireKeys(n,{"node_id","x_meters","y_meters","z_meters","is_fusion_center"},"node");auto id=ReadInt<std::uint64_t>(n,"node_id"); auto x=ParseFiniteDouble(n.at("x_meters"),"x"); auto y=ParseFiniteDouble(n.at("y_meters"),"y"); auto z=ParseFiniteDouble(n.at("z_meters"),"z");if(!nk||!id||!x||!y||!z||!n.at("is_fusion_center").is_boolean())return std::unexpected(ProtocolError("node result is invalid"));nodes.push_back({contracts::NodeId{*id},{*x,*y,*z},n.at("is_fusion_center").get<bool>()});} return application::RunResult{std::move(*run),projection,std::move(report),std::move(fusion),std::move(nodes),std::move(visualization)};
+  if(!value.at("fusion_results").is_array()||!value.at("nodes").is_array()) return std::unexpected(ProtocolError("result arrays are invalid")); std::vector<application::FusionResultSummary> fusion; for(const auto&f:value.at("fusion_results")){auto fk=RequireKeys(f,{"fusion_sequence","started_at_ns","completed_at_ns","fusion_period_ns","observation_count","estimated_target_x_meters","estimated_target_y_meters"},"fusion");auto seq=ReadInt<std::uint64_t>(f,"fusion_sequence"); auto s=ReadInt<std::int64_t>(f,"started_at_ns"); auto e=ReadInt<std::int64_t>(f,"completed_at_ns"); auto d=ReadInt<std::int64_t>(f,"fusion_period_ns"); auto c=ReadInt<std::size_t>(f,"observation_count"); auto x=ParseFiniteDouble(f.at("estimated_target_x_meters"),"x"); auto y=ParseFiniteDouble(f.at("estimated_target_y_meters"),"y");if(!fk||!seq||!s||!e||!d||!c||!x||!y)return std::unexpected(ProtocolError("fusion result is invalid"));fusion.push_back({*seq,contracts::SimTime::FromNanoseconds(*s),contracts::SimTime::FromNanoseconds(*e),contracts::SimDuration::FromNanoseconds(*d),*c,*x,*y});} std::vector<application::NodeSummary> nodes; for(const auto&n:value.at("nodes")){auto nk=RequireKeys(n,{"node_id","x_meters","y_meters","z_meters","is_fusion_center"},"node");auto id=ReadInt<std::uint64_t>(n,"node_id"); auto x=ParseFiniteDouble(n.at("x_meters"),"x"); auto y=ParseFiniteDouble(n.at("y_meters"),"y"); auto z=ParseFiniteDouble(n.at("z_meters"),"z");if(!nk||!id||!x||!y||!z||!n.at("is_fusion_center").is_boolean())return std::unexpected(ProtocolError("node result is invalid"));nodes.push_back({contracts::NodeId{*id},{*x,*y,*z},n.at("is_fusion_center").get<bool>()});} return application::RunResult{std::move(*run),projection,std::move(report),std::move(fusion),std::move(nodes),std::move(visualization),std::move(file_frames),std::move(decisions)};
 }
 
 [[nodiscard]] auto EncodeTrace(const contracts::TraceEvent& event) -> Json {

@@ -7,6 +7,7 @@ import json
 import os
 import tempfile
 import uuid
+from datetime import datetime, timezone
 from copy import deepcopy
 from pathlib import Path
 
@@ -41,11 +42,14 @@ def group_state(members) -> str:
 
 class RunGroupStore:
     """One backend owns this directory; envelope checksum detects corruption."""
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, deleted_ids=()):
         self.root = root
         self.records = {}
         self.keys = {}
         for path in sorted(root.glob("group-*.json")):
+            if path.stem in deleted_ids:
+                path.unlink(missing_ok=True)
+                continue
             if path.stat().st_size > 32 * 1024 * 1024:
                 raise ValueError("Run group archive exceeds budget")
             envelope = json.loads(path.read_bytes())
@@ -94,7 +98,7 @@ class RunGroupStore:
 class RunGroups:
     def __init__(self, catalog: InMemoryRunCatalog, root: Path):
         self.catalog = catalog
-        self.store = RunGroupStore(root)
+        self.store = RunGroupStore(root, catalog.history.deleted_groups() if catalog.history else ())
         self.lock = asyncio.Lock()
         self.tasks = set()
         self.archive_errors = {}
@@ -112,9 +116,12 @@ class RunGroups:
                 return await self.view(prior)
             factories, common, definitions, workload = await prepare()
             labels = ("C",) if common.get("family") == "RecordedChannelCommunication" else ("A", "B")
+            if common.get("family") == "CFileTransfer":
+                labels = tuple(f"C{i+1:02}" for i in range(len(factories)))
             if len(factories) != len(labels) or len(definitions) != len(labels):
                 raise CatalogError("InvalidRequest", "Run bundle member count does not match its family.")
             record = {"schema": "ns3-factory-run-group-v1", "group_id": f"group-{uuid.uuid4().hex}",
+                "created_at": datetime.now(timezone.utc).isoformat(),
                 "request_key": request_key, "request_sha256": identity, "archived": False,
                 "parent_group_id": request_identity.get("rerun_group_id"),
                 "common_snapshot": common, "common_snapshot_sha256": digest(common),
@@ -139,11 +146,23 @@ class RunGroups:
 
     async def rerun(self, group_id, request_key, prepare):
         original = await self.view(group_id)
-        if original["state"] in {"Queued", "RunningA", "RunningB", "RunningC", "ArchiveFailed"}:
+        if original["state"].startswith("Running") or original["state"] in {"Queued", "ArchiveFailed"}:
             raise CatalogError("RunNotReady", "对照组尚未结束或归档未完成，不能重跑。")
         async def frozen_prepare():
             return await prepare(deepcopy(original))
         return await self.create(request_key, {"rerun_group_id": group_id}, frozen_prepare)
+
+    async def trash_file(self, group_id, deleted):
+        async with self.lock:
+            record = await self.view(group_id)
+            if record["common_snapshot"].get("family") != "CFileTransfer":
+                raise CatalogError("InvalidRequest", "只能管理文件实验记录。")
+            if not record["rerun_available"]:
+                raise CatalogError("RunNotReady", "请等待实验结束且结果归档后再删除。")
+            record = self.store.get(group_id)
+            record["deleted"] = deleted
+            self.store.save(record)
+            return {"group_id": group_id, "deleted": deleted}
 
     async def _archive_checked(self, group_id):
         try:
@@ -193,6 +212,26 @@ class RunGroups:
                         from .recorded_proxy import reception_evidence
                         member["result"]["provenance"]["proxy_receptions"] = await reception_evidence(
                             self.catalog, run_id)
+                    if "file_transfer" in member["definition"]:
+                        from .file_experiments import receive_file
+                        from .recorded_proxy import reception_evidence
+                        result = member["result"]
+                        result["file_report"], _ = receive_file(
+                            member["definition"]["file_transfer"], result.get("file_frames"))
+                        receptions = await reception_evidence(self.catalog, run_id)
+                        measured = [r["waveform"] for r in receptions if r["waveform"]]
+                        bits = sum(int(w["payload_bit_count"]) for w in measured)
+                        errors = sum(int(w["bit_error_count"]) for w in measured)
+                        result["file_metrics"] = {
+                            "compared_bits": bits, "error_bits": errors,
+                            "ber": errors / bits if bits else None,
+                            "crc_pass": sum(w["crc_ok"] for w in measured),
+                            "crc_fail": sum(not w["crc_ok"] for w in measured),
+                            "no_decision": len(receptions) - len(measured),
+                            "arrived_frames": len(receptions),
+                            "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC",
+                        }
+                        result["file_receptions"] = receptions
                 self.store.save(record)
 
     async def view(self, group_id):
@@ -209,7 +248,7 @@ class RunGroups:
             record["state"] = "ArchiveFailed"
             record["archive_failure"] = self.archive_errors[group_id]
         record["rerun_available"] = (
-            record["state"] not in {"Queued", "RunningA", "RunningB", "RunningC", "ArchiveFailed"}
+            not record["state"].startswith("Running") and record["state"] not in {"Queued", "ArchiveFailed"}
             and all(member.get("command") for member in record["members"])
         )
         return record
@@ -225,6 +264,22 @@ class RunGroups:
             record = self.store.get(group_id)
             if record["archived"]:
                 raise CatalogError("RunNotPending", "Archived groups cannot be canceled.")
+            if record["common_snapshot"].get("family") == "CFileTransfer":
+                canceled = False
+                for member in record["members"]:
+                    try:
+                        await self.catalog.cancel_pending(member["run_id"])
+                    except CatalogError as error:
+                        if error.code == "RunNotPending":
+                            continue
+                        raise
+                    member["state"] = "Canceled"
+                    member["failure"] = {"code": "CanceledBeforeStart", "message": "尚未启动，已取消。"}
+                    canceled = True
+                if not canceled:
+                    raise CatalogError("RunNotPending", "没有尚未开始的信道测试；当前运行不会被中断。")
+                self.store.save(record)
+                return await self.view(group_id)
             if len(record["members"]) != 2:
                 raise CatalogError("RunNotPending", "This archive has no pending comparison member.")
             member = record["members"][1]

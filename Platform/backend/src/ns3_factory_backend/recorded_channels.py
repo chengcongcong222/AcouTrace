@@ -127,11 +127,11 @@ def settings_issues(payload):
     return issues
 
 
-def freeze(root: Path, payload, scenario, nodes, assets):
+def freeze(root: Path, payload, scenario, nodes, assets, *, verify=True):
     issues = settings_issues(payload)
     if issues: _fail("；".join(issues))
     c = payload["recorded_channel"]
-    inspected = inspect(root, c["asset_id"], c["version"], verify=True)
+    inspected = inspect(root, c["asset_id"], c["version"], verify=verify)
     m = inspected["manifest"]
     if (scenario.get("environment_source") != "Recorded" or scenario.get("environment_asset_id") != c["asset_id"] or
             int(scenario.get("environment_version", 0)) != c["version"] or scenario.get("spatial_domain") is not None):
@@ -160,7 +160,7 @@ def freeze(root: Path, payload, scenario, nodes, assets):
         _fail("录音时刻或建模时延超出整数范围。")
     noise = c["noise"]
     if noise["mode"] == "ContinuousLibrary":
-        loaded = inspect_noise(root.parent / "recorded-noise", noise["asset_id"], noise["version"], verify=True)
+        loaded = inspect_noise(root.parent / "recorded-noise", noise["asset_id"], noise["version"], verify=verify)
         nm = loaded["manifest"]
         if (nm["sample_rate_hz"] != math.ceil(4 * m["fc"]) or nm["center_frequency_hz"] != m["fc"] or
                 nm["bandwidth_hz"] < payload["occupied_bandwidth_hz"] or

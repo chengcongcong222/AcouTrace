@@ -22,6 +22,7 @@
 #include "internal/simulation_worker.hpp"
 #include "planning_context_json.hpp"
 #include "recorded_run_channel.hpp"
+#include "internal/file_transfer.hpp"
 
 namespace ns3_factory::worker::adapter {
 
@@ -62,7 +63,7 @@ inline auto ValidatePlanningV2Document(const nlohmann::json& document,bool flow_
     keys(document, {"schema", "execution_mode", "scenario_id", "scenario_source_revision",
         "scenario_name", "spatial_domain", "experiment_id", "experiment_source_revision",
         "version", "environment", "fusion_center_node_id", "nodes", "trajectory_bindings",
-        "trajectory_assets", "experiment", "recorded_channel", "recorded_proxy", "bearing_inputs"}, "document keys");
+        "trajectory_assets", "experiment", "recorded_channel", "recorded_proxy", "bearing_inputs", "file_transfer"}, "document keys");
     integer(document.at("version"), u64, "version");
     for(const auto field : {"scenario_source_revision", "experiment_source_revision"})
       if(document.contains(field)) integer(document.at(field), u64, field);
@@ -206,7 +207,10 @@ inline auto LoadAuthoredRunDefinition(
         "Authored run definition is unavailable"});
     auto document = json::parse(input);
     const bool proxy_mode=document.at("schema")=="ns3-factory-authored-run-v5";
-    const bool recorded_mode=proxy_mode || document.at("schema")=="ns3-factory-authored-run-v4";
+    const bool file_mode=document.at("schema")=="ns3-factory-authored-run-v6";
+    if(file_mode!=document.contains("file_transfer"))
+      throw std::invalid_argument("File transfer requires authored v6");
+    const bool recorded_mode=file_mode || proxy_mode || document.at("schema")=="ns3-factory-authored-run-v4";
     if(recorded_mode!=(request.physical_layer==PhysicalLayerImplementation::kChannel3Recorded)||
        (recorded_mode && !proxy_mode)!=document.contains("recorded_channel") ||
        proxy_mode!=document.contains("recorded_proxy"))
@@ -362,7 +366,7 @@ inline auto LoadAuthoredRunDefinition(
          e.value("waveform_modulation", "") != "Osdm")
         throw std::invalid_argument("OSDM command/definition mismatch or unsupported execution mode");
       const auto& o = e.at("osdm");
-      if(!o.is_object() || o.size() != 6 || !o.contains("constellation") ||
+      if(!o.is_object() || (o.size() != 6 && !(o.size() == 7 && o.contains("receiver_version"))) || !o.contains("constellation") ||
          (o.at("constellation") != "Bpsk" && o.at("constellation") != "Qpsk"))
         throw std::invalid_argument("Invalid OSDM configuration");
       for(const auto key : {"block_length", "vector_length", "cyclic_prefix", "maximum_sync_search"})
@@ -375,6 +379,12 @@ inline auto LoadAuthoredRunDefinition(
           o.at("vector_length").get<std::size_t>(), o.at("cyclic_prefix").get<std::size_t>(),
           o.at("constellation") == "Qpsk" ? phy::internal::OsdmConstellation::kQpsk : phy::internal::OsdmConstellation::kBpsk,
           true, o.at("minimum_sync_correlation").get<double>(), o.at("maximum_sync_search").get<std::size_t>()};
+      if(o.contains("receiver_version")) {
+        if(!o.at("receiver_version").is_number_unsigned() ||
+           (o.at("receiver_version") != 1 && o.at("receiver_version") != 2 && o.at("receiver_version") != 3 && o.at("receiver_version") != 4))
+          throw std::invalid_argument("Unsupported OSDM receiver version");
+        osdm->receiver_version = o.at("receiver_version").get<std::uint8_t>();
+      }
       auto valid = phy::internal::ValidateOsdmConfig(*osdm);
       if(!valid) return std::unexpected(valid.error());
     } else if(e.contains("osdm") || e.value("waveform_modulation", "") == "Osdm") {
@@ -444,6 +454,35 @@ inline auto LoadAuthoredRunDefinition(
     internal::RunExecutionDefinition result{
         std::move(*scenario), std::move(*experiment), std::move(*bound), std::move(osdm),
         std::move(recorded),std::move(modulations)};
+    if(file_mode) {
+      const auto& f=document.at("file_transfer");
+      if(f.size()!=3 || !f.contains("sha256") || !f.contains("bytes_hex") || !f.contains("chunk_bytes") ||
+         !f.at("chunk_bytes").is_number_unsigned())
+        throw std::invalid_argument("Invalid file source fields");
+      const auto decode=[](const std::string& text) {
+        if(text.size()%2 || text.size()>131072) throw std::invalid_argument("Invalid file hex size");
+        std::vector<std::byte> bytes;
+        const auto nibble=[](char c)->unsigned {
+          if(c>='0'&&c<='9')return c-'0';
+          if(c>='a'&&c<='f')return c-'a'+10;
+          throw std::invalid_argument("Noncanonical file hex");
+        };
+        for(std::size_t i=0;i<text.size();i+=2)
+          bytes.push_back(static_cast<std::byte>((nibble(text[i])<<4)|nibble(text[i+1])));
+        return bytes;
+      };
+      auto identity=decode(f.at("sha256").get<std::string>());
+      if(identity.size()!=32)throw std::invalid_argument("Invalid file identity");
+      std::array<std::byte,32> digest;
+      std::copy(identity.begin(),identity.end(),digest.begin());
+      auto frames=assembly::internal::BuildFileFrames(decode(f.at("bytes_hex").get<std::string>()),
+          f.at("chunk_bytes").get<std::size_t>(),digest);
+      if(!frames)return std::unexpected(frames.error());
+      if(result.experiment.simulation_cycle_count()!=frames->size() ||
+         result.experiment.fusion().workload!=application::ApplicationWorkload::kCommunicationOnly)
+        throw std::invalid_argument("File frame count/workload mismatch");
+      result.file_frames=std::move(*frames);
+    }
     if(document.contains("bearing_inputs")) {
       auto inputs=BuildFrozenBearingInputs(result);
       if(!inputs)return std::unexpected(inputs.error());

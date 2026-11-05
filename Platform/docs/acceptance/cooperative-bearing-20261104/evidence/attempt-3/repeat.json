@@ -1,0 +1,27 @@
+{
+  "method": "Actual browser frozen-configuration rerun; backend reads compare exact projection, fusion and waveform",
+  "original_run_id": "run-551facfd6c854ce1bf9b3bcf569f40e6",
+  "run_id": "run-7b9ee254db3f43ea94e1424d4703fd57",
+  "passed": true,
+  "projection": {
+    "simulation_started_at_ns": "0",
+    "simulation_ended_at_ns": "180000000000",
+    "simulation_duration_ns": "180000000000",
+    "final_snapshot_version": "6",
+    "cycle_count": "6",
+    "node_count": "6",
+    "transmission_count": "30",
+    "channel_signal_count": "150",
+    "channel_no_arrival_count": "0",
+    "reception_count": "150",
+    "local_delivery_count": "30"
+  },
+  "displayed_rounds": [
+    "第 1 轮\t0 s – 30 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 2 轮\t30 s – 60 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 3 轮\t60 s – 90 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 4 轮\t90 s – 120 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 5 轮\t120 s – 150 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 6 轮\t150 s – 180 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备"
+  ]
+}

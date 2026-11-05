@@ -145,6 +145,7 @@ export interface ExperimentDto {
   };
   fusion: {
     workload: string;
+    target_reference?: { x_meters: number; y_meters: number } | null;
     acceptance_profile: string | null;
     minimum_bearing_points: DecimalString;
     maximum_fusion_period_ns: DecimalString;
@@ -233,6 +234,8 @@ export interface RunDto {
 }
 
 export interface RunSummaryDto {
+  created_at?: string | null;
+  history_error?: string | null;
   catalog_sequence: DecimalString;
   run_id: string;
   experiment_id: string;
@@ -277,6 +280,7 @@ export interface RunVisualization {
 }
 
 export interface RunGroupDto {
+  common_snapshot?: { family?: string };
   rerun_available?: boolean;
   parent_group_id?: string | null;
   group_id: string;

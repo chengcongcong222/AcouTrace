@@ -1,0 +1,32 @@
+{
+  "method": "Chromium CDP, existing main 4182/8012; API readback verifies real results",
+  "errors": [],
+  "created": [
+    "run-625fd2069cbe4d418c26c5fa9da5b4df",
+    "run-8313e84f2df74bb895b47e6b22bb4a0e",
+    "run-4eeae5dc9dd5484493897f91d453f73a"
+  ],
+  "passed": true,
+  "before_sha256": {
+    "run-625fd2069cbe4d418c26c5fa9da5b4df": {
+      "result": "a59b377d66c591defc0de65d1ea7609a3f0e080e9ad0e57ff83621d22266d0b3",
+      "events": "4e6d369ca7942589c320ab50782eedf5ad635243eb97f100f85ce9673b4cff18"
+    },
+    "run-8313e84f2df74bb895b47e6b22bb4a0e": {
+      "result": "aa57a763d76c0bc962bfe1d4bac93d78bca8453aed9533cdb1afe6cd1b6a5a16",
+      "events": "fdbe81f38a6e1bb33010a68b54b617f11f2918c77578ee06f13386e8d44d5a0e"
+    },
+    "run-4eeae5dc9dd5484493897f91d453f73a": {
+      "result": "9f3d52674343b38b463d99c0d5c2274656971d2cd6e486703a49fdbd262beb73",
+      "events": "56ffd9bb181f17c016aed9f94063c480f3f17a0626a5dad5f87e464552ab90df"
+    },
+    "run-551facfd6c854ce1bf9b3bcf569f40e6": {
+      "result": "a0b302e829a858c9005e9be208a5b9be0dfa2148d17e0362e096698efb483626",
+      "events": "ec4de912297226a00fcaa1f61aee605524b543e64c241b4c0410b1c6ad25a936"
+    },
+    "run-7b9ee254db3f43ea94e1424d4703fd57": {
+      "result": "3a2df29d12952cfd3db5053a3847b8ec328b1506e0c7394407fb8316013ffa61",
+      "events": "70569563f5055ac3f2a3f2b0f6338b22a54311c0ef027b62d08e884a1b7ffd96"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.....ssssss.........                                                     [100%]
+=============================== warnings summary ===============================
+Platform/backend/src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/c-file-workbench/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [3] Platform/backend/tests/file_experiments_test.py:136: real Worker required
+SKIPPED [2] Platform/backend/tests/file_experiments_test.py:198: real official CIR and Worker required
+SKIPPED [1] Platform/backend/tests/file_experiments_test.py:248: real official CIR and Worker required
+14 passed, 6 skipped, 1 warning in 2.47s

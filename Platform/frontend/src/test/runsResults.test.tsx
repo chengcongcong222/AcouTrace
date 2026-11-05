@@ -9,9 +9,9 @@ describe("authoritative Run and Result views", () => {
   it("uses GET /runs as catalog authority and renders lifecycle", async () => {
     installApi({ "/runs": { body: [runSummary] } });
     renderRoute("/runs");
-    const row = (await screen.findByRole("link", { name: runSummary.run_id })).closest("tr")!;
+    const row = (await screen.findByRole("link", { name: "历史运行" })).closest("tr")!;
     expect(row).toBeTruthy();
-    expect(within(row).getByText("Completed")).toBeTruthy();
+    expect(within(row).getByText("已完成")).toBeTruthy();
     expect(within(row).getByRole("link", { name: "查看结果" }).getAttribute("href"))
       .toBe(`/results/${runSummary.run_id}`);
   });

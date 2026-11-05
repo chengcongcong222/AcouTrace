@@ -31,13 +31,17 @@ struct OsdmConfig final {
   bool training_preamble_enabled{false};
   double minimum_sync_correlation{0.05};
   std::size_t maximum_sync_search_samples{128U};
+  std::uint8_t receiver_version{1U};
 
   auto operator==(const OsdmConfig&) const -> bool = default;
 };
 
 [[nodiscard]] inline auto ValidateOsdmConfig(const OsdmConfig& config)
     -> contracts::Status {
-  if(config.block_length_symbols == 0U ||
+  if((config.receiver_version < 1U || config.receiver_version > 4U) ||
+     (config.receiver_version >= 2U && (!config.training_preamble_enabled ||
+       config.cyclic_prefix_samples < 8 || config.block_length_symbols > 1024)) ||
+     config.block_length_symbols == 0U ||
      config.vector_length_symbols == 0U ||
      config.block_length_symbols % config.vector_length_symbols != 0U ||
      config.cyclic_prefix_samples == 0U ||

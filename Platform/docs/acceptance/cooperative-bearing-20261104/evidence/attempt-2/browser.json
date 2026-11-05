@@ -1,0 +1,6 @@
+{
+  "method": "Chromium CDP operations on main 4182/8012; API reads verify frozen inputs and actual results",
+  "errors": [],
+  "editor_url": "http://127.0.0.1:4182/workspace/experiment?draft=experiment-7caf2565c74e",
+  "failure": "Error: Timeout: document.body.innerText.includes('场景与实验已保存到服务器')"
+}

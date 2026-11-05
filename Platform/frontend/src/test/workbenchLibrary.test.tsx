@@ -73,6 +73,6 @@ it("paginates experiment groups and filters statuses across pages without mergin
   expect(screen.queryByRole("heading", { name: "实验组 7" })).toBeNull();
   await userEvent.type(screen.getByLabelText("查找实验或运行"), "library-run-0");
   expect(screen.getByText("1 个实验 · 1 次运行")).toBeTruthy();
-  expect(screen.getByRole("link", { name: "library-run-0" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "查看运行" }).getAttribute("href")).toBe("/runs/library-run-0");
   expect(fetch.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
 });

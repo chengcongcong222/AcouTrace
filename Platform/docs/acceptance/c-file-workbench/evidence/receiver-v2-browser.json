@@ -1,0 +1,218 @@
+{
+  "method": "Chromium CDP on main 4182/8012, actual Worker, not human acceptance",
+  "errors": [],
+  "first": {
+    "group_id": "group-65f7bcbbb3544b82a6262c154f263e17",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-eef0acfd97084574a633ab6ff2e3e4b2",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 1,
+          "missing_frames": [
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 128,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1,
+          "ber": 0.00033967391304347825,
+          "crc_pass": 1,
+          "crc_fail": 1,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6375330042966454,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "1",
+              "crc_ok": false,
+              "signal_power_relative": 0.7551808425556262,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "接收器v2部署验证",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "upload.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.845,
+      "duration_per_channel_s": 1.69,
+      "channel_count": 1,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  "download_check": "Incomplete real-CIR reception correctly refuses complete-file download; not a performance pass",
+  "repeated": {
+    "group_id": "group-777d5a2d8077479897e705d9272a228f",
+    "state": "Completed",
+    "members": [
+      {
+        "member": "C01",
+        "run_id": "run-10eb3821c8af492087c47bea99203b97",
+        "state": "Completed",
+        "channel": "Blue 1 · 第1阵元",
+        "failure": null,
+        "report": {
+          "status": "Incomplete",
+          "expected_frames": 2,
+          "accepted_frames": 1,
+          "missing_frames": [
+            1
+          ],
+          "invalid_frames": 0,
+          "duplicate_frames": 0,
+          "received_bytes": 128,
+          "expected_bytes": 200,
+          "received_sha256": null,
+          "expected_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f"
+        },
+        "metrics": {
+          "compared_bits": 2944,
+          "error_bits": 1,
+          "ber": 0.00033967391304347825,
+          "crc_pass": 1,
+          "crc_fail": 1,
+          "no_decision": 0,
+          "arrived_frames": 2,
+          "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+        },
+        "receptions": [
+          {
+            "transmission_id": "1000",
+            "receiver_node_id": "1",
+            "at_ns": "645000000",
+            "disposition": "LocalDelivery",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "0",
+              "crc_ok": true,
+              "signal_power_relative": 0.6375330042966454,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          },
+          {
+            "transmission_id": "1001",
+            "receiver_node_id": "1",
+            "at_ns": "1490000000",
+            "disposition": "NotDecoded",
+            "mixture": null,
+            "waveform": {
+              "payload_bit_count": "1472",
+              "bit_error_count": "1",
+              "crc_ok": false,
+              "signal_power_relative": 0.7551808425556262,
+              "noise_power_relative": 0
+            },
+            "sender_node_id": "0"
+          }
+        ],
+        "noise": {
+          "mode": "None"
+        },
+        "start_sample": "0"
+      }
+    ],
+    "request": {
+      "name": "接收器v2部署验证",
+      "file_sha256": "1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f",
+      "filename": "upload.bin",
+      "channels": [
+        {
+          "asset_id": "uwa-blue-1-element-0",
+          "version": 1,
+          "start_time_s": 0,
+          "noise_asset_id": null
+        }
+      ],
+      "chunk_bytes": 128,
+      "modulation": "Osdm",
+      "receiver_version": 2,
+      "bit_rate_bps": 6000,
+      "relative_amplitude": 1,
+      "modeled_delay_s": 0.1,
+      "deterministic_seed": 23
+    },
+    "plan": {
+      "file_bytes": 200,
+      "packet_count": 2,
+      "frame_bytes": 184,
+      "airtime_per_frame_s": 0.512,
+      "cycle_s": 0.845,
+      "duration_per_channel_s": 1.69,
+      "channel_count": 1,
+      "preset": "osdm-file-rx-v2",
+      "notice": "完整发送一次，不自动重传；接收失败或缺包会如实保留。"
+    },
+    "rerun_available": true,
+    "archive_failure": null
+  },
+  "passed": true
+}

@@ -1,0 +1,211 @@
+ss.................s..................s...........F.......sF............ [ 17%]
+................s..............ssssss.........................sss....... [ 34%]
+........................................................................ [ 51%]
+.......................sss......ssssssssssss...............s.s.......... [ 68%]
+.......s......................ssss...................................... [ 86%]
+.................................F.F.........F............               [100%]
+=================================== FAILURES ===================================
+___________ test_server_workspace_import_build_and_immutable_publish ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-ccc/pytest-2/test_server_workspace_import_b0')
+
+    def test_server_workspace_import_build_and_immutable_publish(tmp_path: Path) -> None:
+        async def run() -> None:
+            app = create_app(
+                BackendSettings(
+                    worker_executable=tmp_path / "worker",
+                    environment_repository_root=tmp_path / "repository",
+                    authoring_workspace_root=tmp_path / "workspace",
+                    environment_asset_publisher_executable=Path(
+                        os.environ["PLATFORM_ENVIRONMENT_ASSET_PUBLISHER_PATH"]),
+                ),
+                gateway=IdleGateway(),
+                resource_catalog=resource_catalog(),
+            )
+            async with httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url="http://test"
+            ) as client:
+                hydrology = await client.post(
+                    "/authoring/import/ssp",
+                    json={"filename": "profile.csv", "content": "depth_m,speed\n0,1500\n100,1490\n"},
+                )
+                terrain = await client.post(
+                    "/authoring/import/terrain",
+                    json={"filename": "terrain.json", "content": '{"range_m":[0,1000],"depth_m":[100,110]}'},
+                )
+                assert hydrology.status_code == 200
+                assert terrain.status_code == 410
+                reference_ssp, reference_terrain = _reference_data(Path(__file__).resolve().parents[2] / "environment/assets/reference_shallow_water_v1")
+                payload = {
+                    "center_frequency_hz": 25000,
+                    "sound_speed_profile": reference_ssp,
+                    "bathymetry": reference_terrain,
+                    "build_source": "reference-bellhop-arrivals",
+                }
+                created = await client.post(
+                    "/authoring/drafts",
+                    json={"kind": "environment", "name": "Reference rebase", "payload": payload},
+                )
+                assert created.status_code == 201
+                assert created.json()["validation_issues"] == []
+                draft_id = created.json()["draft_id"]
+    
+                conflict = await client.put(
+                    f"/authoring/drafts/environment/{draft_id}",
+                    headers={"If-Match": "99"},
+                    json={"kind": "environment", "name": "Reference rebase", "payload": payload},
+                )
+                assert conflict.status_code == 409
+    
+                build = await client.post(
+                    "/authoring/environment-builds", json={"draft_id": draft_id}
+                )
+                assert build.status_code == 202
+                assert build.json()["state"] == "Completed"
+                assert all(step["state"] == "Completed" for step in build.json()["steps"])
+                assert build.json()["artifact"]["build_kind"] == "BellhopOffline"
+    
+                build_id = build.json()["build_id"]
+                published = await client.post(
+                    f"/authoring/environment-builds/{build_id}/publish"
+                )
+                assert published.status_code == 200
+                assert published.json()["environment_asset_id"].endswith("-r1")
+                assert published.json()["runtime_catalog_available"] is True
+                repeated = await client.post(
+                    f"/authoring/environment-builds/{build_id}/publish"
+                )
+                assert repeated.status_code == 200
+    
+>       asyncio.run(run())
+
+tests/authoring_api_test.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/authoring_api_test.py:41: in run
+    os.environ["PLATFORM_ENVIRONMENT_ASSET_PUBLISHER_PATH"]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PYTHONPATH': 'src', 'PYTHONDONTWRITEBYTECODE': '1', 'SHELL': '/bin/bash', 'COLORTERM': '', 'WSL2_GUI_APPS_EN...'PYTEST_CURRENT_TEST': 'tests/authoring_api_test.py::test_server_workspace_import_build_and_immutable_publish (call)'})
+key = 'PLATFORM_ENVIRONMENT_ASSET_PUBLISHER_PATH'
+
+>   ???
+E   KeyError: 'PLATFORM_ENVIRONMENT_ASSET_PUBLISHER_PATH'
+
+<frozen os>:685: KeyError
+_______ test_machine_baseline_matches_authoritative_acceptance_resources _______
+
+tmp_path = PosixPath('/tmp/pytest-of-ccc/pytest-2/test_machine_baseline_matches_0')
+
+    def test_machine_baseline_matches_authoritative_acceptance_resources(
+        tmp_path: Path,
+    ) -> None:
+        baseline = json.loads(
+            (PLATFORM_ROOT / "acceptance/acceptance4_baseline_v1.json").read_text()
+        )
+>       builder = Path(os.environ["PLATFORM_WORKER_TEST_ASSET_BUILDER_PATH"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/delivery_package_test.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PYTHONPATH': 'src', 'PYTHONDONTWRITEBYTECODE': '1', 'SHELL': '/bin/bash', 'COLORTERM': '', 'WSL2_GUI_APPS_EN...RENT_TEST': 'tests/delivery_package_test.py::test_machine_baseline_matches_authoritative_acceptance_resources (call)'})
+key = 'PLATFORM_WORKER_TEST_ASSET_BUILDER_PATH'
+
+>   ???
+E   KeyError: 'PLATFORM_WORKER_TEST_ASSET_BUILDER_PATH'
+
+<frozen os>:685: KeyError
+________________ test_generators_are_deterministic_and_use_z_up ________________
+
+    def test_generators_are_deterministic_and_use_z_up() -> None:
+>       bridge=Path(os.environ["PLATFORM_TRAJECTORY_GENERATOR_PATH"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/trajectory_authoring_test.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PYTHONPATH': 'src', 'PYTHONDONTWRITEBYTECODE': '1', 'SHELL': '/bin/bash', 'COLORTERM': '', 'WSL2_GUI_APPS_EN...', 'PYTEST_CURRENT_TEST': 'tests/trajectory_authoring_test.py::test_generators_are_deterministic_and_use_z_up (call)'})
+key = 'PLATFORM_TRAJECTORY_GENERATOR_PATH'
+
+>   ???
+E   KeyError: 'PLATFORM_TRAJECTORY_GENERATOR_PATH'
+
+<frozen os>:685: KeyError
+________ test_backend_uuv_asset_matches_direct_cpp_generator_pointwise _________
+
+tmp_path = PosixPath('/tmp/pytest-of-ccc/pytest-2/test_backend_uuv_asset_matches0')
+
+    def test_backend_uuv_asset_matches_direct_cpp_generator_pointwise(tmp_path: Path) -> None:
+>       bridge=Path(os.environ["PLATFORM_TRAJECTORY_GENERATOR_PATH"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/trajectory_authoring_test.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PYTHONPATH': 'src', 'PYTHONDONTWRITEBYTECODE': '1', 'SHELL': '/bin/bash', 'COLORTERM': '', 'WSL2_GUI_APPS_EN...ENT_TEST': 'tests/trajectory_authoring_test.py::test_backend_uuv_asset_matches_direct_cpp_generator_pointwise (call)'})
+key = 'PLATFORM_TRAJECTORY_GENERATOR_PATH'
+
+>   ???
+E   KeyError: 'PLATFORM_TRAJECTORY_GENERATOR_PATH'
+
+<frozen os>:685: KeyError
+_____________ test_all_cpp_golden_worker_messages_parse_in_python ______________
+
+    def test_all_cpp_golden_worker_messages_parse_in_python() -> None:
+>       fixture = Path(os.environ["PLATFORM_WORKER_WIRE_GOLDEN_FIXTURE_PATH"])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/wire_conformance_test.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'PYTHONPATH': 'src', 'PYTHONDONTWRITEBYTECODE': '1', 'SHELL': '/bin/bash', 'COLORTERM': '', 'WSL2_GUI_APPS_EN..., 'PYTEST_CURRENT_TEST': 'tests/wire_conformance_test.py::test_all_cpp_golden_worker_messages_parse_in_python (call)'})
+key = 'PLATFORM_WORKER_WIRE_GOLDEN_FIXTURE_PATH'
+
+>   ???
+E   KeyError: 'PLATFORM_WORKER_WIRE_GOLDEN_FIXTURE_PATH'
+
+<frozen os>:685: KeyError
+=============================== warnings summary ===============================
+src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/c-file-workbench/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/acceptance_http_integration_test.py:20: the real worker is available only in the ns-3 ON build
+SKIPPED [1] tests/acoustic_plots_test.py:18: requires real Bellhop
+SKIPPED [1] tests/acoustic_plots_test.py:194: optional offline Bellhop executable is not installed
+SKIPPED [1] tests/algorithm_v2_e2e_test.py:17: explicit ALG02 gate requires an installed v2 package and ns-3 authority adapters
+SKIPPED [1] tests/channel_analysis_test.py:71: Native analysis adapter required
+SKIPPED [1] tests/environment_inputs_test.py:140: requires explicit real offline Bellhop executable
+SKIPPED [3] tests/file_experiments_test.py:136: real Worker required
+SKIPPED [2] tests/file_experiments_test.py:198: real official CIR and Worker required
+SKIPPED [1] tests/file_experiments_test.py:248: real official CIR and Worker required
+SKIPPED [3] tests/legacy_trace_identity_test.py:16: requires historical frozen definitions/resources and actual worker
+SKIPPED [2] tests/product_chain_e2e_test.py:33: authored Runtime E2E requires the ns-3 worker
+SKIPPED [1] tests/product_chain_e2e_test.py:203: authored Runtime E2E requires the ns-3 worker
+SKIPPED [1] tests/receiver_v2_test.py:32: Worker required
+SKIPPED [1] tests/receiver_v2_test.py:37: installed CIRs and Worker required
+SKIPPED [1] tests/receiver_v2_test.py:42: archived user case required
+SKIPPED [2] tests/recorded_channel_e2e_test.py:17: requires real worker and imported recording
+SKIPPED [7] tests/recorded_proxy_e2e_test.py:38: requires imported recording and actual ns-3 Worker
+SKIPPED [1] tests/reference_environment_http_integration_test.py:20: the real worker is available only in the ns-3 ON build
+SKIPPED [1] tests/resource_catalog_test.py:64: C++ authority adapters are supplied by the CMake test build
+SKIPPED [1] tests/resource_index_test.py:130: requires real C++ authority tools
+SKIPPED [4] tests/run_groups_runtime_test.py:26: requires freshly built ns-3 worker and reference asset builder
+FAILED tests/authoring_api_test.py::test_server_workspace_import_build_and_immutable_publish
+FAILED tests/delivery_package_test.py::test_machine_baseline_matches_authoritative_acceptance_resources
+FAILED tests/trajectory_authoring_test.py::test_generators_are_deterministic_and_use_z_up
+FAILED tests/trajectory_authoring_test.py::test_backend_uuv_asset_matches_direct_cpp_generator_pointwise
+FAILED tests/wire_conformance_test.py::test_all_cpp_golden_worker_messages_parse_in_python
+5 failed, 376 passed, 37 skipped, 1 warning in 9.85s

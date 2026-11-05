@@ -1,0 +1,62 @@
+/* Resource catalogs share a bounded card width and stacked facts. The Field
+   component's detail-page columns must not squeeze values inside these cards. */
+.app-shell .catalog-page { min-width: 0; color: #243b50; }
+.app-shell .catalog-page > .page-header {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-height: 0; margin: 0 0 16px; padding: 4px 0 18px;
+}
+.app-shell .catalog-page > .page-header > p { max-width: none; text-align: left; color: #526779; }
+.catalog-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; min-height: 38px; font-size: 14px; }
+.catalog-toolbar > span { color: #526779; }
+.catalog-toolbar .button-link { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 6px; background: #fff; font-weight: 600; }
+.app-shell .catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 560px));
+  align-items: stretch; gap: 20px; max-width: none;
+}
+.app-shell .catalog-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 24px;
+  background: #fff; border: 1px solid #c7d6e2; border-top: 3px solid #3984a2;
+  border-radius: 10px; box-shadow: 0 3px 12px #24435b08;
+}
+.app-shell .catalog-card > .catalog-card-heading {
+  display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-start;
+  gap: 14px; margin: 0 0 20px; padding: 0; border: 0; background: transparent;
+}
+.catalog-card-heading > div { flex: 1; min-width: 0; }
+.catalog-card-icon {
+  display: grid; place-items: center; flex: 0 0 44px; height: 44px;
+  border-radius: 10px; background: #eaf3f8; color: #24708d; font-size: 28px; line-height: 1;
+}
+.catalog-card-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 7px; font-size: 13px; color: #3d627b; }
+.app-shell .catalog-card-kicker small { margin-left: auto; color: #617688; font-size: 12px; white-space: nowrap; }
+.catalog-card-status { padding: 2px 8px; border: 1px solid #bddbce; border-radius: 4px; background: #f0f8f4; color: #216b51; }
+.app-shell .catalog-card h2 { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.5; overflow-wrap: break-word; }
+.app-shell .catalog-card h2 a { color: #1e405a; text-decoration: none; }
+.app-shell .catalog-card h2 a:hover { color: #12658b; text-decoration: underline; text-underline-offset: 4px; }
+.app-shell .catalog-card > .catalog-card-description { margin: -4px 0 20px; color: #526779; font-size: 14px; line-height: 1.7; }
+.app-shell .catalog-card > .catalog-card-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.app-shell .catalog-card-facts > .field {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+  min-width: 0; gap: 5px; padding: 12px 14px; border: 0; border-radius: 6px; background: #f3f7fa;
+}
+.app-shell .catalog-card-facts dt { margin: 0; color: #526779; font-size: 13px; line-height: 1.5; }
+.app-shell .catalog-card-facts dd { width: 100%; margin: 0; color: #203f56; font-size: 16px; font-weight: 600; line-height: 1.5; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; }
+.catalog-card-quantity { white-space: nowrap; }
+.app-shell .catalog-card > .catalog-card-footer {
+  position: static; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  gap: 12px; margin: auto 0 0; padding: 16px 0 0; border: 0; border-top: 1px solid #dce5ed; background: transparent;
+}
+.catalog-card-footer a { display: inline-flex; align-items: center; gap: 16px; min-height: 38px; padding: 7px 14px; border: 1px solid #b9d2e3; border-radius: 6px; background: #eef6fb; color: #175e84; font-size: 14px; font-weight: 600; text-decoration: none; }
+.catalog-card-footer a:hover { background: #e0eef8; border-color: #6e9fbc; text-decoration: none; }
+.catalog-card a:focus-visible { outline: 2px solid #1474a3; outline-offset: 4px; }
+@media (max-width: 600px) {
+  .app-shell .catalog-card { padding: 18px; }
+  .app-shell .catalog-card h2 { font-size: 18px; }
+  .app-shell .catalog-card > .catalog-card-heading { gap: 10px; }
+  .catalog-card-icon { flex-basis: 36px; height: 36px; font-size: 24px; }
+  .app-shell .catalog-card-kicker small { margin-left: 0; }
+  .app-shell .catalog-card-facts > .field { padding: 10px; }
+}
+@media (max-width: 380px) {
+  .app-shell .catalog-card > .catalog-card-facts { grid-template-columns: minmax(0, 1fr); }
+}

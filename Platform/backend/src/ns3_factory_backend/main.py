@@ -28,6 +28,8 @@ app = create_app(
             "PLATFORM_ACCEPTANCE_ENVIRONMENT_ASSET_ID",
             "reference-shallow-water-v1",
         ),
+        include_legacy_presets=os.environ.get("PLATFORM_LEGACY_PRESETS", "1") != "0",
+        persist_run_history=os.environ.get("PLATFORM_RUN_HISTORY", "0") == "1",
         acceptance_baseline_path=Path(
             os.environ.get(
                 "PLATFORM_ACCEPTANCE_BASELINE",

@@ -1,0 +1,85 @@
+{
+  "paths": [
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/pre-restart-api-complete",
+      "bytes": 1055004
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/receiver-v2-20261021/pre-restart-api",
+      "bytes": 380611
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/receiver-v2-20261021/pre-restart-api-complete",
+      "bytes": 2074741
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/inventory",
+      "bytes": 2458926
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/pre-restart-api-complete",
+      "bytes": 5078026
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/resource-rollback",
+      "bytes": 478502058
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/ui-simplify-20261021/pre-restart-api-complete",
+      "bytes": 761013
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/ui-simplify-20261021/pre-restart-api",
+      "bytes": 335931
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/pre-restart-api",
+      "bytes": 115482
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/preserved-history.sqlite3",
+      "bytes": 1609728
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/pre-restart-data-algorithms.tgz",
+      "bytes": 35153138
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/dual-workbench/Platform/.runtime/manual-review-ed1a4dd/pre-restart-data-algorithms.tgz",
+      "bytes": 35151634
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/ui-simplify-20261021/pre-restart-data-algorithms.tgz",
+      "bytes": 35188358
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/file-history-20261022/pre-restart-api-complete",
+      "bytes": 952544
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/recorded-ux-20261021/pre-restart-api-complete",
+      "bytes": 1974238
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/file-history-20261022/final-restart/pre-restart-api-complete",
+      "bytes": 986514
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cooperative-bearing-20261104/pre-update-1/pre-restart-api-complete",
+      "bytes": 3770354
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cooperative-bearing-20261104/pre-update-1/user-data.tar.gz",
+      "bytes": 529788754
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/browser/prepare.json",
+      "bytes": 5768174
+    },
+    {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/final-restart/pre-restart-api-complete",
+      "bytes": 919545
+    }
+  ],
+  "total_bytes": 1142024773
+}

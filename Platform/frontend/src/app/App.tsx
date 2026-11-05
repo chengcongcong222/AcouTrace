@@ -15,6 +15,9 @@ import {
 import { StudioResultPage, StudioRunPage } from "../features/studio";
 import { UnifiedExperimentEditor } from "../features/UnifiedExperimentEditor";
 import { RunGroupPage, RunGroupCatalogPage } from "../features/runGroups";
+import { FileWorkbench, FileResultPage } from "../features/fileWorkbench";
+import { FileHistoryPage } from "../features/fileHistory";
+import { ChannelAnalysisPage } from "../features/channelAnalysis";
 import { queries } from "../api/queries";
 import { LoadingState, ErrorState } from "../components/common";
 import {
@@ -71,6 +74,10 @@ export function AppRoutes() {
         <Route path="/experiments" element={<ExperimentCatalogPage />} />
         <Route path="/experiments/:experimentId/versions/:version" element={<ExperimentDetailPage />} />
         <Route path="/workspace/experiment" element={<ExperimentEditorRoute />} />
+        <Route path="/workspace/channel-test" element={<FileWorkbench />} />
+        <Route path="/workspace/channel-history" element={<FileHistoryPage />} />
+        <Route path="/workspace/channel-analysis" element={<ChannelAnalysisPage />} />
+        <Route path="/channel-tests/:groupId" element={<FileResultPage />} />
         <Route path="/runs" element={<RunCatalogPage />} />
         <Route path="/run-groups" element={<RunGroupCatalogPage />} />
         <Route path="/run-groups/:groupId" element={<RunGroupPage />} />

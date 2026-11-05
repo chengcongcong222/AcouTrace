@@ -31,6 +31,7 @@ from .gateway import WorkerGateway
 from .resource_index import VerifiedResourceIndex, repository_stamp
 from .algorithm_catalog import AlgorithmCatalog
 from .recorded_proxy import ProxyBindings
+from .channel_analysis import AnalysisRequest, ChannelAnalysis
 from .resources import inspect_environment
 from .acoustic_plots import file_sha256
 from .acquisition_stream import acquisition_stream
@@ -97,6 +98,8 @@ class BackendSettings:
     environment_repository_root: Path
     resource_catalog_adapter: Path | None = None
     acceptance_environment_asset_id: str = "backend-field-v1"
+    include_legacy_presets: bool = True
+    persist_run_history: bool = False
     acceptance_baseline_path: Path = field(
         default_factory=lambda: (
             Path(__file__).resolve().parents[3]
@@ -175,6 +178,12 @@ class RunSummaryResource(HttpModel):
     event_stream_complete: bool | None
     result_available: bool
     failure: FailureResource | None
+    created_at: str | None = None
+    history_error: str | None = None
+
+
+class DeleteRunsRequest(HttpModel):
+    run_ids: list[StableId]
 
 
 class HealthResource(HttpModel):
@@ -231,11 +240,19 @@ class ApiErrorEnvelope(HttpModel):
 
 
 _ERROR_STATUS = {
+    "AnalysisCoverage": status.HTTP_400_BAD_REQUEST,
+    "AnalysisBusy": status.HTTP_409_CONFLICT,
+    "AnalysisUnavailable": status.HTTP_503_SERVICE_UNAVAILABLE,
+    "AnalysisTimeout": status.HTTP_504_GATEWAY_TIMEOUT,
+    "AnalysisFailed": status.HTTP_502_BAD_GATEWAY,
     "RecordedChannelInvalid": status.HTTP_400_BAD_REQUEST,
+    "FileExperimentInvalid": status.HTTP_400_BAD_REQUEST,
+    "FileInputUnavailable": status.HTTP_409_CONFLICT,
     "RecordedProxyInvalid": status.HTTP_400_BAD_REQUEST,
     "RecordedChannelUnavailable": status.HTTP_409_CONFLICT,
     "RecordedNoiseUnavailable": status.HTTP_409_CONFLICT,
     "NotFound": status.HTTP_404_NOT_FOUND,
+    "HistoryUnavailable": status.HTTP_503_SERVICE_UNAVAILABLE,
     "AlreadyExists": status.HTTP_409_CONFLICT,
     "InvalidRequest": status.HTTP_400_BAD_REQUEST,
     "RunNotReady": status.HTTP_409_CONFLICT,
@@ -347,6 +364,8 @@ def _run_resource(snapshot: RunSnapshot) -> RunResource:
 def _run_summary(snapshot: RunSnapshot) -> RunSummaryResource:
     failure = snapshot.failure
     return RunSummaryResource(
+        created_at=snapshot.created_at,
+        history_error=snapshot.history_error,
         catalog_sequence=str(snapshot.catalog_sequence),
         run_id=snapshot.run_id,
         experiment_id=snapshot.experiment_id,
@@ -440,7 +459,18 @@ def create_app(
     selected_gateway = gateway or WorkerGateway(
         settings.worker_executable, settings.environment_repository_root
     )
-    catalog = InMemoryRunCatalog(selected_gateway, id_factory=id_factory)
+    run_manifests: dict[str, RunManifest] = {}
+    run_executions: dict[str, Execution] = {}
+    authoring_root = settings.authoring_workspace_root or Path(tempfile.mkdtemp(prefix="ns3-platform-authoring-"))
+    catalog = InMemoryRunCatalog(selected_gateway, id_factory=id_factory,
+        history_path=authoring_root / 'run-history.sqlite3' if settings.persist_run_history else None,
+        metadata_provider=lambda run_id: {'manifest': run_manifests[run_id].model_dump(mode='json')}
+            if run_id in run_manifests else {})
+    for run_id, metadata in catalog.metadata().items():
+        if metadata.get('manifest'):
+            run_manifests[run_id] = RunManifest.model_validate_json(json.dumps(metadata['manifest']))
+    # Execution is captured in every archived command, including group members.
+    run_executions.update(catalog.restored_executions())
     selected_resources = resource_catalog
     initial_stamp = (repository_stamp(settings.environment_repository_root)
                      if settings.resource_catalog_adapter is not None else None)
@@ -454,13 +484,15 @@ def create_app(
             settings.resource_catalog_adapter,
             settings.environment_repository_root,
             settings.acceptance_environment_asset_id,
+            include_legacy_presets=settings.include_legacy_presets,
         )
     if initial_stamp is not None and initial_stamp != repository_stamp(settings.environment_repository_root):
         raise ResourceCatalogConfigurationError("environment repository changed during startup validation")
     resource_index = (VerifiedResourceIndex(
         settings.environment_repository_root, selected_resources, initial_stamp,
         lambda: ResourceCatalog.from_adapter(settings.resource_catalog_adapter,
-            settings.environment_repository_root, settings.acceptance_environment_asset_id))
+            settings.environment_repository_root, settings.acceptance_environment_asset_id,
+            include_legacy_presets=settings.include_legacy_presets))
         if initial_stamp is not None else None)
     resource_io_lock = resource_index.lock if resource_index else asyncio.Lock()
     environment_publication_lock = asyncio.Lock()
@@ -477,13 +509,10 @@ def create_app(
         reference_environment_asset_id=settings.reference_environment_asset_id,
         reference_environment_checksum=settings.reference_environment_checksum,
     )
-    run_manifests: dict[str, RunManifest] = {}
     # Observation-only command snapshots, owned by this app just like its Run
     # catalog. In particular a preset's PHY override must not be lost on read.
-    run_executions: dict[str, Execution] = {}
-    authoring_root = settings.authoring_workspace_root or Path(
-        tempfile.mkdtemp(prefix="ns3-platform-authoring-")
-    )
+    if settings.persist_run_history:
+        system_info = system_info.model_copy(update={'runtime_mode': 'single-active-run-durable-history'})
     authoring = AuthoringStore(authoring_root)
     from .run_groups import RunGroups
     groups = RunGroups(catalog, authoring_root / "run-groups")
@@ -506,6 +535,8 @@ def create_app(
     app = FastAPI(
         title="NS3-BELLHOP Platform Run API", version="1", lifespan=lifespan
     )
+    from .file_experiments import attach_file_routes
+    attach_file_routes(app, authoring_root, groups, system_info)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.frontend_origin],
@@ -571,12 +602,13 @@ def create_app(
             settings.worker_executable.is_file()
             and os.access(settings.worker_executable, os.X_OK)
         )
-        ready = worker_ready and bool(selected_resources.list_experiments())
+        resources_ready = not settings.include_legacy_presets or bool(selected_resources.list_experiments())
+        ready = worker_ready and resources_ready
         return ReadinessResource(
             status="ready" if ready else "not-ready",
             backend_alive=True,
             worker_executable_ready=worker_ready,
-            resource_catalog_ready=bool(selected_resources.list_experiments()),
+            resource_catalog_ready=resources_ready,
             acceptance_baseline_ready=True,
         )
 
@@ -1173,7 +1205,16 @@ def create_app(
 
     @app.get("/run-groups")
     async def list_run_groups():
-        return [await groups.view(key) for key in sorted(groups.store.records)]
+        records = []
+        for key in sorted(groups.store.records):
+            record = await groups.view(key)
+            if record["common_snapshot"].get("family") == "CFileTransfer":
+                # Listing must not poll uploaded bytes or decoded frame arrays.
+                record["common_snapshot"] = {"family": "CFileTransfer"}
+                record["members"] = [{k: m[k] for k in ("member", "run_id", "state", "failure")}
+                                     | {"result": None} for m in record["members"]]
+            records.append(record)
+        return records
 
     @app.get("/run-groups/{group_id}")
     @app.get("/run-groups/{group_id}/results")
@@ -1187,6 +1228,8 @@ def create_app(
 
     @app.post("/run-groups/{group_id}/rerun", status_code=201)
     async def repeat_run_group(group_id: str, body: RepeatRunGroupRequest):
+        if groups.store.get(group_id)["common_snapshot"].get("family") == "CFileTransfer":
+            raise CatalogError("InvalidRequest", "请在实录信道测试的文件结果页按冻结配置重跑。")
         async def prepare(original):
             from .group_repeat import restore_member
             from .paired_inputs import paired_inputs
@@ -1234,6 +1277,13 @@ def create_app(
     async def list_recorded_channels():
         from .recorded_channels import list_recordings
         return await run_in_threadpool(list_recordings, authoring_root / "recorded-channels")
+
+    channel_analysis = ChannelAnalysis(authoring_root / "recorded-channels",
+        settings.worker_executable.parent / "platform_channel_analysis_adapter")
+
+    @app.post("/recorded-channels/analyze")
+    async def analyze_recorded_channel(body: AnalysisRequest):
+        return await channel_analysis.analyze(body)
 
     @app.post("/authoring/recorded-proxy/validate")
     async def validate_recorded_proxy(body: ProxyBindings):
@@ -1423,6 +1473,10 @@ def create_app(
         if original.lifecycle not in {"Completed", "Failed"}:
             raise CatalogError("RunNotReady", "原运行尚未结束，不能以它创建独立的重复运行。")
         captured = await catalog.captured_command(run_id)
+        if captured.authored_definition_path and (
+            await run_in_threadpool(load_captured_definition, original)
+        ).get("schema") == "ns3-factory-authored-run-v6":
+            raise CatalogError("InvalidRequest", "文件测试按整组归档，请从实录信道测试结果页重跑。")
         await validate_repeat(original, captured, full=True)
 
         def command(new_run_id: str):
@@ -1439,6 +1493,47 @@ def create_app(
     @app.get("/runs", response_model=list[RunSummaryResource])
     async def list_runs() -> tuple[RunSummaryResource, ...]:
         return tuple(_run_summary(item) for item in await catalog.list_runs())
+
+    @app.post('/runs/delete')
+    async def delete_runs(request: DeleteRunsRequest):
+        ids = set(request.run_ids)
+        if not ids:
+            raise CatalogError('InvalidRequest', '请先选择要删除的记录。')
+        async with groups.lock:
+            linked = [g for g in groups.store.records.values()
+                      if any(m['run_id'] in ids for m in g['members'])]
+            for group in linked:
+                if any(m['state'] not in {'Completed', 'Failed', 'Interrupted', 'Canceled'} for m in group['members']):
+                    raise CatalogError('RunNotReady', '关联实验仍在执行或保存，请稍后删除。')
+                ids.update(m['run_id'] for m in group['members'])
+            snapshots = await catalog.list_runs()
+            existing = {s.run_id for s in snapshots}
+            if not set(request.run_ids) <= existing:
+                raise CatalogError('NotFound', '部分记录已不存在，请刷新列表后重试。')
+            group_ids = [g['group_id'] for g in linked]
+            removed_definitions = {s.authored_definition_sha256 for s in snapshots if s.run_id in ids}
+            removed_definitions.update(m.get('definition_sha256') for g in linked for m in g['members'])
+            await catalog.delete(sorted(ids & existing), group_ids)
+            for group in linked:
+                groups.store.records.pop(group['group_id'], None)
+                groups.store.keys.pop(group['request_key'], None)
+                (groups.store.root / f"{group['group_id']}.json").unlink(missing_ok=True)
+            for run_id in ids:
+                run_manifests.pop(run_id, None)
+                run_executions.pop(run_id, None)
+            # Frozen definitions can be shared by repeats. Only reclaim ones no
+            # remaining run/group references; never remove environments or tracks.
+            referenced = {s.authored_definition_sha256 for s in await catalog.list_runs()}
+            referenced.update(m.get('definition_sha256') for g in groups.store.records.values() for m in g['members'])
+            for path in (authoring_root / 'run-definitions').glob('*.json'):
+                if path.stem in removed_definitions and path.stem not in referenced:
+                    path.unlink(missing_ok=True)
+        return {'deleted_run_ids': sorted(ids), 'deleted_group_count': len(linked)}
+
+    @app.post('/runs/{run_id}/retry-archive')
+    async def retry_run_archive(run_id: str):
+        await catalog.retry_archive(run_id)
+        return {'saved': True}
 
     @app.get("/results", response_model=list[ResultSummaryResource])
     async def list_results() -> tuple[ResultSummaryResource, ...]:

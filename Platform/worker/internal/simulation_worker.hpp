@@ -45,6 +45,7 @@ struct RunExecutionDefinition final {
   std::shared_ptr<const phy::internal::RecordedWaveformChannel> recorded;
   std::map<contracts::NodeId,phy::internal::ModulationScheme> transmitter_modulations{};
   std::vector<assembly::internal::GeneratedFeatureReport> frozen_bearing_inputs{};
+  std::vector<std::vector<std::byte>> file_frames{};
 };
 
 struct WorkerExecutionSnapshot final {
@@ -249,6 +250,7 @@ class SimulationWorker final {
               : application::internal::RunExecutionExecutor{environments_.get()};
     executor.BindPlanningEvidence(planning_evidence_);
     executor.BindFrozenBearingInputs(definitions->frozen_bearing_inputs);
+    executor.BindFileFrames(definitions->file_frames);
     application::RunService service{
         scenarios, experiments, runs, executor, events};
     const auto reference = application::ExperimentReference{

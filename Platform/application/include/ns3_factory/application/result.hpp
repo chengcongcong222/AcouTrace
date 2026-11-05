@@ -145,6 +145,13 @@ struct RunVisualization final {
   auto operator==(const RunVisualization&) const -> bool = default;
 };
 
+struct FileDecision final {
+  std::size_t frame_index;
+  bool crc_ok;
+  std::vector<std::uint8_t> bytes;
+  auto operator==(const FileDecision&) const -> bool = default;
+};
+
 struct RunResult final {
   RunId run_id;
   RunProjectionSummary projection;
@@ -152,6 +159,11 @@ struct RunResult final {
   std::vector<FusionResultSummary> fusion_results;
   std::vector<NodeSummary> nodes;
   std::optional<RunVisualization> visualization = std::nullopt;
+  // Present only for file workloads: actual CRC-accepted application bytes.
+  std::optional<std::vector<std::vector<std::uint8_t>>> file_frames = std::nullopt;
+  // Non-causal diagnostic projection, indexed by simulated transmission order.
+  // Missing entries mean no preserved decision, not zero-valued received bytes.
+  std::optional<std::vector<FileDecision>> file_decisions = std::nullopt;
 
   auto operator==(const RunResult&) const -> bool = default;
 };

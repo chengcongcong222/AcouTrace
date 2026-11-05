@@ -911,8 +911,8 @@ export function ExperimentAuthoringPage() {
     simulation_cycle_count: value.simulationCycleCount,
     deterministic_seed: value.deterministicSeed,
     network_update_interval_cycles: value.networkUpdateIntervalCycles,
-    physical_layer: physicalLayer,
-    waveform_modulation: physicalLayer === "Channel1Abstract" ? "Bpsk" : waveformModulation,
+    physical_layer: planning && pairedRun ? "Channel2Waveform" : physicalLayer,
+    waveform_modulation: physicalLayer === "Channel1Abstract" && !(planning && pairedRun) ? "Bpsk" : waveformModulation,
     waveform_noise: waveformNoise,
     waveform_noise_psd_db_re_1upa2_per_hz: waveformNoisePsd,
     slot_duration_ns: slotDurationNs,
@@ -921,7 +921,7 @@ export function ExperimentAuthoringPage() {
     target_y_m: target.y,
   };
   delete payload.osdm;
-  if (physicalLayer === "Channel2Waveform" && waveformModulation === "Osdm") payload.osdm = osdm;
+  if ((physicalLayer === "Channel2Waveform" || planning && pairedRun) && waveformModulation === "Osdm") payload.osdm = osdm;
   if (planning) {
     payload.execution_mode = "PlanningV1";
     payload.planning_cycle_duration_ns = value.planningCycleDurationNs;
@@ -963,7 +963,7 @@ export function ExperimentAuthoringPage() {
   }, [server, sceneServer, signature]);
   const saveComposition = async () => {
     if (requestedDraftId && server?.draft_id !== requestedDraftId) throw new Error("原实验尚未读取完成，未创建替代实验。");
-    if (physicalLayer === "Channel2Waveform" && waveformModulation === "Osdm" && !osdm) throw new Error("请先读取或选择完整 OSDM 配置。");
+    if ((physicalLayer === "Channel2Waveform" || planning && pairedRun) && waveformModulation === "Osdm" && !osdm) throw new Error("请先读取或选择完整 OSDM 配置。");
     if (scene.spatialDomain && (capabilities.data?.scene_domain_validation !== true || !isSceneDomain(scene.spatialDomain))) throw new Error("场景范围不合法或当前后端不支持范围校验，未保存或运行。");
     if (scene.trajectoryBindings?.some(binding => binding.placement_mode === "RelativeToNodeStart") && capabilities.data?.relative_trajectory_placement !== true) throw new Error("当前服务不支持跟随场景起点的轨迹绑定，请使用新版服务。未保存或启动运行。");
     if (value.scenarioId && !sceneServer) throw new Error("所选场景未能载入。请重新选择，不能替换为默认场景。");
@@ -1013,7 +1013,7 @@ export function ExperimentAuthoringPage() {
     },
     onSuccess: async (created) => {
       await client.invalidateQueries({ queryKey: ["runs"] });
-      navigate("group_id" in created ? `/run-groups/${created.group_id}` : `/runs/${created.run_id}?presentation=live`);
+      navigate("group_id" in created ? `/runs/${created.members[0].run_id}?group=${created.group_id}&presentation=live` : `/runs/${created.run_id}?presentation=live`);
     },
   });
   useEffect(() => { editorContext?.registerSave(save.mutateAsync); });
@@ -1039,7 +1039,7 @@ export function ExperimentAuthoringPage() {
         <div className="experiment-inspector" data-section={inspectorSection}>
           <div className="studio-pane-title"><strong>环境与实验参数</strong></div>
           <nav className="inspector-tabs" aria-label="实验参数分组"><button type="button" className={inspectorSection === "basic" ? "selected" : ""} onClick={() => setInspectorSection("basic")}>常用设置</button>
-            <details className="research-navigation"><summary>研究设置</summary>{[["network", "网络"], ["phy", "物理模式"], ["execution", "运行"]].map(([id, label]) => <button type="button" key={id} className={id === inspectorSection ? "selected" : ""} onClick={() => setInspectorSection(id)}>{label}</button>)}</details>
+            {[["network", "网络"], ["phy", "物理模式"], ["execution", "运行"]].map(([id, label]) => <button type="button" key={id} className={id === inspectorSection ? "selected" : ""} onClick={() => setInspectorSection(id)}>{label}</button>)}
           </nav>
           {planning && sceneBusinessReset && needsBusinessEndpoints && <p className="property-help" role="status">场景已切换，通信流和应用接收点已清空。请在“网络”中为新场景重新指定业务端点。</p>}
           {value.executionMode !== undefined && !planning && <p role="alert">此草稿的执行模式不受当前工作台支持，不能按历史模式运行。可以新建实验重新配置。</p>}
@@ -1068,19 +1068,16 @@ export function ExperimentAuthoringPage() {
             {!sceneSwitching && value.scenarioId && !sceneServer && <p role="alert">当前场景引用无法读取，请重新选择。</p>}
             {sceneEnvironmentInputs.isFetching && <p role="status">正在读取场景环境…</p>}
             {environmentNames.error && <ErrorState error={environmentNames.error} />}
-            <details className="resource-binding-details"><summary>场景环境绑定详情</summary><label>实验环境<select value={scene.environmentAssetId} onChange={e => setScene({ ...scene, environmentAssetId: e.target.value })}>
+            <label>实验环境<select value={scene.environmentAssetId} onChange={e => setScene({ ...scene, environmentAssetId: e.target.value })}>
               <option value="">请选择已发布环境</option>{environments.data!.map((environment, index) => <option key={environment.environment_asset_id} value={environment.environment_asset_id}>{String((environmentNames.data?.[environment.environment_asset_id] as { name?: string } | undefined)?.name ?? (environment.environment_asset_id === "reference-shallow-water-v1" ? "南海浅水参考环境" : `已发布环境 ${index + 1}`))} · v{environment.asset_format_version}</option>)}
-            </select></label></details>
-            <p className="property-help">环境在上方选择；点击节点设置轨迹和收发能力。</p>
+            </select></label>
+            <p className="property-help">点击节点设置轨迹和收发能力。</p>
             {scene.spatialDomain && <p className="property-help">此历史场景保留原边界校验，以免改变已有实验。地形关联编辑已冻结；新场景不启用该功能。</p>}
             <h3>实验任务与通信方案</h3>
             <label>实验任务<select value={value.workload} onChange={e => set("workload", e.target.value as ExperimentDraft["workload"])}><option value="CommunicationOnly">通信性能实验</option><option value="BearingFusion">方位探测与定位</option></select></label>
             <p className="property-help">{installedAlgorithm?.label ?? (value.macMode === "AdaptiveTdma" ? "自适应 TDMA" : value.macMode === "Tdma" ? "配置式 TDMA" : "已保存算法方案")} · {value.routingMode === "Direct" ? "直接发送" : value.routingMode === "ShortestPath" ? "最短路径" : "案例路由"}</p>
             {value.workload === "BearingFusion" && <p className="property-help">集中式方位交汇 · 至少 {value.minimumBearingPoints} 条有效观测。目标可在画布中调整。</p>}
             {needsBusinessEndpoints && <button type="button" onClick={() => setInspectorSection("network")}>配置必要的通信对象</button>}
-            <label>通信接收<select value={physicalLayer} onChange={e => setPhysicalLayer(e.target.value as typeof physicalLayer)}><option value="Channel1Abstract">快速网络实验 · A</option><option value="Channel2Waveform">波形通信实验 · B</option></select></label>
-            {physicalLayer === "Channel2Waveform" && <label>波形体制<select value={waveformModulation} onChange={e => setWaveformModulation(e.target.value as typeof waveformModulation)}><option value="Bpsk">单载波 BPSK</option><option value="Bfsk">单载波 BFSK</option><option value="Osdm" disabled={!planning}>OSDM</option></select></label>}
-            {physicalLayer === "Channel2Waveform" && waveformModulation === "Osdm" && <p className="property-help">OSDM 完整配置随实验保存；参数见研究设置 → 物理模式。</p>}
             <label>运行周期数<input type="number" min="1" step="1" value={value.simulationCycleCount} onChange={e => set("simulationCycleCount", e.target.value)} /></label>
             <p className="duration-preview">{coverage.endNs === null ? "请检查周期配置" : `预计仿真 ${Number(coverage.endNs) / 1e9} s`} · {value.bitRateBitsPerSecond} bit/s</p>
           </section>
@@ -1160,11 +1157,12 @@ export function ExperimentAuthoringPage() {
           </section>
           <section id="phy" className="panel form-panel">
             <h2>物理模式</h2>
-            <label>接收方法<select aria-label="物理层实现" value={physicalLayer} onChange={e => setPhysicalLayer(e.target.value as "Channel1Abstract" | "Channel2Waveform")}>
+            <label>运行模式<select aria-label="物理层实现" value={planning && pairedRun ? "Both" : physicalLayer} onChange={e => { setPairedRun(e.target.value === "Both"); setPhysicalLayer(e.target.value === "Both" ? "Channel2Waveform" : e.target.value as "Channel1Abstract" | "Channel2Waveform"); }}>
               <option value="Channel1Abstract">模式 A · 快速网络仿真</option><option value="Channel2Waveform">模式 B · 波形通信仿真</option>
+              {planning && <option value="Both">A+B · 同一场景顺序运行</option>}
             </select></label>
-            <p className="property-help">{physicalLayer === "Channel1Abstract" ? "用于比较路由、接入与网络表现。以声学传播和接收模型计算结果，不逐比特生成波形。" : "逐比特生成、传播、解调波形，可观察实际误码与 CRC；计算量更大，多径畸变可能造成解码失败。"}</p>
-            {physicalLayer === "Channel2Waveform" && <div className="waveform-config">
+            <p className="property-help">{planning && pairedRun ? "同一份输入先运行 A，再运行 B；可在运行看板和结果中切换查看。以下波形设置用于 B。" : physicalLayer === "Channel1Abstract" ? "用于比较路由、接入与网络表现。以声学传播和接收模型计算结果，不逐比特生成波形。" : "逐比特生成、传播、解调波形，可观察实际误码与 CRC；计算量更大，多径畸变可能造成解码失败。"}</p>
+            {(physicalLayer === "Channel2Waveform" || planning && pairedRun) && <div className="waveform-config">
               <label>调制方式<select value={waveformModulation} onChange={e => setWaveformModulation(e.target.value as typeof waveformModulation)}><option value="Bpsk">BPSK · 二进制相移键控</option><option value="Bfsk">BFSK · 二进制频移键控</option><option value="Osdm" disabled={!planning}>OSDM · 训练序列信道估计</option></select></label>
               {waveformModulation === "Osdm" && <OsdmSettings layer="Channel2Waveform" value={osdm} onChange={setOsdm} allowInitialPreset={server?.payload.waveform_modulation !== "Osdm"} />}
               <label>接收波形噪声<select value={waveformNoise} onChange={e => setWaveformNoise(e.target.value as "None" | "Awgn")}><option value="None">不额外加入噪声</option><option value="Awgn">加入高斯白噪声</option></select></label>
@@ -1181,7 +1179,7 @@ export function ExperimentAuthoringPage() {
               <label>中心频率（Hz）<input type="number" min="1" value={value.centerFrequencyHz} onChange={e => set("centerFrequencyHz", Number(e.target.value))} /></label>
               <label>占用带宽（Hz）<input type="number" min="1" value={value.occupiedBandwidthHz} onChange={e => set("occupiedBandwidthHz", Number(e.target.value))} /></label>
               <label>声源级（dB re 1 μPa @ 1 m）<input type="number" value={value.sourceLevelDb} onChange={e => set("sourceLevelDb", Number(e.target.value))} /></label>
-              {physicalLayer === "Channel1Abstract" && <label>等效接收噪声功率（dB re 1 μPa²）<input type="number" value={equivalentNoise} onChange={e => setEquivalentNoise(Number(e.target.value))} /><small>抽象接收模型的带内噪声功率，不是模式 B 的每赫兹噪声谱密度。</small></label>}
+              {(physicalLayer === "Channel1Abstract" || planning && pairedRun) && <label>等效接收噪声功率（dB re 1 μPa²）<input type="number" value={equivalentNoise} onChange={e => setEquivalentNoise(Number(e.target.value))} /><small>抽象接收模型的带内噪声功率，不是模式 B 的每赫兹噪声谱密度。</small></label>}
             </div><p>参数实际进入运行。中心频率必须在所选环境的离线计算覆盖范围内；更改速率会影响发送时长；自适应模式需检查业务周期容量，配置式 TDMA 需同时检查手工时隙。配置速率不等于有效吞吐量。</p></details>
           </section>
           <section id="execution" className="panel form-panel">
@@ -1200,7 +1198,6 @@ export function ExperimentAuthoringPage() {
       <label>实验名称<input value={value.name} onChange={e => set("name", e.target.value)} disabled={save.isPending || run.isPending} /></label>
       <span role="status">{server ? signature === savedSignature ? `已保存${savedIssues.length ? " · 尚有待完善项" : ""}` : "有未保存修改" : "尚未保存"}</span>
       <button type="button" onClick={() => save.mutate()} disabled={save.isPending || run.isPending}>保存实验草稿</button>
-      {planning && <label>执行方式<select value={pairedRun ? "Both" : "Single"} onChange={e => setPairedRun(e.target.value === "Both")} disabled={run.isPending || save.isPending}><option value="Single">仅运行当前模式</option><option value="Both">A+B 顺序对照</option></select></label>}
       <button type="button" className="primary-button" onClick={() => run.mutate()} disabled={run.isPending || save.isPending}>{run.isPending ? "正在保存并启动…" : "保存并运行"}</button>
     </div>
     {(save.error || run.error) && <ErrorState error={save.error || run.error} />}

@@ -1,0 +1,33 @@
+{
+  "scope": "One frozen synthetic control; NOT real-channel performance",
+  "results": [
+    {
+      "cp_tracking": false,
+      "preserve_weak_estimates": false,
+      "discarded_estimated_energy_fraction": 0.041704884936936054,
+      "bits": 1504,
+      "errors": 2
+    },
+    {
+      "cp_tracking": false,
+      "preserve_weak_estimates": true,
+      "discarded_estimated_energy_fraction": 0.041704884936936054,
+      "bits": 1504,
+      "errors": 0
+    },
+    {
+      "cp_tracking": true,
+      "preserve_weak_estimates": false,
+      "discarded_estimated_energy_fraction": 0.04169854095714235,
+      "bits": 1504,
+      "errors": 2
+    },
+    {
+      "cp_tracking": true,
+      "preserve_weak_estimates": true,
+      "discarded_estimated_energy_fraction": 0.04169854095714235,
+      "bits": 1504,
+      "errors": 0
+    }
+  ]
+}

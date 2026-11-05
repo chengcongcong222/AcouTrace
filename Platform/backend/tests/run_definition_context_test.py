@@ -79,6 +79,7 @@ def test_authored_run_context_uses_frozen_inputs_not_current_drafts(tmp_path: Pa
             assert context["experiment"]["routing"]["mode"] == "ShortestPath"
             assert context["experiment"]["fusion"]["workload"] == "CommunicationOnly"
             assert context["experiment"]["fusion"]["acceptance_profile"] is None
+            assert context["experiment"]["fusion"]["target_reference"] is None
             assert context["experiment"]["phy"]["physical_layer"] == "Channel2Waveform"
             assert context["execution"]["waveform_modulation"] == "Bfsk"
             assert context["definition_sha256"] == created["provenance"]["definition_sha256"]

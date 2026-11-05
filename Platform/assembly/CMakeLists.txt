@@ -23,6 +23,10 @@ if(BUILD_TESTING AND PLATFORM_NS3_AVAILABLE)
 endif()
 
 if(BUILD_TESTING)
+  add_executable(platform_assembly_file_transfer_test tests/file_transfer_test.cpp)
+  target_include_directories(platform_assembly_file_transfer_test PRIVATE "${PROJECT_SOURCE_DIR}/assembly")
+  target_link_libraries(platform_assembly_file_transfer_test PRIVATE Platform::assembly)
+  add_test(NAME platform_assembly_file_transfer_test COMMAND platform_assembly_file_transfer_test)
   add_executable(
     platform_assembly_channel2_feature_link_test
     tests/channel2_feature_link_test.cpp

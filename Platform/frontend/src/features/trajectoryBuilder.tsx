@@ -123,7 +123,7 @@ export function TrajectoryAuthoringPage({ embedded = false, onChoose, initialPos
           <dl className="trj-readout"><div><dt>X</dt><dd>{position ? number(position.x_m) : "—"} m</dd></div><div><dt>Y</dt><dd>{position ? number(position.y_m) : "—"} m</dd></div><div><dt>深度</dt><dd>{position ? number(-position.z_m) : "—"} m</dd></div></dl>
           <p className="trj-hint trj-view-note">滑块仅预览路径，不改变仿真。应用后可在场景中设置节点起点。</p>
           {onChoose && <button type="button" className="trj-primary" onClick={() => onChoose(shown, track.track_id)}>应用此轨迹到节点</button>}
-          <details className="trj-resource-details"><summary>资源标识与来源</summary><dl><dt>资源编号 / 版本</dt><dd>{shown.asset_id} / {shown.version}</dd><dt>坐标</dt><dd>局部直角坐标，单位米；存储的 Z 轴向上为正。</dd><dt>来源</dt><dd>{sourceName(shown.source)}</dd><dt>校验值</dt><dd>{shown.checksum_sha256}</dd></dl>{shown.source_notice && <p>{shown.source_notice}</p>}</details>
+          <details className="trj-resource-details"><summary>坐标与来源</summary><dl><dt>坐标</dt><dd>局部直角坐标，单位米；存储的 Z 轴向上为正。</dd><dt>来源</dt><dd>{sourceName(shown.source)}</dd></dl>{shown.source_notice && <p>{shown.source_notice}</p>}</details>
         </> : <div className="trj-empty"><strong>{embedded ? "选择或生成要绑定的轨迹" : "这里显示真实生成的轨迹"}</strong><p>选择左侧已有轨迹，或填写右侧参数后点击“生成并保存”。</p>{!embedded && <p>未生成前不绘制示意运动，也不会用示例数据替代。</p>}</div>}
       </section>
       <form className="trj-controls" onSubmit={event => { event.preventDefault(); create.mutate(); }}>

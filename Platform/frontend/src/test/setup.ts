@@ -12,6 +12,7 @@ vi.stubGlobal("EventSource", QuietEventSource);
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  sessionStorage.clear();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.stubGlobal("EventSource", QuietEventSource);

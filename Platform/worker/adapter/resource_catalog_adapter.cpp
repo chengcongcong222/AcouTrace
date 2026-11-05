@@ -209,7 +209,23 @@ auto main(int argc, char** argv) -> int {
   if(argc != 3) {
     return Fail("usage: resource_catalog_adapter REPOSITORY_ROOT ASSET_ID");
   }
-  auto repository = EnvironmentAssetRepository::Open(std::filesystem::path{argv[1]});
+  const bool environments_only = std::string{argv[1]} == "--environments-only";
+  auto repository = EnvironmentAssetRepository::Open(
+      std::filesystem::path{argv[environments_only ? 2 : 1]});
+  if(environments_only) {
+    if(!repository) return Fail("environment repository configuration is invalid");
+    auto ids = repository->List();
+    if(!ids) return Fail("environment repository cannot be listed");
+    Json environments = Json::array();
+    for(const auto& id : *ids) {
+      auto record = repository->Find(id);
+      if(!record) return Fail("environment repository contains an invalid package");
+      environments.push_back(EnvironmentResource(*record));
+    }
+    std::cout << Json{{"schema_version", 1}, {"environments", environments},
+                      {"scenarios", Json::array()}, {"experiments", Json::array()}}.dump() << '\n';
+    return 0;
+  }
   auto selected_id = EnvironmentAssetId::Create(argv[2]);
   if(!repository || !selected_id) {
     return Fail("resource catalog repository configuration is invalid");

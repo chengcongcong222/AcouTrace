@@ -90,18 +90,18 @@ describe("run-scoped edit, repeat and experiment history", () => {
     const groupB = (await screen.findByRole("heading", { name: "实验乙 · 模式 B" })).closest("section")!;
     expect(document.querySelectorAll(".experiment-run-group")).toHaveLength(2);
     expect(within(groupA).getByText("2 次运行")).toBeTruthy();
-    expect(within(groupA).getByRole("link", { name: "run-A-1" })).toBeTruthy();
-    expect(within(groupA).getByRole("link", { name: "run-A-2" })).toBeTruthy();
+    expect(groupA.querySelector('a[href="/runs/run-A-1"]')).toBeTruthy();
+    expect(groupA.querySelector('a[href="/runs/run-A-2"]')).toBeTruthy();
     expect(within(groupA).queryByRole("link", { name: "run-B-1" })).toBeNull();
     expect(within(groupB).getByText("1 次运行")).toBeTruthy();
     expect(within(groupB).queryByRole("link", { name: "run-B-1" })).toBeNull();
     await userEvent.click(within(groupB).getByRole("button", { name: "展开 实验乙 · 模式 B" }));
-    expect(within(groupB).getByRole("link", { name: "run-B-1" })).toBeTruthy();
+    expect(groupB.querySelector('a[href="/runs/run-B-1"]')).toBeTruthy();
     await userEvent.click(within(groupB).getByText("重新运行 / 修改"));
     expect(within(groupB).getByRole("link", { name: "修改本实验" }).getAttribute("href")).toBe("/workspace/experiment?draft=draft-B");
     await userEvent.type(screen.getByLabelText("查找实验或运行"), "实验乙");
     expect(screen.queryByRole("link", { name: "run-A-1" })).toBeNull();
-    expect(screen.getByRole("link", { name: "run-B-1" })).toBeTruthy();
+    expect(document.querySelector('a[href="/runs/run-B-1"]')).toBeTruthy();
     expect(fetch.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
   });
 

@@ -108,6 +108,10 @@ class IWaveformReceptionObserver {
   virtual ~IWaveformReceptionObserver() = default;
   virtual void Observe(const WaveformReceptionSummary&) noexcept = 0;
   virtual void ObserveMixture(const RecordedMixtureSummary&) noexcept {}
+  // Diagnostic-only hard decisions, before CRC rejection. Never application
+  // delivery, never used to repair the decoder or change the receive outcome.
+  virtual void ObserveBytes(contracts::TransmissionId, contracts::NodeId,
+                            std::span<const std::byte>, bool) noexcept {}
 };
 
 class WaveformTxPhy final : public contracts::ITxPhy {
@@ -263,6 +267,9 @@ class WaveformRxPhy final : public contracts::IRxPhy {
     auto frame = RecoverPayloadBytes(received->recovered);
     if(!frame) return std::unexpected(frame.error());
     const bool crc_ok = CheckWaveformCrc(*frame);
+    if(observer_ && frame->size() >= kWaveformCrcBytes)
+      observer_->ObserveBytes(signal.transmission_id(), signal.receiver_node_id(),
+          std::span<const std::byte>(*frame).first(frame->size() - kWaveformCrcBytes), crc_ok);
     auto result = contracts::RxDecodeResult::Create(
         signal.transmission_id(), signal.emission().packet_id(),
         signal.receiver_node_id(), crc_ok ? contracts::DecodeOutcome::kDecoded

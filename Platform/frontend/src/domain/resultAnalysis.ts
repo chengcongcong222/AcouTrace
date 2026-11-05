@@ -1,5 +1,5 @@
 import type { ExperimentDto, ResultDto, RunEventDto, TransmissionTraceDto } from "../api/types";
-import acceptanceBaseline from "../../../acceptance/acceptance4_baseline_v1.json";
+import acceptanceBaseline from "../../../acceptance/cooperative_bearing_v2.json";
 
 // Requirements are reference text, never an inferred experiment configuration.
 export const acceptanceReference = acceptanceBaseline.hard_requirements;

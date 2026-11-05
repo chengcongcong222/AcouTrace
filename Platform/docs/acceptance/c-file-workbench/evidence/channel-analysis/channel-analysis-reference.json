@@ -1,0 +1,142 @@
+[
+  {
+    "asset_id": "uwa-blue-1-element-0",
+    "reference": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+    "fitted_alignment": false,
+    "cases": [
+      {
+        "start_s": 0.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.5987211554602254e-12,
+        "rms_error_ms": 4.440892098500626e-16,
+        "probe_envelope_relative_l2": 9.667979215252447e-14
+      },
+      {
+        "start_s": 0.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.5987211554602254e-12,
+        "rms_error_ms": 4.440892098500626e-16,
+        "probe_envelope_relative_l2": 5.2489201098415596e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 2.0321522242738865e-12,
+        "rms_error_ms": 1.5543122344752192e-15,
+        "probe_envelope_relative_l2": 7.842486272067556e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 2.0321522242738865e-12,
+        "rms_error_ms": 1.5543122344752192e-15,
+        "probe_envelope_relative_l2": 9.301752161146139e-14
+      }
+    ]
+  },
+  {
+    "asset_id": "uwa-yellow-1-element-0",
+    "reference": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+    "fitted_alignment": false,
+    "cases": [
+      {
+        "start_s": 0.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 3.552713678800501e-15,
+        "probe_envelope_relative_l2": 5.831981359174484e-14
+      },
+      {
+        "start_s": 0.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 3.552713678800501e-15,
+        "probe_envelope_relative_l2": 7.478804203457247e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 7.105427357601002e-15,
+        "rms_error_ms": 1.7763568394002505e-15,
+        "probe_envelope_relative_l2": 9.233027448413706e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 7.105427357601002e-15,
+        "rms_error_ms": 1.7763568394002505e-15,
+        "probe_envelope_relative_l2": 8.760458765000842e-14
+      }
+    ]
+  },
+  {
+    "asset_id": "uwa-yellow-4-element-0",
+    "reference": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+    "fitted_alignment": false,
+    "cases": [
+      {
+        "start_s": 0.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 7.774340824028367e-14
+      },
+      {
+        "start_s": 0.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 5.1529519056616245e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 8.461187736877359e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 2.895259149751339e-14
+      }
+    ]
+  },
+  {
+    "asset_id": "uwa-yellow-6-element-0",
+    "reference": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+    "fitted_alignment": false,
+    "cases": [
+      {
+        "start_s": 0.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 8.124541101561892e-14
+      },
+      {
+        "start_s": 0.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.4210854715202004e-14,
+        "rms_error_ms": 0.0,
+        "probe_envelope_relative_l2": 6.60621910191604e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Chirp",
+        "heatmap_max_error_db": 1.0658141036401503e-14,
+        "rms_error_ms": 8.881784197001252e-16,
+        "probe_envelope_relative_l2": 7.680091968758999e-14
+      },
+      {
+        "start_s": 4.0,
+        "probe": "Tone",
+        "heatmap_max_error_db": 1.0658141036401503e-14,
+        "rms_error_ms": 8.881784197001252e-16,
+        "probe_envelope_relative_l2": 6.452754652110414e-14
+      }
+    ]
+  }
+]

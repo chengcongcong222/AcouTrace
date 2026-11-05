@@ -1,0 +1,25 @@
+{
+  "baseline_id": "CooperativeBearingV2",
+  "version": 1,
+  "requirements_source": "User-confirmed project metrics, 2026-11-04",
+  "hard_requirements": {
+    "communication_rate_bits_per_second": "60",
+    "maximum_bit_error_rate": 0.0001,
+    "minimum_bearing_points": "5",
+    "maximum_fusion_period_ns": "180000000000"
+  },
+  "case_interpretation": {
+    "moving_observation_nodes": 5,
+    "fixed_fusion_receivers": 1,
+    "fixed_targets": 1,
+    "target_is_communication_node": false,
+    "round_definition": "All five sources send and deliver a fresh bearing feature to the fixed receiver within one communication cycle; the result records at least five distinct observation sources.",
+    "automatic_acceptance_verdict": false
+  },
+  "limitations": [
+    "Five bearing points and five independent source nodes are different measures; this case reports both.",
+    "The rate is the applied transmitter bit rate, not aggregate application goodput.",
+    "Waveform BER is simulation bit comparison, not hardware measurement; zero errors in a short sample do not establish a population BER bound.",
+    "The 5 m flat bottom is an explicit engineering scenario, not a verified Yellow River station depth. WOA ocean SSP is a proxy, not freshwater or river measurements."
+  ]
+}

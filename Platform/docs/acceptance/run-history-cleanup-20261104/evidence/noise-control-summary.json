@@ -1,0 +1,48 @@
+[
+  {
+    "noise_psd_db": 0,
+    "compared_bits": 3600,
+    "error_bits": 0,
+    "ber": 0.0,
+    "crc_pass": 30,
+    "crc_fail": 0,
+    "snr_min_db": 33.23699948986642,
+    "snr_max_db": 46.848692843568415,
+    "projection": {
+      "channel_no_arrival_count": "0",
+      "channel_signal_count": "150",
+      "cycle_count": "6",
+      "final_snapshot_version": "6",
+      "local_delivery_count": "30",
+      "node_count": "6",
+      "reception_count": "150",
+      "simulation_duration_ns": "180000000000",
+      "simulation_ended_at_ns": "180000000000",
+      "simulation_started_at_ns": "0",
+      "transmission_count": "30"
+    }
+  },
+  {
+    "noise_psd_db": 60,
+    "compared_bits": 3600,
+    "error_bits": 863,
+    "ber": 0.23972222222222223,
+    "crc_pass": 0,
+    "crc_fail": 30,
+    "snr_min_db": -26.763000510133573,
+    "snr_max_db": -13.151307156431614,
+    "projection": {
+      "channel_no_arrival_count": "0",
+      "channel_signal_count": "150",
+      "cycle_count": "6",
+      "final_snapshot_version": "6",
+      "local_delivery_count": "0",
+      "node_count": "6",
+      "reception_count": "150",
+      "simulation_duration_ns": "180000000000",
+      "simulation_ended_at_ns": "180000000000",
+      "simulation_started_at_ns": "0",
+      "transmission_count": "30"
+    }
+  }
+]

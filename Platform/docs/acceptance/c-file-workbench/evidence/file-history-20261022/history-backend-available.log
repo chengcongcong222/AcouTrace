@@ -1,0 +1,35 @@
+ss.................s..................s...................s............. [ 17%]
+...............s..............ssssss.........................sss........ [ 34%]
+........................................................................ [ 51%]
+......................sss......ssssssssssss...............s.s........... [ 69%]
+......s......................ssss....................................... [ 86%]
+........................................................                 [100%]
+=============================== warnings summary ===============================
+src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/c-file-workbench/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/acceptance_http_integration_test.py:20: the real worker is available only in the ns-3 ON build
+SKIPPED [1] tests/acoustic_plots_test.py:18: requires real Bellhop
+SKIPPED [1] tests/acoustic_plots_test.py:194: optional offline Bellhop executable is not installed
+SKIPPED [1] tests/algorithm_v2_e2e_test.py:17: explicit ALG02 gate requires an installed v2 package and ns-3 authority adapters
+SKIPPED [1] tests/channel_analysis_test.py:71: Native analysis adapter required
+SKIPPED [1] tests/environment_inputs_test.py:140: requires explicit real offline Bellhop executable
+SKIPPED [3] tests/file_experiments_test.py:136: real Worker required
+SKIPPED [2] tests/file_experiments_test.py:198: real official CIR and Worker required
+SKIPPED [1] tests/file_experiments_test.py:248: real official CIR and Worker required
+SKIPPED [3] tests/legacy_trace_identity_test.py:16: requires historical frozen definitions/resources and actual worker
+SKIPPED [2] tests/product_chain_e2e_test.py:33: authored Runtime E2E requires the ns-3 worker
+SKIPPED [1] tests/product_chain_e2e_test.py:203: authored Runtime E2E requires the ns-3 worker
+SKIPPED [1] tests/receiver_v2_test.py:32: Worker required
+SKIPPED [1] tests/receiver_v2_test.py:37: installed CIRs and Worker required
+SKIPPED [1] tests/receiver_v2_test.py:42: archived user case required
+SKIPPED [2] tests/recorded_channel_e2e_test.py:17: requires real worker and imported recording
+SKIPPED [7] tests/recorded_proxy_e2e_test.py:38: requires imported recording and actual ns-3 Worker
+SKIPPED [1] tests/reference_environment_http_integration_test.py:20: the real worker is available only in the ns-3 ON build
+SKIPPED [1] tests/resource_catalog_test.py:64: C++ authority adapters are supplied by the CMake test build
+SKIPPED [1] tests/resource_index_test.py:130: requires real C++ authority tools
+SKIPPED [4] tests/run_groups_runtime_test.py:26: requires freshly built ns-3 worker and reference asset builder
+379 passed, 37 skipped, 2 deselected, 1 warning in 9.81s

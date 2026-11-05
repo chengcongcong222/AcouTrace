@@ -1,0 +1,1160 @@
+{
+  "data_root": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data",
+  "keep_runs": [
+    "run-551facfd6c854ce1bf9b3bcf569f40e6",
+    "run-7b9ee254db3f43ea94e1424d4703fd57"
+  ],
+  "keep_environment": "5-m-woa-environment-3b4ebaa39f02-r1",
+  "removed_scenarios": [
+    "scenario-12e70a58b271",
+    "scenario-272de2bc788b",
+    "scenario-327eff7149f9",
+    "scenario-440fc407209e",
+    "scenario-8f12d6779466"
+  ],
+  "removed_environment_drafts": [
+    "environment-35c42d69b666",
+    "environment-ea3bb4c15c18",
+    "environment-ead276c089ad"
+  ],
+  "removed_experiment_drafts": [
+    "experiment-03c3f9fc8a17",
+    "experiment-05ec9f5f8dc3",
+    "experiment-1bce185d99d6",
+    "experiment-36d162c9a9f7",
+    "experiment-4ebc9d9b0c84",
+    "experiment-6d71a7640388",
+    "experiment-724fcb409999",
+    "experiment-7c33c1817ed9",
+    "experiment-a7888aa572fe",
+    "experiment-a9422d73ef08",
+    "experiment-b3b9bfe68a48",
+    "experiment-cae9dc653743",
+    "experiment-fc23aeb44513"
+  ],
+  "total_bytes": 478502058,
+  "paths": [
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments/1-environment-ead276c089ad-r1",
+      "relative": "environments/1-environment-ead276c089ad-r1",
+      "reason": "旧声场",
+      "bytes": 29544469
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments/1010-environment-ea3bb4c15c18-r2",
+      "relative": "environments/1010-environment-ea3bb4c15c18-r2",
+      "reason": "旧声场",
+      "bytes": 602674
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments/2-environment-35c42d69b666-r1",
+      "relative": "environments/2-environment-35c42d69b666-r1",
+      "reason": "旧声场",
+      "bytes": 35888998
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments/reference-shallow-water-v1",
+      "relative": "environments/reference-shallow-water-v1",
+      "reason": "旧声场",
+      "bytes": 231879
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-1d66382083b9",
+      "relative": "workspace/builds/env-build-1d66382083b9",
+      "reason": "旧环境计算产物",
+      "bytes": 9297532
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-1d66382083b9.json",
+      "relative": "workspace/builds/env-build-1d66382083b9.json",
+      "reason": "旧环境计算记录",
+      "bytes": 5777
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-692ee907c24c",
+      "relative": "workspace/builds/env-build-692ee907c24c",
+      "reason": "旧环境计算产物",
+      "bytes": 217741042
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-692ee907c24c.json",
+      "relative": "workspace/builds/env-build-692ee907c24c.json",
+      "reason": "旧环境计算记录",
+      "bytes": 9554
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-8f0f991f9670",
+      "relative": "workspace/builds/env-build-8f0f991f9670",
+      "reason": "旧环境计算产物",
+      "bytes": 182625170
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-8f0f991f9670.json",
+      "relative": "workspace/builds/env-build-8f0f991f9670.json",
+      "reason": "旧环境计算记录",
+      "bytes": 9702
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/environment/environment-35c42d69b666.json",
+      "relative": "workspace/drafts/environment/environment-35c42d69b666.json",
+      "reason": "测试2",
+      "bytes": 5318
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/environment/environment-ea3bb4c15c18.json",
+      "relative": "workspace/drafts/environment/environment-ea3bb4c15c18.json",
+      "reason": "收口1010-导入声速剖面",
+      "bytes": 2526
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/environment/environment-ead276c089ad.json",
+      "relative": "workspace/drafts/environment/environment-ead276c089ad.json",
+      "reason": "测试1",
+      "bytes": 5398
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-03c3f9fc8a17.json",
+      "relative": "workspace/drafts/experiment/experiment-03c3f9fc8a17.json",
+      "reason": "未命名网络实验",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-05ec9f5f8dc3.json",
+      "relative": "workspace/drafts/experiment/experiment-05ec9f5f8dc3.json",
+      "reason": "未命名网络实验",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-1bce185d99d6.json",
+      "relative": "workspace/drafts/experiment/experiment-1bce185d99d6.json",
+      "reason": "测试实验",
+      "bytes": 1358
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-36d162c9a9f7.json",
+      "relative": "workspace/drafts/experiment/experiment-36d162c9a9f7.json",
+      "reason": "未命名网络实验",
+      "bytes": 1446
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-4ebc9d9b0c84.json",
+      "relative": "workspace/drafts/experiment/experiment-4ebc9d9b0c84.json",
+      "reason": "未命名网络实验",
+      "bytes": 1446
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-6d71a7640388.json",
+      "relative": "workspace/drafts/experiment/experiment-6d71a7640388.json",
+      "reason": "测试1实验",
+      "bytes": 1359
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-724fcb409999.json",
+      "relative": "workspace/drafts/experiment/experiment-724fcb409999.json",
+      "reason": "未命名网络实验",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-7c33c1817ed9.json",
+      "relative": "workspace/drafts/experiment/experiment-7c33c1817ed9.json",
+      "reason": "收口1010-双流",
+      "bytes": 1503
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-a7888aa572fe.json",
+      "relative": "workspace/drafts/experiment/experiment-a7888aa572fe.json",
+      "reason": "测试3",
+      "bytes": 1353
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-a9422d73ef08.json",
+      "relative": "workspace/drafts/experiment/experiment-a9422d73ef08.json",
+      "reason": "未命名网络实验",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-b3b9bfe68a48.json",
+      "relative": "workspace/drafts/experiment/experiment-b3b9bfe68a48.json",
+      "reason": "实测2",
+      "bytes": 1353
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-cae9dc653743.json",
+      "relative": "workspace/drafts/experiment/experiment-cae9dc653743.json",
+      "reason": "未命名网络实验",
+      "bytes": 1367
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/experiment/experiment-fc23aeb44513.json",
+      "relative": "workspace/drafts/experiment/experiment-fc23aeb44513.json",
+      "reason": "B-OSDM-集成验证",
+      "bytes": 1548
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/scenario/scenario-12e70a58b271.json",
+      "relative": "workspace/drafts/scenario/scenario-12e70a58b271.json",
+      "reason": "未命名节点场景",
+      "bytes": 936
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/scenario/scenario-272de2bc788b.json",
+      "relative": "workspace/drafts/scenario/scenario-272de2bc788b.json",
+      "reason": "未命名节点场景",
+      "bytes": 936
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/scenario/scenario-327eff7149f9.json",
+      "relative": "workspace/drafts/scenario/scenario-327eff7149f9.json",
+      "reason": "收口1010-三节点场景",
+      "bytes": 4773
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/scenario/scenario-440fc407209e.json",
+      "relative": "workspace/drafts/scenario/scenario-440fc407209e.json",
+      "reason": "未命名节点场景",
+      "bytes": 2537
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/drafts/scenario/scenario-8f12d6779466.json",
+      "relative": "workspace/drafts/scenario/scenario-8f12d6779466.json",
+      "reason": "未命名节点场景",
+      "bytes": 921
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/0f6de23ecc0d6dc88cd0d509d9f000f0f711d0a438c578ad862890566c2d93be.bin",
+      "relative": "workspace/file-inputs/0f6de23ecc0d6dc88cd0d509d9f000f0f711d0a438c578ad862890566c2d93be.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 67
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f.bin",
+      "relative": "workspace/file-inputs/1901da1c9f699b48f6b2636e65cbf73abf99d0441ef67f5c540a42f7051dec6f.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 200
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/3336827e969e1352a545b7d5835582c0866374d2dd18d16d3d7d711e195ed635.bin",
+      "relative": "workspace/file-inputs/3336827e969e1352a545b7d5835582c0866374d2dd18d16d3d7d711e195ed635.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 73
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/457597d0fcfede1fe4c07db2e4b800b3ed8115b5ce8b5f3668ffb83a8d520429.bin",
+      "relative": "workspace/file-inputs/457597d0fcfede1fe4c07db2e4b800b3ed8115b5ce8b5f3668ffb83a8d520429.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 8044
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/73475ff5450d2b145485340e71bd1efae1bd4226eb7434e61a76a563fe7d0dff.bin",
+      "relative": "workspace/file-inputs/73475ff5450d2b145485340e71bd1efae1bd4226eb7434e61a76a563fe7d0dff.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 1937
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d.bin",
+      "relative": "workspace/file-inputs/892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 20
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/9083baf42aef1d37aaa0bcff7e862d546b6a40db72195be7e7349fa5e4c15ef8.bin",
+      "relative": "workspace/file-inputs/9083baf42aef1d37aaa0bcff7e862d546b6a40db72195be7e7349fa5e4c15ef8.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 71
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/92d28d4ad2b4106fb2efad2a2723ed9b3b763e8b98ac345e203ca8846f744026.bin",
+      "relative": "workspace/file-inputs/92d28d4ad2b4106fb2efad2a2723ed9b3b763e8b98ac345e203ca8846f744026.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 8209
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/a4d398200d76757ec59ebd19ab8d7e310bc1e5f096a26ac38cbe15bed93bd30a.bin",
+      "relative": "workspace/file-inputs/a4d398200d76757ec59ebd19ab8d7e310bc1e5f096a26ac38cbe15bed93bd30a.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3126
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/c04833124a73dfc5d9fd9c7f232e41e5548d7da63ae55d4cdc81b7ff98003dee.bin",
+      "relative": "workspace/file-inputs/c04833124a73dfc5d9fd9c7f232e41e5548d7da63ae55d4cdc81b7ff98003dee.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 61
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/c05e6d122e5701db3d832ddd21f821d66cbcec631a86cc3a443fb67170605ed6.bin",
+      "relative": "workspace/file-inputs/c05e6d122e5701db3d832ddd21f821d66cbcec631a86cc3a443fb67170605ed6.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 55975
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/file-inputs/c1666da8eb9d74a094020471b23addae2966dacf3c24eff3fb436a7b8441a074.bin",
+      "relative": "workspace/file-inputs/c1666da8eb9d74a094020471b23addae2966dacf3c24eff3fb436a7b8441a074.bin",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 61
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/planning-evidence/run-7154b304cfaf447b89104cec28a5a78f",
+      "relative": "workspace/planning-evidence/run-7154b304cfaf447b89104cec28a5a78f",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 14266
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/planning-evidence/run-dc86d14391ed413a91455e4409520945",
+      "relative": "workspace/planning-evidence/run-dc86d14391ed413a91455e4409520945",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 14274
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/1-environment-ead276c089ad-r1.json",
+      "relative": "workspace/published/1-environment-ead276c089ad-r1.json",
+      "reason": "旧声场发布记录",
+      "bytes": 8261
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/1010-environment-ea3bb4c15c18-r2.json",
+      "relative": "workspace/published/1010-environment-ea3bb4c15c18-r2.json",
+      "reason": "旧声场发布记录",
+      "bytes": 4604
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/2-environment-35c42d69b666-r1.json",
+      "relative": "workspace/published/2-environment-35c42d69b666-r1.json",
+      "reason": "旧声场发布记录",
+      "bytes": 8101
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-03c3f9fc8a17-r1.json",
+      "relative": "workspace/published/experiment/experiment-03c3f9fc8a17-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1357
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-05ec9f5f8dc3-r4.json",
+      "relative": "workspace/published/experiment/experiment-05ec9f5f8dc3-r4.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1357
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-1bce185d99d6-r1.json",
+      "relative": "workspace/published/experiment/experiment-1bce185d99d6-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1348
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-6d71a7640388-r1.json",
+      "relative": "workspace/published/experiment/experiment-6d71a7640388-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1349
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-724fcb409999-r1.json",
+      "relative": "workspace/published/experiment/experiment-724fcb409999-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1357
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r2.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r2.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1518
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r3.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r3.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r4.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r4.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r5.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r5.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r6.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r6.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r7.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r7.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-7c33c1817ed9-r8.json",
+      "relative": "workspace/published/experiment/experiment-7c33c1817ed9-r8.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1492
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-a7888aa572fe-r1.json",
+      "relative": "workspace/published/experiment/experiment-a7888aa572fe-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1343
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-a7888aa572fe-r2.json",
+      "relative": "workspace/published/experiment/experiment-a7888aa572fe-r2.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1343
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-a9422d73ef08-r2.json",
+      "relative": "workspace/published/experiment/experiment-a9422d73ef08-r2.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1357
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-b3b9bfe68a48-r1.json",
+      "relative": "workspace/published/experiment/experiment-b3b9bfe68a48-r1.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1343
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-cae9dc653743-r7.json",
+      "relative": "workspace/published/experiment/experiment-cae9dc653743-r7.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1357
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-fc23aeb44513-r2.json",
+      "relative": "workspace/published/experiment/experiment-fc23aeb44513-r2.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1538
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-fc23aeb44513-r3.json",
+      "relative": "workspace/published/experiment/experiment-fc23aeb44513-r3.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1538
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/experiment/experiment-fc23aeb44513-r4.json",
+      "relative": "workspace/published/experiment/experiment-fc23aeb44513-r4.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 1538
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r12.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r12.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r13.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r13.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r14.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r14.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r16.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r16.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r17.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r17.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r19.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r19.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r22.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r22.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r23.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r23.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2292
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r24.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r24.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 3525
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r25.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r25.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 4761
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r26.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r26.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 4761
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r27.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r27.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 4762
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r28.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r28.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 4762
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r3.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r3.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r4.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r4.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r5.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r5.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r6.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r6.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r7.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r7.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r8.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r8.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/published/scenario/scenario-327eff7149f9-r9.json",
+      "relative": "workspace/published/scenario/scenario-327eff7149f9-r9.json",
+      "reason": "所清理场景或实验的发布修订",
+      "bytes": 2290
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/0f07b99e3fff584f5da641294aa12a77a4b986c247776edd52573b8130ca7edf.json",
+      "relative": "workspace/run-definitions/0f07b99e3fff584f5da641294aa12a77a4b986c247776edd52573b8130ca7edf.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3703
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/16e126e662941b3f47a2e60900a0a9d450c03321053d21139c10d22682a5ed0f.json",
+      "relative": "workspace/run-definitions/16e126e662941b3f47a2e60900a0a9d450c03321053d21139c10d22682a5ed0f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9658
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/17875a9fdf6db43de31d7a2949d590d8792ff952f008a5abc836d22d63f0740e.json",
+      "relative": "workspace/run-definitions/17875a9fdf6db43de31d7a2949d590d8792ff952f008a5abc836d22d63f0740e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4286
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/18d23d0e842278165fa9c77ec9c39dd7d53f1db3caa6a1ead576697cec966a37.json",
+      "relative": "workspace/run-definitions/18d23d0e842278165fa9c77ec9c39dd7d53f1db3caa6a1ead576697cec966a37.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9606
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/1c9fc6710d60151fcc47a40ef92f480857fa3c048e66383116a61315a57986cc.json",
+      "relative": "workspace/run-definitions/1c9fc6710d60151fcc47a40ef92f480857fa3c048e66383116a61315a57986cc.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3708
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/1f35212a844a7ff612306216676bfa5e38912dd5f124cb8946afde09bb09da4f.json",
+      "relative": "workspace/run-definitions/1f35212a844a7ff612306216676bfa5e38912dd5f124cb8946afde09bb09da4f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/22aa0e741e434eab19d44f81a75ab8f8aeda98cbd447d9e640a9dd6b05f4ad40.json",
+      "relative": "workspace/run-definitions/22aa0e741e434eab19d44f81a75ab8f8aeda98cbd447d9e640a9dd6b05f4ad40.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3646
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/25547946bd8c665c7944be52856687a418f24f7c1e213db82ad7e1c9439a99a9.json",
+      "relative": "workspace/run-definitions/25547946bd8c665c7944be52856687a418f24f7c1e213db82ad7e1c9439a99a9.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/2ddf1ff841d7972a981db1e8508510d7e1ad1fe911825beaefbbfe2c7cc34582.json",
+      "relative": "workspace/run-definitions/2ddf1ff841d7972a981db1e8508510d7e1ad1fe911825beaefbbfe2c7cc34582.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3699
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/2f9c451ad858128c83339b9e698517ab8872e5de1ae5b14675233faea7cd1d5e.json",
+      "relative": "workspace/run-definitions/2f9c451ad858128c83339b9e698517ab8872e5de1ae5b14675233faea7cd1d5e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 19498
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/3244c41296ea8939e58fc8c6598da5d2d76215b771d28850d99d14d93ebdbefd.json",
+      "relative": "workspace/run-definitions/3244c41296ea8939e58fc8c6598da5d2d76215b771d28850d99d14d93ebdbefd.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/3a222447637189c2a462771ba6dd11f8f3d53e7e40c8d3250f0d70fbef46506f.json",
+      "relative": "workspace/run-definitions/3a222447637189c2a462771ba6dd11f8f3d53e7e40c8d3250f0d70fbef46506f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10570
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/3ab1045b181a92b7ad7a0e659af13e506b4f288feb69eb009784a005878503d8.json",
+      "relative": "workspace/run-definitions/3ab1045b181a92b7ad7a0e659af13e506b4f288feb69eb009784a005878503d8.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3628
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/3b3ab6e8dacc6f67c9366ae6a98a6dbc37cc4338d2b71feaa51bf5ee611864b5.json",
+      "relative": "workspace/run-definitions/3b3ab6e8dacc6f67c9366ae6a98a6dbc37cc4338d2b71feaa51bf5ee611864b5.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3628
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/4194cfe11f16d92c8f4060e6a626d38968c53b8c30f7f847eaee6815d872aeac.json",
+      "relative": "workspace/run-definitions/4194cfe11f16d92c8f4060e6a626d38968c53b8c30f7f847eaee6815d872aeac.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/4732a7571b4e203df288b5b76a264f363f5fa59629904a823786c3ad6daf9f97.json",
+      "relative": "workspace/run-definitions/4732a7571b4e203df288b5b76a264f363f5fa59629904a823786c3ad6daf9f97.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7450
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/48634a52830c41342d5c6447ea277fc73376e279c6b0843cb4fb2105904d7118.json",
+      "relative": "workspace/run-definitions/48634a52830c41342d5c6447ea277fc73376e279c6b0843cb4fb2105904d7118.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3723
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/49594edc9e4cb0cd684165987b5591b4fd87e410a31d3257b27f5610297fe738.json",
+      "relative": "workspace/run-definitions/49594edc9e4cb0cd684165987b5591b4fd87e410a31d3257b27f5610297fe738.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3617
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/4e48837d751395819bf7e3d232ce33c72182cc4935d6bd467cb44c985653247b.json",
+      "relative": "workspace/run-definitions/4e48837d751395819bf7e3d232ce33c72182cc4935d6bd467cb44c985653247b.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7636
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/5398050f8d464fb5f90268dc1ae7d84e040de4f50a4013e2997cc11a9da2bf8f.json",
+      "relative": "workspace/run-definitions/5398050f8d464fb5f90268dc1ae7d84e040de4f50a4013e2997cc11a9da2bf8f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3595
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/593b66cb6e4608c08036237c927339006f24af430a3d45e41b4dafda83d36d58.json",
+      "relative": "workspace/run-definitions/593b66cb6e4608c08036237c927339006f24af430a3d45e41b4dafda83d36d58.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4286
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/5aa85ab076bc057d8c51163e622c5d862c2728e246c70ca87bddb38fb681e065.json",
+      "relative": "workspace/run-definitions/5aa85ab076bc057d8c51163e622c5d862c2728e246c70ca87bddb38fb681e065.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3984
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/5ae3aaebb6d4d63179414755e3c770a7e512d0fa93b2ce518b5d717d9b1e1540.json",
+      "relative": "workspace/run-definitions/5ae3aaebb6d4d63179414755e3c770a7e512d0fa93b2ce518b5d717d9b1e1540.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7449
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/5bf6a913e8a88f76414c333a94d38d1a30f3df0502ab7fec72954d2aec9569f8.json",
+      "relative": "workspace/run-definitions/5bf6a913e8a88f76414c333a94d38d1a30f3df0502ab7fec72954d2aec9569f8.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9657
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/617e2da073cb011fbba2101e0bb3d89ae1cc301096752f659f8b9c3a6bff7b42.json",
+      "relative": "workspace/run-definitions/617e2da073cb011fbba2101e0bb3d89ae1cc301096752f659f8b9c3a6bff7b42.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7634
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/6433f3d1d40dd44f1f98c66106fd34dcc4896e174486a128a6b4cca594916aec.json",
+      "relative": "workspace/run-definitions/6433f3d1d40dd44f1f98c66106fd34dcc4896e174486a128a6b4cca594916aec.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 5849
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/655705c543243791beb67bb0b21ca3e158f75284fdfe3cda878df2c1b0d32909.json",
+      "relative": "workspace/run-definitions/655705c543243791beb67bb0b21ca3e158f75284fdfe3cda878df2c1b0d32909.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7630
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/681d5daf7a0ef78de41a726a9a33e7316398ab851acde05e9fb5f309dd806a60.json",
+      "relative": "workspace/run-definitions/681d5daf7a0ef78de41a726a9a33e7316398ab851acde05e9fb5f309dd806a60.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3703
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/6c5fda04007fa76ea9bcca328b48ed9de6bfb43e4057a2f208cac94789e4203e.json",
+      "relative": "workspace/run-definitions/6c5fda04007fa76ea9bcca328b48ed9de6bfb43e4057a2f208cac94789e4203e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7455
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/6f970b4bfe0be2c04e940e5001bf4d8115903e92323b1d8149096544578cd202.json",
+      "relative": "workspace/run-definitions/6f970b4bfe0be2c04e940e5001bf4d8115903e92323b1d8149096544578cd202.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3498
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/71cbfff010242071225671ff97da21c9869549c52b96d300b8866235d9a397fb.json",
+      "relative": "workspace/run-definitions/71cbfff010242071225671ff97da21c9869549c52b96d300b8866235d9a397fb.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/7487f9587c49ee6da23d004f35a27bd81eca0c5341012411bea8c0533025bf07.json",
+      "relative": "workspace/run-definitions/7487f9587c49ee6da23d004f35a27bd81eca0c5341012411bea8c0533025bf07.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4647
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/7e6d21d83a80692c5fb68413690aab77fc765258b1babf6add9e63ff5d3873b2.json",
+      "relative": "workspace/run-definitions/7e6d21d83a80692c5fb68413690aab77fc765258b1babf6add9e63ff5d3873b2.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 19978
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/898706b9367d3b0a566187ae93b47fd84975361f576e4ad8b4aa48e02478e59f.json",
+      "relative": "workspace/run-definitions/898706b9367d3b0a566187ae93b47fd84975361f576e4ad8b4aa48e02478e59f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4647
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/8b08b77231e9d5d280b25b8a0e20d6000e381a1bf49e265040b5aed29091710f.json",
+      "relative": "workspace/run-definitions/8b08b77231e9d5d280b25b8a0e20d6000e381a1bf49e265040b5aed29091710f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3646
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/8eb925bb81ee2fd5e703aafd040e780d6255393a7d7789d23cad0ab6217a057f.json",
+      "relative": "workspace/run-definitions/8eb925bb81ee2fd5e703aafd040e780d6255393a7d7789d23cad0ab6217a057f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/928f22f29cebf036687e2f6d24f34658119fe6d07b73c15a1025d0d822320c1a.json",
+      "relative": "workspace/run-definitions/928f22f29cebf036687e2f6d24f34658119fe6d07b73c15a1025d0d822320c1a.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9606
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/9624ff654e7d24e778a7c257bb90a14988bbd311cbb0bfb29b76be44da7ecc9c.json",
+      "relative": "workspace/run-definitions/9624ff654e7d24e778a7c257bb90a14988bbd311cbb0bfb29b76be44da7ecc9c.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 19648
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/9f6c55ad7dcc99bd1ee7aaf417fcb0f070fd8b7dd477b4fd898f026c32501ab1.json",
+      "relative": "workspace/run-definitions/9f6c55ad7dcc99bd1ee7aaf417fcb0f070fd8b7dd477b4fd898f026c32501ab1.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3700
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/9fc6afe1b136a7fd221ead9d85deb3b544fbe91ceaeb21ea769c6bfc034e8c1c.json",
+      "relative": "workspace/run-definitions/9fc6afe1b136a7fd221ead9d85deb3b544fbe91ceaeb21ea769c6bfc034e8c1c.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3638
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/a19ee2cd671509a0bd2440eef0dbee6c4acca54fc1853fb53a3909949a3bdd3d.json",
+      "relative": "workspace/run-definitions/a19ee2cd671509a0bd2440eef0dbee6c4acca54fc1853fb53a3909949a3bdd3d.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7194
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/a469b7cd456b615505448d275a2df347a89a24081fc5854e524c4695af376748.json",
+      "relative": "workspace/run-definitions/a469b7cd456b615505448d275a2df347a89a24081fc5854e524c4695af376748.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9658
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/a671a6f724e81710ea06482c872e59f101dee2aa555ee0d1dc1956ab0b205fef.json",
+      "relative": "workspace/run-definitions/a671a6f724e81710ea06482c872e59f101dee2aa555ee0d1dc1956ab0b205fef.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7634
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/a826c1a83070e77cf0496bfe8d630a0edd34d3c75d98dfc6479bb7006758b921.json",
+      "relative": "workspace/run-definitions/a826c1a83070e77cf0496bfe8d630a0edd34d3c75d98dfc6479bb7006758b921.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7636
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/ae4a2264f44dafafc53061748d65481ba73deeb4c4ca389362c8abc6775a1bab.json",
+      "relative": "workspace/run-definitions/ae4a2264f44dafafc53061748d65481ba73deeb4c4ca389362c8abc6775a1bab.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9663
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/aebaf84fddbd4f37a4b40fe45bbfda8f67493a1c3db477e3e661cc6b9bbb7cbc.json",
+      "relative": "workspace/run-definitions/aebaf84fddbd4f37a4b40fe45bbfda8f67493a1c3db477e3e661cc6b9bbb7cbc.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4647
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/afcb334ab68074449c7273f38f1a2673593200f1e8c92d696186ae6274b43f7d.json",
+      "relative": "workspace/run-definitions/afcb334ab68074449c7273f38f1a2673593200f1e8c92d696186ae6274b43f7d.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9833
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/aff49570de3a2c0b2276f5e83684fef369cc5f959f118d9e8714aab9d6e7ed9f.json",
+      "relative": "workspace/run-definitions/aff49570de3a2c0b2276f5e83684fef369cc5f959f118d9e8714aab9d6e7ed9f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4297
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b01ebe82b6fe71864438846a92d7e510d95bdab012ca19dfeace30351a1f21a6.json",
+      "relative": "workspace/run-definitions/b01ebe82b6fe71864438846a92d7e510d95bdab012ca19dfeace30351a1f21a6.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3699
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b099290eb05b0a44164f3fd5b9c6928c99ac7456725d361314557511ae0d8fa5.json",
+      "relative": "workspace/run-definitions/b099290eb05b0a44164f3fd5b9c6928c99ac7456725d361314557511ae0d8fa5.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4621
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b3930c117732135ab3f57f25713ae86ce97187eb8ff780b4a303e0cf106d1c7b.json",
+      "relative": "workspace/run-definitions/b3930c117732135ab3f57f25713ae86ce97187eb8ff780b4a303e0cf106d1c7b.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7450
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b577c62fb4d61e815fd157760148e3a5fc06ea534090def9008e2c59ab65522a.json",
+      "relative": "workspace/run-definitions/b577c62fb4d61e815fd157760148e3a5fc06ea534090def9008e2c59ab65522a.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b77a962fc158328759c6b8332d5e03d77abcbf8b84dc898d3f16cae6f92e5b06.json",
+      "relative": "workspace/run-definitions/b77a962fc158328759c6b8332d5e03d77abcbf8b84dc898d3f16cae6f92e5b06.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9600
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b92e53aababa0d93146061df96215049c8c0e70c4567ef88d9950a2ee98bce70.json",
+      "relative": "workspace/run-definitions/b92e53aababa0d93146061df96215049c8c0e70c4567ef88d9950a2ee98bce70.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/b932e98d71f06f7d16aba7dd3d94af9045639c6ce4c8912d3e4104fa5bd05413.json",
+      "relative": "workspace/run-definitions/b932e98d71f06f7d16aba7dd3d94af9045639c6ce4c8912d3e4104fa5bd05413.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7630
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/bc0247eb2d3f6a0cd28df0e8592ad55eb193ded1e5cc1d489fc89c1ebad4870b.json",
+      "relative": "workspace/run-definitions/bc0247eb2d3f6a0cd28df0e8592ad55eb193ded1e5cc1d489fc89c1ebad4870b.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/bc42cf07415553baddce2be4916b7350cff74e34a7b3bb2540fe1aa532badf94.json",
+      "relative": "workspace/run-definitions/bc42cf07415553baddce2be4916b7350cff74e34a7b3bb2540fe1aa532badf94.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/bf6457a3dc67dc669389722b46f4d3b175cfdaca98d66fcfe72c8d97f319cceb.json",
+      "relative": "workspace/run-definitions/bf6457a3dc67dc669389722b46f4d3b175cfdaca98d66fcfe72c8d97f319cceb.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7194
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/c558fd12d4c8b45553b211c9840313cc57b1d362907bd3db556c76f446f23f0e.json",
+      "relative": "workspace/run-definitions/c558fd12d4c8b45553b211c9840313cc57b1d362907bd3db556c76f446f23f0e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3702
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/ce2848d5dcdf220cad40f00306f7d87bf5587cf8ca4be5a8bb9a18afca84f1bb.json",
+      "relative": "workspace/run-definitions/ce2848d5dcdf220cad40f00306f7d87bf5587cf8ca4be5a8bb9a18afca84f1bb.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 3712
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/d588a0c557680bb7a44a6e19f604dc5fe12ec6260b4a922cdee8f16d5bc46e10.json",
+      "relative": "workspace/run-definitions/d588a0c557680bb7a44a6e19f604dc5fe12ec6260b4a922cdee8f16d5bc46e10.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/db1ecda99bcebd40a86b05f6d4218bacecdaeab0d69bc9bfa7bcc3afa7f10536.json",
+      "relative": "workspace/run-definitions/db1ecda99bcebd40a86b05f6d4218bacecdaeab0d69bc9bfa7bcc3afa7f10536.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4297
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/e03b41177f0e8412b4b8d2c9bbc25b950fd785a139fd6ba7958a34a28386d486.json",
+      "relative": "workspace/run-definitions/e03b41177f0e8412b4b8d2c9bbc25b950fd785a139fd6ba7958a34a28386d486.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4787
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/e4c3625a471d32e5053e737962e9b0e8462a388a383e6b208affe9577ed94ded.json",
+      "relative": "workspace/run-definitions/e4c3625a471d32e5053e737962e9b0e8462a388a383e6b208affe9577ed94ded.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 7634
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/edb67e3cd1236b4e294cd4d8b430f375e4b8fd71e4734a8e75ac6279fbca518f.json",
+      "relative": "workspace/run-definitions/edb67e3cd1236b4e294cd4d8b430f375e4b8fd71e4734a8e75ac6279fbca518f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10570
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/f143aaa83796e80b83a97208bc2bd3762dbe2ec1f2f0b8e3b463ef8b91b902bc.json",
+      "relative": "workspace/run-definitions/f143aaa83796e80b83a97208bc2bd3762dbe2ec1f2f0b8e3b463ef8b91b902bc.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4286
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/f4bcc99147b6725f91f446d5d73f708b2ae13670639f79625b6a9b737e94509e.json",
+      "relative": "workspace/run-definitions/f4bcc99147b6725f91f446d5d73f708b2ae13670639f79625b6a9b737e94509e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 5849
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/faa963861fd8230011e9f3a86534a942ffbe4f30e1c8aae5e800cd895224a250.json",
+      "relative": "workspace/run-definitions/faa963861fd8230011e9f3a86534a942ffbe4f30e1c8aae5e800cd895224a250.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9600
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/fb923bed4ae6de30bf130f17b278dcc7a8c0ed95a2165f77a576b0c4d636d8d3.json",
+      "relative": "workspace/run-definitions/fb923bed4ae6de30bf130f17b278dcc7a8c0ed95a2165f77a576b0c4d636d8d3.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4066
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-definitions/fee0960d432352f25b7ee8e7f7b55799bbe44ef63030055060cb8c6c8ac5ac2d.json",
+      "relative": "workspace/run-definitions/fee0960d432352f25b7ee8e7f7b55799bbe44ef63030055060cb8c6c8ac5ac2d.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 4057
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-00bd954cded846eeb748da6032555b35.json",
+      "relative": "workspace/run-groups/group-00bd954cded846eeb748da6032555b35.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10436
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-07de6df2f97449e2a767dd32a6bf69af.json",
+      "relative": "workspace/run-groups/group-07de6df2f97449e2a767dd32a6bf69af.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 32806
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-08ae734c2c87432ba48aca780fd7a514.json",
+      "relative": "workspace/run-groups/group-08ae734c2c87432ba48aca780fd7a514.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 98657
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-17ddf99a4d4b4ec5a2bb3e4502cd36a9.json",
+      "relative": "workspace/run-groups/group-17ddf99a4d4b4ec5a2bb3e4502cd36a9.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 33013
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-3437826f8abc4268939fb047fd6982ca.json",
+      "relative": "workspace/run-groups/group-3437826f8abc4268939fb047fd6982ca.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 143633
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-3906a20a05054ebbabf5e3c70ba4bf9d.json",
+      "relative": "workspace/run-groups/group-3906a20a05054ebbabf5e3c70ba4bf9d.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 82046
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-3a9a2007af2e4f2ea0479d4430106d18.json",
+      "relative": "workspace/run-groups/group-3a9a2007af2e4f2ea0479d4430106d18.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9969
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-3f27be096f7341369665d15973e6c26a.json",
+      "relative": "workspace/run-groups/group-3f27be096f7341369665d15973e6c26a.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10473
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-435a5f58a9824ae980de896ee9692c7c.json",
+      "relative": "workspace/run-groups/group-435a5f58a9824ae980de896ee9692c7c.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 82010
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-4c6f00a1afd44a2a8e4d9734f68af9dc.json",
+      "relative": "workspace/run-groups/group-4c6f00a1afd44a2a8e4d9734f68af9dc.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 243442
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-509e33623779458790772124ea120307.json",
+      "relative": "workspace/run-groups/group-509e33623779458790772124ea120307.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 243421
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-5716f18eb5964326a77d89cc5c854faa.json",
+      "relative": "workspace/run-groups/group-5716f18eb5964326a77d89cc5c854faa.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10334
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-5df37495ac4f460bbb736258f46bf78a.json",
+      "relative": "workspace/run-groups/group-5df37495ac4f460bbb736258f46bf78a.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 108172
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-61c08fb1f82c41a39351f1162b045b97.json",
+      "relative": "workspace/run-groups/group-61c08fb1f82c41a39351f1162b045b97.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 81886
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-65f7bcbbb3544b82a6262c154f263e17.json",
+      "relative": "workspace/run-groups/group-65f7bcbbb3544b82a6262c154f263e17.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 11598
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-67dd7f4bb7294400b84aa9c4ac6be586.json",
+      "relative": "workspace/run-groups/group-67dd7f4bb7294400b84aa9c4ac6be586.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 84065
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-6e44a92104db45c1a968596fb4bb44a2.json",
+      "relative": "workspace/run-groups/group-6e44a92104db45c1a968596fb4bb44a2.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 33013
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-7677139a6cae4c0ba77308fb4ce78329.json",
+      "relative": "workspace/run-groups/group-7677139a6cae4c0ba77308fb4ce78329.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 349835
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-777d5a2d8077479897e705d9272a228f.json",
+      "relative": "workspace/run-groups/group-777d5a2d8077479897e705d9272a228f.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 11634
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-7d461ef53b3a401ea748ffdb414146b4.json",
+      "relative": "workspace/run-groups/group-7d461ef53b3a401ea748ffdb414146b4.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10272
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-8052584deed1424eb7b878e7cba55c11.json",
+      "relative": "workspace/run-groups/group-8052584deed1424eb7b878e7cba55c11.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 33013
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-855025d7d3f1436aa4cd73ffb65f2c1e.json",
+      "relative": "workspace/run-groups/group-855025d7d3f1436aa4cd73ffb65f2c1e.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 9933
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-8e04437f5a254f61bc450b535dc55555.json",
+      "relative": "workspace/run-groups/group-8e04437f5a254f61bc450b535dc55555.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10272
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-9c83b890d82346b291c8f05e7b3343be.json",
+      "relative": "workspace/run-groups/group-9c83b890d82346b291c8f05e7b3343be.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10471
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-bd6a67b006464dc895377c06c3922ddc.json",
+      "relative": "workspace/run-groups/group-bd6a67b006464dc895377c06c3922ddc.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10500
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-d02437d141114c29b14f355b7cedf484.json",
+      "relative": "workspace/run-groups/group-d02437d141114c29b14f355b7cedf484.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 11598
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-e7c109f0530b439781692cba75e1f213.json",
+      "relative": "workspace/run-groups/group-e7c109f0530b439781692cba75e1f213.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10350
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-e93f8756663140e294ea485b2dba03ac.json",
+      "relative": "workspace/run-groups/group-e93f8756663140e294ea485b2dba03ac.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 10476
+    },
+    {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/run-groups/group-edb53ac1a61d4f518459b9e4f6fdbbf4.json",
+      "relative": "workspace/run-groups/group-edb53ac1a61d4f518459b9e4f6fdbbf4.json",
+      "reason": "旧实验归档及关联输入缓存",
+      "bytes": 49552
+    }
+  ]
+}

@@ -1,0 +1,725 @@
+{
+  "method": "Read-only Chromium CDP against existing main 4182/8012",
+  "layouts": [
+    {
+      "page": "environments",
+      "width": 2553,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 1920,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 1440,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 1024,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 768,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 390,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 372,
+      "cardHeight": 453.5,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "environments",
+      "width": 320,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 302,
+      "cardHeight": 695,
+      "title": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "facts": [
+        {
+          "label": "水深",
+          "value": "5 m",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "收发深度",
+          "value": "1–4 m",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "声场查询距离",
+          "value": "0–0.3 km",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "频率",
+          "value": "25000 Hz (25 kHz)",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "海域坐标",
+          "value": "原始坐标未保留",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "数据月份",
+          "value": "未保留",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": []
+    },
+    {
+      "page": "cases",
+      "width": 2553,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 403.34375,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 1920,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 403.34375,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 1440,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 403.34375,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 1024,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 403.34375,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 768,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 560,
+      "cardHeight": 403.34375,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 221,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 390,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 372,
+      "cardHeight": 428.140625,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 141,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    },
+    {
+      "page": "cases",
+      "width": 320,
+      "pageOverflow": false,
+      "mainOverflow": false,
+      "cardWidth": 302,
+      "cardHeight": 592.140625,
+      "title": "浅水五移动节点协同通信与方位融合",
+      "facts": [
+        {
+          "label": "当前节点数",
+          "value": "6",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信传输速率",
+          "value": "60 bit/s",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "通信周期",
+          "value": "6 轮",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        },
+        {
+          "label": "当前物理模式",
+          "value": "模式 B · 波形通信仿真",
+          "width": 244,
+          "overflow": false,
+          "stacked": true
+        }
+      ],
+      "removedCopyPresent": false,
+      "footerWithinCard": true,
+      "units": [
+        1,
+        1
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "page": "environments",
+      "destination": "/workspace/environment?source=5-m-woa-environment-3b4ebaa39f02-r1"
+    },
+    {
+      "page": "cases",
+      "destination": "/workspace/experiment?draft=experiment-7caf2565c74e"
+    }
+  ],
+  "errors": [],
+  "writes": [],
+  "passed": true
+}

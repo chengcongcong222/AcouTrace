@@ -1,0 +1,5 @@
+{
+  "method": "Chromium CDP, actual 4182/8012 main entry; automated",
+  "errors": [],
+  "failure": "Error: Timeout: !!document.querySelector('.file-channels input')"
+}

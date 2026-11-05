@@ -210,8 +210,8 @@ describe("new run progressive observation", () => {
       ObservedStream.current!.end("3");
     });
     fireEvent.click(screen.getByRole("button", { name: "实时跟随" }));
-    expect(screen.getByText("实际误码率 BER")).toBeTruthy();
-    expect(screen.queryByText("理论误码率 BER")).toBeNull();
+    expect(screen.getByText("通信误码率 BER")).toBeTruthy();
+    expect(screen.queryByText("通信误码率 BER（模型）")).toBeNull();
     expect(screen.getByText("0.02")).toBeTruthy();
     expect(screen.getByText(/错误比特 2 \/ 已比较比特 100/)).toBeTruthy();
     expect(screen.getByText(/1\/1 次已处理目标接收有质量记录/)).toBeTruthy();

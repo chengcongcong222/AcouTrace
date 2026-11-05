@@ -1,0 +1,50 @@
+{
+  "method": "Chromium CDP, actual 4182/8012 main entry; automated",
+  "errors": [],
+  "group_id": "group-e7c109f0530b439781692cba75e1f213",
+  "execution": {
+    "state": "Completed",
+    "report": {
+      "status": "Verified",
+      "expected_frames": 1,
+      "accepted_frames": 1,
+      "missing_frames": [],
+      "invalid_frames": 0,
+      "duplicate_frames": 0,
+      "received_bytes": 20,
+      "expected_bytes": 20,
+      "received_sha256": "892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d",
+      "expected_sha256": "892e0339c587b1d15c8db5d5f728ff089b84939b52e4a0c11c2e4edcaa5b2c7d"
+    },
+    "metrics": {
+      "compared_bits": 1472,
+      "error_bits": 0,
+      "ber": 0,
+      "crc_pass": 1,
+      "crc_fail": 0,
+      "no_decision": 0,
+      "arrived_frames": 1,
+      "ber_scope": "已判决帧的 CFT1 头与文件数据（含尾包填充），不含 PHY CRC"
+    }
+  },
+  "restoreSurvivesReload": true,
+  "widths": [
+    {
+      "width": 1600,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "width": 800,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "passed": true
+}

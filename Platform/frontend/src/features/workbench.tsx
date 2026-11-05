@@ -41,7 +41,15 @@ function useDrafts() {
 }
 
 function CaseCard({ item, compact = false }: { item: ReturnType<typeof composeCases>[number]; compact?: boolean }) {
-  return <article className={`wb-case-card ${compact ? "compact" : ""}`}><header><span>{item.classification}</span><small>实验版本 {item.experiment.version}</small></header><h2><Link to={`/cases/${item.id}`}>{item.title}</Link></h2><p>{item.summary}</p><dl><Field label="节点 / 应用接收点">{item.scenario.nodes.length} 个 / {item.scenario.fusion_center_node_id === null ? "无固定接收点" : `N${item.scenario.fusion_center_node_id}`}</Field><Field label="工作频率">{item.experiment.phy.center_frequency_hz / 1000} kHz</Field><Field label="声场范围">{item.environment.axes.horizontal_range.maximum / 1000} km</Field><Field label="仿真周期">{item.experiment.simulation_cycle_count}</Field></dl><Link to={`/cases/${item.id}`}>查看配置与运行 →</Link></article>;
+  return <article className={`wb-case-card catalog-card ${compact ? "compact" : ""}`}>
+    <header className="catalog-card-heading"><span className="catalog-card-icon" aria-hidden="true">▤</span><div>
+      <div className="catalog-card-kicker"><span>{item.classification}</span><small>实验版本 {item.experiment.version}</small></div>
+      <h2><Link to={`/cases/${item.id}`}>{item.title}</Link></h2>
+    </div></header>
+    <p className="catalog-card-description">{item.summary}</p>
+    <dl className="catalog-card-facts"><Field label="节点 / 应用接收点">{item.scenario.nodes.length} 个 / {item.scenario.fusion_center_node_id === null ? "无固定接收点" : `N${item.scenario.fusion_center_node_id}`}</Field><Field label="工作频率">{item.experiment.phy.center_frequency_hz / 1000} kHz</Field><Field label="声场范围">{item.environment.axes.horizontal_range.maximum / 1000} km</Field><Field label="仿真周期">{item.experiment.simulation_cycle_count}</Field></dl>
+    <footer className="catalog-card-footer"><Link to={`/cases/${item.id}`}>查看配置与运行 <span aria-hidden="true">→</span></Link></footer>
+  </article>;
 }
 
 export function WorkbenchPage() {
@@ -53,16 +61,17 @@ export function WorkbenchPage() {
   if (catalog.error || runs.error || results.error || drafts.error) return <ErrorState error={catalog.error || runs.error || results.error || drafts.error} />;
   const recentResult = results.data.find(item => item.run_id === recentRun?.run_id);
   const latestCase = catalog.cases[0];
+  const authoredCases = drafts.data.filter(item => item.kind === "experiment" && item.payload.preset_case_id === "cooperative-bearing-5m-v2");
   const editing = drafts.data.filter(item => item.kind === "experiment").sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const visibleDrafts = editing.filter(item => `${item.name} ${item.draft_id}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   return <div className="wb-home">
     <header className="wb-heading"><div><h1>水声网络数字孪生仿真工作台</h1><p>建设可复用资源，在同一个实验中配置节点、协议和物理模式。</p></div><Link className="primary-button" to="/workspace/experiment">＋ 新建实验</Link></header>
-    <nav className="wb-resource-strip" aria-label="资源概览"><Link to="/environments">声学环境 <b>{catalog.environments.data.length}</b></Link><Link to="/workspace/experiment">节点与轨迹</Link><Link to="/cases">预置案例 <b>{catalog.cases.length}</b></Link><Link to="/runs">运行记录 <b>{runs.data.length}</b></Link><span>正式结果 <b>{results.data.length}</b></span><span>ns-3 离散事件</span></nav>
+    <nav className="wb-resource-strip" aria-label="资源概览"><Link to="/environments">声学环境 <b>{catalog.environments.data.length}</b></Link><Link to="/workspace/experiment">节点与轨迹</Link><Link to="/cases">预置案例 <b>{catalog.cases.length + authoredCases.length}</b></Link><Link to="/runs">运行记录 <b>{runs.data.length}</b></Link><span>正式结果 <b>{results.data.length}</b></span><span>ns-3 离散事件</span></nav>
     <div className="wb-home-grid"><section className="wb-panel wb-drafts"><header><h2>我的实验 <small>{editing.length}</small></h2><label className="wb-search"><span className="wb-sr-only">查找我的实验</span><input type="search" placeholder="按实验名称查找" value={search} onChange={event => setSearch(event.target.value)} /></label></header>
       <div className="wb-draft-list">{visibleDrafts.length ? <table><thead><tr><th>实验 / 场景</th><th>物理模式</th><th>最近保存</th><th>编辑</th></tr></thead><tbody>{visibleDrafts.slice(0, 6).map(item => { const scene = drafts.data.find(draft => draft.kind === "scenario" && draft.draft_id === item.payload.scenario_id); return <tr key={item.draft_id}><td><Link to={`/workspace/experiment?draft=${encodeURIComponent(item.draft_id)}`}>{item.name}</Link><small>{scene?.name ?? "场景引用待核对"} · 修订 {item.revision}</small></td><td title={physicalModeLabel(String(item.payload.physical_layer ?? ""))}>{item.payload.physical_layer === "Channel1Abstract" ? "A · 快速网络" : item.payload.physical_layer === "Channel2Waveform" ? "B · 波形通信" : item.payload.physical_layer === "Channel3Recorded" ? "C · 录音回放" : "待选择"}</td><td>{new Date(item.updated_at).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })}</td><td><Link aria-label={`继续编辑 ${item.name}`} to={`/workspace/experiment?draft=${encodeURIComponent(item.draft_id)}`}>打开 →</Link></td></tr>; })}</tbody></table> : <div className="wb-empty"><strong>{search ? "没有匹配的实验" : "还没有自己的实验"}</strong><p>{search ? "换一个名称试试。" : "可以新建实验，也可以先查看右侧预置案例的资源与配置。"}</p></div>}</div>
       <footer><span>{visibleDrafts.length > 6 ? `显示最近 6 / ${visibleDrafts.length} 个匹配实验，可按名称定位` : "草稿保存在服务器；运行会冻结当次配置"}</span><Link to="/workspace/experiment">进入实验编辑 →</Link></footer>
     </section>
-    <section className="wb-panel wb-reference"><header><h2>预置案例</h2><Link to="/cases">全部案例 →</Link></header>{latestCase ? <><h3><Link to={`/cases/${latestCase.id}`}>{latestCase.title}</Link></h3><div className="wb-preview"><span>初始节点布设 · 非实时位置</span><ScenarioTopology scenario={latestCase.scenario} /></div><div className="wb-reference-facts"><span>{latestCase.scenario.nodes.length} 节点</span><span>{latestCase.experiment.phy.center_frequency_hz / 1000} kHz</span><span>{latestCase.scenario.fusion_center_node_id === null ? "无固定接收点" : `应用接收点 N${latestCase.scenario.fusion_center_node_id}`}</span><Link to={`/cases/${latestCase.id}`}>查看配置 →</Link></div></> : <div className="wb-empty">尚无可运行案例</div>}</section></div>
+    <section className="wb-panel wb-reference"><header><h2>预置案例</h2><Link to="/cases">全部案例 →</Link></header>{latestCase ? <><h3><Link to={`/cases/${latestCase.id}`}>{latestCase.title}</Link></h3><div className="wb-preview"><span>初始节点布设 · 非实时位置</span><ScenarioTopology scenario={latestCase.scenario} /></div><div className="wb-reference-facts"><span>{latestCase.scenario.nodes.length} 节点</span><span>{latestCase.experiment.phy.center_frequency_hz / 1000} kHz</span><span>{latestCase.scenario.fusion_center_node_id === null ? "无固定接收点" : `应用接收点 N${latestCase.scenario.fusion_center_node_id}`}</span><Link to={`/cases/${latestCase.id}`}>查看配置 →</Link></div></> : authoredCases.length ? <div className="wb-reference-facts">{authoredCases.map(item => <div key={item.draft_id}><h3>{item.name}</h3><p>5 个移动探测节点、固定接收点与目标；浅水环境、模式 B。</p><Link to={`/workspace/experiment?draft=${item.draft_id}`}>打开案例与运行 →</Link></div>)}</div> : <div className="wb-empty">尚无可运行案例</div>}</section></div>
     <section className="wb-panel wb-recent"><header><h2>最近运行</h2><Link to="/runs">全部运行 →</Link></header>{recentRun ? <div className="wb-recent-content"><div><strong>{recentDetails.data?.experiment_name ?? recentRun.experiment_id}</strong><small title={recentRun.run_id}>运行记录 · 配置已冻结</small><span>场景：{recentDetails.data?.scenario_name ?? recentRun.scenario_id} · v{recentRun.scenario_version}</span></div><Status value={recentRun.lifecycle} /><Link to={`/runs/${recentRun.run_id}`}>打开运行工作台</Link>{recentResult && <Link to={`/results/${recentResult.run_id}`}>查看最近结果</Link>}</div> : <div className="wb-empty">尚无运行记录，保存实验后即可开始仿真。</div>}</section>
   </div>;
 }
@@ -70,8 +79,28 @@ export function WorkbenchPage() {
 
 
 export function CaseCatalogPage() {
-  const catalog = useCatalog(); if (catalog.pending) return <LoadingState />; if (catalog.error) return <ErrorState error={catalog.error} />;
-  return <div className="wb-cases"><PageHeader title="案例中心" detail="查看预置实验的真实环境、节点与通信参数，再按已发布配置运行。" /><div className="wb-case-grid">{catalog.cases.map((item) => <CaseCard key={item.id} item={item} />)}</div></div>;
+  const catalog = useCatalog();
+  const drafts = useQuery(queries.drafts());
+  if (catalog.pending || drafts.isPending) return <LoadingState />;
+  if (catalog.error || drafts.error) return <ErrorState error={catalog.error || drafts.error} />;
+  const authored = drafts.data.filter(d => d.kind === "experiment" && d.payload.preset_case_id === "cooperative-bearing-5m-v2");
+  return <div className="wb-cases catalog-page"><PageHeader title="案例中心" detail="选择预置案例，查看环境、节点与通信配置，开始实验。" />
+    <div className="catalog-toolbar"><span>{authored.length + catalog.cases.length} 个预置案例</span></div>
+    <div className="wb-case-grid catalog-grid">
+    {authored.map(draft => {
+      const scene = drafts.data.find(s => s.kind === "scenario" && s.draft_id === draft.payload.scenario_id);
+      return <article className="wb-case-card catalog-card" key={draft.draft_id}>
+        <header className="catalog-card-heading"><span className="catalog-card-icon" aria-hidden="true">▤</span><div>
+          <div className="catalog-card-kicker"><span>项目指标演示 · 可编辑案例</span><small>修订 {draft.revision}</small></div>
+          <h2><Link to={`/workspace/experiment?draft=${draft.draft_id}`}>{draft.name}</Link></h2>
+        </div></header>
+        <p className="catalog-card-description">五个移动节点同向缓行，向固定接收点发送方位特征；固定目标不计入通信节点。</p>
+        <dl className="catalog-card-facts"><Field label="当前节点数">{Array.isArray(scene?.payload.nodes) ? scene.payload.nodes.length : "未读取"}</Field>
+          <Field label="通信传输速率"><span className="catalog-card-quantity">{String(draft.payload.bit_rate_bits_per_second)} bit/s</span></Field>
+          <Field label="通信周期"><span className="catalog-card-quantity">{String(draft.payload.simulation_cycle_count)} 轮</span></Field>
+          <Field label="当前物理模式">{physicalModeLabel(String(draft.payload.physical_layer))}</Field></dl>
+        <footer className="catalog-card-footer"><Link to={`/workspace/experiment?draft=${draft.draft_id}`}>打开案例与运行 <span aria-hidden="true">→</span></Link></footer></article>;
+    })}{catalog.cases.map((item) => <CaseCard key={item.id} item={item} />)}</div></div>;
 }
 
 function StartCaseButton({ experiment }: { experiment: ExperimentDto }) {
@@ -90,7 +119,6 @@ export function CaseDetailPage() {
     <aside className="wb-case-settings"><section className="wb-panel"><header><h2>绑定环境</h2><Link to={`/environments/${item.environment.environment_asset_id}`}>查看环境 →</Link></header><dl><Field label="环境版本">{item.environment.asset_format_version}</Field><Field label="声场距离">{item.environment.axes.horizontal_range.minimum}–{item.environment.axes.horizontal_range.maximum} m</Field><Field label="收发深度">{Math.min(item.environment.axes.source_depth.minimum, item.environment.axes.receiver_depth.minimum)}–{Math.max(item.environment.axes.source_depth.maximum, item.environment.axes.receiver_depth.maximum)} m</Field><Field label="计算频率">{formatFrequency(item.environment.axes.frequency.minimum)}</Field></dl><small className="wb-resource-id">{item.environment.environment_asset_id}</small></section>
     <section className="wb-panel"><header><h2>通信与运行参数</h2><span>实验版本 {item.experiment.version}</span></header><dl><Field label="路由策略">{routing}</Field><Field label="信道接入">{item.experiment.mac.mode === "AdaptiveTdma" ? "自适应 TDMA · 自动规划时隙" : item.experiment.mac.mode === "Tdma" ? "配置式 TDMA · 分时发送" : "接入方式未识别"}</Field><Field label="发送比特率">{item.experiment.phy.bit_rate_bits_per_second} bit/s</Field><Field label="频率 / 带宽">{item.experiment.phy.center_frequency_hz / 1000} / {item.experiment.phy.occupied_bandwidth_hz / 1000} kHz</Field><Field label="时隙 / 保护时间">{item.experiment.mac.slot_duration_ns === null ? "自动规划" : seconds(item.experiment.mac.slot_duration_ns)} / {item.experiment.mac.guard_interval_ns === null ? "算法内计算" : seconds(item.experiment.mac.guard_interval_ns)}</Field><Field label="仿真周期 / 种子">{item.experiment.simulation_cycle_count} / {item.experiment.deterministic_seed}</Field><Field label="业务">{item.experiment.fusion.workload === "CommunicationOnly" ? "纯网络通信" : "方位特征融合"}</Field></dl></section>
     <section className="wb-case-note"><strong>这个案例将如何执行</strong><p>按本页环境、场景和实验版本创建独立运行。查看真实轨迹位置、通信事件和结果，不修改预置资源。</p></section></aside></div>
-    <details className="wb-identities"><summary>精确资源标识</summary><dl><Field label="场景">{item.scenario.scenario_id} · v{item.scenario.version}</Field><Field label="实验">{item.experiment.experiment_id} · v{item.experiment.version}</Field><Field label="环境校验值">{item.environment.checksum.value}</Field></dl></details>
   </div>;
 }
 
@@ -164,5 +192,5 @@ export function ResourceManagementPage() {
 
 export function SystemPage() {
   const query = useQuery(queries.systemInfo()); if (query.isPending) return <LoadingState />; if (query.error) return <ErrorState error={query.error} />; const item = query.data;
-  return <><PageHeader title="系统信息" detail="运行引擎、构建版本与接口边界集中放在这里，不打扰普通仿真工作流。" /><section className="two-column"><article className="panel"><h2>平台</h2><dl><Field label="产品">{item.platform_name}</Field><Field label="版本">{item.platform_version}</Field><Field label="发布基线">{item.product_baseline}</Field><Field label="构建目标">{item.build_target}</Field><Field label="源代码修订">{item.build.source_revision}</Field><Field label="C++ 标准">{item.build.cxx_standard}</Field></dl></article><article className="panel"><h2>仿真权威</h2><dl><Field label="仿真引擎">{item.simulation.engine} {item.simulation.version}</Field><Field label="时间权威">{item.simulation.time_authority}</Field><Field label="调度权威">{item.simulation.scheduler_authority}</Field><Field label="调度网关">{item.simulation.scheduling_gateway}</Field><Field label="运行模式">{item.runtime_mode}</Field></dl></article></section><details className="technical-details" open><summary>接口版本</summary><dl><Field label="API schema">{item.interfaces.api_schema_version}</Field><Field label="Worker wire schema">{item.interfaces.worker_wire_schema_version}</Field><Field label="Acceptance evidence schema">{item.interfaces.acceptance_evidence_schema_version}</Field><Field label="Frontend release">{item.interfaces.frontend_release}</Field></dl></details></>;
+  return <><PageHeader title="系统信息" detail="运行引擎、构建版本与接口边界集中放在这里，不打扰普通仿真工作流。" /><section className="two-column"><article className="panel"><h2>平台</h2><dl><Field label="产品">{item.platform_name}</Field><Field label="版本">{item.platform_version}</Field><Field label="发布基线">{item.product_baseline}</Field><Field label="构建目标">{item.build_target}</Field><Field label="C++ 标准">{item.build.cxx_standard}</Field></dl></article><article className="panel"><h2>仿真权威</h2><dl><Field label="仿真引擎">{item.simulation.engine} {item.simulation.version}</Field><Field label="时间权威">{item.simulation.time_authority}</Field><Field label="调度权威">{item.simulation.scheduler_authority}</Field><Field label="调度网关">{item.simulation.scheduling_gateway}</Field><Field label="运行模式">{item.runtime_mode}</Field></dl></article></section><details className="technical-details" open><summary>接口版本</summary><dl><Field label="API schema">{item.interfaces.api_schema_version}</Field><Field label="Worker wire schema">{item.interfaces.worker_wire_schema_version}</Field><Field label="Acceptance evidence schema">{item.interfaces.acceptance_evidence_schema_version}</Field><Field label="Frontend release">{item.interfaces.frontend_release}</Field></dl></details></>;
 }

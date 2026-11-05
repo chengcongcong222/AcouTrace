@@ -5,7 +5,7 @@ export interface TrendPoint { timeNs: string; value: number }
 
 export function eventTitle(event: RunEventDto): string {
   const trace = event.trace;
-  if (trace.kind === "CycleCommit") return `第 ${trace.payload.cycle_id} 个通信周期完成`;
+  if (trace.kind === "CycleCommit") return `第 ${BigInt(trace.payload.cycle_id) + 1n} 个通信周期完成`;
   if (trace.kind === "Transmission") {
     const target = trace.payload.target.type === "Broadcast" ? "广播" : `发往节点 ${trace.payload.target.node_id}`;
     return `节点 ${trace.payload.sender_node_id} 开始发送（${target}）`;

@@ -1,4 +1,9 @@
 .run-library { max-width: 1400px; margin: 0 auto; }
+.run-library-cleanup { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:12px 0; }
+.run-library-cleanup label { display:flex; gap:6px; align-items:center; }
+.run-library input[type="checkbox"] { width:16px; height:16px; min-width:16px; margin:0; }
+.run-delete-confirm { position:fixed; z-index:200; top:30%; left:50%; transform:translateX(-50%); width:min(480px,90vw); padding:24px; background:white; border:1px solid #b5c6d3; border-radius:8px; box-shadow:0 0 0 100vmax #243b5066; }
+.run-delete-confirm button { margin-right:12px; }
 .run-library-toolbar, .experiment-run-group > header, .run-library-identity, .run-action-buttons { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .run-library-toolbar { justify-content: flex-start; margin-bottom: 12px; padding: 10px 12px; border: 1px solid #cbd5df; border-radius: 5px; background: #f5f8fb; }
 .run-library-toolbar label { display: flex; align-items: center; gap: 12px; font-size: 14px; white-space: nowrap; }

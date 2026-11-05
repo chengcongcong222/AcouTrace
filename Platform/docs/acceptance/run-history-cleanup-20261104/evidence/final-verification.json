@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "retained_runs": [
+    "run-551facfd6c854ce1bf9b3bcf569f40e6",
+    "run-7b9ee254db3f43ea94e1424d4703fd57"
+  ],
+  "deleted_test_runs_stay_deleted": [
+    "run-625fd2069cbe4d418c26c5fa9da5b4df",
+    "run-8313e84f2df74bb895b47e6b22bb4a0e",
+    "run-4eeae5dc9dd5484493897f91d453f73a"
+  ],
+  "event_counts": [
+    2190,
+    2190
+  ],
+  "release": "RUN-HISTORY-CLEANUP-20261104",
+  "health": {
+    "status": "ok",
+    "backend_alive": true,
+    "worker_executable_ready": true
+  }
+}

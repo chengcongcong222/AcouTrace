@@ -1,0 +1,13 @@
+
+> ns3-bellhop-platform-frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /home/ccc/work/NS3_Factory/c-file-workbench/Platform/frontend
+
+
+ Test Files  37 passed (37)
+      Tests  303 passed (303)
+   Start at  21:34:49
+   Duration  13.99s (transform 7.83s, setup 6.41s, import 16.35s, tests 71.22s, environment 45.91s)
+

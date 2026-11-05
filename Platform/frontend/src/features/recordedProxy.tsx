@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiClient } from "../api/client";
 import { queries } from "../api/queries";
 import type { AuthoringDraftDto, ProxyBindings, ProxyNode, ProxySample, RecordedProxyResolved } from "../api/types";
@@ -71,11 +71,12 @@ export function RecordedWorkbench() {
   const existing = drafts.data?.find(d => d.draft_id === draftId);
   const mode = draftId ? !!existing?.payload.recorded_proxy : proxy;
   return <>
-    {!draftId && <details className="proxy-mode-switch"><summary>实录实验类型：{mode ? "代理网络" : "单链路回放"}</summary>
-      <p>切换会重新打开编辑器，请先保存当前输入。</p>
-      <button onClick={() => { if (window.confirm("已保存当前输入？切换将关闭当前编辑器。")) setProxy(!mode); }}>
-        {mode ? "使用原单链路回放" : "新建实录样本代理网络"}</button>
-    </details>}
+    <nav className="proxy-mode-switch" aria-label="实录实验类型">
+      <strong>实录实验</strong>
+      <button aria-pressed={!mode} disabled={!!draftId} onClick={() => { if (mode && window.confirm("切换将关闭当前编辑器。请确认已保存需要保留的输入。")) setProxy(false); }}>单链路回放</button>
+      <button aria-pressed={mode} disabled={!!draftId} onClick={() => { if (!mode && window.confirm("切换将关闭当前编辑器。请确认已保存需要保留的输入。")) setProxy(true); }}>代理网络画布</button>
+      <Link to="/workspace/channel-test">文件与多 CIR 测试 →</Link>
+    </nav>
     {mode ? <RecordedProxyEditor /> : <RecordedExperimentPage />}
   </>;
 }
@@ -160,6 +161,13 @@ export function RecordedProxyEditor() {
     if (!pairs.some(p => !disabledFlows.includes(`${p.tx_id}:${p.rx_id}`))) throw new Error("请至少启用一条业务流；物理旁听链路不自动产生业务。");
     if (!/^[1-9]\d*$/.test(rate) || !/^[1-9]\d*$/.test(cycles) || !/^\d+$/.test(seed)) throw new Error("速率、周期数和随机序列编号须为整数。");
     if (![period, slot, delay, bandwidth].every(v => Number.isFinite(v) && v > 0)) throw new Error("时间和带宽须为正数。");
+    for (const [rx, id] of Object.entries(receiverNoise)) {
+      const resource = noise.data?.find(n => n.manifest.asset_id === id);
+      if (resource && pairs.some(p => p.rx_id === rx)) {
+        const issue = noiseIssue(resource.manifest, rx);
+        if (issue) throw new Error(`N${rx} ${issue}。请选择兼容噪声或调整运行设置。`);
+      }
+    }
     await apiClient.validateRecordedProxy(spec());
     const signature = nodes.map(n => n.node_id).join(",");
     let bindings = scene?.payload.trajectory_bindings;
@@ -216,9 +224,16 @@ export function RecordedProxyEditor() {
     if (!edge) return;
     setOverrides(v => [...v.filter(p => `${p.tx_id}:${p.rx_id}` !== selected), ...(s ? [{ ...edge, sample: s }] : [])]);
   };
+  const noiseIssue = (m: NonNullable<typeof noise.data>[number]["manifest"], rx: string) => {
+    const required = period * Number(cycles) + Math.max(delay, ...overrides.filter(e => e.rx_id === rx).map(e => Number(e.sample.modeled_reference_delay_ns) / 1e9));
+    if (source && m.center_frequency_hz !== source.manifest.fc) return "中心频率不匹配";
+    if (source && m.sample_rate_hz !== Math.ceil(4 * source.manifest.fc)) return "采样率不匹配";
+    if (m.bandwidth_hz < bandwidth) return `带宽不足：需 ${bandwidth} Hz`;
+    const available = m.shape[0] / m.sample_rate_hz;
+    return available < required ? `时长不足：可用 ${available.toFixed(2)} s，需 ${required.toFixed(2)} s` : "";
+  };
   return <div className="proxy-editor">
     <header className="panel proxy-toolbar"><label>实验名称<input value={name} onChange={e => setName(e.target.value)} /></label>
-      <span>实录样本驱动 · 非同一海试的多发一收</span>
       <button disabled={save.isPending || run.isPending || copy.isPending} onClick={() => save.mutate()}>保存草稿</button>
       <button disabled={!saved || savedState !== state || save.isPending || run.isPending || copy.isPending}
         title={savedState !== state ? "先保存当前输入，再创建独立实验副本" : undefined}
@@ -271,11 +286,14 @@ export function RecordedProxyEditor() {
       {allocation === "GlobalPool" && records.data?.map(r => <label key={r.manifest.asset_id}><input type="checkbox" checked={pool.includes(r.manifest.asset_id)}
         onChange={e => setPool(v => e.target.checked ? [...v, r.manifest.asset_id] : v.filter(id => id !== r.manifest.asset_id))} />{r.manifest.name}</label>)}
       <label>默认建模时延（s）<input type="number" value={delay} onChange={e => setDelay(Number(e.target.value))} /></label>
-      <label><input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />确认：跨链路共时、噪声分配及相对增益是仿真假设，不是实测网络关系。</label>
+      <label><input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />我了解：用实录信道搭建模拟网络，不代表一次真实多节点海试。</label>
+      <small>链路是否同时发生、各接收端的噪声和信号强弱由本实验设置，不是录音证明的网络关系。</small>
       <h3>接收端噪声（每个节点只加一次）</h3>
       {nodes.filter(n => pairs.some(p => p.rx_id === n.node_id)).map(n => <label key={n.node_id}>N{n.node_id}<select value={receiverNoise[n.node_id] ?? ""}
         onChange={e => setReceiverNoise(v => ({ ...v, [n.node_id]: e.target.value }))}><option value="">无噪声</option>
-        {noise.data?.map(r => <option key={r.manifest.asset_id} value={r.manifest.asset_id}>{r.manifest.asset_id}</option>)}</select></label>)}
+        {noise.data?.map(r => <option key={r.manifest.asset_id} value={r.manifest.asset_id} disabled={!!noiseIssue(r.manifest, n.node_id)}>{r.manifest.name} · {(r.manifest.shape[0]/r.manifest.sample_rate_hz).toFixed(1)} s {noiseIssue(r.manifest, n.node_id)}</option>)}</select>
+        {noise.data?.filter(r => r.manifest.asset_id === receiverNoise[n.node_id]).map(r => noiseIssue(r.manifest, n.node_id) && <small role="alert" key={r.manifest.asset_id}>{noiseIssue(r.manifest, n.node_id)}。请选择兼容资源或调整运行时长。</small>)}
+        </label>)}
       <h3>波形与运行</h3>
       <label>调制方式<select value={modulation} onChange={e => { setModulation(e.target.value); if (e.target.value !== "Osdm") setNodeModems([]); }}>
         <option value="Osdm">OSDM</option><option value="Bpsk">BPSK</option><option value="Bfsk">BFSK</option>

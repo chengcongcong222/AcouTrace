@@ -74,6 +74,34 @@ def test_cancel_b_retains_a_and_restart_marks_unknown(tmp_path):
     asyncio.run(check())
 
 
+def test_file_batch_eight_members_cancel_only_queued(tmp_path):
+    from ns3_factory_backend.catalog import InMemoryRunCatalog
+    async def check():
+        gateway = SerialGateway()
+        gateway.entered = [asyncio.Event() for _ in range(8)]
+        gateway.release = [asyncio.Event() for _ in range(8)]
+        ids = iter(f"run-file-{i}" for i in range(8))
+        runs = InMemoryRunCatalog(gateway, lambda: next(ids))
+        groups = RunGroups(runs, tmp_path)
+        async def file_prepare():
+            return (_command,)*8, {"family": "CFileTransfer"}, tuple(
+                {"experiment": {"workload": "CommunicationOnly"}} for _ in range(8)), {}
+        group = await groups.create("file-eight", {}, file_prepare)
+        await asyncio.wait_for(gateway.entered[0].wait(), 1)
+        canceled = await groups.cancel_pending(group["group_id"])
+        assert sum(m["state"] == "Canceled" for m in canceled["members"]) == 7
+        assert gateway.calls == ["run-file-0"]
+        gateway.release[0].set()
+        await settle(groups)
+        final = await groups.view(group["group_id"])
+        assert final["state"] == "PartialFailed"
+        assert final["members"][0]["state"] == "Completed"
+        assert gateway.peak == 1
+        assert final["rerun_available"]
+        await runs.shutdown()
+    asyncio.run(check())
+
+
 def test_failed_durable_publication_starts_zero_workers(tmp_path, monkeypatch):
     async def check():
         gateway = SerialGateway()

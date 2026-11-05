@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from .run_history import RunHistory
 from collections.abc import AsyncIterator, Callable
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -55,6 +58,8 @@ class RunSnapshot:
     result_available: bool
     authored_definition_path: str | None
     authored_definition_sha256: str | None
+    created_at: str | None = None
+    history_error: str | None = None
 
 
 @dataclass(frozen=True)
@@ -74,6 +79,9 @@ class _RunEntry:
     failure: BackendFailure | None = None
     stderr_diagnostics: str = ""
     task: asyncio.Task[None] | None = None
+    created_at: str | None = None
+    metadata: dict = field(default_factory=dict)
+    history_error: str | None = None
 
 
 class CatalogError(RuntimeError):
@@ -89,6 +97,8 @@ class InMemoryRunCatalog:
         self,
         gateway: Gateway,
         id_factory: Callable[[], str] | None = None,
+        history_path: Path | None = None,
+        metadata_provider: Callable[[str], dict] | None = None,
     ) -> None:
         self._gateway = gateway
         self._id_factory = id_factory or (
@@ -100,6 +110,80 @@ class InMemoryRunCatalog:
         self._pending_run_ids: list[str] = []
         self._closing = False
         self._condition = asyncio.Condition()
+        self.history = RunHistory(history_path) if history_path else None
+        self._metadata_provider = metadata_provider or (lambda _id: {})
+        if self.history:
+            from .wire import WorkerCompleted
+            for value in self.history.load():
+                command = StartRunCommand.model_validate(value['command'])
+                events = [WorkerRunEvent.model_validate(e) for e in value['events']]
+                if any(e.run_id != command.run_id or int(e.sequence) != i + 1 for i, e in enumerate(events)):
+                    raise ValueError('Run history events are inconsistent')
+                terminal = RunRecord.model_validate(value['terminal_run']) if value['terminal_run'] else None
+                result = RunResult.model_validate(value['result']) if value['result'] else None
+                lifecycle = value['lifecycle']
+                failure = BackendFailure(**value['failure']) if value['failure'] else None
+                if lifecycle == 'Completed':
+                    completed = WorkerCompleted(schema_version=1, type='WorkerCompleted', run=terminal, result=result)
+                    if not completed_matches_command(completed, command):
+                        raise ValueError('Run history terminal identity is inconsistent')
+                elif lifecycle in {'Created', 'Running'}:
+                    lifecycle, result, terminal = 'Failed', None, None
+                    failure = BackendFailure('Interrupted', '服务曾中断，本次运行未完成；可按原配置重新运行。')
+                elif lifecycle != 'Failed' or result is not None:
+                    raise ValueError('Run history lifecycle is inconsistent')
+                self._entries[command.run_id] = _RunEntry(command=command,
+                    catalog_sequence=value['catalog_sequence'], lifecycle=lifecycle, events=events,
+                    terminal_run=terminal, result=result, failure=failure,
+                    created_at=value.get('created_at'), metadata=value.get('metadata', {}))
+            self._next_catalog_sequence = max(self.history.next_sequence(),
+                max((e.catalog_sequence + 1 for e in self._entries.values()), default=1))
+
+    def metadata(self):
+        return {key: entry.metadata for key, entry in self._entries.items()}
+
+    def restored_executions(self):
+        return {key: entry.command.execution.model_copy(deep=True) for key, entry in self._entries.items()}
+
+    def _record(self, entry):
+        metadata = {**entry.metadata, **self._metadata_provider(entry.command.run_id)}
+        return dict(command=entry.command.model_dump(mode='json'), catalog_sequence=entry.catalog_sequence,
+            lifecycle=entry.lifecycle, events=[e.model_dump(mode='json') for e in entry.events],
+            terminal_run=entry.terminal_run.model_dump(mode='json') if entry.terminal_run else None,
+            result=entry.result.model_dump(mode='json') if entry.result else None,
+            failure=vars(entry.failure) if entry.failure else None, created_at=entry.created_at, metadata=metadata)
+
+    async def _save(self, entries, *, required=False):
+        if self.history is None:
+            return
+        try:
+            await asyncio.to_thread(self.history.save_many, [self._record(e) for e in entries])
+            for entry in entries:
+                entry.history_error = None
+        except Exception:
+            for entry in entries:
+                entry.history_error = '保存失败，请检查磁盘空间；重启前请重试保存。'
+            if required:
+                raise CatalogError('HistoryUnavailable', '运行记录无法保存，尚未启动实验。')
+
+    async def retry_archive(self, run_id):
+        async with self._condition:
+            entry = self._find(run_id)
+            if entry.lifecycle not in {'Completed', 'Failed'}:
+                raise CatalogError('RunNotReady', '请等待运行结束。')
+            await self._save([entry], required=True)
+
+    async def delete(self, run_ids, group_ids=()):
+        async with self._condition:
+            entries = [self._find(run_id) for run_id in set(run_ids)]
+            if any(e.lifecycle not in {'Completed', 'Failed'} or e.command.run_id == self._active_run_id
+                   or e.command.run_id in self._pending_run_ids for e in entries):
+                raise CatalogError('RunNotReady', '所选记录含正在运行或排队的实验，本次未删除任何记录。')
+            if self.history:
+                await asyncio.to_thread(self.history.delete, run_ids, group_ids)
+            for run_id in run_ids:
+                self._entries.pop(run_id, None)
+            self._condition.notify_all()
 
     async def create(
         self,
@@ -122,8 +206,8 @@ class InMemoryRunCatalog:
         async with self._condition:
             if self._closing:
                 raise CatalogError("BackendUnavailable", "The backend is shutting down.")
-            if not 1 <= len(command_factories) <= 2:
-                raise CatalogError("InvalidRequest", "Expected one Run or an A/B pair.")
+            if not 1 <= len(command_factories) <= 8:
+                raise CatalogError("InvalidRequest", "Sequential batch supports 1–8 Runs.")
             if self._active_run_id is not None or self._pending_run_ids:
                 raise CatalogError(
                     "BackendBusy", "The P0 backend already has an active Run."
@@ -137,9 +221,11 @@ class InMemoryRunCatalog:
                 if command.run_id != run_id:
                     raise CatalogError("InvalidRequest", "Command RunId does not match allocation.")
                 staged[run_id] = _RunEntry(command=command,
-                    catalog_sequence=self._next_catalog_sequence + offset)
+                    catalog_sequence=self._next_catalog_sequence + offset,
+                    created_at=datetime.now(timezone.utc).isoformat())
             if before_start is not None:
                 before_start(tuple(entry.command.model_copy(deep=True) for entry in staged.values()))
+            await self._save(list(staged.values()), required=True)
             self._entries.update(staged)
             self._next_catalog_sequence += len(staged)
             self._pending_run_ids.extend(staged)
@@ -164,6 +250,7 @@ class InMemoryRunCatalog:
             self._pending_run_ids.remove(run_id)
             entry.lifecycle = "Failed"
             entry.failure = BackendFailure("CanceledBeforeStart", "Queued Run canceled before execution.")
+            await self._save([entry])
             self._condition.notify_all()
             return self._snapshot(entry)
 
@@ -219,6 +306,7 @@ class InMemoryRunCatalog:
                 entry.lifecycle = "Failed"
                 entry.failure = BackendFailure("Interrupted", "Backend stopped before execution.")
             self._pending_run_ids.clear()
+            await self._save(list(self._entries.values()))
             self._condition.notify_all()
         shutdown = getattr(self._gateway, "shutdown", None)
         if shutdown is not None:
@@ -344,6 +432,7 @@ class InMemoryRunCatalog:
                 self._condition.notify_all()
         finally:
             async with self._condition:
+                await self._save([entry])
                 if self._active_run_id == run_id:
                     self._active_run_id = None
                 self._start_next_locked()
@@ -386,4 +475,6 @@ class InMemoryRunCatalog:
             ),
             authored_definition_path=entry.command.authored_definition_path,
             authored_definition_sha256=entry.command.authored_definition_sha256,
+            created_at=entry.created_at,
+            history_error=entry.history_error,
         )

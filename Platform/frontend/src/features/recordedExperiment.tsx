@@ -20,7 +20,6 @@ export function RecordedSource({ source }: { source: RecordedChannelDto | Record
       <dt>选取对象</dt><dd>{m.axis_kind === "ReceiverElement" ? "接收阵元" : "独立试次"} {Number(m.element) + 1}</dd>
       <dt>幅度与坐标</dt><dd>归一化幅度 · 测量几何未导入</dd></dl>
     <a href={/^https:\/\//.test(m.citation) ? m.citation : undefined} target="_blank" rel="noreferrer">数据来源 · {m.license}</a>
-    <details><summary>版本依据</summary><dl><dt>资源</dt><dd>{m.asset_id}</dd><dt>原文件 SHA256</dt><dd>{m.source_sha256}</dd><dt>清单 SHA256</dt><dd>{source.manifest_sha256}</dd><dt>参考实现</dt><dd>{m.reference_revision}</dd></dl></details>
   </section>;
 }
 
@@ -166,7 +165,6 @@ export function RecordedExperimentPage() {
         <p role="status">{saved ? savedValue === JSON.stringify(value) ? "已保存" : "有未保存修改" : "尚未保存"}</p>
         {(save.error || run.error) && <ErrorState error={save.error || run.error} />}
         {saved && saved.validation_issues.length > 0 && <p role="alert">{saved.validation_issues.join("；")}</p>}
-        {!editorContext && <label>录音资源<select value={value.asset} onChange={e => { const s = catalog.data!.find(x => x.manifest.asset_id === e.target.value); setValue(v => ({ ...v, asset: e.target.value, bandwidth: s?.manifest.usable_bandwidth_hz ?? v.bandwidth })); }}><option value="">请选择录音</option>{catalog.data!.map(s => <option value={s.manifest.asset_id} key={s.manifest.asset_id}>{s.manifest.name} · v{s.manifest.version}</option>)}</select></label>}
         {!catalog.data?.length && <p role="status">尚无录音资源。请按集成手册在服务器导入官方 MAT 文件，不会使用 Bellhop 环境替代。</p>}
         {source && <RecordedSource source={source} />}
         <div className="form-grid"><label>录音起点（s）<input type="number" min="0" step="0.1" value={value.start} onChange={e => set("start", Number(e.target.value))} /></label>
@@ -176,6 +174,7 @@ export function RecordedExperimentPage() {
       </section>
       <main className="panel recorded-center"><RecordedLinkScene /><section className="recorded-scope"><h2>当前实验范围</h2><p>一个只发节点 → 一个只收节点，统计波形解码、误码、CRC 与交付。选中的阵元只作为这条接收链路，不虚构阵列组网。</p><p>规划器只使用冻结的时延与接收时长上界，不读取未来录音系数。实验结束与录音覆盖不足均不会补默认数据。</p></section></main>
       <section className="panel recorded-parameters"><h2>调制、规划与时长</h2>
+        <label>录音资源<select value={value.asset} onChange={e => { const s = catalog.data!.find(x => x.manifest.asset_id === e.target.value); setValue(v => ({ ...v, asset: e.target.value, bandwidth: s?.manifest.usable_bandwidth_hz ?? v.bandwidth })); }}><option value="">请选择录音</option>{catalog.data!.map(s => <option value={s.manifest.asset_id} key={s.manifest.asset_id}>{s.manifest.name} · v{s.manifest.version}</option>)}</select></label>
         <label>调制方式<select value={value.modulation} onChange={e => set("modulation", e.target.value)}><option value="Osdm">OSDM · 训练序列估计</option><option value="Bpsk">BPSK</option><option value="Bfsk">BFSK</option></select></label>
         <p>{value.rate} bit/s · {Number((value.bandwidth / 1000).toPrecision(4))} kHz 带宽</p>
         <details><summary>研究设置 · 速率与带宽</summary><div className="form-grid"><label>标称比特率（bit/s）<input value={value.rate} onChange={e => set("rate", e.target.value)} /></label><label>占用带宽（Hz）<input type="number" value={value.bandwidth} onChange={e => set("bandwidth", Number(e.target.value))} /></label></div></details>

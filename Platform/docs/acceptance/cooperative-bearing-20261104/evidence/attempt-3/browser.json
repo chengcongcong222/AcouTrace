@@ -1,0 +1,382 @@
+{
+  "method": "Chromium CDP operations on main 4182/8012; API reads verify frozen inputs and actual results",
+  "errors": [],
+  "editor_url": "http://127.0.0.1:4182/workspace/experiment?draft=experiment-7caf2565c74e",
+  "run_id": "run-551facfd6c854ce1bf9b3bcf569f40e6",
+  "displayed_rounds": [
+    "第 1 轮\t0 s – 30 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 2 轮\t30 s – 60 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 3 轮\t60 s – 90 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 4 轮\t90 s – 120 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 5 轮\t120 s – 150 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+    "第 6 轮\t150 s – 180 s\t30 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备"
+  ],
+  "context": {
+    "run_id": "run-551facfd6c854ce1bf9b3bcf569f40e6",
+    "source": "AuthoredDefinition",
+    "definition_sha256": "8950262c06de1b545d1d6a607255bf7cfc365ecb4d93de790ea569bd5c2def6b",
+    "scenario": {
+      "scenario_id": "scenario-a5aede3af762-r4",
+      "version": "4",
+      "name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+      "nodes": [
+        {
+          "node_id": "0",
+          "can_transmit": false,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 180,
+            "y_meters": 0,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        },
+        {
+          "node_id": "1",
+          "can_transmit": true,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 40,
+            "y_meters": -40,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0.1,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        },
+        {
+          "node_id": "2",
+          "can_transmit": true,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 60,
+            "y_meters": -20,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0.1,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        },
+        {
+          "node_id": "3",
+          "can_transmit": true,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 80,
+            "y_meters": 0,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0.1,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        },
+        {
+          "node_id": "4",
+          "can_transmit": true,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 60,
+            "y_meters": 20,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0.1,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        },
+        {
+          "node_id": "5",
+          "can_transmit": true,
+          "can_receive": true,
+          "duplex_mode": "HalfDuplex",
+          "initial_position": {
+            "x_meters": 40,
+            "y_meters": 40,
+            "z_meters": -2.5
+          },
+          "initial_velocity": {
+            "x_meters_per_second": 0.1,
+            "y_meters_per_second": 0,
+            "z_meters_per_second": 0
+          }
+        }
+      ],
+      "environment": {
+        "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+        "asset_format_version": "1"
+      },
+      "mobility": {
+        "model": "TrajectoryDriven"
+      },
+      "fusion_center_node_id": null,
+      "trajectory_bindings": [
+        {
+          "node_id": "0",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N0"
+        },
+        {
+          "node_id": "1",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N1"
+        },
+        {
+          "node_id": "2",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N2"
+        },
+        {
+          "node_id": "3",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N3"
+        },
+        {
+          "node_id": "4",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N4"
+        },
+        {
+          "node_id": "5",
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": "1",
+          "track_id": "N5"
+        }
+      ],
+      "spatial_domain": {
+        "bottom_clearance_m": 0.5,
+        "model": "ProfileExtrusion",
+        "surface_clearance_m": 0.5,
+        "x_max_m": 300,
+        "x_min_m": 0,
+        "y_max_m": 100,
+        "y_min_m": -100
+      }
+    },
+    "experiment": {
+      "experiment_id": "experiment-7caf2565c74e-r4",
+      "version": "4",
+      "name": "浅水五移动节点协同通信与方位融合",
+      "scenario": {
+        "scenario_id": "scenario-a5aede3af762-r4",
+        "version": "4"
+      },
+      "routing": {
+        "mode": "Direct"
+      },
+      "mac": {
+        "mode": "AdaptiveTdma",
+        "slot_duration_ns": null,
+        "guard_interval_ns": null
+      },
+      "phy": {
+        "bit_rate_bits_per_second": "60",
+        "center_frequency_hz": 25000,
+        "occupied_bandwidth_hz": 4000,
+        "source_level_db_re_1upa_at_1m": 110,
+        "equivalent_noise_power_db_re_1upa2": 45,
+        "rx_quality_mode": "None",
+        "physical_layer": "Channel2Waveform",
+        "waveform_modulation": "Bfsk",
+        "waveform_noise": "Awgn",
+        "waveform_noise_psd_db_re_1upa2_per_hz": 0,
+        "osdm": null
+      },
+      "fusion": {
+        "workload": "BearingFusion",
+        "acceptance_profile": null,
+        "minimum_bearing_points": "5",
+        "maximum_fusion_period_ns": "180000000000",
+        "maximum_ber": 0.0001,
+        "target_reference": {
+          "x_meters": 160,
+          "y_meters": 70
+        }
+      },
+      "network_update_interval_cycles": "1",
+      "simulation_cycle_count": "6",
+      "deterministic_seed": "20261104",
+      "execution_mode": "PlanningV1",
+      "planning_cycle_duration_ns": "30000000000",
+      "adaptive_tdma": {
+        "safety_margin_ns": "200000000"
+      },
+      "mac_algorithm": null,
+      "flows": [],
+      "fusion_receiver_node_id": "0"
+    },
+    "execution": {
+      "simulation_cycle_count": "6",
+      "rx_quality_mode": "None",
+      "equivalent_noise_power_db_re_1upa2": 45,
+      "deterministic_seed": "20261104",
+      "physical_layer": "Channel2Waveform",
+      "waveform_modulation": "Bfsk",
+      "waveform_noise": "Awgn",
+      "waveform_noise_psd_db_re_1upa2_per_hz": 0
+    },
+    "limitations": [],
+    "actions": {
+      "run_id": "run-551facfd6c854ce1bf9b3bcf569f40e6",
+      "experiment_name": "浅水五移动节点协同通信与方位融合",
+      "scenario_name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+      "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+      "edit": {
+        "available": true,
+        "experiment_draft_id": "experiment-7caf2565c74e",
+        "captured_revision": 4,
+        "current_revision": 4,
+        "scenario_draft_id": "scenario-a5aede3af762",
+        "captured_scenario_revision": 4,
+        "current_scenario_revision": 4,
+        "reason": null
+      },
+      "rerun": {
+        "available": true,
+        "reason": null
+      },
+      "timing": null
+    },
+    "recorded_channel": null,
+    "recorded_proxy": null,
+    "physics_input_sha256": null
+  },
+  "run": {
+    "run_id": "run-551facfd6c854ce1bf9b3bcf569f40e6",
+    "experiment_id": "experiment-7caf2565c74e-r4",
+    "experiment_version": "4",
+    "scenario_id": "scenario-a5aede3af762-r4",
+    "scenario_version": "4",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "environment_format_version": "1",
+    "lifecycle": "Completed",
+    "simulation_started_at_ns": "0",
+    "simulation_ended_at_ns": "180000000000",
+    "final_snapshot_version": "6",
+    "event_stream_complete": true,
+    "failure": null,
+    "provenance": {
+      "definition_sha256": "8950262c06de1b545d1d6a607255bf7cfc365ecb4d93de790ea569bd5c2def6b",
+      "experiment": {
+        "id": "experiment-7caf2565c74e-r4",
+        "version": 4
+      },
+      "scenario": {
+        "id": "scenario-a5aede3af762-r4",
+        "version": 4
+      },
+      "environment": {
+        "asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+        "checksum": "1dc1664b9766dbb1",
+        "format_version": 1
+      },
+      "physical_layer": "Channel2Waveform",
+      "deterministic_seed": 20261104,
+      "modem": {
+        "modulation": "Bfsk",
+        "osdm": null
+      },
+      "trajectory_bindings": [
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 0,
+          "track_id": "N0",
+          "version": 1
+        },
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 1,
+          "track_id": "N1",
+          "version": 1
+        },
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 2,
+          "track_id": "N2",
+          "version": 1
+        },
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 3,
+          "track_id": "N3",
+          "version": 1
+        },
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 4,
+          "track_id": "N4",
+          "version": 1
+        },
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "node_id": 5,
+          "track_id": "N5",
+          "version": 1
+        }
+      ],
+      "trajectory_assets": [
+        {
+          "asset_id": "cooperative-bearing-5m-v2-tracks",
+          "version": 1,
+          "checksum_sha256": "da79cd54f8af945c592a94dbeea6cc8c14cf160f2373b05ed198ba345fabcaac"
+        }
+      ]
+    }
+  },
+  "target_receptions": {
+    "frames": 30,
+    "bits": 3600,
+    "errors": 0,
+    "crc_passed": 30
+  },
+  "system": {
+    "schema_version": 1,
+    "platform_name": "NS3-BELLHOP Platform",
+    "platform_version": "0.1.0",
+    "product_baseline": "P0-S5-05",
+    "release_id": "COOPERATIVE-BEARING-20261104",
+    "build_target": "linux-x86_64",
+    "reference_environment_asset_id": "reference-shallow-water-v1",
+    "reference_environment_checksum": "fb64e543f9042c52",
+    "build": {
+      "source_revision": "working-tree@ed1a4ddf99e121ab7ce1aa2ba9fec21d96b99453+cooperative-bearing-20261104",
+      "configuration": "ns3-on-offline-demo",
+      "cxx_standard": "23"
+    },
+    "simulation": {
+      "engine": "ns-3",
+      "version": "3.47",
+      "time_authority": "ns3::Simulator",
+      "scheduler_authority": "ns3::Simulator",
+      "scheduling_gateway": "M1 / Ns3KernelGateway"
+    },
+    "interfaces": {
+      "api_schema_version": "1",
+      "worker_wire_schema_version": "1",
+      "acceptance_evidence_schema_version": "1",
+      "frontend_release": "index-BNAdsuqL.js"
+    },
+    "runtime_mode": "single-active-run-process-local-catalog"
+  },
+  "passed": true
+}

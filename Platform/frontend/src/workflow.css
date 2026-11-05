@@ -1,21 +1,7 @@
 /* Task-oriented authoring shell: legacy library / main view / inspector.
    Scoped to new authoring pages; no Runtime or Result semantic changes. */
-.environment-library { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1100px; }
-.environment-library-card { padding:20px; border:1px solid #cbd5df; border-radius:12px; background:#f5f8fb; }
-.environment-library-card header { display:flex; justify-content:flex-start; align-items:center; gap:12px; margin-bottom:18px; padding:0; background:none; border:0; }
-.environment-library-card h2 { font-size:18px; margin:0 0 4px; }
-.environment-library-card h2 a { color:#243b50; text-decoration:none; }
-.environment-library-card small { color:#243b50; font-size:13px; }
-.environment-symbol { font-size:32px; color:#243b50; background:#eaf1f7; width:48px; text-align:center; border-radius:10px; }
-.environment-library-card dl { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin:0; }
-.environment-library-card dl > div { display:grid; grid-template-columns:1fr; min-width:0; border:0; padding:0; gap:4px; }
-.environment-library-card dt { font-size:13px; color:#243b50; }
-.environment-library-card dd { margin:0; color:#243b50; font-size:15px; }
-.environment-library-card footer { position:static; display:flex; justify-content:space-between; gap:10px; margin-top:20px; padding:14px 0 0; border-top:1px solid #cbd5df; background:transparent; color:#243b50; }
 .app-shell .page-header p { color:#243b50; font-size:14px; line-height:1.6; }
 .app-shell .page-header .eyebrow { display:none; }
-.environment-library-card details { font-size:12px; max-width:65%; overflow-wrap:anywhere; }
-.environment-library-card summary { color:#243b50; cursor:pointer; }
 .focused-environment .environment-classic-heading { display:none; }
 .focused-environment .environment-classic-toolbar { padding:12px 18px; gap:24px; }
 .focused-environment .environment-classic-toolbar > div { display:grid; gap:7px; }

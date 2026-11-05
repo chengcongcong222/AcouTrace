@@ -5,6 +5,8 @@
 #include "modulation.hpp"
 #include "noise_generator.hpp"
 #include "osdm_receiver.hpp"
+#include "osdm_tracked_receiver.hpp"
+#include "osdm_joint_receiver.hpp"
 
 namespace ns3_factory::phy::internal {
 
@@ -39,7 +41,8 @@ struct WaveformReceiverOutput final {
                 "Training-sequence equalization requires framed OSDM"});
     }
     const auto noise_power = channel_equalizer_detail::MeanPower(noise);
-    auto equalized = EqualizeOsdmWithTraining(
+    auto equalized = (modulation.osdm.receiver_version == 4U ? EqualizeOsdmJointV4 : modulation.osdm.receiver_version == 3U ? EqualizeOsdmTrackedV3 : modulation.osdm.receiver_version == 2U
+        ? EqualizeOsdmTrackedV2 : EqualizeOsdmWithTraining)(
         decoder_input, frame_bit_count, modulation.symbol_amplitude_upa,
         noise_power, modulation.osdm, failure);
     if(!equalized) return std::unexpected(equalized.error());

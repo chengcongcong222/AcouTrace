@@ -483,6 +483,12 @@ class RunVisualization(WireModel):
     waveform: list[WaveformSummary]
 
 
+class FileDecision(WireModel):
+    frame_index: UIntDecimal
+    crc_ok: bool
+    bytes: list[Annotated[int, Field(strict=True, ge=0, le=255)]] = Field(min_length=72, max_length=2104)
+
+
 class RunResult(WireModel):
     run_id: StableId
     projection: RunProjection
@@ -490,6 +496,25 @@ class RunResult(WireModel):
     fusion_results: list[FusionResult]
     nodes: list[NodeResult]
     visualization: RunVisualization | None = None
+    file_frames: list[Annotated[list[Annotated[int, Field(strict=True, ge=0, le=255)]],
+                                Field(min_length=72, max_length=2104)]] | None = Field(default=None, max_length=512)
+    file_decisions: list[FileDecision] | None = Field(default=None, max_length=512)
+
+    @model_validator(mode="after")
+    def unique_file_decisions(self):
+        indices = [int(d.frame_index) for d in self.file_decisions or []]
+        if len(indices) != len(set(indices)) or any(i >= 512 for i in indices):
+            raise ValueError("Invalid diagnostic frame indices")
+        return self
+
+    @model_serializer(mode="wrap")
+    def serialize_compatible(self, handler):
+        value = handler(self)
+        if self.file_frames is None:
+            value.pop("file_frames", None)
+        if self.file_decisions is None:
+            value.pop("file_decisions", None)
+        return value
 
 
 class WorkerStarted(WireModel):

@@ -117,7 +117,7 @@ it("changes actual ray source and filters only computed launch angles", async ()
   expect(screen.getByRole("img", { name: "Bellhop 真实声线路径" }).textContent).toContain("发射角 10°");
   expect(fetch.mock.calls).toHaveLength(calls);
   await userEvent.click(screen.getByText("计算说明与数据来源"));
-  expect(screen.getByText("声线数据 SHA256 ray-sha")).toBeTruthy();
+  expect(screen.queryByText("声线数据 SHA256 ray-sha")).toBeNull();
 });
 
 it("does not show first-source rays under a different selected depth on a legacy server", async () => {
