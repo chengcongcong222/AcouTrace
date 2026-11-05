@@ -1,0 +1,294 @@
+{
+  "run_id": "run-8c5165c777ad4a9dbfb66999056639a3",
+  "source": "AuthoredDefinition",
+  "definition_sha256": "a612f4e5f2b754087e95832672417b81e6b4b59f524d8d69c8c532029b08195a",
+  "scenario": {
+    "scenario_id": "scenario-a1fb28511f39-r1",
+    "version": "1",
+    "name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+    "nodes": [
+      {
+        "node_id": "0",
+        "can_transmit": false,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 210.0,
+          "y_meters": 0.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.0,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "1",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 50.0,
+          "y_meters": -60.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "2",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 70.0,
+          "y_meters": -40.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "3",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 90.0,
+          "y_meters": -20.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "4",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 110.0,
+          "y_meters": 0.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "5",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 90.0,
+          "y_meters": 20.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "6",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 70.0,
+          "y_meters": 40.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "7",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 50.0,
+          "y_meters": 60.0,
+          "z_meters": -7.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      }
+    ],
+    "environment": {
+      "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+      "asset_format_version": "1"
+    },
+    "mobility": {
+      "model": "TrajectoryDriven"
+    },
+    "fusion_center_node_id": null,
+    "trajectory_bindings": [
+      {
+        "node_id": "0",
+        "asset_id": "scene-path-925439d0761cf7bb5750548f625bcfb71ba10c6979fe83bd7849303255bdda2f",
+        "version": "1",
+        "track_id": "N0"
+      },
+      {
+        "node_id": "1",
+        "asset_id": "scene-path-63f8b8ae6110eae5a556e71dbd20d6a3f096d25fa902958e96e755b34348fb03",
+        "version": "1",
+        "track_id": "N1"
+      },
+      {
+        "node_id": "2",
+        "asset_id": "scene-path-eda5e062fce65403ec43b8dec594fb96feeb36d9f1370bc8ba57bb6f8f4dbe37",
+        "version": "1",
+        "track_id": "N2"
+      },
+      {
+        "node_id": "3",
+        "asset_id": "scene-path-a0544bb8b6a520fa60f7600cddfd6ef4b393e711a28b1051af044ff804bf1cbf",
+        "version": "1",
+        "track_id": "N3"
+      },
+      {
+        "node_id": "4",
+        "asset_id": "scene-path-4e01b8bd0d9cf4441f2e920a2f3607a3be73379da29c45c3abaa2630e2b2c5ca",
+        "version": "1",
+        "track_id": "N4"
+      },
+      {
+        "node_id": "5",
+        "asset_id": "scene-path-d8dfe747d5475c6feca508251a651a3866219359fad090d385d8902fa8fb6099",
+        "version": "1",
+        "track_id": "N5"
+      },
+      {
+        "node_id": "6",
+        "asset_id": "scene-path-2f397cc1d749926ed448bf92205e7a7a137626996fc8460642d811a8f391fc05",
+        "version": "1",
+        "track_id": "N6"
+      },
+      {
+        "node_id": "7",
+        "asset_id": "scene-path-4273bb1010df436927c9d5e97cc8fc0ceaa3e9d0c775ffe839504587ac2cd02f",
+        "version": "1",
+        "track_id": "N7"
+      }
+    ],
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    }
+  },
+  "experiment": {
+    "experiment_id": "experiment-d571759a6f40-r1",
+    "version": "1",
+    "name": "黄河7移动节点协同通信与方位融合-15m",
+    "scenario": {
+      "scenario_id": "scenario-a1fb28511f39-r1",
+      "version": "1"
+    },
+    "routing": {
+      "mode": "Direct"
+    },
+    "mac": {
+      "mode": "AdaptiveTdma",
+      "slot_duration_ns": null,
+      "guard_interval_ns": null
+    },
+    "phy": {
+      "bit_rate_bits_per_second": "60",
+      "center_frequency_hz": 25000.0,
+      "occupied_bandwidth_hz": 4000.0,
+      "source_level_db_re_1upa_at_1m": 110.0,
+      "equivalent_noise_power_db_re_1upa2": 45.0,
+      "rx_quality_mode": "None",
+      "physical_layer": "Channel2Waveform",
+      "waveform_modulation": "Bfsk",
+      "waveform_noise": "Awgn",
+      "waveform_noise_psd_db_re_1upa2_per_hz": 30.0,
+      "osdm": null
+    },
+    "fusion": {
+      "workload": "BearingFusion",
+      "acceptance_profile": null,
+      "minimum_bearing_points": "5",
+      "maximum_fusion_period_ns": "180000000000",
+      "maximum_ber": 0.0001,
+      "target_reference": {
+        "x_meters": 200.0,
+        "y_meters": 80.0
+      }
+    },
+    "network_update_interval_cycles": "1",
+    "simulation_cycle_count": "30",
+    "deterministic_seed": "20261104",
+    "execution_mode": "PlanningV1",
+    "planning_cycle_duration_ns": "30000000000",
+    "adaptive_tdma": {
+      "safety_margin_ns": "200000000"
+    },
+    "mac_algorithm": null,
+    "flows": [],
+    "fusion_receiver_node_id": "0"
+  },
+  "execution": {
+    "simulation_cycle_count": "30",
+    "rx_quality_mode": "None",
+    "equivalent_noise_power_db_re_1upa2": 45.0,
+    "deterministic_seed": "20261104",
+    "physical_layer": "Channel2Waveform",
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 30.0
+  },
+  "limitations": [],
+  "actions": {
+    "run_id": "run-8c5165c777ad4a9dbfb66999056639a3",
+    "experiment_name": "黄河7移动节点协同通信与方位融合-15m",
+    "scenario_name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "edit": {
+      "available": true,
+      "experiment_draft_id": "experiment-d571759a6f40",
+      "captured_revision": 1,
+      "current_revision": 1,
+      "scenario_draft_id": "scenario-a1fb28511f39",
+      "captured_scenario_revision": 1,
+      "current_scenario_revision": 1,
+      "reason": null
+    },
+    "rerun": {
+      "available": true,
+      "reason": null
+    },
+    "timing": null
+  },
+  "recorded_channel": null,
+  "recorded_proxy": null,
+  "physics_input_sha256": null
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": "browser",
+    "failure": "Error: Timeout: [...document.querySelectorAll('a')].some(e=>e.textContent===\"黄河五移动节点协同通信与方位融合-5m\")",
+    "errors": []
+  },
+  {
+    "attempt": "browser-v2",
+    "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!allText.includes('融合轮次')&&!allText.includes('本轮有效观测'))\n",
+    "errors": []
+  },
+  {
+    "attempt": "browser-final",
+    "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.max(...layout.values.map(e=>e.y))-Math.min(...layout.values.map(e=>e.y))<2)\n",
+    "errors": []
+  }
+]

@@ -309,9 +309,9 @@ svg text { fill: #334c60; font-family: inherit; }
 }
 .runtime-workspace .runtime-metrics-panel .live-metric-strip { margin:10px; background:#fff; }
 .runtime-workspace .runtime-metrics-panel .live-metric-strip > span { background:#fff; padding:8px; }
-.runtime-workspace .runtime-metrics-panel .live-metric-strip > span:nth-child(-n+3) { background:#eef5fb; }
+.runtime-workspace .runtime-metrics-panel .live-metric-strip > span:nth-child(-n+3) { background:#eef5fb; display:grid; grid-template-rows:minmax(32px,auto) minmax(24px,auto) minmax(14px,auto); align-content:start; }
 .runtime-workspace .runtime-metrics-panel .live-metric-strip > span:nth-child(-n+3) b { font-size:20px; font-weight:650; }
-.runtime-workspace .runtime-metrics-panel .live-metric-strip > span:nth-child(3) b { font-size:14px; white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+.runtime-workspace .runtime-metrics-panel .live-metric-strip > span:nth-child(-n+3) b { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
 .runtime-workspace .runtime-metrics-panel :is(.quality-basis,.quality-coverage) { padding:7px 10px; background:#f5f8fb; margin:0; }
 .runtime-workspace .runtime-log-panel { display:flex; flex-direction:column; flex:1 1 220px; min-height:180px; }
 .runtime-workspace .runtime-log-panel > .inspector-heading { flex-shrink:0; }

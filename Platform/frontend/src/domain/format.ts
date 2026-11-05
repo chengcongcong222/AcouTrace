@@ -20,3 +20,7 @@ export function formatFrequency(hertz: number): string {
 export function formatBer(value: number | null): string {
   return value === null ? "NotEvaluated" : `${value}（无量纲）`;
 }
+
+export function scientificBer(value: number): string {
+  return !Number.isFinite(value) || value < 0 ? "—" : value === 0 ? "0" : value.toExponential(2);
+}

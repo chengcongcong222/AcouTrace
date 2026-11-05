@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "key": "5m",
+      "case_id": "cooperative-bearing-5m-v2",
+      "name": "黄河五移动节点协同通信与方位融合-5m",
+      "environment_name": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "scenario_name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+      "environment": {
+        "bathymetry": [
+          {
+            "depth_meters": 5,
+            "range_meters": 0
+          },
+          {
+            "depth_meters": 5,
+            "range_meters": 300
+          }
+        ],
+        "bellhop": {
+          "beam_count": 4001,
+          "maximum_launch_angle_degrees": 80,
+          "minimum_launch_angle_degrees": -80,
+          "output": "Arrivals",
+          "range_sample_count": 301,
+          "receiver_depths_meters": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4
+          ],
+          "source_depths_meters": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4
+          ]
+        },
+        "bottom": {
+          "attenuation_db_per_wavelength": 0.8,
+          "density_grams_per_cubic_centimeter": 1.5,
+          "sound_speed_meters_per_second": 1600
+        },
+        "center_frequency_hz": 25000,
+        "description": "5 m 恒定水深工程假设；沿用 WOA23 浅海 0–5 m SSP，不是黄河淡水实测数据；不含水流、泥沙及三维河岸效应。",
+        "preset_case_id": "cooperative-bearing-5m-v2",
+        "sound_speed_profile": [
+          {
+            "depth_meters": 0.0,
+            "speed_meters_per_second": 1536.136
+          },
+          {
+            "depth_meters": 5.0,
+            "speed_meters_per_second": 1536.124
+          }
+        ],
+        "sources": {
+          "bottom": {
+            "source": "Explicit engineering assumption, not WOA"
+          },
+          "ssp": {
+            "grid_coordinate": {
+              "latitude": 17.5,
+              "longitude": 109.5
+            },
+            "month": 4,
+            "provider": "WOA23 April ocean climatology proxy",
+            "source_file_sha256": "38047e51156615bdf6e3e6d1d2cac1731106dacf6581bd6538b372187250a69b"
+          }
+        }
+      },
+      "trajectory": {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "version": 1,
+        "name": "5节点同向缓行 · 0.1 m/s · 660 s",
+        "content": "track_id,time_s,x_m,y_m,z_m\nN0,0.0,157.0,-6.0,-2.5\nN0,660.0,157.0,-6.0,-2.5\nN1,0.0,116.0,-41.0,-2.5\nN1,660.0,182.0,-41.0,-2.5\nN2,0.0,69.0,-28.0,-4.0\nN2,660.0,135.0,-28.0,-4.0\nN3,0.0,102.0,-7.0,-2.5\nN3,660.0,168.0,-7.0,-2.5\nN4,0.0,81.0,16.0,-2.5\nN4,660.0,147.0,16.0,-2.5\nN5,0.0,124.0,40.0,-2.5\nN5,660.0,190.0,40.0,-2.5\n"
+      },
+      "scenario": {
+        "environment_version": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 157,
+              "y_meters": -6,
+              "z_meters": -2.5
+            },
+            "node_id": "0"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 116,
+              "y_meters": -41,
+              "z_meters": -2.5
+            },
+            "node_id": "1"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 69,
+              "y_meters": -28,
+              "z_meters": -4
+            },
+            "node_id": "2"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 102,
+              "y_meters": -7,
+              "z_meters": -2.5
+            },
+            "node_id": "3"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 81,
+              "y_meters": 16,
+              "z_meters": -2.5
+            },
+            "node_id": "4"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 124,
+              "y_meters": 40,
+              "z_meters": -2.5
+            },
+            "node_id": "5"
+          }
+        ],
+        "preset_case_id": "cooperative-bearing-5m-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_bindings": [
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "0",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "1",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "2",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "3",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "4",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+            "node_id": "5",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N5",
+            "version": 1
+          }
+        ]
+      },
+      "experiment": {
+        "adaptive_tdma": {
+          "safety_margin_ns": "200000000"
+        },
+        "bit_rate_bits_per_second": "60",
+        "center_frequency_hz": 25000,
+        "deterministic_seed": "20261104",
+        "equivalent_noise_power_db_re_1upa2": 45,
+        "execution_mode": "PlanningV1",
+        "fusion_receiver_node_id": "0",
+        "mac_mode": "AdaptiveTdma",
+        "maximum_ber": 0.0001,
+        "maximum_fusion_period_ns": "180000000000",
+        "minimum_bearing_points": "5",
+        "occupied_bandwidth_hz": 4000,
+        "physical_layer": "Channel2Waveform",
+        "planning_cycle_duration_ns": "20000000000",
+        "preset_case_id": "cooperative-bearing-5m-v2",
+        "routing_mode": "Direct",
+        "simulation_cycle_count": "30",
+        "source_level_db": 110,
+        "target_x_m": 161,
+        "target_y_m": 15,
+        "waveform_modulation": "Bfsk",
+        "waveform_noise": "Awgn",
+        "waveform_noise_psd_db_re_1upa2_per_hz": 38,
+        "workload": "BearingFusion"
+      }
+    },
+    {
+      "key": "15m",
+      "case_id": "cooperative-bearing-15m-v1",
+      "name": "黄河7移动节点协同通信与方位融合-15m",
+      "environment_name": "黄河浅水环境-15m",
+      "scenario_name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+      "environment": {
+        "bathymetry": [
+          {
+            "depth_meters": 15,
+            "range_meters": 0
+          },
+          {
+            "depth_meters": 15,
+            "range_meters": 300
+          }
+        ],
+        "bellhop": {
+          "beam_count": 4001,
+          "maximum_launch_angle_degrees": 80,
+          "minimum_launch_angle_degrees": -80,
+          "output": "Arrivals",
+          "range_sample_count": 301,
+          "receiver_depths_meters": [
+            2,
+            4,
+            6,
+            7.5,
+            9,
+            11,
+            13
+          ],
+          "source_depths_meters": [
+            2,
+            4,
+            6,
+            7.5,
+            9,
+            11,
+            13
+          ]
+        },
+        "bottom": {
+          "attenuation_db_per_wavelength": 0.8,
+          "density_grams_per_cubic_centimeter": 1.5,
+          "sound_speed_meters_per_second": 1600
+        },
+        "center_frequency_hz": 25000,
+        "description": "15 m 恒定水深工程场景；采用 WOA23 浅海水文替代，不是黄河实测数据。",
+        "preset_case_id": "cooperative-bearing-15m-v1",
+        "sound_speed_profile": [
+          {
+            "depth_meters": 0.0,
+            "speed_meters_per_second": 1536.136
+          },
+          {
+            "depth_meters": 5.0,
+            "speed_meters_per_second": 1536.124
+          },
+          {
+            "depth_meters": 10.0,
+            "speed_meters_per_second": 1535.833
+          },
+          {
+            "depth_meters": 15.0,
+            "speed_meters_per_second": 1535.419
+          }
+        ],
+        "sources": {
+          "bottom": {
+            "source": "Explicit engineering assumption, not WOA"
+          },
+          "ssp": {
+            "grid_coordinate": {
+              "latitude": 17.5,
+              "longitude": 109.5
+            },
+            "month": 4,
+            "provider": "WOA23 April ocean climatology proxy",
+            "source_file_sha256": "38047e51156615bdf6e3e6d1d2cac1731106dacf6581bd6538b372187250a69b"
+          }
+        }
+      },
+      "trajectory": {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "version": 4,
+        "name": "7节点同向缓行 · 0.01 m/s · 1000 s",
+        "content": "track_id,time_s,x_m,y_m,z_m\nN0,0.0,180.0,0.0,-7.5\nN0,1000.0,180.0,0.0,-7.5\nN1,0.0,140.0,-18.0,-7.5\nN1,1000.0,150.0,-18.0,-7.5\nN2,0.0,145.0,-12.0,-7.5\nN2,1000.0,155.0,-12.0,-7.5\nN3,0.0,150.0,-6.0,-7.5\nN3,1000.0,160.0,-6.0,-7.5\nN4,0.0,135.0,0.0,-7.5\nN4,1000.0,145.0,0.0,-7.5\nN5,0.0,150.0,6.0,-7.5\nN5,1000.0,160.0,6.0,-7.5\nN6,0.0,145.0,12.0,-7.5\nN6,1000.0,155.0,12.0,-7.5\nN7,0.0,140.0,18.0,-7.5\nN7,1000.0,150.0,18.0,-7.5\n"
+      },
+      "scenario": {
+        "environment_version": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 180,
+              "y_meters": 0,
+              "z_meters": -7.5
+            },
+            "node_id": "0"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 140,
+              "y_meters": -18,
+              "z_meters": -7.5
+            },
+            "node_id": "1"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 145,
+              "y_meters": -12,
+              "z_meters": -7.5
+            },
+            "node_id": "2"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 150,
+              "y_meters": -6,
+              "z_meters": -7.5
+            },
+            "node_id": "3"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 135,
+              "y_meters": 0,
+              "z_meters": -7.5
+            },
+            "node_id": "4"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 150,
+              "y_meters": 6,
+              "z_meters": -7.5
+            },
+            "node_id": "5"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 145,
+              "y_meters": 12,
+              "z_meters": -7.5
+            },
+            "node_id": "6"
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "initial_position": {
+              "x_meters": 140,
+              "y_meters": 18,
+              "z_meters": -7.5
+            },
+            "node_id": "7"
+          }
+        ],
+        "preset_case_id": "cooperative-bearing-15m-v1",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_bindings": [
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "0",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N0",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "1",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N1",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "2",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N2",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "3",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N3",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "4",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N4",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "5",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N5",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "6",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N6",
+            "version": 4
+          },
+          {
+            "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+            "node_id": "7",
+            "placement_mode": "RelativeToNodeStart",
+            "track_id": "N7",
+            "version": 4
+          }
+        ]
+      },
+      "experiment": {
+        "adaptive_tdma": {
+          "safety_margin_ns": "200000000"
+        },
+        "bit_rate_bits_per_second": "60",
+        "center_frequency_hz": 25000,
+        "deterministic_seed": "20261104",
+        "execution_mode": "PlanningV1",
+        "flows": [],
+        "fusion_receiver_node_id": "0",
+        "mac_mode": "AdaptiveTdma",
+        "maximum_ber": 0.0001,
+        "maximum_fusion_period_ns": "180000000000",
+        "minimum_bearing_points": "5",
+        "occupied_bandwidth_hz": 4000,
+        "physical_layer": "Channel2Waveform",
+        "planning_cycle_duration_ns": "30000000000",
+        "preset_case_id": "cooperative-bearing-15m-v1",
+        "routing_mode": "Direct",
+        "simulation_cycle_count": "30",
+        "source_level_db": 110,
+        "target_x_m": 200,
+        "target_y_m": 80,
+        "waveform_modulation": "Bfsk",
+        "waveform_noise": "Awgn",
+        "waveform_noise_psd_db_re_1upa2_per_hz": 25,
+        "workload": "BearingFusion"
+      }
+    }
+  ]
+}

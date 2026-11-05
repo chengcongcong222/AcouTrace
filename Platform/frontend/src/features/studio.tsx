@@ -19,7 +19,7 @@ import { physicalModeLabel } from "../productLanguage";
 import { formatNanoseconds } from "../domain/format";
 import { cumulativeTrends, eventTechnicalDetail, projectionCounts } from "../domain/runAnalytics";
 import { createBoundedSceneView, createRecordedSceneView } from "../domain/worldViewTransform";
-import { defaultEventKinds, eventLabels, displayEvents, qualityAt, communicationLinks, communicationProgress, runPhysicalMode, secondsLabel } from "../domain/runtimePresentation";
+import { defaultEventKinds, eventLabels, displayEvents, qualityAt, communicationLinks, communicationProgress, runPhysicalMode, secondsLabel, cycleTimingAt } from "../domain/runtimePresentation";
 import { eventCurve, positionAt, positionSamples, replayDelay, seekTime, studioEvents, timePercent, type StudioEvent } from "../domain/studio";
 
 const timelineLanes = [
@@ -225,6 +225,7 @@ function StudioRunSession({ runId, livePresentation }: { runId: string; livePres
   const shownEvents = displayEvents(prefix, visibleKinds, observationLayer === "physical");
   const mode = runPhysicalMode(result.data, experiment?.phy.physical_layer, prefix);
   const quality = qualityAt(visible, mode === "unknown" ? "unknown" : mode !== "A");
+  const cycleTiming = cycleTimingAt(prefix, row?.at ?? "0", experiment?.planning_cycle_duration_ns);
   const communication = communicationProgress(prefix, row?.event, shownEvents);
   const counts = projectionCounts(visible), trends = cumulativeTrends(visible);
   const capabilitiesByNode = new Map(context.data?.scenario.nodes.map(n => [n.node_id, n] as const) ?? []);
@@ -294,7 +295,17 @@ function StudioRunSession({ runId, livePresentation }: { runId: string; livePres
       <aside className="studio-inspector link-inspector runtime-observation-panel" aria-label="通信观察与统计">
         <section className="runtime-view-toolbar"><div><strong>通信观察</strong><select aria-label="通信观测层" value={observationLayer} onChange={(event) => changeObservationLayer(event.target.value as "protocol" | "physical")}><option value="protocol">协议目标链路（默认）</option><option value="physical">完整物理信道（含旁听）</option></select></div><details><summary>显示范围与数据说明</summary><p>{observationLayer === "protocol" ? "只突出当前跳目标及其解码结果；真实旁听事件未删除，可切换完整物理信道查看。" : `当前显示共享声学信道全部候选接收：旁听 ${physicalCounts.overheard}，未解码 ${physicalCounts.notDecoded}。`}</p><p>信道计算不是到达事件；“实际到达”来自信号经过传播时延后的正式事件。</p></details></section>
         <section className="research-panel runtime-metrics-panel" aria-label="运行统计面板"><div className="runtime-stat-heading"><strong>当前进度统计</strong>{pair && <RunModeSelect group={pair} runId={runId} onChange={id => navigate(`/runs/${id}?group=${pair.group_id}`)} />}<button type="button" disabled={!result.data} onClick={() => setResultOpen(true)}>查看结果</button></div>
-        <section className="live-metric-strip" aria-label="当前展示进度统计"><span><small>{mode === "C" ? "本次样本功率比（非标定）" : "最近接收信噪比 SNR"}</small><b>{quality.snr}</b></span><span><small>{(mode === "B" || mode === "C") ? "通信误码率 BER" : mode === "A" ? "通信误码率 BER（模型）" : "误码率 BER"}</small><b>{quality.ber}</b></span><span><small>通信传输速率</small><b>{context.data?.recorded_proxy?.transmitter_modulations?.length ? "逐节点配置" : <>{experiment?.phy.bit_rate_bits_per_second ?? "—"}<small> bit/s</small></>}</b></span><span><small>累计发送</small><b>{counts.transmissions}</b></span><span><small>目标链路交付</small><b>{counts.localDeliveries}</b></span><span><small>解码失败</small><b>{counts.notDecoded}</b></span><span><small>{mode === "C" ? "建模传播时延" : "最近传播时延"}</small><b>{lastDelay === undefined ? "—" : `${lastDelay.toFixed(3)} s`}</b></span><span><small>{mode === "C" ? "CRC 通过" : "融合轮次"}</small><b>{mode === "C" ? quality.crcPass : visible.filter((event) => event.trace.kind === "Fusion").length}</b></span><span><small>{mode === "C" ? "已比较比特" : "本轮有效观测"}</small><b>{mode === "C" ? quality.bits : visible.flatMap((event) => event.trace.kind === "Fusion" ? [event.trace.payload.observation_count] : []).at(-1) ?? "—"}</b></span></section>
+        <section className="live-metric-strip" aria-label="当前展示进度统计">
+          <span><small>通信传输速率</small><b>{context.data?.recorded_proxy?.transmitter_modulations?.length ? "逐节点配置" : <>{experiment?.phy.bit_rate_bits_per_second ?? "—"}<small> bit/s</small></>}</b></span>
+          <span><small>{mode === "A" ? "通信误码率 BER（模型）" : "通信误码率 BER"}</small><b>{quality.ber}</b></span>
+          <span title="已完成轮次取实际周期边界之差；进行中显示本轮已用时间与计划时长。"><small>周期轮次时间</small><b>{cycleTiming.complete ? secondsLabel(cycleTiming.durationNs!) : `${secondsLabel(cycleTiming.elapsedNs)} / ${cycleTiming.durationNs ? secondsLabel(cycleTiming.durationNs) : "—"}`}</b><small>第 {cycleTiming.number} 轮 · {cycleTiming.complete ? "已完成" : "进行中"}</small></span>
+          <span><small>累计发送</small><b>{counts.transmissions}</b></span>
+          <span><small>目标链路交付</small><b>{counts.localDeliveries}</b></span>
+          <span><small>解码失败</small><b>{counts.notDecoded}</b></span>
+          <span><small>{mode === "C" ? "本次样本功率比（非标定）" : "最近接收信噪比 SNR"}</small><b>{quality.snr}</b></span>
+          <span><small>{mode === "C" ? "建模传播时延" : "最近传播时延"}</small><b>{lastDelay === undefined ? "—" : `${lastDelay.toFixed(3)} s`}</b></span>
+          <span title="最近一次融合实际采用的有效方位观测数。"><small>{mode === "C" ? "已比较比特" : "有效方位维数"}</small><b>{mode === "C" ? quality.bits : visible.flatMap((event) => event.trace.kind === "Fusion" ? [event.trace.payload.observation_count] : []).at(-1) ?? "—"}</b></span>
+        </section>
         <p className="quality-basis">{quality.basis}{mode === "A" ? "（不代表逐比特实测）" : ""}</p>
         {row?.event.trace.kind === "Reception" && row.event.trace.payload.mixture && <p className="quality-basis">
           本次接收：{row.event.trace.payload.mixture.signal_count} 路信号 · {row.event.trace.payload.mixture.sample_count} 个混合采样点。

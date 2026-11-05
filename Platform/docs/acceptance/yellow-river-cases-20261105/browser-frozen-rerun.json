@@ -1,0 +1,185 @@
+{
+  "method": "Chromium CDP operations on main 4182/8012; API reads verify frozen inputs and actual results",
+  "errors": [],
+  "reruns": [
+    {
+      "name": "黄河五移动节点协同通信与方位融合-5m",
+      "original_run_id": "run-9f4b70bc18284137bad3cda00d790e02",
+      "run_id": "run-00afd996501046dc867bcf4574f68359",
+      "definition_sha256": "fa9e0b7e10676cacf37c99bba463544610dd3c41d6457988a9bbfa46d345ab03",
+      "bits": 18000,
+      "errors": 1,
+      "ber": "5.56e-5",
+      "widths": [
+        {
+          "width": 1440,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1110,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 1207.65625,
+              "y": 248,
+              "width": 79.671875
+            },
+            {
+              "x": 1305.328125,
+              "y": 248,
+              "width": 79.65625
+            }
+          ],
+          "cellOverflow": false
+        },
+        {
+          "width": 1920,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1457.59375,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 1599.390625,
+              "y": 248,
+              "width": 83
+            },
+            {
+              "x": 1741.1875,
+              "y": 248,
+              "width": 87
+            }
+          ],
+          "cellOverflow": false
+        },
+        {
+          "width": 2560,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1920.359375,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 2121.234375,
+              "y": 248,
+              "width": 83
+            },
+            {
+              "x": 2322.109375,
+              "y": 248,
+              "width": 87
+            }
+          ],
+          "cellOverflow": false
+        }
+      ],
+      "metrics": [
+        "通信传输速率\n60 bit/s",
+        "通信误码率 BER\n5.56e-5",
+        "周期轮次时间\n20 s\n第 30 轮 · 已完成",
+        "累计发送\n150",
+        "目标链路交付\n149",
+        "解码失败\n1",
+        "最近接收信噪比 SNR\n9.8 dB",
+        "最近传播时延\n0.018 s",
+        "有效方位维数\n5"
+      ],
+      "reference": "通信误码率 BER\tBER ≤ 1e-4\t\n接收波形逐比特统计（仿真，非硬件实测）：累计 5.56e-5\n1 / 18000 bit；150 个已记录目标接收；不含旁听。"
+    },
+    {
+      "name": "黄河7移动节点协同通信与方位融合-15m",
+      "original_run_id": "run-e75ffa6515334de6aff8ae825fceff3c",
+      "run_id": "run-b58a5d9047ee4cf6ab6088ee949e7159",
+      "definition_sha256": "70bfab7c9d16c49128f0577f2e434ade3cc1ef88934e318c1bf9688d185ab185",
+      "bits": 25200,
+      "errors": 2,
+      "ber": "7.94e-5",
+      "widths": [
+        {
+          "width": 1440,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1110,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 1207.65625,
+              "y": 248,
+              "width": 79.671875
+            },
+            {
+              "x": 1305.328125,
+              "y": 248,
+              "width": 79.65625
+            }
+          ],
+          "cellOverflow": false
+        },
+        {
+          "width": 1920,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1457.59375,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 1599.390625,
+              "y": 248,
+              "width": 83
+            },
+            {
+              "x": 1741.1875,
+              "y": 248,
+              "width": 87
+            }
+          ],
+          "cellOverflow": false
+        },
+        {
+          "width": 2560,
+          "overflow": false,
+          "values": [
+            {
+              "x": 1920.359375,
+              "y": 248,
+              "width": 72
+            },
+            {
+              "x": 2121.234375,
+              "y": 248,
+              "width": 83
+            },
+            {
+              "x": 2322.109375,
+              "y": 248,
+              "width": 87
+            }
+          ],
+          "cellOverflow": false
+        }
+      ],
+      "metrics": [
+        "通信传输速率\n60 bit/s",
+        "通信误码率 BER\n7.94e-5",
+        "周期轮次时间\n30 s\n第 30 轮 · 已完成",
+        "累计发送\n210",
+        "目标链路交付\n207",
+        "解码失败\n3",
+        "最近接收信噪比 SNR\n20 dB",
+        "最近传播时延\n0.024 s",
+        "有效方位维数\n7"
+      ],
+      "reference": "通信误码率 BER\tBER ≤ 1e-4\t\n接收波形逐比特统计（仿真，非硬件实测）：累计 7.94e-5\n2 / 25200 bit；210 个已记录目标接收；不含旁听。"
+    }
+  ],
+  "passed": true
+}

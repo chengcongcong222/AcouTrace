@@ -1,3 +1,4 @@
+import { scientificBer } from "../domain/format";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
@@ -48,7 +49,7 @@ export function StudioResultPage() {
 }
 
 const number = (value: number, digits = 3) => value === 0 ? "0" : Math.abs(value) < 10 ** -digits ? value.toExponential(3) : value.toLocaleString("zh-CN", { maximumFractionDigits: digits });
-const berNumber = (value: number) => value !== 0 && Math.abs(value) < 0.001 ? value.toExponential(3) : number(value, 4);
+const berNumber = scientificBer;
 const quantity = (value: number, unit: string) => unit === "BER" || unit === "无量纲" ? berNumber(value) : number(value, unit === "dB" ? 2 : 3);
 const percent = (value: number) => `${number(value * 100)}%`;
 const seconds = (nanoseconds: string) => `${number(Number(BigInt(nanoseconds)) / 1e9)} s`;
@@ -184,7 +185,7 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
       <div className="analysis-reference-table"><table aria-label="参考要求与本次记录"><thead><tr><th>对照内容</th><th>参考要求</th><th>本次记录与含义</th></tr></thead><tbody>
         <tr><th scope="row">多节点协同</th><td>{experiment?.fusion.acceptance_profile === "Acceptance4Node" ? "旧案例：3–4 个节点" : "本次布设与实际交付分别核对"}</td><td>{p.node_count} 个节点<small>来自本次运行结果，不代表每个节点都已成功交付数据。</small></td></tr>
         <tr><th scope="row">通信传输速率</th><td>{acceptanceReference.communication_rate_bits_per_second} bit/s</td><td>{experiment ? `${experiment.phy.bit_rate_bits_per_second} bit/s` : "本次配置快照未提供"}<small>来自本次运行冻结的实验配置，不用接收数量或吞吐量替代。</small></td></tr>
-        <tr><th scope="row">通信误码率 BER</th><td>BER ≤ {acceptanceReference.maximum_bit_error_rate.toExponential()}</td><td>{referenceBer.groups.length ? referenceBer.groups.map(group => <div key={group.source}>{berSourceLabel[group.source]}：最大 <b>{berNumber(group.maximum)}</b><small>{group.count} 个已记录目标接收；不含旁听。</small></div>) : "尚无可核对的目标接收误码记录"}{!referenceBer.complete && <small>目标接收证据尚不完整，已有样本不能代表整次运行。</small>}</td></tr>
+        <tr><th scope="row">通信误码率 BER</th><td>BER ≤ {acceptanceReference.maximum_bit_error_rate.toExponential()}</td><td>{referenceBer.groups.length ? referenceBer.groups.map(group => <div key={group.source}>{berSourceLabel[group.source]}：{group.weighted === undefined ? "最大" : "累计"} <b>{berNumber(group.weighted ?? group.maximum)}</b><small>{group.bits !== undefined ? `${group.errors} / ${group.bits} bit；` : ""}{group.count} 个已记录目标接收；不含旁听。</small></div>) : "尚无可核对的目标接收误码记录"}{!referenceBer.complete && <small>目标接收证据尚不完整，已有样本不能代表整次运行。</small>}</td></tr>
         <tr><th scope="row">特征级融合</th><td>网络传输后融合特征</td><td>{communicationOnly ? "本实验未启用融合业务" : result.fusion_results.length ? `已形成 ${result.fusion_results.length} 轮结果` : "尚未形成融合结果"}<small>输入是成功送达融合中心的方位与位置特征，不是直接把各节点的原始波形合并。</small></td></tr>
         <tr><th scope="row">有效方位观测</th><td>每轮不少于 {acceptanceReference.minimum_bearing_points} 点</td><td>{result.fusion_results.length ? <div className="analysis-reference-rounds">{result.fusion_results.map(item => <span key={item.fusion_sequence}>第 {item.fusion_sequence} 轮：{item.observation_count} 条</span>)}</div> : communicationOnly ? "本实验未启用" : "尚无已完成窗口"}<small>观测点按节点与观测序号去重；本案例同时核对每轮的不同来源节点数。</small></td></tr>
         <tr><th scope="row">完整探测周期</th><td>≤ {String(BigInt(acceptanceReference.maximum_fusion_period_ns) / 60_000_000_000n)} min（{seconds(acceptanceReference.maximum_fusion_period_ns)}）</td><td>{communicationOnly ? "本实验未启用融合业务" : rounds ? `见上方逐轮核对：${rounds.rows.filter(r => r.complete).length} 轮来源齐备 / ${rounds.rows.length} 轮已结束` : "缺少逐轮布设或事件证据"}{result.fusion_results.length > 0 && <small>已记录的是融合窗口耗时：{result.fusion_results.map(item => `第 ${item.fusion_sequence} 轮 ${seconds(item.fusion_period_ns)}`).join("；")}。</small>}</td></tr>

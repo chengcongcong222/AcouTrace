@@ -90,7 +90,7 @@ describe("result statistics retain measurement scope", () => {
       { transmission_id: "7", receiver_node_id: "3", payload_bit_count: "90", bit_error_count: "0", crc_ok: true },
     ] } };
     const evidence = targetBerReference(item, resultEventStatistics(item, events, true), "B");
-    expect(evidence).toEqual({ groups: [{ source: "Waveform", maximum: 0.2, count: "1" }], missing: 0, complete: true, targetAttempts: 1 });
+    expect(evidence).toEqual({ groups: [{ source: "Waveform", maximum: 0.2, count: "1", weighted: 0.2, bits: "10", errors: "2" }], missing: 0, complete: true, targetAttempts: 1 });
     const absent = { ...item, visualization: { ...item.visualization!, waveform: item.visualization!.waveform.slice(1) } };
     expect(targetBerReference(absent, resultEventStatistics(absent, events, true), "B")).toEqual({ groups: [], missing: 1, complete: false, targetAttempts: 1 });
   });
@@ -102,6 +102,20 @@ describe("result statistics retain measurement scope", () => {
     const historical = targetBerReference(item, resultEventStatistics(item, []), "unknown");
     expect(historical.groups[0].source).toBe("Unspecified");
     expect(historical.complete).toBe(false);
+  });
+  it("reports the target waveform bit-weighted BER separately from the maximum frame BER", () => {
+    const first = events[0];
+    if (first.trace.kind !== "Transmission") throw Error("fixture");
+    const paired = [...events, { ...first, sequence: "6", trace: { ...first.trace,
+      payload: { ...first.trace.payload, transmission_id: "8" } } }];
+    const item = { ...result, visualization: { positions_complete: true, generated_feature_count: "0", positions: [], fusion_sources: [], waveform: [
+      { transmission_id: "7", receiver_node_id: "2", payload_bit_count: "100", bit_error_count: "1", crc_ok: false },
+      { transmission_id: "8", receiver_node_id: "2", payload_bit_count: "9900", bit_error_count: "0", crc_ok: true },
+      { transmission_id: "8", receiver_node_id: "3", payload_bit_count: "100000", bit_error_count: "0", crc_ok: true },
+    ] } };
+    expect(targetBerReference(item, resultEventStatistics(item, paired, true), "B").groups).toEqual([
+      { source: "Waveform", maximum: 0.01, weighted: 0.0001, bits: "10000", errors: "1", count: "2" },
+    ]);
   });
 });
 
@@ -118,7 +132,7 @@ describe("mode-aware scientific result presentation", () => {
     expect(within(screen.getByText("平均信号衰减").closest("div")!).getByText("49.95")).toBeTruthy();
     expect(within(screen.getByText("平均信号传播用时").closest("div")!).getByText("0.712")).toBeTruthy();
     expect(screen.getByTitle("180.123456789 s (180123456789 ns)").textContent).toBe("180.123 s");
-    expect(screen.getAllByText("1.234e-9").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("1.23e-9").length).toBeGreaterThan(0);
   });
 
   it("uses waveform rather than modeled SNR in mode B and reports the partial power coverage", () => {
@@ -193,7 +207,7 @@ describe("mode-aware scientific result presentation", () => {
     ] } };
     render(<ResultAnalysis result={item} />);
     const row = screen.getByText("通信误码率 BER（加权）").closest("tr")!;
-    expect(within(row).getByText("0.025")).toBeTruthy();
+    expect(within(row).getByText("2.50e-2")).toBeTruthy();
     expect(screen.getByText("每次发送 × 接收节点，含旁听")).toBeTruthy();
     expect(screen.getByText("6 / 120")).toBeTruthy();
     expect(screen.getByText("失败")).toBeTruthy();

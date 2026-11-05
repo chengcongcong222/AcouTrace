@@ -173,7 +173,7 @@ describe("authoritative Run and Result views", () => {
     installApi({ [`/runs/${result.run_id}/results`]: { body: { ...result,
       acceptance_report: { ...result.acceptance_report!, overall: "Pass", maximum_ber: 0.9 } } } });
     renderRoute(`/results/${result.run_id}`);
-    expect(await screen.findByText("0.9")).toBeTruthy();
+    expect(await screen.findByText("9.00e-1")).toBeTruthy();
     expect(screen.queryByText("Pass")).toBeNull();
     expect(document.body.textContent).not.toContain("满足要求");
   });

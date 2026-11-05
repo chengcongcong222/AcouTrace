@@ -212,7 +212,7 @@ describe("new run progressive observation", () => {
     fireEvent.click(screen.getByRole("button", { name: "实时跟随" }));
     expect(screen.getByText("通信误码率 BER")).toBeTruthy();
     expect(screen.queryByText("通信误码率 BER（模型）")).toBeNull();
-    expect(screen.getByText("0.02")).toBeTruthy();
+    expect(screen.getByText("2.00e-2")).toBeTruthy();
     expect(screen.getByText(/错误比特 2 \/ 已比较比特 100/)).toBeTruthy();
     expect(screen.getByText(/1\/1 次已处理目标接收有质量记录/)).toBeTruthy();
     const progress = screen.getByRole("region", { name: "当前发送的接收进度" });
@@ -220,7 +220,7 @@ describe("new run progressive observation", () => {
     expect(within(progress).getByText("数据已交付")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "接收完成" }));
     expect(screen.queryByRole("region", { name: "当前发送的接收进度" })).toBeNull();
-    expect(screen.getByText("0.02")).toBeTruthy();
+    expect(screen.getByText("2.00e-2")).toBeTruthy();
   });
 
   it("keeps experiment controls and observation tools in the sidebars, leaving the canvas and timeline as main regions", async () => {

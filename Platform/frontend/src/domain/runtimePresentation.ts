@@ -1,5 +1,6 @@
 import type { ResultDto, RunEventDto } from "../api/types";
 import { physicalMode, waveformSignalToNoise, type PhysicalMode } from "./resultAnalysis";
+import { scientificBer } from "./format";
 
 export const defaultEventKinds = ["SignalArrival", "Reception", "Fusion"];
 export const eventLabels: Record<string, string> = { Transmission: "开始发送", ChannelOutcome: "信道计算", SignalArrival: "实际到达", Reception: "接收完成", Fusion: "融合结果", CycleCommit: "周期完成" };
@@ -58,13 +59,27 @@ export function qualityAt(events: readonly RunEventDto[], waveformMode: boolean 
       if (!q || q.source !== "Modeled") continue;
       evaluated++;
       snr = `${compactNumber(q.signal_to_noise_ratio_db, 1)} dB`;
-      ber = compactNumber(q.bit_error_rate, 4);
+      ber = scientificBer(q.bit_error_rate);
     }
   }
-  if (waveformMode === true && bits > 0n) ber = compactNumber(Number(errors) / Number(bits), 4);
+  if (waveformMode === true && bits > 0n) ber = scientificBer(Number(errors) / Number(bits));
   return { snr, ber, bits: String(bits), errors: String(errors), crcPass, crcFail,
     receptions, evaluated, missing: receptions - evaluated,
     basis: waveformMode === "unknown" ? "历史记录未标明物理模式，不推测误码率" : waveformMode ? "已接收帧累计实际误码率" : "最近接收链路 · 理论 BPSK/AWGN" };
+}
+
+/** Only the watched event prefix is used; never reveal a future cycle boundary. */
+export function cycleTimingAt(events: readonly RunEventDto[], atNs: string, plannedNs?: string | null) {
+  const commits = events.flatMap(e => e.trace.kind === "CycleCommit" ? [e.trace.payload] : []);
+  const last = commits.at(-1), previous = commits.at(-2);
+  const now = BigInt(atNs);
+  if (last && BigInt(last.committed_at_ns) === now) {
+    return { number: String(BigInt(last.cycle_id) + 1n), elapsedNs: String(now - BigInt(previous?.committed_at_ns ?? "0")),
+      durationNs: String(now - BigInt(previous?.committed_at_ns ?? "0")), complete: true };
+  }
+  return { number: String(last ? BigInt(last.cycle_id) + 2n : 1n),
+    elapsedNs: String(now > BigInt(last?.committed_at_ns ?? "0") ? now - BigInt(last?.committed_at_ns ?? "0") : 0n),
+    durationNs: plannedNs ?? null, complete: false };
 }
 
 /** Read-only join of one physical transmission, not a guessed MAC/cooperation group. */

@@ -1,13 +1,15 @@
 # NS3-BELLHOP Platform
 
-This directory is the standalone C++23/ns-3.47 Platform product. The formal
-P0-S5 demo is `Acceptance4Node`: three moving sensor nodes and one fixed fusion
-center. `Extended6Node` is an extension and is not part of the third-party
-acceptance baseline.
+This directory is the C++23/ns-3.47 Platform implementation. The current main
+version and deployed usage are described in the [repository entry](../README.md).
+The editable 5 m / 15 m cooperative cases are installed with
+`scripts/install_yellow_river_cases.py`; their full inputs are versioned in
+`acceptance/yellow_river_cases_v1.json`.
 
-The one-command demo uses the immutable `reference-shallow-water-v1` asset: a
-public-data reference/proxy shallow-water environment with a Bellhop-derived
-25 kHz field. It is modeled simulation evidence, not field-measured evidence.
+`Acceptance4Node` and `Extended6Node` remain historical compatibility presets.
+The original bootstrap below creates `reference-shallow-water-v1`; it does not
+restore a user's current drafts, results, or locally installed UWA datasets.
+Existing deployments should use `../start-platform.sh` and their saved profile.
 
 ## Offline preparation and one-command launch
 

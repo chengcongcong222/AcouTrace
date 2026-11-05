@@ -61,7 +61,7 @@ export function WorkbenchPage() {
   if (catalog.error || runs.error || results.error || drafts.error) return <ErrorState error={catalog.error || runs.error || results.error || drafts.error} />;
   const recentResult = results.data.find(item => item.run_id === recentRun?.run_id);
   const latestCase = catalog.cases[0];
-  const authoredCases = drafts.data.filter(item => item.kind === "experiment" && item.payload.preset_case_id === "cooperative-bearing-5m-v2");
+  const authoredCases = drafts.data.filter(item => item.kind === "experiment" && ["cooperative-bearing-5m-v2", "cooperative-bearing-15m-v1"].includes(String(item.payload.preset_case_id)));
   const editing = drafts.data.filter(item => item.kind === "experiment").sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const visibleDrafts = editing.filter(item => `${item.name} ${item.draft_id}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   return <div className="wb-home">
@@ -71,7 +71,7 @@ export function WorkbenchPage() {
       <div className="wb-draft-list">{visibleDrafts.length ? <table><thead><tr><th>实验 / 场景</th><th>物理模式</th><th>最近保存</th><th>编辑</th></tr></thead><tbody>{visibleDrafts.slice(0, 6).map(item => { const scene = drafts.data.find(draft => draft.kind === "scenario" && draft.draft_id === item.payload.scenario_id); return <tr key={item.draft_id}><td><Link to={`/workspace/experiment?draft=${encodeURIComponent(item.draft_id)}`}>{item.name}</Link><small>{scene?.name ?? "场景引用待核对"} · 修订 {item.revision}</small></td><td title={physicalModeLabel(String(item.payload.physical_layer ?? ""))}>{item.payload.physical_layer === "Channel1Abstract" ? "A · 快速网络" : item.payload.physical_layer === "Channel2Waveform" ? "B · 波形通信" : item.payload.physical_layer === "Channel3Recorded" ? "C · 录音回放" : "待选择"}</td><td>{new Date(item.updated_at).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })}</td><td><Link aria-label={`继续编辑 ${item.name}`} to={`/workspace/experiment?draft=${encodeURIComponent(item.draft_id)}`}>打开 →</Link></td></tr>; })}</tbody></table> : <div className="wb-empty"><strong>{search ? "没有匹配的实验" : "还没有自己的实验"}</strong><p>{search ? "换一个名称试试。" : "可以新建实验，也可以先查看右侧预置案例的资源与配置。"}</p></div>}</div>
       <footer><span>{visibleDrafts.length > 6 ? `显示最近 6 / ${visibleDrafts.length} 个匹配实验，可按名称定位` : "草稿保存在服务器；运行会冻结当次配置"}</span><Link to="/workspace/experiment">进入实验编辑 →</Link></footer>
     </section>
-    <section className="wb-panel wb-reference"><header><h2>预置案例</h2><Link to="/cases">全部案例 →</Link></header>{latestCase ? <><h3><Link to={`/cases/${latestCase.id}`}>{latestCase.title}</Link></h3><div className="wb-preview"><span>初始节点布设 · 非实时位置</span><ScenarioTopology scenario={latestCase.scenario} /></div><div className="wb-reference-facts"><span>{latestCase.scenario.nodes.length} 节点</span><span>{latestCase.experiment.phy.center_frequency_hz / 1000} kHz</span><span>{latestCase.scenario.fusion_center_node_id === null ? "无固定接收点" : `应用接收点 N${latestCase.scenario.fusion_center_node_id}`}</span><Link to={`/cases/${latestCase.id}`}>查看配置 →</Link></div></> : authoredCases.length ? <div className="wb-reference-facts">{authoredCases.map(item => <div key={item.draft_id}><h3>{item.name}</h3><p>5 个移动探测节点、固定接收点与目标；浅水环境、模式 B。</p><Link to={`/workspace/experiment?draft=${item.draft_id}`}>打开案例与运行 →</Link></div>)}</div> : <div className="wb-empty">尚无可运行案例</div>}</section></div>
+    <section className="wb-panel wb-reference"><header><h2>预置案例</h2><Link to="/cases">全部案例 →</Link></header>{latestCase ? <><h3><Link to={`/cases/${latestCase.id}`}>{latestCase.title}</Link></h3><div className="wb-preview"><span>初始节点布设 · 非实时位置</span><ScenarioTopology scenario={latestCase.scenario} /></div><div className="wb-reference-facts"><span>{latestCase.scenario.nodes.length} 节点</span><span>{latestCase.experiment.phy.center_frequency_hz / 1000} kHz</span><span>{latestCase.scenario.fusion_center_node_id === null ? "无固定接收点" : `应用接收点 N${latestCase.scenario.fusion_center_node_id}`}</span><Link to={`/cases/${latestCase.id}`}>查看配置 →</Link></div></> : authoredCases.length ? <div className="wb-reference-facts">{authoredCases.map(item => <div key={item.draft_id}><h3>{item.name}</h3><p>移动探测节点、固定接收点与目标；浅水环境、模式 B。</p><Link to={`/workspace/experiment?draft=${item.draft_id}`}>打开案例与运行 →</Link></div>)}</div> : <div className="wb-empty">尚无可运行案例</div>}</section></div>
     <section className="wb-panel wb-recent"><header><h2>最近运行</h2><Link to="/runs">全部运行 →</Link></header>{recentRun ? <div className="wb-recent-content"><div><strong>{recentDetails.data?.experiment_name ?? recentRun.experiment_id}</strong><small title={recentRun.run_id}>运行记录 · 配置已冻结</small><span>场景：{recentDetails.data?.scenario_name ?? recentRun.scenario_id} · v{recentRun.scenario_version}</span></div><Status value={recentRun.lifecycle} /><Link to={`/runs/${recentRun.run_id}`}>打开运行工作台</Link>{recentResult && <Link to={`/results/${recentResult.run_id}`}>查看最近结果</Link>}</div> : <div className="wb-empty">尚无运行记录，保存实验后即可开始仿真。</div>}</section>
   </div>;
 }
@@ -83,7 +83,7 @@ export function CaseCatalogPage() {
   const drafts = useQuery(queries.drafts());
   if (catalog.pending || drafts.isPending) return <LoadingState />;
   if (catalog.error || drafts.error) return <ErrorState error={catalog.error || drafts.error} />;
-  const authored = drafts.data.filter(d => d.kind === "experiment" && d.payload.preset_case_id === "cooperative-bearing-5m-v2");
+  const authored = drafts.data.filter(d => d.kind === "experiment" && ["cooperative-bearing-5m-v2", "cooperative-bearing-15m-v1"].includes(String(d.payload.preset_case_id)));
   return <div className="wb-cases catalog-page"><PageHeader title="案例中心" detail="选择预置案例，查看环境、节点与通信配置，开始实验。" />
     <div className="catalog-toolbar"><span>{authored.length + catalog.cases.length} 个预置案例</span></div>
     <div className="wb-case-grid catalog-grid">
@@ -94,7 +94,7 @@ export function CaseCatalogPage() {
           <div className="catalog-card-kicker"><span>项目指标演示 · 可编辑案例</span><small>修订 {draft.revision}</small></div>
           <h2><Link to={`/workspace/experiment?draft=${draft.draft_id}`}>{draft.name}</Link></h2>
         </div></header>
-        <p className="catalog-card-description">五个移动节点同向缓行，向固定接收点发送方位特征；固定目标不计入通信节点。</p>
+        <p className="catalog-card-description">{Array.isArray(scene?.payload.nodes) ? scene.payload.nodes.filter((n: { can_transmit?: boolean }) => n.can_transmit).length : "多个"} 个移动节点同向缓行，向固定接收点发送方位特征；固定目标不计入通信节点。</p>
         <dl className="catalog-card-facts"><Field label="当前节点数">{Array.isArray(scene?.payload.nodes) ? scene.payload.nodes.length : "未读取"}</Field>
           <Field label="通信传输速率"><span className="catalog-card-quantity">{String(draft.payload.bit_rate_bits_per_second)} bit/s</span></Field>
           <Field label="通信周期"><span className="catalog-card-quantity">{String(draft.payload.simulation_cycle_count)} 轮</span></Field>

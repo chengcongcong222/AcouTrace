@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultEventKinds, displayEvents, qualityAt, communicationLinks, communicationProgress, runPhysicalMode } from "../domain/runtimePresentation";
+import { defaultEventKinds, displayEvents, qualityAt, communicationLinks, communicationProgress, runPhysicalMode, cycleTimingAt } from "../domain/runtimePresentation";
 import type { RunEventDto } from "../api/types";
 import { eventCurve } from "../domain/studio";
 import { result } from "./fixtures";
@@ -7,6 +7,22 @@ const tx: RunEventDto = { run_id: "r", sequence: "1", trace: { kind: "Transmissi
 const arrival: RunEventDto = { run_id: "r", sequence: "2", trace: { kind: "SignalArrival", occurred_at_ns: "20", payload: { transmission_id: "1", receiver_node_id: "2" } } };
 const reception: RunEventDto = { run_id: "r", sequence: "3", trace: { kind: "Reception", occurred_at_ns: "30", payload: { transmission_id: "1", packet_id: "3", reception_id: "1", receiver_node_id: "2", disposition: "NotDecoded", quality: null, waveform: { payload_bit_count: "100", bit_error_count: "2", crc_ok: false, signal_power_upa2: 100, noise_power_upa2: 1 } } } };
 describe("research presentation invariants", () => {
+  it("shows elapsed cycle time without using a future commit and numbers cycles from one", () => {
+    const commit = (cycle: string, time: string): RunEventDto => ({ run_id: "r", sequence: String(BigInt(cycle) + 1n),
+      trace: { kind: "CycleCommit", occurred_at_ns: time, payload: { cycle_id: cycle, base_snapshot_version: cycle,
+        committed_snapshot_version: String(BigInt(cycle) + 1n), committed_at_ns: time } } });
+    expect(cycleTimingAt([], "5000000000", "20000000000")).toEqual({ number: "1", elapsedNs: "5000000000", durationNs: "20000000000", complete: false });
+    const first = commit("0", "20000000000");
+    expect(cycleTimingAt([first], "20000000000", "30000000000")).toEqual({ number: "1", elapsedNs: "20000000000", durationNs: "20000000000", complete: true });
+    expect(cycleTimingAt([first], "25000000000", "30000000000")).toEqual({ number: "2", elapsedNs: "5000000000", durationNs: "30000000000", complete: false });
+    expect(cycleTimingAt([first, commit("1", "50000000000")], "50000000000").durationNs).toBe("30000000000");
+  });
+  it("retains a one-bit error in 18000 bits in scientific notation", () => {
+    if (reception.trace.kind !== "Reception") throw Error("fixture");
+    const frame = { ...reception, trace: { ...reception.trace, payload: { ...reception.trace.payload,
+      waveform: { payload_bit_count: "18000", bit_error_count: "1", crc_ok: false } } } };
+    expect(qualityAt([frame], true)).toMatchObject({ ber: "5.56e-5", errors: "1", bits: "18000", crcFail: 1 });
+  });
   it("places both ends of communication arrows outside UUV glyphs", () => {
     const values = eventCurve({ x: 0, y: 0 }, { x: 160, y: 0 }).match(/-?\d+(?:\.\d+)?/g)!.map(Number);
     expect(Math.hypot(values[0], values[1])).toBeGreaterThan(25);
@@ -26,7 +42,7 @@ describe("research presentation invariants", () => {
   });
   it("has no future BER before reception and sums real bit errors rather than percentages", () => {
     expect(qualityAt([tx, arrival], true).ber).toBe("—");
-    expect(qualityAt([tx, arrival, reception], true)).toMatchObject({ ber: "0.02", snr: "20 dB", bits: "100", errors: "2", crcFail: 1 });
+    expect(qualityAt([tx, arrival, reception], true)).toMatchObject({ ber: "2.00e-2", snr: "20 dB", bits: "100", errors: "2", crcFail: 1 });
     expect(qualityAt([reception], false).ber).toBe("—");
   });
   it("does not fabricate finite SNR when no noise is generated", () => {
@@ -48,7 +64,7 @@ describe("research presentation invariants", () => {
     if (modeled.trace.kind === "Reception") modeled.trace.payload.quality = { signal_to_noise_ratio_db: 12.345, eb_n0_db: 10, bit_error_rate: .001, source: "Modeled" };
     if (missing.trace.kind === "Reception") missing.trace.payload.waveform = null;
     expect(qualityAt([modeled, missing], false)).toMatchObject({ snr: "—", ber: "—", receptions: 2, evaluated: 1, missing: 1 });
-    expect(qualityAt([reception, missing], true)).toMatchObject({ snr: "—", ber: "0.02", bits: "100", receptions: 2, evaluated: 1, missing: 1 });
+    expect(qualityAt([reception, missing], true)).toMatchObject({ snr: "—", ber: "2.00e-2", bits: "100", receptions: 2, evaluated: 1, missing: 1 });
   });
   it("resolves historical B from captured provenance and keeps absent mode unknown", () => {
     expect(runPhysicalMode({ ...result, provenance: { physical_layer: "Channel2Waveform" } }, undefined, [])).toBe("B");

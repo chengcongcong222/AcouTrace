@@ -64,7 +64,9 @@ def inputs():
     return environment, trajectory, scenario, experiment
 
 
-def install(base, output):
+def install(base, output, *, case_id=CASE_ID, name=NAME, case_inputs=None,
+            environment_name="验收浅水环境 · 5 m · WOA 浅海替代",
+            scenario_name="5 移动探测节点＋固定 N0 接收＋固定目标"):
     def api(path, body=None):
         request = urllib.request.Request(base + path, data=None if body is None else json.dumps(body).encode(),
                                          headers={"Content-Type": "application/json"})
@@ -76,14 +78,14 @@ def install(base, output):
         raise RuntimeError("主入口有活跃任务，未安装案例")
     output.mkdir(parents=True, exist_ok=True)
     state_path = output / "installation.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {"case_id": CASE_ID}
-    assert state["case_id"] == CASE_ID
+    state = json.loads(state_path.read_text()) if state_path.exists() else {"case_id": case_id}
+    assert state["case_id"] == case_id
 
     def save():
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
 
     def draft(kind, name, payload):
-        existing = [d for d in api("/authoring/drafts?kind=" + kind) if d["payload"].get("preset_case_id") == CASE_ID]
+        existing = [d for d in api("/authoring/drafts?kind=" + kind) if d["payload"].get("preset_case_id") == case_id]
         if existing:
             if len(existing) != 1 or existing[0]["payload"] != payload:
                 raise RuntimeError(f"已有 {kind} 案例已修改或不唯一，未覆盖；请保留原数据并另定案例版本")
@@ -93,8 +95,8 @@ def install(base, output):
             raise RuntimeError(created["validation_issues"])
         return created
 
-    environment, trajectory, scenario, experiment = inputs()
-    env = draft("environment", "验收浅水环境 · 5 m · WOA 浅海替代", environment)
+    environment, trajectory, scenario, experiment = case_inputs if case_inputs is not None else inputs()
+    env = draft("environment", environment_name, environment)
     state["environment_draft_id"] = env["draft_id"]
     save()
     if "environment_asset_id" not in state:
@@ -114,7 +116,7 @@ def install(base, output):
         save()
     else:
         api("/environments/" + state["environment_asset_id"])
-    existing_tracks = [a for a in api("/trajectories") if a["asset_id"] == trajectory["asset_id"]]
+    existing_tracks = [a for a in api("/trajectories") if a["asset_id"] == trajectory["asset_id"] and a["version"] == trajectory["version"]]
     if not existing_tracks:
         api("/authoring/trajectories/import-csv", trajectory)
     else:
@@ -124,9 +126,9 @@ def install(base, output):
                   for a in existing_tracks for t in a["tracks"] for p in t["points"]}
         if len(existing_tracks) != 1 or expected != actual:
             raise RuntimeError("已存在的轨迹内容不符，未覆盖")
-    scene = draft("scenario", "5 移动探测节点＋固定 N0 接收＋固定目标", {**scenario, "environment_asset_id": state["environment_asset_id"]})
+    scene = draft("scenario", scenario_name, {**scenario, "environment_asset_id": state["environment_asset_id"]})
     state["scenario_draft_id"] = scene["draft_id"]
-    exp = draft("experiment", NAME, {**experiment, "scenario_id": scene["draft_id"]})
+    exp = draft("experiment", name, {**experiment, "scenario_id": scene["draft_id"]})
     state["experiment_draft_id"] = exp["draft_id"]
     state["editor_url"] = "http://127.0.0.1:4182/workspace/experiment?draft=" + exp["draft_id"]
     save()

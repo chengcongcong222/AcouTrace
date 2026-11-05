@@ -1,0 +1,1226 @@
+{
+  "method": "Chromium CDP operations on main 4182/8012; API reads verify frozen inputs and actual results",
+  "errors": [],
+  "cases": [
+    {
+      "name": "黄河五移动节点协同通信与方位融合-5m",
+      "run_id": "run-9f4b70bc18284137bad3cda00d790e02",
+      "definition_sha256": "fa9e0b7e10676cacf37c99bba463544610dd3c41d6457988a9bbfa46d345ab03",
+      "context": {
+        "run_id": "run-9f4b70bc18284137bad3cda00d790e02",
+        "source": "AuthoredDefinition",
+        "definition_sha256": "fa9e0b7e10676cacf37c99bba463544610dd3c41d6457988a9bbfa46d345ab03",
+        "scenario": {
+          "scenario_id": "scenario-a5aede3af762-r18",
+          "version": "19",
+          "name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+          "nodes": [
+            {
+              "node_id": "0",
+              "can_transmit": false,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 157,
+                "y_meters": -6,
+                "z_meters": -2.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "1",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 116,
+                "y_meters": -41,
+                "z_meters": -2.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.1,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "2",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 69,
+                "y_meters": -28,
+                "z_meters": -4
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.1,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "3",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 102,
+                "y_meters": -7,
+                "z_meters": -2.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.1,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "4",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 81,
+                "y_meters": 16,
+                "z_meters": -2.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.1,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "5",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 124,
+                "y_meters": 40,
+                "z_meters": -2.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.1,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            }
+          ],
+          "environment": {
+            "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+            "asset_format_version": "1"
+          },
+          "mobility": {
+            "model": "TrajectoryDriven"
+          },
+          "fusion_center_node_id": null,
+          "trajectory_bindings": [
+            {
+              "node_id": "0",
+              "asset_id": "scene-path-a4e86284c906916b0a15e0914e0645fb895eb5d2e776c2deee1758c62ea1f4f8",
+              "version": "1",
+              "track_id": "N0"
+            },
+            {
+              "node_id": "1",
+              "asset_id": "scene-path-8cb87bd9dcf9143518d8bfc8fccadf92aaecea2a85e5fd43cdb75c19a4001e83",
+              "version": "1",
+              "track_id": "N1"
+            },
+            {
+              "node_id": "2",
+              "asset_id": "scene-path-1b7c515705f6f58b36cfed9cd91d954486081001f07bfcc35862fccd78c20230",
+              "version": "1",
+              "track_id": "N2"
+            },
+            {
+              "node_id": "3",
+              "asset_id": "scene-path-46738ee49715d4410053c3107cd809d743885d23cf3dcf664a6350657874d087",
+              "version": "1",
+              "track_id": "N3"
+            },
+            {
+              "node_id": "4",
+              "asset_id": "scene-path-3e5f4a74bf4f652650f9e932ac8c8337f8603478b9b93753fb2810eed2c0935d",
+              "version": "1",
+              "track_id": "N4"
+            },
+            {
+              "node_id": "5",
+              "asset_id": "scene-path-ba4ff96ecb609f36020a3cfc6d3ac7acdd96c7200741dcaca91f738753bfe4ab",
+              "version": "1",
+              "track_id": "N5"
+            }
+          ],
+          "spatial_domain": {
+            "bottom_clearance_m": 0.5,
+            "model": "ProfileExtrusion",
+            "surface_clearance_m": 0.5,
+            "x_max_m": 300,
+            "x_min_m": 0,
+            "y_max_m": 100,
+            "y_min_m": -100
+          }
+        },
+        "experiment": {
+          "experiment_id": "experiment-7caf2565c74e-r19",
+          "version": "19",
+          "name": "黄河五移动节点协同通信与方位融合-5m",
+          "scenario": {
+            "scenario_id": "scenario-a5aede3af762-r18",
+            "version": "19"
+          },
+          "routing": {
+            "mode": "Direct"
+          },
+          "mac": {
+            "mode": "AdaptiveTdma",
+            "slot_duration_ns": null,
+            "guard_interval_ns": null
+          },
+          "phy": {
+            "bit_rate_bits_per_second": "60",
+            "center_frequency_hz": 25000,
+            "occupied_bandwidth_hz": 4000,
+            "source_level_db_re_1upa_at_1m": 110,
+            "equivalent_noise_power_db_re_1upa2": 45,
+            "rx_quality_mode": "None",
+            "physical_layer": "Channel2Waveform",
+            "waveform_modulation": "Bfsk",
+            "waveform_noise": "Awgn",
+            "waveform_noise_psd_db_re_1upa2_per_hz": 38,
+            "osdm": null
+          },
+          "fusion": {
+            "workload": "BearingFusion",
+            "acceptance_profile": null,
+            "minimum_bearing_points": "5",
+            "maximum_fusion_period_ns": "180000000000",
+            "maximum_ber": 0.0001,
+            "target_reference": {
+              "x_meters": 161,
+              "y_meters": 15
+            }
+          },
+          "network_update_interval_cycles": "1",
+          "simulation_cycle_count": "30",
+          "deterministic_seed": "20261104",
+          "execution_mode": "PlanningV1",
+          "planning_cycle_duration_ns": "20000000000",
+          "adaptive_tdma": {
+            "safety_margin_ns": "200000000"
+          },
+          "mac_algorithm": null,
+          "flows": [],
+          "fusion_receiver_node_id": "0"
+        },
+        "execution": {
+          "simulation_cycle_count": "30",
+          "rx_quality_mode": "None",
+          "equivalent_noise_power_db_re_1upa2": 45,
+          "deterministic_seed": "20261104",
+          "physical_layer": "Channel2Waveform",
+          "waveform_modulation": "Bfsk",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 38
+        },
+        "limitations": [],
+        "actions": {
+          "run_id": "run-9f4b70bc18284137bad3cda00d790e02",
+          "experiment_name": "黄河五移动节点协同通信与方位融合-5m",
+          "scenario_name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+          "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+          "edit": {
+            "available": true,
+            "experiment_draft_id": "experiment-7caf2565c74e",
+            "captured_revision": 19,
+            "current_revision": 19,
+            "scenario_draft_id": "scenario-a5aede3af762",
+            "captured_scenario_revision": 18,
+            "current_scenario_revision": 18,
+            "reason": null
+          },
+          "rerun": {
+            "available": true,
+            "reason": null
+          },
+          "timing": null
+        },
+        "recorded_channel": null,
+        "recorded_proxy": null,
+        "physics_input_sha256": null
+      },
+      "bits": 18000,
+      "errors": 1,
+      "ber": "5.56e-5",
+      "crc_pass": 149,
+      "crc_fail": 1,
+      "projection": {
+        "simulation_started_at_ns": "0",
+        "simulation_ended_at_ns": "600000000000",
+        "simulation_duration_ns": "600000000000",
+        "final_snapshot_version": "30",
+        "cycle_count": "30",
+        "node_count": "6",
+        "transmission_count": "150",
+        "channel_signal_count": "750",
+        "channel_no_arrival_count": "0",
+        "reception_count": "750",
+        "local_delivery_count": "149"
+      },
+      "fusions": [
+        {
+          "fusion_sequence": "1",
+          "started_at_ns": "0",
+          "completed_at_ns": "20000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99388699620945,
+          "estimated_target_y_meters": 14.997331355559716
+        },
+        {
+          "fusion_sequence": "2",
+          "started_at_ns": "20000000000",
+          "completed_at_ns": "40000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00043922011804,
+          "estimated_target_y_meters": 15.000969641266307
+        },
+        {
+          "fusion_sequence": "3",
+          "started_at_ns": "40000000000",
+          "completed_at_ns": "60000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00065828414776,
+          "estimated_target_y_meters": 14.99976445879914
+        },
+        {
+          "fusion_sequence": "4",
+          "started_at_ns": "60000000000",
+          "completed_at_ns": "80000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99862939972917,
+          "estimated_target_y_meters": 15.00405093820318
+        },
+        {
+          "fusion_sequence": "5",
+          "started_at_ns": "80000000000",
+          "completed_at_ns": "100000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99846384200714,
+          "estimated_target_y_meters": 14.999042214802047
+        },
+        {
+          "fusion_sequence": "6",
+          "started_at_ns": "100000000000",
+          "completed_at_ns": "140000000000",
+          "fusion_period_ns": "40000000000",
+          "observation_count": "9",
+          "estimated_target_x_meters": 161.00082961113569,
+          "estimated_target_y_meters": 14.999771012694612
+        },
+        {
+          "fusion_sequence": "7",
+          "started_at_ns": "140000000000",
+          "completed_at_ns": "160000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.9992347474547,
+          "estimated_target_y_meters": 14.998599916651433
+        },
+        {
+          "fusion_sequence": "8",
+          "started_at_ns": "160000000000",
+          "completed_at_ns": "180000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.9999366559083,
+          "estimated_target_y_meters": 14.998639699929166
+        },
+        {
+          "fusion_sequence": "9",
+          "started_at_ns": "180000000000",
+          "completed_at_ns": "200000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99855833021445,
+          "estimated_target_y_meters": 15.001250225883487
+        },
+        {
+          "fusion_sequence": "10",
+          "started_at_ns": "200000000000",
+          "completed_at_ns": "220000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00211503446064,
+          "estimated_target_y_meters": 15.004302844191978
+        },
+        {
+          "fusion_sequence": "11",
+          "started_at_ns": "220000000000",
+          "completed_at_ns": "240000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99917776464963,
+          "estimated_target_y_meters": 14.998702039010888
+        },
+        {
+          "fusion_sequence": "12",
+          "started_at_ns": "240000000000",
+          "completed_at_ns": "260000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00076214380132,
+          "estimated_target_y_meters": 15.001041115788546
+        },
+        {
+          "fusion_sequence": "13",
+          "started_at_ns": "260000000000",
+          "completed_at_ns": "280000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00060866334155,
+          "estimated_target_y_meters": 14.998601320048358
+        },
+        {
+          "fusion_sequence": "14",
+          "started_at_ns": "280000000000",
+          "completed_at_ns": "300000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00139717254174,
+          "estimated_target_y_meters": 15.001937060542737
+        },
+        {
+          "fusion_sequence": "15",
+          "started_at_ns": "300000000000",
+          "completed_at_ns": "320000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.0017163525171,
+          "estimated_target_y_meters": 14.996119249556509
+        },
+        {
+          "fusion_sequence": "16",
+          "started_at_ns": "320000000000",
+          "completed_at_ns": "340000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00085782438822,
+          "estimated_target_y_meters": 15.001733150028162
+        },
+        {
+          "fusion_sequence": "17",
+          "started_at_ns": "340000000000",
+          "completed_at_ns": "360000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99760964060383,
+          "estimated_target_y_meters": 14.996785889363881
+        },
+        {
+          "fusion_sequence": "18",
+          "started_at_ns": "360000000000",
+          "completed_at_ns": "380000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99980186487787,
+          "estimated_target_y_meters": 15.00155486376672
+        },
+        {
+          "fusion_sequence": "19",
+          "started_at_ns": "380000000000",
+          "completed_at_ns": "400000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00299916008422,
+          "estimated_target_y_meters": 15.00221034121551
+        },
+        {
+          "fusion_sequence": "20",
+          "started_at_ns": "400000000000",
+          "completed_at_ns": "420000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00022458424513,
+          "estimated_target_y_meters": 15.000898497365965
+        },
+        {
+          "fusion_sequence": "21",
+          "started_at_ns": "420000000000",
+          "completed_at_ns": "440000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00015380297378,
+          "estimated_target_y_meters": 15.001740845279803
+        },
+        {
+          "fusion_sequence": "22",
+          "started_at_ns": "440000000000",
+          "completed_at_ns": "460000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99908883867806,
+          "estimated_target_y_meters": 15.001401764009337
+        },
+        {
+          "fusion_sequence": "23",
+          "started_at_ns": "460000000000",
+          "completed_at_ns": "480000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.0019350942459,
+          "estimated_target_y_meters": 15.002959946784527
+        },
+        {
+          "fusion_sequence": "24",
+          "started_at_ns": "480000000000",
+          "completed_at_ns": "500000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99913502586935,
+          "estimated_target_y_meters": 14.998277873607924
+        },
+        {
+          "fusion_sequence": "25",
+          "started_at_ns": "500000000000",
+          "completed_at_ns": "520000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.00193997226722,
+          "estimated_target_y_meters": 14.998830056366014
+        },
+        {
+          "fusion_sequence": "26",
+          "started_at_ns": "520000000000",
+          "completed_at_ns": "540000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99780538034517,
+          "estimated_target_y_meters": 14.99662564025288
+        },
+        {
+          "fusion_sequence": "27",
+          "started_at_ns": "540000000000",
+          "completed_at_ns": "560000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99967577063805,
+          "estimated_target_y_meters": 15.000554756541124
+        },
+        {
+          "fusion_sequence": "28",
+          "started_at_ns": "560000000000",
+          "completed_at_ns": "580000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 161.0025724897935,
+          "estimated_target_y_meters": 14.998369028059475
+        },
+        {
+          "fusion_sequence": "29",
+          "started_at_ns": "580000000000",
+          "completed_at_ns": "600000000000",
+          "fusion_period_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99899022762068,
+          "estimated_target_y_meters": 15.00107840343148
+        }
+      ],
+      "rounds": [
+        "第 1 轮\t0 s – 20 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 2 轮\t20 s – 40 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 3 轮\t40 s – 60 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 4 轮\t60 s – 80 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 5 轮\t80 s – 100 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 6 轮\t100 s – 120 s\t20 s\t5 / 5\t4 / 5\t0 / 0\t未收齐本轮观测",
+        "第 7 轮\t120 s – 140 s\t20 s\t5 / 5\t5 / 5\t0 / 0\t未收齐本轮观测",
+        "第 8 轮\t140 s – 160 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 9 轮\t160 s – 180 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 10 轮\t180 s – 200 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 11 轮\t200 s – 220 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 12 轮\t220 s – 240 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 13 轮\t240 s – 260 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 14 轮\t260 s – 280 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 15 轮\t280 s – 300 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 16 轮\t300 s – 320 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 17 轮\t320 s – 340 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 18 轮\t340 s – 360 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 19 轮\t360 s – 380 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 20 轮\t380 s – 400 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 21 轮\t400 s – 420 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 22 轮\t420 s – 440 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 23 轮\t440 s – 460 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 24 轮\t460 s – 480 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 25 轮\t480 s – 500 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 26 轮\t500 s – 520 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 27 轮\t520 s – 540 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 28 轮\t540 s – 560 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 29 轮\t560 s – 580 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备",
+        "第 30 轮\t580 s – 600 s\t20 s\t5 / 5\t5 / 5\t5 / 5\t本轮来源齐备"
+      ],
+      "widths": [
+        {
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "width": 2560,
+          "overflow": false
+        }
+      ],
+      "reference": "通信误码率 BER\tBER ≤ 1e-4\t\n接收波形逐比特统计（仿真，非硬件实测）：累计 5.56e-5\n1 / 18000 bit；150 个已记录目标接收；不含旁听。"
+    },
+    {
+      "name": "黄河7移动节点协同通信与方位融合-15m",
+      "run_id": "run-e75ffa6515334de6aff8ae825fceff3c",
+      "definition_sha256": "70bfab7c9d16c49128f0577f2e434ade3cc1ef88934e318c1bf9688d185ab185",
+      "context": {
+        "run_id": "run-e75ffa6515334de6aff8ae825fceff3c",
+        "source": "AuthoredDefinition",
+        "definition_sha256": "70bfab7c9d16c49128f0577f2e434ade3cc1ef88934e318c1bf9688d185ab185",
+        "scenario": {
+          "scenario_id": "scenario-a1fb28511f39-r6",
+          "version": "7",
+          "name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+          "nodes": [
+            {
+              "node_id": "0",
+              "can_transmit": false,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 180,
+                "y_meters": 0,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "1",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 140,
+                "y_meters": -18,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "2",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 145,
+                "y_meters": -12,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "3",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 150,
+                "y_meters": -6,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "4",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 135,
+                "y_meters": 0,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "5",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 150,
+                "y_meters": 6,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "6",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 145,
+                "y_meters": 12,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            },
+            {
+              "node_id": "7",
+              "can_transmit": true,
+              "can_receive": true,
+              "duplex_mode": "HalfDuplex",
+              "initial_position": {
+                "x_meters": 140,
+                "y_meters": 18,
+                "z_meters": -7.5
+              },
+              "initial_velocity": {
+                "x_meters_per_second": 0.01,
+                "y_meters_per_second": 0,
+                "z_meters_per_second": 0
+              }
+            }
+          ],
+          "environment": {
+            "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+            "asset_format_version": "1"
+          },
+          "mobility": {
+            "model": "TrajectoryDriven"
+          },
+          "fusion_center_node_id": null,
+          "trajectory_bindings": [
+            {
+              "node_id": "0",
+              "asset_id": "scene-path-a0d462c42a54a721ef129625a427c6b571c581930e8b9b25b70c3f24a594ae9d",
+              "version": "1",
+              "track_id": "N0"
+            },
+            {
+              "node_id": "1",
+              "asset_id": "scene-path-a9a136b22a328a7dd84ab790e789f7f97db2642ad06e998b3a6b344048f8487e",
+              "version": "1",
+              "track_id": "N1"
+            },
+            {
+              "node_id": "2",
+              "asset_id": "scene-path-95f4952fade901d5abeef65007bf2d99aeac73ab8c45efc4be024831e92265ae",
+              "version": "1",
+              "track_id": "N2"
+            },
+            {
+              "node_id": "3",
+              "asset_id": "scene-path-936b56eed232a3982e7f691f2b561f19a69f17cb6d889cb69487a9ca300528c6",
+              "version": "1",
+              "track_id": "N3"
+            },
+            {
+              "node_id": "4",
+              "asset_id": "scene-path-44a6cc2646ca696550182e28bb5a299a01cb95c9c40ba1f9fac17b7719134141",
+              "version": "1",
+              "track_id": "N4"
+            },
+            {
+              "node_id": "5",
+              "asset_id": "scene-path-ba061312774cd747ba12416a315529cb0a752419b18a779648c9571eac61c170",
+              "version": "1",
+              "track_id": "N5"
+            },
+            {
+              "node_id": "6",
+              "asset_id": "scene-path-4898d11af7c21ac7632517f488dcfc21005d0d8af7a389251f0760696c338e15",
+              "version": "1",
+              "track_id": "N6"
+            },
+            {
+              "node_id": "7",
+              "asset_id": "scene-path-98d05163a639bfae0c723d6d5c1d24c1982e8301bba615506aba3eaf029ad1b8",
+              "version": "1",
+              "track_id": "N7"
+            }
+          ],
+          "spatial_domain": {
+            "bottom_clearance_m": 0.5,
+            "model": "ProfileExtrusion",
+            "surface_clearance_m": 0.5,
+            "x_max_m": 300,
+            "x_min_m": 0,
+            "y_max_m": 100,
+            "y_min_m": -100
+          }
+        },
+        "experiment": {
+          "experiment_id": "experiment-d571759a6f40-r7",
+          "version": "7",
+          "name": "黄河7移动节点协同通信与方位融合-15m",
+          "scenario": {
+            "scenario_id": "scenario-a1fb28511f39-r6",
+            "version": "7"
+          },
+          "routing": {
+            "mode": "Direct"
+          },
+          "mac": {
+            "mode": "AdaptiveTdma",
+            "slot_duration_ns": null,
+            "guard_interval_ns": null
+          },
+          "phy": {
+            "bit_rate_bits_per_second": "60",
+            "center_frequency_hz": 25000,
+            "occupied_bandwidth_hz": 4000,
+            "source_level_db_re_1upa_at_1m": 110,
+            "equivalent_noise_power_db_re_1upa2": 45,
+            "rx_quality_mode": "None",
+            "physical_layer": "Channel2Waveform",
+            "waveform_modulation": "Bfsk",
+            "waveform_noise": "Awgn",
+            "waveform_noise_psd_db_re_1upa2_per_hz": 25,
+            "osdm": null
+          },
+          "fusion": {
+            "workload": "BearingFusion",
+            "acceptance_profile": null,
+            "minimum_bearing_points": "5",
+            "maximum_fusion_period_ns": "180000000000",
+            "maximum_ber": 0.0001,
+            "target_reference": {
+              "x_meters": 200,
+              "y_meters": 80
+            }
+          },
+          "network_update_interval_cycles": "1",
+          "simulation_cycle_count": "30",
+          "deterministic_seed": "20261104",
+          "execution_mode": "PlanningV1",
+          "planning_cycle_duration_ns": "30000000000",
+          "adaptive_tdma": {
+            "safety_margin_ns": "200000000"
+          },
+          "mac_algorithm": null,
+          "flows": [],
+          "fusion_receiver_node_id": "0"
+        },
+        "execution": {
+          "simulation_cycle_count": "30",
+          "rx_quality_mode": "None",
+          "equivalent_noise_power_db_re_1upa2": 45,
+          "deterministic_seed": "20261104",
+          "physical_layer": "Channel2Waveform",
+          "waveform_modulation": "Bfsk",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 25
+        },
+        "limitations": [],
+        "actions": {
+          "run_id": "run-e75ffa6515334de6aff8ae825fceff3c",
+          "experiment_name": "黄河7移动节点协同通信与方位融合-15m",
+          "scenario_name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+          "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+          "edit": {
+            "available": true,
+            "experiment_draft_id": "experiment-d571759a6f40",
+            "captured_revision": 7,
+            "current_revision": 7,
+            "scenario_draft_id": "scenario-a1fb28511f39",
+            "captured_scenario_revision": 6,
+            "current_scenario_revision": 6,
+            "reason": null
+          },
+          "rerun": {
+            "available": true,
+            "reason": null
+          },
+          "timing": null
+        },
+        "recorded_channel": null,
+        "recorded_proxy": null,
+        "physics_input_sha256": null
+      },
+      "bits": 25200,
+      "errors": 2,
+      "ber": "7.94e-5",
+      "crc_pass": 207,
+      "crc_fail": 3,
+      "projection": {
+        "simulation_started_at_ns": "0",
+        "simulation_ended_at_ns": "900000000000",
+        "simulation_duration_ns": "900000000000",
+        "final_snapshot_version": "30",
+        "cycle_count": "30",
+        "node_count": "8",
+        "transmission_count": "210",
+        "channel_signal_count": "1470",
+        "channel_no_arrival_count": "0",
+        "reception_count": "1470",
+        "local_delivery_count": "207"
+      },
+      "fusions": [
+        {
+          "fusion_sequence": "1",
+          "started_at_ns": "0",
+          "completed_at_ns": "30000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.00037597851988,
+          "estimated_target_y_meters": 80.00064895917487
+        },
+        {
+          "fusion_sequence": "2",
+          "started_at_ns": "30000000000",
+          "completed_at_ns": "60000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.68902370363716,
+          "estimated_target_y_meters": 79.98848641969988
+        },
+        {
+          "fusion_sequence": "3",
+          "started_at_ns": "60000000000",
+          "completed_at_ns": "90000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.41228917536924,
+          "estimated_target_y_meters": 80.01896088573629
+        },
+        {
+          "fusion_sequence": "4",
+          "started_at_ns": "90000000000",
+          "completed_at_ns": "120000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.0858961284433,
+          "estimated_target_y_meters": 79.98239428437266
+        },
+        {
+          "fusion_sequence": "5",
+          "started_at_ns": "120000000000",
+          "completed_at_ns": "150000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.79816510641814,
+          "estimated_target_y_meters": 80.00287002847942
+        },
+        {
+          "fusion_sequence": "6",
+          "started_at_ns": "150000000000",
+          "completed_at_ns": "180000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.48694544279286,
+          "estimated_target_y_meters": 79.9845102469528
+        },
+        {
+          "fusion_sequence": "7",
+          "started_at_ns": "180000000000",
+          "completed_at_ns": "210000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.20853391244515,
+          "estimated_target_y_meters": 80.00679775747368
+        },
+        {
+          "fusion_sequence": "8",
+          "started_at_ns": "210000000000",
+          "completed_at_ns": "240000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.91374417246362,
+          "estimated_target_y_meters": 80.01678314662136
+        },
+        {
+          "fusion_sequence": "9",
+          "started_at_ns": "240000000000",
+          "completed_at_ns": "270000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.6159952630843,
+          "estimated_target_y_meters": 80.02594607914239
+        },
+        {
+          "fusion_sequence": "10",
+          "started_at_ns": "270000000000",
+          "completed_at_ns": "300000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.31018078072114,
+          "estimated_target_y_meters": 80.01793525392236
+        },
+        {
+          "fusion_sequence": "11",
+          "started_at_ns": "300000000000",
+          "completed_at_ns": "330000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.00713512413034,
+          "estimated_target_y_meters": 80.00740669182738
+        },
+        {
+          "fusion_sequence": "12",
+          "started_at_ns": "330000000000",
+          "completed_at_ns": "360000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.6908753992584,
+          "estimated_target_y_meters": 79.98915508349522
+        },
+        {
+          "fusion_sequence": "13",
+          "started_at_ns": "360000000000",
+          "completed_at_ns": "390000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.40348110331604,
+          "estimated_target_y_meters": 80.00637720696506
+        },
+        {
+          "fusion_sequence": "14",
+          "started_at_ns": "390000000000",
+          "completed_at_ns": "420000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.09890798188738,
+          "estimated_target_y_meters": 80.0015041933445
+        },
+        {
+          "fusion_sequence": "15",
+          "started_at_ns": "420000000000",
+          "completed_at_ns": "450000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.81399700904953,
+          "estimated_target_y_meters": 80.0203178732963
+        },
+        {
+          "fusion_sequence": "16",
+          "started_at_ns": "450000000000",
+          "completed_at_ns": "480000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.49269769881298,
+          "estimated_target_y_meters": 79.99199850772062
+        },
+        {
+          "fusion_sequence": "17",
+          "started_at_ns": "480000000000",
+          "completed_at_ns": "510000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.2077110718953,
+          "estimated_target_y_meters": 80.0077219313645
+        },
+        {
+          "fusion_sequence": "18",
+          "started_at_ns": "510000000000",
+          "completed_at_ns": "540000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.9319861762279,
+          "estimated_target_y_meters": 80.04845038296344
+        },
+        {
+          "fusion_sequence": "19",
+          "started_at_ns": "540000000000",
+          "completed_at_ns": "570000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.58257720533726,
+          "estimated_target_y_meters": 79.97168648624378
+        },
+        {
+          "fusion_sequence": "20",
+          "started_at_ns": "570000000000",
+          "completed_at_ns": "600000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.3064247552407,
+          "estimated_target_y_meters": 80.00877764196356
+        },
+        {
+          "fusion_sequence": "21",
+          "started_at_ns": "600000000000",
+          "completed_at_ns": "630000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.02449184408002,
+          "estimated_target_y_meters": 80.03209338690779
+        },
+        {
+          "fusion_sequence": "22",
+          "started_at_ns": "630000000000",
+          "completed_at_ns": "660000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "6",
+          "estimated_target_x_meters": 199.6727657281786,
+          "estimated_target_y_meters": 79.96117767757389
+        },
+        {
+          "fusion_sequence": "23",
+          "started_at_ns": "660000000000",
+          "completed_at_ns": "690000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "6",
+          "estimated_target_x_meters": 200.4090954845381,
+          "estimated_target_y_meters": 80.01067990074979
+        },
+        {
+          "fusion_sequence": "24",
+          "started_at_ns": "690000000000",
+          "completed_at_ns": "720000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "6",
+          "estimated_target_x_meters": 200.0944013622681,
+          "estimated_target_y_meters": 79.99217375810753
+        },
+        {
+          "fusion_sequence": "25",
+          "started_at_ns": "720000000000",
+          "completed_at_ns": "750000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.7822020751869,
+          "estimated_target_y_meters": 79.97759301763868
+        },
+        {
+          "fusion_sequence": "26",
+          "started_at_ns": "750000000000",
+          "completed_at_ns": "780000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.49801460561238,
+          "estimated_target_y_meters": 79.9893235897605
+        },
+        {
+          "fusion_sequence": "27",
+          "started_at_ns": "780000000000",
+          "completed_at_ns": "810000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.1912515006501,
+          "estimated_target_y_meters": 79.98596190957711
+        },
+        {
+          "fusion_sequence": "28",
+          "started_at_ns": "810000000000",
+          "completed_at_ns": "840000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.92306245211418,
+          "estimated_target_y_meters": 80.03757774998509
+        },
+        {
+          "fusion_sequence": "29",
+          "started_at_ns": "840000000000",
+          "completed_at_ns": "870000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 199.58701540146967,
+          "estimated_target_y_meters": 79.98281841681538
+        },
+        {
+          "fusion_sequence": "30",
+          "started_at_ns": "870000000000",
+          "completed_at_ns": "900000000000",
+          "fusion_period_ns": "30000000000",
+          "observation_count": "7",
+          "estimated_target_x_meters": 200.27712945975443,
+          "estimated_target_y_meters": 79.96025414257451
+        }
+      ],
+      "rounds": [
+        "第 1 轮\t0 s – 30 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 2 轮\t30 s – 60 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 3 轮\t60 s – 90 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 4 轮\t90 s – 120 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 5 轮\t120 s – 150 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 6 轮\t150 s – 180 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 7 轮\t180 s – 210 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 8 轮\t210 s – 240 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 9 轮\t240 s – 270 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 10 轮\t270 s – 300 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 11 轮\t300 s – 330 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 12 轮\t330 s – 360 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 13 轮\t360 s – 390 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 14 轮\t390 s – 420 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 15 轮\t420 s – 450 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 16 轮\t450 s – 480 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 17 轮\t480 s – 510 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 18 轮\t510 s – 540 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 19 轮\t540 s – 570 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 20 轮\t570 s – 600 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 21 轮\t600 s – 630 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 22 轮\t630 s – 660 s\t30 s\t7 / 7\t6 / 7\t6 / 6\t未收齐本轮观测",
+        "第 23 轮\t660 s – 690 s\t30 s\t7 / 7\t6 / 7\t6 / 6\t未收齐本轮观测",
+        "第 24 轮\t690 s – 720 s\t30 s\t7 / 7\t6 / 7\t6 / 6\t未收齐本轮观测",
+        "第 25 轮\t720 s – 750 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 26 轮\t750 s – 780 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 27 轮\t780 s – 810 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 28 轮\t810 s – 840 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 29 轮\t840 s – 870 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备",
+        "第 30 轮\t870 s – 900 s\t30 s\t7 / 7\t7 / 7\t7 / 7\t本轮来源齐备"
+      ],
+      "widths": [
+        {
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "width": 2560,
+          "overflow": false
+        }
+      ],
+      "reference": "通信误码率 BER\tBER ≤ 1e-4\t\n接收波形逐比特统计（仿真，非硬件实测）：累计 7.94e-5\n2 / 25200 bit；210 个已记录目标接收；不含旁听。"
+    }
+  ],
+  "passed": true
+}

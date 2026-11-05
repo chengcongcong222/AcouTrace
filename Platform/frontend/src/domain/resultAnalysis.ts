@@ -131,7 +131,7 @@ export type BerEvidenceSource = "Modeled" | "Measured" | "External" | "Waveform"
 // Compare the declared current-hop targets only. Overheard frames must not
 // improve the acceptance-reference BER. This function never creates a verdict.
 export function targetBerReference(result: ResultDto, stats: ReturnType<typeof resultEventStatistics>, mode: PhysicalMode) {
-  const values = new Map<BerEvidenceSource, { maximum: number; count: number }>();
+  const values = new Map<BerEvidenceSource, { maximum: number; count: number; errors?: bigint; bits?: bigint }>();
   const framesByReceiver = new Map<string, NonNullable<ResultDto["visualization"]>["waveform"]>();
   const receptionsByReceiver = new Map<string, RunEventDto[]>();
   for (const frame of result.visualization?.waveform ?? []) {
@@ -147,11 +147,13 @@ export function targetBerReference(result: ResultDto, stats: ReturnType<typeof r
     const target = tx.payload.target;
     if (target.type !== "Unicast") continue;
     let source: BerEvidenceSource | undefined, value: number | undefined;
+    let errors: bigint | undefined, bits: bigint | undefined;
     if (mode === "B" || mode === "C") {
       const frames = framesByReceiver.get(`${tx.payload.transmission_id}:${target.node_id}`) ?? [];
       if (frames.length === 1 && BigInt(frames[0].payload_bit_count) > 0n) {
         source = "Waveform";
-        value = Number(frames[0].bit_error_count) / Number(frames[0].payload_bit_count);
+        errors = BigInt(frames[0].bit_error_count); bits = BigInt(frames[0].payload_bit_count);
+        value = Number(errors) / Number(bits);
       }
     } else {
       const receptions = receptionsByReceiver.get(`${tx.payload.transmission_id}:${target.node_id}`) ?? [];
@@ -162,9 +164,11 @@ export function targetBerReference(result: ResultDto, stats: ReturnType<typeof r
     }
     if (!source || value === undefined || !Number.isFinite(value) || value < 0 || value > 1) { missing++; continue; }
     const previous = values.get(source);
-    values.set(source, { maximum: Math.max(previous?.maximum ?? value, value), count: (previous?.count ?? 0) + 1 });
+    values.set(source, { maximum: Math.max(previous?.maximum ?? value, value), count: (previous?.count ?? 0) + 1,
+      ...(bits !== undefined && errors !== undefined ? { bits: (previous?.bits ?? 0n) + bits, errors: (previous?.errors ?? 0n) + errors } : {}) });
   }
-  const groups = [...values].map(([source, samples]) => ({ source, maximum: samples.maximum, count: String(samples.count) }));
+  const groups = [...values].map(([source, samples]) => ({ source, maximum: samples.maximum, count: String(samples.count),
+    ...(samples.bits !== undefined && samples.errors !== undefined ? { bits: String(samples.bits), errors: String(samples.errors), weighted: Number(samples.errors) / Number(samples.bits) } : {}) }));
   // Historical reports keep the measured number even when source annotations
   // are unavailable. Do not label such a number Modeled, Measured or Waveform.
   if (!groups.length && mode !== "B" && mode !== "C" && result.acceptance_report?.maximum_ber !== null && result.acceptance_report?.maximum_ber !== undefined) {

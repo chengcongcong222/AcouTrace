@@ -1,0 +1,294 @@
+{
+  "run_id": "run-a128fe52bfae42d19791ba8dec29db88",
+  "source": "AuthoredDefinition",
+  "definition_sha256": "3668c758fbeed7bc4879baa1c6337cc977f9a9bc5fad057c381cbbd2ef8c62df",
+  "scenario": {
+    "scenario_id": "scenario-a1fb28511f39-r2",
+    "version": "2",
+    "name": "7 \u79fb\u52a8\u63a2\u6d4b\u8282\u70b9\uff0b\u56fa\u5b9a N0 \u63a5\u6536\uff0b\u56fa\u5b9a\u76ee\u6807 \u00b7 15m",
+    "nodes": [
+      {
+        "node_id": "0",
+        "can_transmit": false,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 210.0,
+          "y_meters": 0.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.0,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "1",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 50.0,
+          "y_meters": -60.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "2",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 70.0,
+          "y_meters": -40.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "3",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 90.0,
+          "y_meters": -20.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "4",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 110.0,
+          "y_meters": 0.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "5",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 90.0,
+          "y_meters": 20.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "6",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 70.0,
+          "y_meters": 40.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "7",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 50.0,
+          "y_meters": 60.0,
+          "z_meters": -2.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.02,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      }
+    ],
+    "environment": {
+      "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+      "asset_format_version": "1"
+    },
+    "mobility": {
+      "model": "TrajectoryDriven"
+    },
+    "fusion_center_node_id": null,
+    "trajectory_bindings": [
+      {
+        "node_id": "0",
+        "asset_id": "scene-path-55cc264330a2d1b575ec731f3e6f7b3716512cf21ebfc8ae988b16e828baa7dd",
+        "version": "1",
+        "track_id": "N0"
+      },
+      {
+        "node_id": "1",
+        "asset_id": "scene-path-d0b1242e19da60bcc7dd1a4fe938c7377ce819f8cc2458249719766aa2fb3959",
+        "version": "1",
+        "track_id": "N1"
+      },
+      {
+        "node_id": "2",
+        "asset_id": "scene-path-dd1fd735e060bdcda6014587d0c9bae1d5c0daea297c5e768faf139efc6093bb",
+        "version": "1",
+        "track_id": "N2"
+      },
+      {
+        "node_id": "3",
+        "asset_id": "scene-path-6933da260a8f4212a77d748be16fa63d9ebf3411a6f17844f0dd40f5679e06b3",
+        "version": "1",
+        "track_id": "N3"
+      },
+      {
+        "node_id": "4",
+        "asset_id": "scene-path-a28ca733d788cc5b28e1967298048d691a5c0449e0182998f322c224387f92f3",
+        "version": "1",
+        "track_id": "N4"
+      },
+      {
+        "node_id": "5",
+        "asset_id": "scene-path-b0bcc355f6f34bfc1ccb962227a57d71ec1ebdba3bfedca7d20242d614940177",
+        "version": "1",
+        "track_id": "N5"
+      },
+      {
+        "node_id": "6",
+        "asset_id": "scene-path-e7717db73d378e66e25d6c1f89d4f1f996f0724733326090774802e35817696f",
+        "version": "1",
+        "track_id": "N6"
+      },
+      {
+        "node_id": "7",
+        "asset_id": "scene-path-7fb9260f3cdf9bf7888bcb7d09a715121d54c3f9c41f08d6621d034ee415e0ba",
+        "version": "1",
+        "track_id": "N7"
+      }
+    ],
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    }
+  },
+  "experiment": {
+    "experiment_id": "experiment-d571759a6f40-r2",
+    "version": "2",
+    "name": "\u9ec4\u6cb37\u79fb\u52a8\u8282\u70b9\u534f\u540c\u901a\u4fe1\u4e0e\u65b9\u4f4d\u878d\u5408-15m",
+    "scenario": {
+      "scenario_id": "scenario-a1fb28511f39-r2",
+      "version": "2"
+    },
+    "routing": {
+      "mode": "Direct"
+    },
+    "mac": {
+      "mode": "AdaptiveTdma",
+      "slot_duration_ns": null,
+      "guard_interval_ns": null
+    },
+    "phy": {
+      "bit_rate_bits_per_second": "60",
+      "center_frequency_hz": 25000.0,
+      "occupied_bandwidth_hz": 4000.0,
+      "source_level_db_re_1upa_at_1m": 110.0,
+      "equivalent_noise_power_db_re_1upa2": 45.0,
+      "rx_quality_mode": "None",
+      "physical_layer": "Channel2Waveform",
+      "waveform_modulation": "Bfsk",
+      "waveform_noise": "Awgn",
+      "waveform_noise_psd_db_re_1upa2_per_hz": 0.0,
+      "osdm": null
+    },
+    "fusion": {
+      "workload": "BearingFusion",
+      "acceptance_profile": null,
+      "minimum_bearing_points": "5",
+      "maximum_fusion_period_ns": "180000000000",
+      "maximum_ber": 0.0001,
+      "target_reference": {
+        "x_meters": 200.0,
+        "y_meters": 80.0
+      }
+    },
+    "network_update_interval_cycles": "1",
+    "simulation_cycle_count": "30",
+    "deterministic_seed": "20261104",
+    "execution_mode": "PlanningV1",
+    "planning_cycle_duration_ns": "30000000000",
+    "adaptive_tdma": {
+      "safety_margin_ns": "200000000"
+    },
+    "mac_algorithm": null,
+    "flows": [],
+    "fusion_receiver_node_id": "0"
+  },
+  "execution": {
+    "simulation_cycle_count": "30",
+    "rx_quality_mode": "None",
+    "equivalent_noise_power_db_re_1upa2": 45.0,
+    "deterministic_seed": "20261104",
+    "physical_layer": "Channel2Waveform",
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 0.0
+  },
+  "limitations": [],
+  "actions": {
+    "run_id": "run-a128fe52bfae42d19791ba8dec29db88",
+    "experiment_name": "\u9ec4\u6cb37\u79fb\u52a8\u8282\u70b9\u534f\u540c\u901a\u4fe1\u4e0e\u65b9\u4f4d\u878d\u5408-15m",
+    "scenario_name": "7 \u79fb\u52a8\u63a2\u6d4b\u8282\u70b9\uff0b\u56fa\u5b9a N0 \u63a5\u6536\uff0b\u56fa\u5b9a\u76ee\u6807 \u00b7 15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "edit": {
+      "available": true,
+      "experiment_draft_id": "experiment-d571759a6f40",
+      "captured_revision": 2,
+      "current_revision": 2,
+      "scenario_draft_id": "scenario-a1fb28511f39",
+      "captured_scenario_revision": 2,
+      "current_scenario_revision": 2,
+      "reason": null
+    },
+    "rerun": {
+      "available": true,
+      "reason": null
+    },
+    "timing": null
+  },
+  "recorded_channel": null,
+  "recorded_proxy": null,
+  "physics_input_sha256": null
+}
