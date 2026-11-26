@@ -1,0 +1,7 @@
+﻿case_id,node_id,node_role,is_moving,trajectory_id,track_id,t_s,x_m,y_m,z_m,can_transmit,can_receive
+5m,0,固定接收与融合处理节点,False,scene-path-a4e86284c906916b0a15e0914e0645fb895eb5d2e776c2deee1758c62ea1f4f8,N0,0,157.0,-6.0,-2.5,False,True
+5m,1,移动探测与发送节点,True,scene-path-8cb87bd9dcf9143518d8bfc8fccadf92aaecea2a85e5fd43cdb75c19a4001e83,N1,0,116.0,-41.0,-2.5,True,True
+5m,2,移动探测与发送节点,True,scene-path-1b7c515705f6f58b36cfed9cd91d954486081001f07bfcc35862fccd78c20230,N2,0,69.0,-28.0,-4.0,True,True
+5m,3,移动探测与发送节点,True,scene-path-46738ee49715d4410053c3107cd809d743885d23cf3dcf664a6350657874d087,N3,0,102.0,-7.0,-2.5,True,True
+5m,4,移动探测与发送节点,True,scene-path-3e5f4a74bf4f652650f9e932ac8c8337f8603478b9b93753fb2810eed2c0935d,N4,0,81.0,16.0,-2.5,True,True
+5m,5,移动探测与发送节点,True,scene-path-ba4ff96ecb609f36020a3cfc6d3ac7acdd96c7200741dcaca91f738753bfe4ab,N5,0,124.0,40.0,-2.5,True,True

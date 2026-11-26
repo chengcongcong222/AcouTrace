@@ -1,0 +1,96 @@
+bellhopcxx
+
+bellhopcxx- User authored acoustic environment
+ frequency =  2.5000e+04 Hz
+Dummy parameter NMedia = 1
+
+    C-linear approximation to SSP
+    Attenuation units: dB/wavelength
+    VACUUM
+
+  Depth =   5.00e+00  m
+
+Sound speed profile:
+      z         alphaR      betaR     rho        alphaI     betaI
+     (m)         (m/s)      (m/s)   (g/cm^3)      (m/s)     (m/s)
+0.00e+00 1.54e+03 0.00e+00 1.00e+00 0.0000e+00 0.0000e+00
+5.00e+00 1.54e+03 0.00e+00 1.00e+00 0.0000e+00 0.0000e+00
+
+ RMS roughness =  0.000e+00
+    Bathymetry file selected
+    ACOUSTO-ELASTIC half-space
+  5.00e+00   1.60e+03   0.00e+00 1.50e+00 8.0000e-01 0.0000e+00
+
+__________________________________________________________________________
+
+   Number of Source   z-coordinates, Sz = 7
+   Source   z-coordinates, Sz (m)
+     1.000000e+00   1.500000e+00   2.000000e+00   2.500000e+00   3.000000e+00 
+     3.500000e+00   4.000000e+00 
+
+
+__________________________________________________________________________
+
+   Number of Receiver z-coordinates, Rz = 7
+   Receiver z-coordinates, Rz (m)
+     1.000000e+00   1.500000e+00   2.000000e+00   2.500000e+00   3.000000e+00 
+     3.500000e+00   4.000000e+00 
+
+
+__________________________________________________________________________
+
+   Number of Receiver r-coordinates, Rr = 301
+   Receiver r-coordinates, Rr (km)
+     0.000000e+00   1.000000e-03   2.000000e-03   3.000000e-03   4.000000e-03 
+     5.000000e-03   6.000000e-03   7.000000e-03   8.000000e-03   9.000000e-03 
+   ...   3.000000e-01
+
+
+Arrivals calculation, ASCII  file output
+Geometric hat beams in Cartesian coordinates
+Point source (cylindrical coordinates)
+Rectilinear receiver grid: Receivers at Rr[:] x Rz[:]
+__________________________________________________________________________
+
+   Number of beams in elevation   = 4001
+   Beam take-off angles (degrees)
+ -8.000000e+01  -7.996000e+01  -7.992000e+01  -7.988000e+01  -7.984000e+01 
+ -7.980000e+01  -7.976000e+01  -7.972000e+01  -7.968000e+01  -7.964000e+01 
+...   8.000000e+01
+
+__________________________________________________________________________
+
+
+ Step length,       deltas =  5.0000e-01 m
+
+Maximum ray depth, Box.y  =  6.0000e+00 m
+Maximum ray range, Box.x  =  3.0000e-01km
+
+Geometric hat beams
+No beam shift in effect
+
+
+ Step length,       deltas = 5.0000e-01 m (automatically selected)
+Piecewise linear interpolation
+Number of altimetry points = 2
+Short format (altimetry only)
+
+ Range (km)  Depth (m)
+__________________________________________________________________________
+
+Using bottom-bathymetry file
+Piecewise linear interpolation
+Number of bathymetry points = 4
+Short format (bathymetry only)
+
+ Range (km)  Depth (m)
+0.000e+00 5.000e+00
+3.000e-01 5.000e+00
+Number of source beam pattern points 2
+
+ Angle (degrees)  Power (dB)
+-1.800e+02 0.000e+00
+1.800e+02 0.000e+00
+
+
+( Maximum # of arrivals = 7228 )

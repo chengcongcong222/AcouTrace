@@ -1,0 +1,250 @@
+{
+  "run_id": "run-c8cb7bea995b4d9a90d2f591f3123c8a",
+  "source": "AuthoredDefinition",
+  "definition_sha256": "918d3d416607a1d745f4c74c01437b9fd67f82e04277eb0c5818210ca34f53f2",
+  "scenario": {
+    "scenario_id": "scenario-101fa9458e0a-r2",
+    "version": "2",
+    "name": "素材采集 · 5m 单因素对照布设",
+    "nodes": [
+      {
+        "node_id": "0",
+        "can_transmit": false,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 157.0,
+          "y_meters": -6.0,
+          "z_meters": -2.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.0,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "1",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 116.0,
+          "y_meters": -41.0,
+          "z_meters": -2.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "2",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 69.0,
+          "y_meters": -28.0,
+          "z_meters": -4.0
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "3",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 102.0,
+          "y_meters": -7.0,
+          "z_meters": -2.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "4",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 81.0,
+          "y_meters": 16.0,
+          "z_meters": -2.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      },
+      {
+        "node_id": "5",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 124.0,
+          "y_meters": 40.0,
+          "z_meters": -2.5
+        },
+        "initial_velocity": {
+          "x_meters_per_second": 0.1,
+          "y_meters_per_second": 0.0,
+          "z_meters_per_second": 0.0
+        }
+      }
+    ],
+    "environment": {
+      "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+      "asset_format_version": "1"
+    },
+    "mobility": {
+      "model": "TrajectoryDriven"
+    },
+    "fusion_center_node_id": null,
+    "trajectory_bindings": [
+      {
+        "node_id": "0",
+        "asset_id": "scene-path-a4e86284c906916b0a15e0914e0645fb895eb5d2e776c2deee1758c62ea1f4f8",
+        "version": "1",
+        "track_id": "N0"
+      },
+      {
+        "node_id": "1",
+        "asset_id": "scene-path-8cb87bd9dcf9143518d8bfc8fccadf92aaecea2a85e5fd43cdb75c19a4001e83",
+        "version": "1",
+        "track_id": "N1"
+      },
+      {
+        "node_id": "2",
+        "asset_id": "scene-path-1b7c515705f6f58b36cfed9cd91d954486081001f07bfcc35862fccd78c20230",
+        "version": "1",
+        "track_id": "N2"
+      },
+      {
+        "node_id": "3",
+        "asset_id": "scene-path-46738ee49715d4410053c3107cd809d743885d23cf3dcf664a6350657874d087",
+        "version": "1",
+        "track_id": "N3"
+      },
+      {
+        "node_id": "4",
+        "asset_id": "scene-path-3e5f4a74bf4f652650f9e932ac8c8337f8603478b9b93753fb2810eed2c0935d",
+        "version": "1",
+        "track_id": "N4"
+      },
+      {
+        "node_id": "5",
+        "asset_id": "scene-path-ba4ff96ecb609f36020a3cfc6d3ac7acdd96c7200741dcaca91f738753bfe4ab",
+        "version": "1",
+        "track_id": "N5"
+      }
+    ],
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    }
+  },
+  "experiment": {
+    "experiment_id": "experiment-94e105b91a3d-r2",
+    "version": "2",
+    "name": "素材采集 · 5m 噪声36dB对照",
+    "scenario": {
+      "scenario_id": "scenario-101fa9458e0a-r2",
+      "version": "2"
+    },
+    "routing": {
+      "mode": "Direct"
+    },
+    "mac": {
+      "mode": "AdaptiveTdma",
+      "slot_duration_ns": null,
+      "guard_interval_ns": null
+    },
+    "phy": {
+      "bit_rate_bits_per_second": "60",
+      "center_frequency_hz": 25000.0,
+      "occupied_bandwidth_hz": 4000.0,
+      "source_level_db_re_1upa_at_1m": 110.0,
+      "equivalent_noise_power_db_re_1upa2": 45.0,
+      "rx_quality_mode": "None",
+      "physical_layer": "Channel2Waveform",
+      "waveform_modulation": "Bfsk",
+      "waveform_noise": "Awgn",
+      "waveform_noise_psd_db_re_1upa2_per_hz": 36.0,
+      "osdm": null
+    },
+    "fusion": {
+      "workload": "BearingFusion",
+      "acceptance_profile": null,
+      "minimum_bearing_points": "5",
+      "maximum_fusion_period_ns": "180000000000",
+      "maximum_ber": 0.0001,
+      "target_reference": {
+        "x_meters": 161.0,
+        "y_meters": 15.0
+      }
+    },
+    "network_update_interval_cycles": "1",
+    "simulation_cycle_count": "30",
+    "deterministic_seed": "20261104",
+    "execution_mode": "PlanningV1",
+    "planning_cycle_duration_ns": "20000000000",
+    "adaptive_tdma": {
+      "safety_margin_ns": "200000000"
+    },
+    "mac_algorithm": null,
+    "flows": [],
+    "fusion_receiver_node_id": "0"
+  },
+  "execution": {
+    "simulation_cycle_count": "30",
+    "rx_quality_mode": "None",
+    "equivalent_noise_power_db_re_1upa2": 45.0,
+    "deterministic_seed": "20261104",
+    "physical_layer": "Channel2Waveform",
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 36.0
+  },
+  "limitations": [],
+  "actions": {
+    "run_id": "run-c8cb7bea995b4d9a90d2f591f3123c8a",
+    "experiment_name": "素材采集 · 5m 噪声36dB对照",
+    "scenario_name": "素材采集 · 5m 单因素对照布设",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "edit": {
+      "available": true,
+      "experiment_draft_id": "experiment-94e105b91a3d",
+      "captured_revision": 2,
+      "current_revision": 2,
+      "scenario_draft_id": "scenario-101fa9458e0a",
+      "captured_scenario_revision": 2,
+      "current_scenario_revision": 2,
+      "reason": null
+    },
+    "rerun": {
+      "available": true,
+      "reason": null
+    },
+    "timing": null
+  },
+  "recorded_channel": null,
+  "recorded_proxy": null,
+  "physics_input_sha256": null
+}

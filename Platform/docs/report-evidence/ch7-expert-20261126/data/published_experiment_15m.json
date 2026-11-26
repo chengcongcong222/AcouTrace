@@ -1,0 +1,38 @@
+{
+  "kind": "experiment",
+  "name": "黄河7移动节点协同通信与方位融合-15m",
+  "payload": {
+    "adaptive_tdma": {
+      "safety_margin_ns": "200000000"
+    },
+    "bit_rate_bits_per_second": "60",
+    "center_frequency_hz": 25000,
+    "deterministic_seed": "20261104",
+    "equivalent_noise_power_db_re_1upa2": 45,
+    "execution_mode": "PlanningV1",
+    "fusion_receiver_node_id": "0",
+    "mac_mode": "AdaptiveTdma",
+    "maximum_ber": 0.0001,
+    "maximum_fusion_period_ns": "180000000000",
+    "minimum_bearing_points": "5",
+    "occupied_bandwidth_hz": 4000,
+    "physical_layer": "Channel2Waveform",
+    "planning_cycle_duration_ns": "30000000000",
+    "preset_case_id": "cooperative-bearing-15m-v1",
+    "routing_mode": "Direct",
+    "scenario_id": "scenario-a1fb28511f39",
+    "scenario_revision": 6,
+    "simulation_cycle_count": "30",
+    "source_level_db": 110,
+    "target_x_m": 200,
+    "target_y_m": 80,
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 25,
+    "workload": "BearingFusion"
+  },
+  "published_at": "2026-11-05T05:43:04.701073Z",
+  "published_id": "experiment-d571759a6f40-r7",
+  "source_draft_id": "experiment-d571759a6f40",
+  "source_revision": 7
+}

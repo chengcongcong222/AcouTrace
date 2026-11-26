@@ -1,0 +1,5 @@
+# Preserve evidence bytes. CSV uses standard CRLF; captured output retains padding.
+*.csv whitespace=cr-at-eol
+data/*.prt whitespace=-trailing-space
+evidence/*-page.txt whitespace=-trailing-space
+00_environment/task-order.md whitespace=-trailing-space

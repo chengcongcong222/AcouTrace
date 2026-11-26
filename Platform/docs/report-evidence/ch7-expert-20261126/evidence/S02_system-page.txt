@@ -1,0 +1,61 @@
+N3
+NS3-BELLHOP Platform
+水声网络仿真工作台
+当前模块
+系统信息
+仿真服务已连接
+ns-3 3.47
+仿真工作流
+⌂
+工作台
+≈
+环境建设
+⚙
+实验工作台
+⇢
+实录信道测试
+▶
+运行与结果
+平台
+▤
+预置案例
+i
+系统信息
+系统信息
+
+运行引擎、构建版本与接口边界集中放在这里，不打扰普通仿真工作流。
+
+平台
+产品
+NS3-BELLHOP Platform
+版本
+0.1.0
+发布基线
+P0-S5-05
+构建目标
+linux-x86_64
+C++ 标准
+23
+仿真权威
+仿真引擎
+ns-3 3.47
+时间权威
+ns3::Simulator
+调度权威
+ns3::Simulator
+调度网关
+M1 / Ns3KernelGateway
+运行模式
+single-active-run-durable-history
+接口版本
+API schema
+1
+Worker wire schema
+1
+Acceptance evidence schema
+1
+Frontend release
+index-rlZ2B1kP.js
+系统就绪
+系统信息
+ns-3 3.47 · 系统就绪

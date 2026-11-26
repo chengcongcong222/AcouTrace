@@ -1,0 +1,316 @@
+{
+  "route": "/workspace/experiment?draft=experiment-ca52e07d6222",
+  "text": "N3\nNS3-BELLHOP Platform\n水声网络仿真工作台\n当前模块\n实验工作台\n仿真服务已连接\nns-3 3.47\n仿真工作流\n⌂\n工作台\n≈\n环境建设\n⚙\n实验工作台\n⇢\n实录信道测试\n▶\n运行与结果\n平台\n▤\n预置案例\ni\n系统信息\n几何声场网络\n位置驱动 · Bellhop\n实录信道通信\n实测 CIR · 逻辑链路\n实验工作台\n节点、轨迹与网络配置 · 同页保存\n实验名称\n已保存\n保存实验草稿\n保存并运行\n保存与版本记录\n\n在中间布设节点，右侧编辑所选节点。点击画布空白处或“环境与实验参数”，切回网络与运行配置。\n\n节点 · 8\n＋ 添加\nN0\n仅接收 · 不发送\n当前算法处理节点\nN1\n可发送 · 可接收\nN2\n可发送 · 可接收\nN3\n可发送 · 可接收\nN4\n可发送 · 可接收\nN5\n可发送 · 可接收\nN6\n可发送 · 可接收\nN7\n可发送 · 可接收\nShift + 第二节点：测距\n复用路径，起点在场景中布设。\n节点列表\n深度\n环境与实验参数\n局部坐标 · 米 · 等比例\n-31\n100\n59\n50\n150\n0\n241\n-50\n331\n-100\nX / m\nY / m\n未知目标\n(200, 80) m\nN0\n7.5 m 深\nN1\n7.5 m 深\nN2\n7.5 m 深\nN3\n7.5 m 深\nN4\n7.5 m 深\nN5\n7.5 m 深\nN6\n7.5 m 深\nN7\n7.5 m 深\n▾\n深度剖面\n初始布设 · 与上方节点位置同步\n节点深度 / 场景 X 坐标\n深度向下 · m\n-31\n0\n59\n2.2\n150\n4.4\n241\n6.6\n331\n8.8\n海面 0 m\n场景 X / m\nN0\nN1\nN2\nN3\nN4\nN5\nN6\nN7\n\n按 X 展示深度；不同 Y 的节点可能投影重合，点击节点可查看完整坐标。\n\nN1 · (140, -18, -7.5) m\nShift + 选择第二节点测距\n节点属性\nN1\n节点编号\n初始位置\nX（m）\nY（m）\n深度（m）\n场景运动路径\n新增轨迹\n绑定轨迹\n尚未绑定\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N0\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N1\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N2\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N3\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N4\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N5\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N6\n7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N7\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N0\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N1\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N2\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N3\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N4\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N5\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N6\n7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N7\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N0\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N1\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N2\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N3\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N4\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N5\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N6\n7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N7\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N0\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N1\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N2\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N3\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N4\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N5\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N6\n7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N7\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N0\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N1\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N2\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N3\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N4\n5节点同向缓行 · 0.1 m/s · 660 s · v1 · N5\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N0\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N1\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N2\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N3\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N4\n五节点同向缓行 · 0.1 m/s · 240 s · v1 · N5\n录音链路示意端点（非测量坐标） · v1 · RX\n录音链路示意端点（非测量坐标） · v1 · TX\n录音链路示意端点（非测量坐标） · v1 · RX\n录音链路示意端点（非测量坐标） · v1 · TX\n录音链路示意端点（非测量坐标） · v1 · RX\n录音链路示意端点（非测量坐标） · v1 · TX\n录音链路示意端点（非测量坐标） · v1 · RX\n录音链路示意端点（非测量坐标） · v1 · TX\n收口1010-三节点轨迹 · v1 · N0\n收口1010-三节点轨迹 · v1 · N1\n收口1010-三节点轨迹 · v1 · N2\n\n共用轨迹的相对路径；起点由本节点决定，可直接编辑或拖拽。运行前自动生成完整位置记录，不改变原轨迹、速度和时间。\n\n有效时段 0～1000 s · 2 个位置样本\n\n硬件收发能力\n可发送\n可接收\n\n通信任务与融合处理节点在“环境与实验参数 → 网络”中配置，不属于硬件能力。\n\n删除节点\n系统就绪\n实验工作台\nns-3 3.47 · 系统就绪",
+  "buttons": [
+    "⌂工作台",
+    "≈环境建设",
+    "⚙实验工作台",
+    "⇢实录信道测试",
+    "▶运行与结果",
+    "▤预置案例",
+    "i系统信息",
+    "几何声场网络位置驱动 · Bellhop",
+    "实录信道通信实测 CIR · 逻辑链路",
+    "保存实验草稿",
+    "保存并运行",
+    "保存与版本记录",
+    "＋ 添加",
+    "N0仅接收 · 不发送当前算法处理节点",
+    "N1可发送 · 可接收",
+    "N2可发送 · 可接收",
+    "N3可发送 · 可接收",
+    "N4可发送 · 可接收",
+    "N5可发送 · 可接收",
+    "N6可发送 · 可接收",
+    "N7可发送 · 可接收",
+    "节点列表",
+    "深度",
+    "环境与实验参数",
+    "▾ 深度剖面",
+    "新增轨迹",
+    "删除节点"
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "aria": null,
+      "placeholder": "",
+      "value": "素材采集 · 黄河7移动节点-15m · 30周期"
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "aria": null,
+      "placeholder": "",
+      "value": "1"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": "X（m）",
+      "placeholder": "",
+      "value": "140"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": "Y（m）",
+      "placeholder": "",
+      "value": "-18"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": null,
+      "placeholder": "",
+      "value": "7.5"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "aria": "绑定轨迹资源",
+      "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N1\"]",
+      "options": [
+        {
+          "text": "尚未绑定",
+          "value": ""
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N0",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N0\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N1",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N1\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N2",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N2\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N3",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N3\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N4",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N4\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N5",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N5\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N6",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N6\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.1 m/s · 1000 s · v1 · N7",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",1,\"N7\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N0",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N0\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N1",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N1\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N2",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N2\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N3",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N3\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N4",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N4\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N5",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N5\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N6",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N6\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v2 · N7",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",2,\"N7\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N0",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N0\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N1",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N1\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N2",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N2\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N3",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N3\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N4",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N4\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N5",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N5\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N6",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N6\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.02 m/s · 1000 s · v3 · N7",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",3,\"N7\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N0",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N0\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N1",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N1\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N2",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N2\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N3",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N3\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N4",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N4\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N5",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N5\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N6",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N6\"]"
+        },
+        {
+          "text": "7节点同向缓行 · 0.01 m/s · 1000 s · v4 · N7",
+          "value": "[\"cooperative-bearing-15m-v1-long-tracks-v1\",4,\"N7\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N0",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N0\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N1",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N1\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N2",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N2\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N3",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N3\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N4",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N4\"]"
+        },
+        {
+          "text": "5节点同向缓行 · 0.1 m/s · 660 s · v1 · N5",
+          "value": "[\"cooperative-bearing-5m-v2-long-tracks-v1\",1,\"N5\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N0",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N0\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N1",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N1\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N2",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N2\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N3",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N3\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N4",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N4\"]"
+        },
+        {
+          "text": "五节点同向缓行 · 0.1 m/s · 240 s · v1 · N5",
+          "value": "[\"cooperative-bearing-5m-v2-tracks\",1,\"N5\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · RX",
+          "value": "[\"recorded-layout-33baaecd-6bee-4c50-9891-cf81e927991a\",1,\"RX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · TX",
+          "value": "[\"recorded-layout-33baaecd-6bee-4c50-9891-cf81e927991a\",1,\"TX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · RX",
+          "value": "[\"recorded-layout-83db7277-7207-47a5-b12f-1407eaea713a\",1,\"RX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · TX",
+          "value": "[\"recorded-layout-83db7277-7207-47a5-b12f-1407eaea713a\",1,\"TX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · RX",
+          "value": "[\"recorded-layout-9828cbdb-9a9e-4221-aad3-e109d948bb8c\",1,\"RX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · TX",
+          "value": "[\"recorded-layout-9828cbdb-9a9e-4221-aad3-e109d948bb8c\",1,\"TX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · RX",
+          "value": "[\"recorded-layout-b89f072b-e78c-457d-9d5e-3a8e88e9e891\",1,\"RX\"]"
+        },
+        {
+          "text": "录音链路示意端点（非测量坐标） · v1 · TX",
+          "value": "[\"recorded-layout-b89f072b-e78c-457d-9d5e-3a8e88e9e891\",1,\"TX\"]"
+        },
+        {
+          "text": "收口1010-三节点轨迹 · v1 · N0",
+          "value": "[\"trajectory-205a8739-2cad-461d-b4fa-e9896b34a4bd\",1,\"N0\"]"
+        },
+        {
+          "text": "收口1010-三节点轨迹 · v1 · N1",
+          "value": "[\"trajectory-205a8739-2cad-461d-b4fa-e9896b34a4bd\",1,\"N1\"]"
+        },
+        {
+          "text": "收口1010-三节点轨迹 · v1 · N2",
+          "value": "[\"trajectory-205a8739-2cad-461d-b4fa-e9896b34a4bd\",1,\"N2\"]"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "aria": null,
+      "placeholder": "",
+      "value": "on"
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "aria": null,
+      "placeholder": "",
+      "value": "on"
+    }
+  ]
+}

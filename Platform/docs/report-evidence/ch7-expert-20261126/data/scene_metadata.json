@@ -1,0 +1,58 @@
+{
+  "5m": {
+    "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+    "water_depth_m": 5,
+    "coordinate_system": "LocalCartesianMetersZUp",
+    "target_x_m": 161.0,
+    "target_y_m": 15.0,
+    "target_z_m": null,
+    "truth_role": "合成方位观测参考真值；二维定位不输入目标真值；未建模目标深度",
+    "trajectory_interpolation": "冻结资产分段线性轨迹；trajectory_runtime 为真实事件时刻的位置，非另造采样曲线",
+    "runtime_position_rows": 9906,
+    "trajectory_control_point_rows": 12,
+    "moving_nodes": 5,
+    "node_count": 6,
+    "environment": {
+      "asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+      "checksum": "1dc1664b9766dbb1",
+      "format_version": 1
+    },
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    }
+  },
+  "15m": {
+    "run_id": "run-4b61cffe444043f0adbdc4c3c261f16b",
+    "water_depth_m": 15,
+    "coordinate_system": "LocalCartesianMetersZUp",
+    "target_x_m": 200.0,
+    "target_y_m": 80.0,
+    "target_z_m": null,
+    "truth_role": "合成方位观测参考真值；二维定位不输入目标真值；未建模目标深度",
+    "trajectory_interpolation": "冻结资产分段线性轨迹；trajectory_runtime 为真实事件时刻的位置，非另造采样曲线",
+    "runtime_position_rows": 22808,
+    "trajectory_control_point_rows": 16,
+    "moving_nodes": 7,
+    "node_count": 8,
+    "environment": {
+      "asset_id": "15m-environment-da6a8d67429e-r1",
+      "checksum": "4261fbe8a9ee8583",
+      "format_version": 1
+    },
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    }
+  }
+}

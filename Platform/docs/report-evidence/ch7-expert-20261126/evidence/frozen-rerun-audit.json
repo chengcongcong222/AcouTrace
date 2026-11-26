@@ -1,0 +1,23 @@
+{
+  "source_run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+  "run_id": "run-842beeb626db4a688672477917a26f01",
+  "method": "真实页面点击按原配置重新运行",
+  "frozen_definition_exactly_equal": true,
+  "projection_exactly_equal": true,
+  "fusion_results_exactly_equal": true,
+  "visualization_exactly_equal": true,
+  "summary": {
+    "run_id": "run-842beeb626db4a688672477917a26f01",
+    "noise_psd_db_re_1upa2_per_hz": 38.0,
+    "seed": 20261104,
+    "cycle_count": "30",
+    "tx_count": "150",
+    "target_delivery_count": "149",
+    "payload_error_bits": 1,
+    "payload_compared_bits": 18000,
+    "payload_ber": 5.555555555555556e-05,
+    "target_crc_failures": 1,
+    "fusion_count": 29,
+    "maximum_fusion_window_s": 40.0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "screenshots": 67,
+  "dimensions": "1920×1080",
+  "checklist_status_counts": {
+    "已完成": 30,
+    "数据替代": 1,
+    "无法取得": 1
+  },
+  "csv_tables": 15,
+  "missing_ids": [
+    "S31"
+  ]
+}

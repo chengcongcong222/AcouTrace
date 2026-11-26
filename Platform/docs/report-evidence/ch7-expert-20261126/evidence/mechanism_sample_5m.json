@@ -1,0 +1,365 @@
+{
+  "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+  "scope": "首次物理发送及其所有接收分支，另附首轮Fusion与CycleCommit；后两者不是仅由这一包形成",
+  "counts": {
+    "Transmission": 1,
+    "ChannelOutcome": 5,
+    "SignalArrival": 5,
+    "Reception": 5,
+    "Fusion": 1,
+    "CycleCommit": 1
+  },
+  "events": [
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "7",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "Transmission",
+        "payload": {
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "sender_node_id": "1",
+          "target": {
+            "type": "Unicast",
+            "node_id": "0"
+          },
+          "started_at_ns": "0",
+          "ended_at_ns": "2533333334"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "8",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "ChannelOutcome",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "0",
+          "outcome": {
+            "type": "Signal",
+            "first_arrival_delay_ns": "35092945",
+            "aggregate_transmission_loss_db": 28.15478991542256,
+            "path_count": "15"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "9",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "ChannelOutcome",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "2",
+          "outcome": {
+            "type": "Signal",
+            "first_arrival_delay_ns": "31760244",
+            "aggregate_transmission_loss_db": 27.49847767070284,
+            "path_count": "15"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "10",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "ChannelOutcome",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "3",
+          "outcome": {
+            "type": "Signal",
+            "first_arrival_delay_ns": "23936483",
+            "aggregate_transmission_loss_db": 25.795631224579537,
+            "path_count": "14"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "11",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "ChannelOutcome",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "4",
+          "outcome": {
+            "type": "Signal",
+            "first_arrival_delay_ns": "43543165",
+            "aggregate_transmission_loss_db": 29.49453810152522,
+            "path_count": "18"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "12",
+      "trace": {
+        "occurred_at_ns": "0",
+        "kind": "ChannelOutcome",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "5",
+          "outcome": {
+            "type": "Signal",
+            "first_arrival_delay_ns": "52986468",
+            "aggregate_transmission_loss_db": 30.710186786797113,
+            "path_count": "18"
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "19",
+      "trace": {
+        "occurred_at_ns": "23936483",
+        "kind": "SignalArrival",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "3"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "26",
+      "trace": {
+        "occurred_at_ns": "31760244",
+        "kind": "SignalArrival",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "2"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "33",
+      "trace": {
+        "occurred_at_ns": "35092945",
+        "kind": "SignalArrival",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "0"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "40",
+      "trace": {
+        "occurred_at_ns": "43543165",
+        "kind": "SignalArrival",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "4"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "47",
+      "trace": {
+        "occurred_at_ns": "52986468",
+        "kind": "SignalArrival",
+        "payload": {
+          "transmission_id": "1000",
+          "receiver_node_id": "5"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "54",
+      "trace": {
+        "occurred_at_ns": "2566338917",
+        "kind": "Reception",
+        "payload": {
+          "reception_id": "2000",
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "receiver_node_id": "3",
+          "disposition": "Overheard",
+          "quality": null,
+          "waveform": {
+            "payload_bit_count": "120",
+            "bit_error_count": "0",
+            "crc_ok": true,
+            "signal_power_upa2": 832829843.521926,
+            "noise_power_upa2": 37556591.40278596
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "61",
+      "trace": {
+        "occurred_at_ns": "2572955739",
+        "kind": "Reception",
+        "payload": {
+          "reception_id": "2001",
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "receiver_node_id": "2",
+          "disposition": "Overheard",
+          "quality": null,
+          "waveform": {
+            "payload_bit_count": "120",
+            "bit_error_count": "0",
+            "crc_ok": true,
+            "signal_power_upa2": 17954525.387225606,
+            "noise_power_upa2": 37930896.60966455
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "68",
+      "trace": {
+        "occurred_at_ns": "2575164391",
+        "kind": "Reception",
+        "payload": {
+          "reception_id": "2002",
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "receiver_node_id": "0",
+          "disposition": "LocalDelivery",
+          "quality": null,
+          "waveform": {
+            "payload_bit_count": "120",
+            "bit_error_count": "0",
+            "crc_ok": true,
+            "signal_power_upa2": 468486572.9848833,
+            "noise_power_upa2": 38269794.1942056
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "75",
+      "trace": {
+        "occurred_at_ns": "2585801092",
+        "kind": "Reception",
+        "payload": {
+          "reception_id": "2003",
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "receiver_node_id": "4",
+          "disposition": "Overheard",
+          "quality": null,
+          "waveform": {
+            "payload_bit_count": "120",
+            "bit_error_count": "0",
+            "crc_ok": true,
+            "signal_power_upa2": 24253190.06966476,
+            "noise_power_upa2": 37472720.90497403
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "82",
+      "trace": {
+        "occurred_at_ns": "2593910729",
+        "kind": "Reception",
+        "payload": {
+          "reception_id": "2004",
+          "transmission_id": "1000",
+          "packet_id": "1000000",
+          "receiver_node_id": "5",
+          "disposition": "Overheard",
+          "quality": null,
+          "waveform": {
+            "payload_bit_count": "120",
+            "bit_error_count": "0",
+            "crc_ok": true,
+            "signal_power_upa2": 317886517.7972523,
+            "noise_power_upa2": 37723692.91677489
+          }
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "417",
+      "trace": {
+        "occurred_at_ns": "20000000000",
+        "kind": "Fusion",
+        "payload": {
+          "fusion_sequence": "1",
+          "fusion_center_node_id": "0",
+          "started_at_ns": "0",
+          "completed_at_ns": "20000000000",
+          "observation_count": "5",
+          "estimated_target_x_meters": 160.99388699620945,
+          "estimated_target_y_meters": 14.997331355559716
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "type": "WorkerRunEvent",
+      "run_id": "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+      "sequence": "418",
+      "trace": {
+        "occurred_at_ns": "20000000000",
+        "kind": "CycleCommit",
+        "payload": {
+          "cycle_id": "0",
+          "base_snapshot_version": "0",
+          "committed_snapshot_version": "1",
+          "committed_at_ns": "20000000000"
+        }
+      }
+    }
+  ]
+}

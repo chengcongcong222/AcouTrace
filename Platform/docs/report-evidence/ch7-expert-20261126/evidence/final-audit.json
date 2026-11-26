@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-11-26T15:40:24.207170+08:00",
+  "checks": [
+    {
+      "check": "5m 30 consecutive complete cycles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m event/result/table tx count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m target delivery count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m payload_error_bits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m payload_compared_bits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m fusion counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m missing residual remains empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m frozen definition hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m event references resolve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m mobile/node count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m cycle6 missing source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5m cycle7 cross-cycle fusion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m 30 consecutive complete cycles",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m event/result/table tx count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m target delivery count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m payload_error_bits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m payload_compared_bits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m fusion counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m missing residual remains empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m frozen definition hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m event references resolve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m mobile/node count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "15m cycles22-24 preserve failures and six-source fusion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "drafts.json all originals unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "runs.json all originals unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "environments.json unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "algorithms.json unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "trajectories.json unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No active run",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Original source tracked changes unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Original source status unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Backend identity unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Frontend asset unchanged index-C03y5V0s.css",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Frontend asset unchanged index-rlZ2B1kP.js",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Main entry healthy",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "preservation": {
+    "drafts.json": {
+      "original_count": 18,
+      "current_count": 24,
+      "new_ids": [
+        "experiment-94e105b91a3d",
+        "scenario-101fa9458e0a",
+        "experiment-ca52e07d6222",
+        "scenario-57ad368e660a",
+        "experiment-c4c707193a75",
+        "scenario-e002187bcfb1"
+      ]
+    },
+    "runs.json": {
+      "original_count": 29,
+      "current_count": 33,
+      "new_ids": [
+        "run-8ff7def24aa24ba7bb000fa60dbbd6e7",
+        "run-4b61cffe444043f0adbdc4c3c261f16b",
+        "run-c8cb7bea995b4d9a90d2f591f3123c8a",
+        "run-842beeb626db4a688672477917a26f01"
+      ]
+    }
+  },
+  "all_passed": true
+}

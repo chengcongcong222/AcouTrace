@@ -1,0 +1,171 @@
+{
+  "kind": "scenario",
+  "name": "7 移动探测节点＋固定 N0 接收＋固定目标 · 15m",
+  "payload": {
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "environment_version": 1,
+    "fusion_center_node_id": null,
+    "nodes": [
+      {
+        "can_receive": true,
+        "can_transmit": false,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 180,
+          "y_meters": 0,
+          "z_meters": -7.5
+        },
+        "node_id": "0"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 140,
+          "y_meters": -18,
+          "z_meters": -7.5
+        },
+        "node_id": "1"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 145,
+          "y_meters": -12,
+          "z_meters": -7.5
+        },
+        "node_id": "2"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 150,
+          "y_meters": -6,
+          "z_meters": -7.5
+        },
+        "node_id": "3"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 135,
+          "y_meters": 0,
+          "z_meters": -7.5
+        },
+        "node_id": "4"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 150,
+          "y_meters": 6,
+          "z_meters": -7.5
+        },
+        "node_id": "5"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 145,
+          "y_meters": 12,
+          "z_meters": -7.5
+        },
+        "node_id": "6"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 140,
+          "y_meters": 18,
+          "z_meters": -7.5
+        },
+        "node_id": "7"
+      }
+    ],
+    "preset_case_id": "cooperative-bearing-15m-v1",
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    },
+    "trajectory_bindings": [
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "0",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N0",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "1",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N1",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "2",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N2",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "3",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N3",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "4",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N4",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "5",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N5",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "6",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N6",
+        "version": 4
+      },
+      {
+        "asset_id": "cooperative-bearing-15m-v1-long-tracks-v1",
+        "node_id": "7",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N7",
+        "version": 4
+      }
+    ]
+  },
+  "published_at": "2026-11-05T05:43:04.700551Z",
+  "published_id": "scenario-a1fb28511f39-r6",
+  "source_draft_id": "scenario-a1fb28511f39",
+  "source_revision": 6
+}

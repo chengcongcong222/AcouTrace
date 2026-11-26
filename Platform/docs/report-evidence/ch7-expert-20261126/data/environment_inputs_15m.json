@@ -1,0 +1,83 @@
+{
+  "available": true,
+  "name": "黄河浅水环境-15m",
+  "payload": {
+    "bathymetry": [
+      {
+        "depth_meters": 15,
+        "range_meters": 0
+      },
+      {
+        "depth_meters": 15,
+        "range_meters": 300
+      }
+    ],
+    "bellhop": {
+      "beam_count": 4001,
+      "maximum_launch_angle_degrees": 80,
+      "minimum_launch_angle_degrees": -80,
+      "output": "Arrivals",
+      "range_sample_count": 301,
+      "receiver_depths_meters": [
+        2,
+        4,
+        6,
+        7.5,
+        9,
+        11,
+        13
+      ],
+      "source_depths_meters": [
+        2,
+        4,
+        6,
+        7.5,
+        9,
+        11,
+        13
+      ]
+    },
+    "bottom": {
+      "attenuation_db_per_wavelength": 0.8,
+      "density_grams_per_cubic_centimeter": 1.5,
+      "sound_speed_meters_per_second": 1600
+    },
+    "center_frequency_hz": 25000,
+    "description": "15 m 恒定水深工程场景；采用 WOA23 浅海水文替代，不是黄河实测数据。",
+    "preset_case_id": "cooperative-bearing-15m-v1",
+    "sound_speed_profile": [
+      {
+        "depth_meters": 0.0,
+        "speed_meters_per_second": 1536.136
+      },
+      {
+        "depth_meters": 5.0,
+        "speed_meters_per_second": 1536.124
+      },
+      {
+        "depth_meters": 10.0,
+        "speed_meters_per_second": 1535.833
+      },
+      {
+        "depth_meters": 15.0,
+        "speed_meters_per_second": 1535.419
+      }
+    ],
+    "sources": {
+      "bottom": {
+        "source": "Explicit engineering assumption, not WOA"
+      },
+      "ssp": {
+        "grid_coordinate": {
+          "latitude": 17.5,
+          "longitude": 109.5
+        },
+        "month": 4,
+        "provider": "WOA23 April ocean climatology proxy",
+        "source_file_sha256": "38047e51156615bdf6e3e6d1d2cac1731106dacf6581bd6538b372187250a69b"
+      }
+    }
+  },
+  "source_revision": 1,
+  "limitations": []
+}

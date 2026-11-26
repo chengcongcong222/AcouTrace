@@ -1,0 +1,75 @@
+{
+  "available": true,
+  "name": "验收浅水环境 · 5 m · WOA 浅海替代",
+  "payload": {
+    "bathymetry": [
+      {
+        "depth_meters": 5,
+        "range_meters": 0
+      },
+      {
+        "depth_meters": 5,
+        "range_meters": 300
+      }
+    ],
+    "bellhop": {
+      "beam_count": 4001,
+      "maximum_launch_angle_degrees": 80,
+      "minimum_launch_angle_degrees": -80,
+      "output": "Arrivals",
+      "range_sample_count": 301,
+      "receiver_depths_meters": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5,
+        4
+      ],
+      "source_depths_meters": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        3.5,
+        4
+      ]
+    },
+    "bottom": {
+      "attenuation_db_per_wavelength": 0.8,
+      "density_grams_per_cubic_centimeter": 1.5,
+      "sound_speed_meters_per_second": 1600
+    },
+    "center_frequency_hz": 25000,
+    "description": "5 m 恒定水深工程假设；沿用 WOA23 浅海 0–5 m SSP，不是黄河淡水实测数据；不含水流、泥沙及三维河岸效应。",
+    "preset_case_id": "cooperative-bearing-5m-v2",
+    "sound_speed_profile": [
+      {
+        "depth_meters": 0.0,
+        "speed_meters_per_second": 1536.136
+      },
+      {
+        "depth_meters": 5.0,
+        "speed_meters_per_second": 1536.124
+      }
+    ],
+    "sources": {
+      "bottom": {
+        "source": "Explicit engineering assumption, not WOA"
+      },
+      "ssp": {
+        "grid_coordinate": {
+          "latitude": 17.5,
+          "longitude": 109.5
+        },
+        "month": 4,
+        "provider": "WOA23 April ocean climatology proxy",
+        "source_file_sha256": "38047e51156615bdf6e3e6d1d2cac1731106dacf6581bd6538b372187250a69b"
+      }
+    }
+  },
+  "source_revision": 1,
+  "limitations": []
+}

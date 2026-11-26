@@ -1,0 +1,170 @@
+[
+  {
+    "manifest": {
+      "asset_id": "uwa-blue-1-element-0",
+      "axis_kind": "ReceiverElement",
+      "citation": "https://doi.org/10.5281/zenodo.21287414",
+      "delay_taps": 320,
+      "duration_s": 52.26496,
+      "element": 0,
+      "fc": 13000,
+      "files": {
+        "channel.f64le": {
+          "bytes": 13071360,
+          "fnv1a64": "48b48beee6d2c7c7",
+          "sha256": "f3a37673323856a89b06da7d1b4ff1ad1f3615471792b050ada25288fe8add49"
+        },
+        "phase.f64le": {
+          "bytes": 4084800,
+          "fnv1a64": "6f8c1f0488d4dfa3",
+          "sha256": "212212788e8ae5102d0ed42efe48eadd2446880f826d65be64f8ebbe10641dc9"
+        }
+      },
+      "fs_delay": 9765.625,
+      "fs_time": 48.828125,
+      "gain_reference": "Normalized",
+      "geometry": "Unspecified",
+      "license": "CC-BY-4.0",
+      "name": "Blue 1 · 第1阵元",
+      "original_axis_count": 12,
+      "phase_count": 510600,
+      "reference_revision": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+      "resample_down": 1,
+      "resample_up": 1,
+      "schema": "ns3-factory-recorded-channel-v1",
+      "snapshots": 2553,
+      "source_name": "uwa-blue_1.mat",
+      "source_sha256": "11dc8eae246f44782fe1a4909af380d8f4da642f802fdcb17e083c63d0be07d1",
+      "tracking": "phi_hat",
+      "usable_bandwidth_hz": 5000,
+      "version": 1
+    },
+    "manifest_sha256": "ec7543d5152e46613d544d7482ef4a5f4ac212721beb1b9b474fda9713b0e12a"
+  },
+  {
+    "manifest": {
+      "asset_id": "uwa-yellow-1-element-0",
+      "axis_kind": "ReceiverElement",
+      "citation": "https://doi.org/10.5281/zenodo.21287414",
+      "delay_taps": 564,
+      "duration_s": 51.44,
+      "element": 0,
+      "fc": 13000,
+      "files": {
+        "channel.f64le": {
+          "bytes": 29021184,
+          "fnv1a64": "f1a4b28dbce98ff7",
+          "sha256": "147e6dccd3beb86513ddb009b89519ac6457a40a5133a6566662faf6bcae4320"
+        },
+        "phase.f64le": {
+          "bytes": 5145600,
+          "fnv1a64": "8b55b545531f44e5",
+          "sha256": "9822d77c4df5b49369fac9f86adfb51be039abb21fef25b7d8cfe5349f543adf"
+        }
+      },
+      "fs_delay": 12500,
+      "fs_time": 62.5,
+      "gain_reference": "Normalized",
+      "geometry": "Unspecified",
+      "license": "CC-BY-4.0",
+      "name": "Yellow 1 · 第1阵元",
+      "original_axis_count": 24,
+      "phase_count": 643200,
+      "reference_revision": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+      "resample_down": 1,
+      "resample_up": 1,
+      "schema": "ns3-factory-recorded-channel-v1",
+      "snapshots": 3216,
+      "source_name": "yellow_1.mat",
+      "source_sha256": "d829d451692f10ccb7fabdee3d32f03f3077ec07c3c3e20bd74309f117c14182",
+      "tracking": "theta_hat",
+      "usable_bandwidth_hz": 6250,
+      "version": 1
+    },
+    "manifest_sha256": "edbcd862e3fdce1306f294b8d4df0996d3fb19cfabb6ba799ffbd8c38f136270"
+  },
+  {
+    "manifest": {
+      "asset_id": "uwa-yellow-4-element-0",
+      "axis_kind": "ReceiverElement",
+      "citation": "https://doi.org/10.5281/zenodo.21287414",
+      "delay_taps": 188,
+      "duration_s": 52.08,
+      "element": 0,
+      "fc": 13000,
+      "files": {
+        "channel.f64le": {
+          "bytes": 9794048,
+          "fnv1a64": "2415d7411db75161",
+          "sha256": "3a16c9dccefd4e8719a3222f2ac75184fa45028998ea8b8396e4efc8802f4a17"
+        },
+        "phase.f64le": {
+          "bytes": 5209600,
+          "fnv1a64": "7ebf1142e54ca283",
+          "sha256": "05043c510b945ca7b70f970c61a6f9cfde203add35ab532116039648d2083ccb"
+        }
+      },
+      "fs_delay": 12500,
+      "fs_time": 62.5,
+      "gain_reference": "Normalized",
+      "geometry": "Unspecified",
+      "license": "CC-BY-4.0",
+      "name": "Yellow 4 · 第1阵元",
+      "original_axis_count": 24,
+      "phase_count": 651200,
+      "reference_revision": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+      "resample_down": 1,
+      "resample_up": 1,
+      "schema": "ns3-factory-recorded-channel-v1",
+      "snapshots": 3256,
+      "source_name": "yellow_4.mat",
+      "source_sha256": "77b19c540092f87421e89f5a49f50870582bae1db5a21b59dea09a2150389b32",
+      "tracking": "theta_hat",
+      "usable_bandwidth_hz": 6250,
+      "version": 1
+    },
+    "manifest_sha256": "bea982945dfb534642d63901e61875120611de2e5476ce1d0fb78194a6b22692"
+  },
+  {
+    "manifest": {
+      "asset_id": "uwa-yellow-6-element-0",
+      "axis_kind": "ReceiverElement",
+      "citation": "https://doi.org/10.5281/zenodo.21287414",
+      "delay_taps": 376,
+      "duration_s": 51.76,
+      "element": 0,
+      "fc": 13000,
+      "files": {
+        "channel.f64le": {
+          "bytes": 19467776,
+          "fnv1a64": "2ff8e1a4e04d1fd3",
+          "sha256": "1f5ce9b2c2cba1a204feb03071bd63466848399d11f26d0cdbd48afc7cd0a465"
+        },
+        "phase.f64le": {
+          "bytes": 5177600,
+          "fnv1a64": "41c3325486830e4a",
+          "sha256": "61e1e3d8c3ea99fea06c25d416bee86cc920f42faf6160188e1c988b6321801e"
+        }
+      },
+      "fs_delay": 12500,
+      "fs_time": 62.5,
+      "gain_reference": "Normalized",
+      "geometry": "Unspecified",
+      "license": "CC-BY-4.0",
+      "name": "Yellow 6 · 第1阵元",
+      "original_axis_count": 16,
+      "phase_count": 647200,
+      "reference_revision": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+      "resample_down": 1,
+      "resample_up": 1,
+      "schema": "ns3-factory-recorded-channel-v1",
+      "snapshots": 3236,
+      "source_name": "yellow_6.mat",
+      "source_sha256": "b2054ec9cb1708710c1c0ba7c4f7fde8fc2b2f87d98ed226426ccd3d1933c858",
+      "tracking": "theta_hat",
+      "usable_bandwidth_hz": 6250,
+      "version": 1
+    },
+    "manifest_sha256": "334816ff261daa63612707c538d1148d9420c9d8ecf0a5a1bfb9006aa7d2c6a2"
+  }
+]

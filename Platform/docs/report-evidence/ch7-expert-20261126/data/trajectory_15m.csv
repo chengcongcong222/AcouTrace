@@ -1,0 +1,17 @@
+﻿case_id,node_id,node_role,is_moving,trajectory_id,track_id,t_s,x_m,y_m,z_m,point_kind
+15m,0,固定接收与融合处理节点,False,scene-path-a0d462c42a54a721ef129625a427c6b571c581930e8b9b25b70c3f24a594ae9d,N0,0,180.0,0.0,-7.5,冻结轨迹控制点
+15m,0,固定接收与融合处理节点,False,scene-path-a0d462c42a54a721ef129625a427c6b571c581930e8b9b25b70c3f24a594ae9d,N0,1000,180.0,0.0,-7.5,冻结轨迹控制点
+15m,1,移动探测与发送节点,True,scene-path-a9a136b22a328a7dd84ab790e789f7f97db2642ad06e998b3a6b344048f8487e,N1,0,140.0,-18.0,-7.5,冻结轨迹控制点
+15m,1,移动探测与发送节点,True,scene-path-a9a136b22a328a7dd84ab790e789f7f97db2642ad06e998b3a6b344048f8487e,N1,1000,150.0,-18.0,-7.5,冻结轨迹控制点
+15m,2,移动探测与发送节点,True,scene-path-95f4952fade901d5abeef65007bf2d99aeac73ab8c45efc4be024831e92265ae,N2,0,145.0,-12.0,-7.5,冻结轨迹控制点
+15m,2,移动探测与发送节点,True,scene-path-95f4952fade901d5abeef65007bf2d99aeac73ab8c45efc4be024831e92265ae,N2,1000,155.0,-12.0,-7.5,冻结轨迹控制点
+15m,3,移动探测与发送节点,True,scene-path-936b56eed232a3982e7f691f2b561f19a69f17cb6d889cb69487a9ca300528c6,N3,0,150.0,-6.0,-7.5,冻结轨迹控制点
+15m,3,移动探测与发送节点,True,scene-path-936b56eed232a3982e7f691f2b561f19a69f17cb6d889cb69487a9ca300528c6,N3,1000,160.0,-6.0,-7.5,冻结轨迹控制点
+15m,4,移动探测与发送节点,True,scene-path-44a6cc2646ca696550182e28bb5a299a01cb95c9c40ba1f9fac17b7719134141,N4,0,135.0,0.0,-7.5,冻结轨迹控制点
+15m,4,移动探测与发送节点,True,scene-path-44a6cc2646ca696550182e28bb5a299a01cb95c9c40ba1f9fac17b7719134141,N4,1000,145.0,0.0,-7.5,冻结轨迹控制点
+15m,5,移动探测与发送节点,True,scene-path-ba061312774cd747ba12416a315529cb0a752419b18a779648c9571eac61c170,N5,0,150.0,6.0,-7.5,冻结轨迹控制点
+15m,5,移动探测与发送节点,True,scene-path-ba061312774cd747ba12416a315529cb0a752419b18a779648c9571eac61c170,N5,1000,160.0,6.0,-7.5,冻结轨迹控制点
+15m,6,移动探测与发送节点,True,scene-path-4898d11af7c21ac7632517f488dcfc21005d0d8af7a389251f0760696c338e15,N6,0,145.0,12.0,-7.5,冻结轨迹控制点
+15m,6,移动探测与发送节点,True,scene-path-4898d11af7c21ac7632517f488dcfc21005d0d8af7a389251f0760696c338e15,N6,1000,155.0,12.0,-7.5,冻结轨迹控制点
+15m,7,移动探测与发送节点,True,scene-path-98d05163a639bfae0c723d6d5c1d24c1982e8301bba615506aba3eaf029ad1b8,N7,0,140.0,18.0,-7.5,冻结轨迹控制点
+15m,7,移动探测与发送节点,True,scene-path-98d05163a639bfae0c723d6d5c1d24c1982e8301bba615506aba3eaf029ad1b8,N7,1000,150.0,18.0,-7.5,冻结轨迹控制点

@@ -1,0 +1,7 @@
+{
+  "single_changed_physical_field": "waveform_noise_psd_db_re_1upa2_per_hz",
+  "before": 38.0,
+  "after": 36.0,
+  "other_physical_inputs_equal": true,
+  "exclusions": "Only resource identities, draft revision and display names"
+}

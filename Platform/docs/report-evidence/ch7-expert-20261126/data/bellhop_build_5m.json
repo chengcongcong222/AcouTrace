@@ -1,0 +1,171 @@
+{
+  "artifact": {
+    "arrivals_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/environment.arr",
+    "arrivals_sha256": "d97423f5f2e46b34d3c3c480f7a8b26a6ae19756f91527d1c989b0fe3d9ca09f",
+    "asset_format_version": 1,
+    "bellhop_execution": "Executed",
+    "build_kind": "BellhopOffline",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "format": "NS3_FACTORY_ACOUSTIC_FIELD",
+    "input_summary": {
+      "executable_sha256": "806ac6a07ae4c9ebecba552243d234d54e486230f088f517228a87a323f5f514",
+      "frequency_hz": 25000,
+      "input_files_sha256": {
+        "environment.bty": "66eda345336f8c7198b7681f79a251bb9d71355091ddda6bba83ba1369b167d5",
+        "environment.env": "6b6abf549737c7db202777465894c8f47a6475c5bc513a4f0ad063c7a18bc584",
+        "input.json": "a00150ee7da456456cf8d45e80cc0d24b9b56a5ed05aa601fa642b9fe4aba9e0"
+      },
+      "maximum_range_meters": 300.0,
+      "range_sample_count": 301,
+      "receiver_depths_meters": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0
+      ],
+      "source_depths_meters": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0
+      ],
+      "ssp_interpolation": "linear-with-in-domain-bottom-interpolation",
+      "tracing_box_depth_meters": 6.0,
+      "water_depth_meters": 5.0
+    },
+    "published": false,
+    "ray_plot": {
+      "available": true,
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/ray-preview/environment.ray",
+      "sha256": "dfcaf0d66b326f70525e3abb82d6a5fd61c84c44eb2756379bc5d3c6d76cd43f"
+    },
+    "source_draft_id": "environment-3b4ebaa39f02",
+    "source_revision": 1,
+    "source_snapshot": {
+      "created_at": "2026-11-04T09:20:53.573337Z",
+      "draft_id": "environment-3b4ebaa39f02",
+      "kind": "environment",
+      "name": "验收浅水环境 · 5 m · WOA 浅海替代",
+      "payload": {
+        "bathymetry": [
+          {
+            "depth_meters": 5,
+            "range_meters": 0
+          },
+          {
+            "depth_meters": 5,
+            "range_meters": 300
+          }
+        ],
+        "bellhop": {
+          "beam_count": 4001,
+          "maximum_launch_angle_degrees": 80,
+          "minimum_launch_angle_degrees": -80,
+          "output": "Arrivals",
+          "range_sample_count": 301,
+          "receiver_depths_meters": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4
+          ],
+          "source_depths_meters": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4
+          ]
+        },
+        "bottom": {
+          "attenuation_db_per_wavelength": 0.8,
+          "density_grams_per_cubic_centimeter": 1.5,
+          "sound_speed_meters_per_second": 1600
+        },
+        "center_frequency_hz": 25000,
+        "description": "5 m 恒定水深工程假设；沿用 WOA23 浅海 0–5 m SSP，不是黄河淡水实测数据；不含水流、泥沙及三维河岸效应。",
+        "preset_case_id": "cooperative-bearing-5m-v2",
+        "sound_speed_profile": [
+          {
+            "depth_meters": 0.0,
+            "speed_meters_per_second": 1536.136
+          },
+          {
+            "depth_meters": 5.0,
+            "speed_meters_per_second": 1536.124
+          }
+        ],
+        "sources": {
+          "bottom": {
+            "source": "Explicit engineering assumption, not WOA"
+          },
+          "ssp": {
+            "grid_coordinate": {
+              "latitude": 17.5,
+              "longitude": 109.5
+            },
+            "month": 4,
+            "provider": "WOA23 April ocean climatology proxy",
+            "source_file_sha256": "38047e51156615bdf6e3e6d1d2cac1731106dacf6581bd6538b372187250a69b"
+          }
+        }
+      },
+      "revision": 1,
+      "updated_at": "2026-11-04T09:20:53.573337Z",
+      "validation_issues": []
+    },
+    "validation": {
+      "full_asset_validation": "PerformedByPublisher",
+      "state": "InputAndAxesVerified"
+    }
+  },
+  "build_id": "env-build-60373e70cfe7",
+  "created_at": "2026-11-04T09:20:53.582311Z",
+  "draft_id": "environment-3b4ebaa39f02",
+  "failure": null,
+  "state": "Completed",
+  "steps": [
+    {
+      "key": "hydrology",
+      "label": "水文数据",
+      "state": "Completed"
+    },
+    {
+      "key": "terrain",
+      "label": "计算边界",
+      "state": "Completed"
+    },
+    {
+      "key": "normalization",
+      "label": "输入检查",
+      "state": "Completed"
+    },
+    {
+      "key": "bellhop",
+      "label": "Bellhop 离线计算",
+      "state": "Completed"
+    },
+    {
+      "key": "parsing",
+      "label": "计算输出检查",
+      "state": "Completed"
+    },
+    {
+      "key": "asset_validation",
+      "label": "输入快照归档",
+      "state": "Completed"
+    }
+  ],
+  "updated_at": "2026-11-04T09:20:57.816485Z"
+}

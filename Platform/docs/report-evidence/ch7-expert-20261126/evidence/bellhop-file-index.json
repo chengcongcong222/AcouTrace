@@ -1,0 +1,128 @@
+[
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/environment.env",
+    "bytes": 243,
+    "sha256": "6b6abf549737c7db202777465894c8f47a6475c5bc513a4f0ad063c7a18bc584",
+    "repository_path": "data/bellhop_5m_environment.env",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/environment.env"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/environment.bty",
+    "bytes": 32,
+    "sha256": "66eda345336f8c7198b7681f79a251bb9d71355091ddda6bba83ba1369b167d5",
+    "repository_path": "data/bellhop_5m_environment.bty",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/environment.bty"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/environment.arr",
+    "bytes": 44294487,
+    "sha256": "d97423f5f2e46b34d3c3c480f7a8b26a6ae19756f91527d1c989b0fe3d9ca09f",
+    "repository_path": null,
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/environment.arr"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/environment.prt",
+    "bytes": 2868,
+    "sha256": "0f815e9ab3544c7c99e959cb4ee8d510106b9113a716588d3b0f831f1ab447e9",
+    "repository_path": "data/bellhop_5m_environment.prt",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/environment.prt"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/calculation.log",
+    "bytes": 114,
+    "sha256": "8adb6b6973356658ed2b7bc4b3779b28ba63cec5336565b0a4a8cce19b2483c4",
+    "repository_path": "data/bellhop_5m_calculation.log",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/calculation.log"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/ray-preview/environment.env",
+    "bytes": 241,
+    "sha256": "63be65147ae5ed73512aaeb269d14ed375bfc198be5fe9fe3b14f652f7262fce",
+    "repository_path": "data/bellhop_5m_ray-preview_environment.env",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/ray-preview/environment.env"
+  },
+  {
+    "case_id": "5m",
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "relative_private_path": "bellhop/5m/ray-preview/environment.ray",
+    "bytes": 2845121,
+    "sha256": "dfcaf0d66b326f70525e3abb82d6a5fd61c84c44eb2756379bc5d3c6d76cd43f",
+    "repository_path": null,
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-60373e70cfe7/ray-preview/environment.ray"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/environment.env",
+    "bytes": 290,
+    "sha256": "109e01710fc6d27256c9fc1d8d8f224c0b3d62c5a6da5d0ea4e4f738aebe13e8",
+    "repository_path": "data/bellhop_15m_environment.env",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/environment.env"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/environment.bty",
+    "bytes": 34,
+    "sha256": "e65a6ac7e10070a09d50196159bfee03de248745c2a83eacd656c13d93156d73",
+    "repository_path": "data/bellhop_15m_environment.bty",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/environment.bty"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/environment.arr",
+    "bytes": 28780411,
+    "sha256": "952ed8633eb886dd4713410ff065030610f0574d76c03a9cdf0a78bf1b544a4d",
+    "repository_path": null,
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/environment.arr"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/environment.prt",
+    "bytes": 2984,
+    "sha256": "b84ed5f1ef8396e592aecf0afef416c85e785ef457c6b28f16a1effae5b40af1",
+    "repository_path": "data/bellhop_15m_environment.prt",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/environment.prt"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/calculation.log",
+    "bytes": 114,
+    "sha256": "1bf0af2cfaf2cd2ee9c2f1890eacbd5876360a43ef70fb4edddf1300334b576c",
+    "repository_path": "data/bellhop_15m_calculation.log",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/calculation.log"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/ray-preview/environment.env",
+    "bytes": 288,
+    "sha256": "fd09a8b2650c8778332b325be3084a35c2034b02c1e52e6438a59520579f5095",
+    "repository_path": "data/bellhop_15m_ray-preview_environment.env",
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/ray-preview/environment.env"
+  },
+  {
+    "case_id": "15m",
+    "environment_asset_id": "15m-environment-da6a8d67429e-r1",
+    "relative_private_path": "bellhop/15m/ray-preview/environment.ray",
+    "bytes": 1942160,
+    "sha256": "6288b24a08cb50cac8842f3c172ad5f5a1a6a626412e900f9e673d40e693efee",
+    "repository_path": null,
+    "source_path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace/builds/env-build-300509861aba/ray-preview/environment.ray"
+  }
+]

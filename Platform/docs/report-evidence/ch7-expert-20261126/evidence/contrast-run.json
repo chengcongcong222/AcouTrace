@@ -1,0 +1,10 @@
+{
+  "run_id": "run-c8cb7bea995b4d9a90d2f591f3123c8a",
+  "experiment_draft_id": "experiment-94e105b91a3d",
+  "planned_change": {
+    "field": "waveform_noise_psd_db_re_1upa2_per_hz",
+    "from": 38,
+    "to": 36,
+    "note": "预先固定的单因素演示，不搜索种子或结果。将通过前端修改此值。"
+  }
+}

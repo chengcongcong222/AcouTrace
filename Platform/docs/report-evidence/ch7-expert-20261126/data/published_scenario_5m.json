@@ -1,0 +1,135 @@
+{
+  "kind": "scenario",
+  "name": "5 移动探测节点＋固定 N0 接收＋固定目标",
+  "payload": {
+    "environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "environment_version": 1,
+    "fusion_center_node_id": null,
+    "nodes": [
+      {
+        "can_receive": true,
+        "can_transmit": false,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 157,
+          "y_meters": -6,
+          "z_meters": -2.5
+        },
+        "node_id": "0"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 116,
+          "y_meters": -41,
+          "z_meters": -2.5
+        },
+        "node_id": "1"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 69,
+          "y_meters": -28,
+          "z_meters": -4
+        },
+        "node_id": "2"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 102,
+          "y_meters": -7,
+          "z_meters": -2.5
+        },
+        "node_id": "3"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 81,
+          "y_meters": 16,
+          "z_meters": -2.5
+        },
+        "node_id": "4"
+      },
+      {
+        "can_receive": true,
+        "can_transmit": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 124,
+          "y_meters": 40,
+          "z_meters": -2.5
+        },
+        "node_id": "5"
+      }
+    ],
+    "preset_case_id": "cooperative-bearing-5m-v2",
+    "spatial_domain": {
+      "bottom_clearance_m": 0.5,
+      "model": "ProfileExtrusion",
+      "surface_clearance_m": 0.5,
+      "x_max_m": 300,
+      "x_min_m": 0,
+      "y_max_m": 100,
+      "y_min_m": -100
+    },
+    "trajectory_bindings": [
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "0",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N0",
+        "version": 1
+      },
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "1",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N1",
+        "version": 1
+      },
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "2",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N2",
+        "version": 1
+      },
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "3",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N3",
+        "version": 1
+      },
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "4",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N4",
+        "version": 1
+      },
+      {
+        "asset_id": "cooperative-bearing-5m-v2-long-tracks-v1",
+        "node_id": "5",
+        "placement_mode": "RelativeToNodeStart",
+        "track_id": "N5",
+        "version": 1
+      }
+    ]
+  },
+  "published_at": "2026-11-05T05:42:50.889645Z",
+  "published_id": "scenario-a5aede3af762-r18",
+  "source_draft_id": "scenario-a5aede3af762",
+  "source_revision": 18
+}

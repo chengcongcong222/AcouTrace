@@ -1,0 +1,99 @@
+{
+  "route": "/workspace/environment?source=5-m-woa-environment-3b4ebaa39f02-r1",
+  "text": "N3\nNS3-BELLHOP Platform\n水声网络仿真工作台\n当前模块\n环境建设\n仿真服务已连接\nns-3 3.47\n仿真工作流\n⌂\n工作台\n≈\n环境建设\n⚙\n实验工作台\n⇢\n实录信道测试\n▶\n运行与结果\n平台\n▤\n预置案例\ni\n系统信息\n已发布环境的输入 · 修改后另存新版本\n← 环境目录\n环境名称\n保存草稿\n输入与计算参数\n信道计算结果\n1\n基本信息\n2\n水文来源\n3\n配置与预览\n4\n构建与发布\n离线建设\n获取或复用水文，计算声场并发布。实验绑定发布版本，不随草稿修改。\n选择水文来源\n已保存的水文剖面\n选择已获取或已导入的数据\n浅水环境 · 5 m · WOA 浅海 · 5 m · 2点\n黄河浅水环境-15m · 15 m · 4点\n验收浅水环境 · 5 m · WOA 浅海替代 · 5 m · 2点\nNOAA WOA23 · 18°, 110° · 4月 · 175 m · 24点\nNOAA WOA23 · 18°, 110° · 4月 · 175 m · 24点\nssp.csv · 100 m · 5点\n使用所选水文\n获取按钮先查本地剖面和月度原始文件；相同内容不重复保存。\nWOA 海洋气候数据\n✓\n导入水文文件\n纬度（°）\n经度（°）\n月份\n水文数据最大深度（m）\n获取 WOA 数据\n\n首次获取某个月份需下载温度、盐度数据，可能需要数分钟。下载后，更换经纬度会直接使用该月缓存提取剖面。\n\n水文预览与计算范围\n\n实际水文采样位置：纬度 °、经度 ° · 4月统计\n当前使用 WOA 1° 网格；邻近坐标可能落入同一格点，得到相同月平均剖面。\n\n声速剖面\n深度（m，向下）\n声速（m/s）\n0\n1536\n1\n1536\n3\n1537\n4\n1537\n5\n1537\n水文输入与信道计算\n\n声速剖面描述声速随水深的变化，不是水声传播结果。\n\n完成计算后可查看真实声线路径。\n\n2 SSP 点\n历史输入 计算边界\n5 m 深度\n0.3 km 距离\n数据覆盖检查\n声速剖面至 5 m · 计算水深 5 m · 距离 300 m\n\n声速剖面覆盖计算水深，可进入 Bellhop 构建。\n\n配置与预览\n系统就绪\n环境建设\nns-3 3.47 · 系统就绪",
+  "buttons": [
+    "⌂工作台",
+    "≈环境建设",
+    "⚙实验工作台",
+    "⇢实录信道测试",
+    "▶运行与结果",
+    "▤预置案例",
+    "i系统信息",
+    "← 环境目录",
+    "保存草稿",
+    "输入与计算参数",
+    "信道计算结果",
+    "1基本信息",
+    "2水文来源",
+    "3配置与预览",
+    "4构建与发布",
+    "使用所选水文",
+    "WOA 海洋气候数据按经纬度与月份获取温盐并换算 SSP✓",
+    "导入水文文件CSV / TXT / JSON，支持 SSP 与 CTD 转换后的数据",
+    "获取 WOA 数据",
+    "配置与预览"
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "aria": null,
+      "placeholder": "请输入环境名称",
+      "value": "验收浅水环境 · 5 m · WOA 浅海替代"
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "aria": null,
+      "value": "",
+      "options": [
+        {
+          "text": "选择已获取或已导入的数据",
+          "value": ""
+        },
+        {
+          "text": "浅水环境 · 5 m · WOA 浅海 · 5 m · 2点",
+          "value": "631cb6c4d5fa5272279fc31d202089a03f225ab463d2ae4033984d097898aec7"
+        },
+        {
+          "text": "黄河浅水环境-15m · 15 m · 4点",
+          "value": "c421b3ad1c0255c43250c87b198d185b84842e4d46c7a004817548c137b638be"
+        },
+        {
+          "text": "验收浅水环境 · 5 m · WOA 浅海替代 · 5 m · 2点",
+          "value": "835e83e02f827fc3ab4646650df24450d79c12f16de7ce8c24248a0bdb7f23bb"
+        },
+        {
+          "text": "NOAA WOA23 · 18°, 110° · 4月 · 175 m · 24点",
+          "value": "ea7ee0a65f143e1d0017e9c3c7dcd35f5464abb41f6fd94f77d2d74e55ba085f"
+        },
+        {
+          "text": "NOAA WOA23 · 18°, 110° · 4月 · 175 m · 24点",
+          "value": "d273809a783d606dd4c17882d303d871f6687c84e3aecb4eb4c8deb73faf8ed3"
+        },
+        {
+          "text": "ssp.csv · 100 m · 5点",
+          "value": "5d6e1ea4d4043e94637d23376fffd6ed9ca938772f4ecd1186fa8ff15709856b"
+        }
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": null,
+      "placeholder": "",
+      "value": "18"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": null,
+      "placeholder": "",
+      "value": "110"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": null,
+      "placeholder": "留空为年平均",
+      "value": "4"
+    },
+    {
+      "tag": "INPUT",
+      "type": "number",
+      "aria": null,
+      "placeholder": "",
+      "value": "200"
+    }
+  ]
+}
