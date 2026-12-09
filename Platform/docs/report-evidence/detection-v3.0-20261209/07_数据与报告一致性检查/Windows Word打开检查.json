@@ -1,0 +1,23 @@
+{
+    "wordVersion":  "16.0",
+    "checked":  [
+                    {
+                        "file":  "功能性测试报告建议稿.docx",
+                        "pages":  7,
+                        "tables":  7,
+                        "embeddedPictures":  5
+                    },
+                    {
+                        "file":  "检测人员人工查证指南.docx",
+                        "pages":  2,
+                        "tables":  0,
+                        "embeddedPictures":  0
+                    },
+                    {
+                        "file":  "仿真模型及实验参数说明.docx",
+                        "pages":  2,
+                        "tables":  2,
+                        "embeddedPictures":  0
+                    }
+                ]
+}

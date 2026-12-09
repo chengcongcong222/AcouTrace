@@ -1,0 +1,2 @@
+# Keep evidence bytes identical to the delivered files.
+* -text whitespace=cr-at-eol

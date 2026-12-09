@@ -1,0 +1,57 @@
+{
+  "verified": [
+    {
+      "group": "T01",
+      "run_id": "v3-t01-762477744",
+      "event_count": 12366,
+      "compared_bits": 18000,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 12079886090
+    },
+    {
+      "group": "T02",
+      "run_id": "v3-t02-1749614116",
+      "event_count": 19867,
+      "compared_bits": 21600,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 14495848108
+    },
+    {
+      "group": "T03",
+      "run_id": "v3-t03-2076468867",
+      "event_count": 29888,
+      "compared_bits": 25200,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 17210980144
+    },
+    {
+      "group": "T04",
+      "run_id": "v3-t04-1345044534",
+      "event_count": 29888,
+      "compared_bits": 25200,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 17210980144
+    },
+    {
+      "group": "T05",
+      "run_id": "v3-t05-1924440995",
+      "event_count": 42789,
+      "compared_bits": 28800,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 19669680736
+    }
+  ],
+  "exceptions": [],
+  "origin": "127.0.0.1:8021",
+  "method": "Chromium CDP, replay of formal frozen runs by the same Worker, event and evidence equality checked"
+}

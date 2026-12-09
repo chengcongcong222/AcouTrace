@@ -1,0 +1,5620 @@
+{
+  "cycles": 30,
+  "frame": {
+    "airtime_seconds": 2,
+    "cp_samples": 64,
+    "crc_bits": 32,
+    "pad_bits": 104,
+    "payload_bits": 120,
+    "sample_rate_hz": 160,
+    "samples": 320,
+    "training_samples": 128
+  },
+  "frozen_at_utc": "2026-12-09T03:12:35.160425+00:00",
+  "jobs": [
+    {
+      "definition_sha256": "cb5d09797b6d4c9786e8730294d44bcfd18e5740efeced72fe1a57a66df488bb",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-1022934141",
+      "run_id": "v3-t01-1022934141",
+      "seed": 1022934141
+    },
+    {
+      "definition_sha256": "57317a9d37ed52068ebfe92397f153a5177f4a153e1da791c2a383b5e89e0afc",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-1456236053",
+      "run_id": "v3-t01-1456236053",
+      "seed": 1456236053
+    },
+    {
+      "definition_sha256": "4f427bda6eb39cf856ee1374a23cebd1821b943f0991362dfd144036507331cb",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-888548841",
+      "run_id": "v3-t01-888548841",
+      "seed": 888548841
+    },
+    {
+      "definition_sha256": "2cc39f39383e06239a1ba6e8a6d0275afd66bf5fda3c4a4d30618de8d820b186",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-395180886",
+      "run_id": "v3-t01-395180886",
+      "seed": 395180886
+    },
+    {
+      "definition_sha256": "a284e5da0b816aceafe91a17f6bcbb2182f37d88b2106548ebf4f89821ecd0c4",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-1033460283",
+      "run_id": "v3-t01-1033460283",
+      "seed": 1033460283
+    },
+    {
+      "definition_sha256": "9c3acde2b5a63f5701cfcae85024d370f80f267eeccb4cdf0e0c35b3d195dd62",
+      "group": "T01",
+      "relative_path": "B/T01/v3-t01-762477744",
+      "run_id": "v3-t01-762477744",
+      "seed": 762477744
+    },
+    {
+      "definition_sha256": "d1fa59f125088e5a320494e88bd185a6ea1febfbce0116a61b21545ff29f08bd",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-1897596428",
+      "run_id": "v3-t02-1897596428",
+      "seed": 1897596428
+    },
+    {
+      "definition_sha256": "6f5186e1d6be92399fd8fb3f7d38bdabba7dd3bcb61eeab48072753dd2460088",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-780799152",
+      "run_id": "v3-t02-780799152",
+      "seed": 780799152
+    },
+    {
+      "definition_sha256": "fb309491af9c61573a5eb3424596444848a4ba2fecba6e0475a7872ce38bc0a3",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-1129996008",
+      "run_id": "v3-t02-1129996008",
+      "seed": 1129996008
+    },
+    {
+      "definition_sha256": "b271e20500da44ba55c7d0ce797b407241fa62fd0eb9dbc7a5899f04dfaef6eb",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-1692787437",
+      "run_id": "v3-t02-1692787437",
+      "seed": 1692787437
+    },
+    {
+      "definition_sha256": "66999a7d634ef00366fade91d76a4c9265e460ba3896db7d5107b4311e2f1a1f",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-1344325269",
+      "run_id": "v3-t02-1344325269",
+      "seed": 1344325269
+    },
+    {
+      "definition_sha256": "2bde4c070114ffb577288760863abb5bbe1b4c619549f58a3905595a32cb21f5",
+      "group": "T02",
+      "relative_path": "B/T02/v3-t02-1749614116",
+      "run_id": "v3-t02-1749614116",
+      "seed": 1749614116
+    },
+    {
+      "definition_sha256": "6f877c29ecffb3c6b89ad6c95bd9b09783a3b33aa60c10ca453b99ec4046448e",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-171677429",
+      "run_id": "v3-t03-171677429",
+      "seed": 171677429
+    },
+    {
+      "definition_sha256": "e26983564d6119c11bc0699aaa5e8ab2d042e63a68b895f1657a84da15100811",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-983794779",
+      "run_id": "v3-t03-983794779",
+      "seed": 983794779
+    },
+    {
+      "definition_sha256": "b0c4a01d5793225c047e06b9b1755e36ff39c4daabf48ba7ddefe6e1e2be64c4",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-1546153419",
+      "run_id": "v3-t03-1546153419",
+      "seed": 1546153419
+    },
+    {
+      "definition_sha256": "cf529790857fcf05536561da3ab079c05d546892b62419046d6f80c182bb73fb",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-218822371",
+      "run_id": "v3-t03-218822371",
+      "seed": 218822371
+    },
+    {
+      "definition_sha256": "11777449907236ec4e3067f30a987083a1cf687f9bcb5fea965a292f2bb2bde6",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-1269392933",
+      "run_id": "v3-t03-1269392933",
+      "seed": 1269392933
+    },
+    {
+      "definition_sha256": "fc27aa0ae6fa5a280900abeb594f416d2df16b18a503f35e77c9e60d7a2db168",
+      "group": "T03",
+      "relative_path": "B/T03/v3-t03-2076468867",
+      "run_id": "v3-t03-2076468867",
+      "seed": 2076468867
+    },
+    {
+      "definition_sha256": "1df2c8e510d7795f1a766093e8d3f4a45b11981d7eacfde6caf82436c83fc5fe",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-956508915",
+      "run_id": "v3-t04-956508915",
+      "seed": 956508915
+    },
+    {
+      "definition_sha256": "28d826fa39fc56903c863dc319362f0f2ae7da1cabbae1ab15a1437a9255fdde",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-278984503",
+      "run_id": "v3-t04-278984503",
+      "seed": 278984503
+    },
+    {
+      "definition_sha256": "56fde5d65b37da443cd79cf1ae9f08fcf2db4c685b5c6159657422e3ee375792",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-1300601854",
+      "run_id": "v3-t04-1300601854",
+      "seed": 1300601854
+    },
+    {
+      "definition_sha256": "42cab285571f9c3f51bcfacd7969e00094250dd9f1e0892256a2f7c45923f91c",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-215487627",
+      "run_id": "v3-t04-215487627",
+      "seed": 215487627
+    },
+    {
+      "definition_sha256": "2baf7d6be129d380e461ed92458ce5c3f0f057d7bad63ecea4d4f902c4fc14cb",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-1947861773",
+      "run_id": "v3-t04-1947861773",
+      "seed": 1947861773
+    },
+    {
+      "definition_sha256": "e21e9c584a007eeab32c15e96b8a5d52635198ce2d6cdd4307665a80d39e89de",
+      "group": "T04",
+      "relative_path": "B/T04/v3-t04-1345044534",
+      "run_id": "v3-t04-1345044534",
+      "seed": 1345044534
+    },
+    {
+      "definition_sha256": "840533287d56126d8095566c22af69e75306cd125e67482b48f64c4b0a564078",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-266133628",
+      "run_id": "v3-t05-266133628",
+      "seed": 266133628
+    },
+    {
+      "definition_sha256": "59289a4cde0569cd443c0a09a61ff12d73e6cdeb70e878f9a16088bcfce824e3",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-1053855550",
+      "run_id": "v3-t05-1053855550",
+      "seed": 1053855550
+    },
+    {
+      "definition_sha256": "78a134fc9c308178d37bfdff115fd5e46630efa4260f3fcf49f918920b3eeda5",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-1350667836",
+      "run_id": "v3-t05-1350667836",
+      "seed": 1350667836
+    },
+    {
+      "definition_sha256": "b3f1a0e1f72a605db19a281bfe364665364a20c7482879d60a76a5b99daf7acc",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-1522373525",
+      "run_id": "v3-t05-1522373525",
+      "seed": 1522373525
+    },
+    {
+      "definition_sha256": "03222ee7f83747bc6282a9325d7553b8fd6480bc31df755f0bdaa740a1774a9c",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-487733029",
+      "run_id": "v3-t05-487733029",
+      "seed": 487733029
+    },
+    {
+      "definition_sha256": "4bb1e552cc8eba1ed3a34da181d7ffc4300481079193b795ca04d22ac54cc182",
+      "group": "T05",
+      "relative_path": "B/T05/v3-t05-1924440995",
+      "run_id": "v3-t05-1924440995",
+      "seed": 1924440995
+    }
+  ],
+  "original_frozen_sha256": "0ac2f5ed48d842347b52eb20fed5296e9c351233baaceb735b6b2c4ba40223cc",
+  "repeats": 6,
+  "runner_sha256": "7b4f22a745ddd93b48aa0d0797f9d01351b9b79b8e0e9f6aabd2dd05075bbdfc",
+  "scenes": {
+    "T01": {
+      "definition": {
+        "bearing_evidence_worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715",
+        "detection_task_v2": {
+          "fusion_calculation_ns": 76000,
+          "policy": "DynamicAdaptiveTdma",
+          "state_preparation_ns": 0
+        },
+        "environment": {
+          "asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+          "checksum": "1dc1664b9766dbb1",
+          "format_version": 1
+        },
+        "execution_mode": "PlanningV1",
+        "experiment": {
+          "adaptive_tdma": {
+            "safety_margin_ns": 200000000
+          },
+          "bit_rate_bps": 320,
+          "center_frequency_hz": 25000.0,
+          "deterministic_seed": 2026122201,
+          "flows": [],
+          "fusion_receiver_node_id": 0,
+          "mac_mode": "AdaptiveTdma",
+          "maximum_ber": 0.0001,
+          "maximum_fusion_period_ns": 180000000000,
+          "minimum_bearing_points": 5,
+          "name": "综合性能复测 · T01 · 5 m",
+          "network_update_interval_cycles": 1,
+          "occupied_bandwidth_hz": 4000.0,
+          "osdm": {
+            "block_length": 128,
+            "constellation": "Qpsk",
+            "cyclic_prefix": 32,
+            "maximum_sync_search": 48,
+            "minimum_sync_correlation": 0.2,
+            "receiver_version": 2,
+            "vector_length": 16
+          },
+          "physical_layer": "Channel2Waveform",
+          "planning_cycle_duration_ns": 30000000000,
+          "routing_mode": "Direct",
+          "source_level_db": 140.0,
+          "target_x_m": 160,
+          "target_y_m": 15,
+          "waveform_modulation": "Osdm",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 29.3925988689,
+          "workload": "BearingFusion"
+        },
+        "experiment_id": "detection-v2-t01",
+        "experiment_source_revision": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 0,
+            "x_m": 153,
+            "y_m": -5,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 1,
+            "x_m": 116,
+            "y_m": -41,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 2,
+            "x_m": 132,
+            "y_m": 49,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 3,
+            "x_m": 187,
+            "y_m": -47,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 4,
+            "x_m": 210,
+            "y_m": 30,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 5,
+            "x_m": 154,
+            "y_m": 78,
+            "z_m": -2.5
+          }
+        ],
+        "scenario_id": "detection-v2-scene-t01",
+        "scenario_name": "综合性能复测 · T01 · 5 m",
+        "scenario_source_revision": 1,
+        "schema": "ns3-factory-authored-run-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_assets": [
+          {
+            "asset_id": "detection-v2-t01-0-bfb2af335eade2f0",
+            "checksum_sha256": "bfb2af335eade2f0cb11065cbd1717778d45fea9c398ade87492cd66f75041de",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 153.0,
+                    "y_m": -5.0,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N0"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-1-2edb2ae02e1face9",
+            "checksum_sha256": "2edb2ae02e1face9b018511e7a5c165521504c5f2b62d3e71c403abd89549a2d",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 116.0,
+                    "y_m": -41.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 123.329602,
+                    "y_m": -38.332243,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N1"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-2-c763be7374160861",
+            "checksum_sha256": "c763be7374160861c96128ec5ed17e272afb3cfbc73e687dc4875ad809a551ca",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 132.0,
+                    "y_m": 49.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 139.372368,
+                    "y_m": 54.162188,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N2"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-3-fc0d319101552194",
+            "checksum_sha256": "fc0d319101552194e76e52726a7e10a39fb4cf7f451f5c13e18b3fdb8f551039",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 187.0,
+                    "y_m": -47.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 196.584865,
+                    "y_m": -43.511395,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N3"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-4-25826b8b9ab13028",
+            "checksum_sha256": "25826b8b9ab13028abd20fbc580e52a2d2ef1f0cb039f1a7944811ddbce0285c",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 210.0,
+                    "y_m": 30.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 220.694895,
+                    "y_m": 31.503069,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N4"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-5-638d34623e8b5a01",
+            "checksum_sha256": "638d34623e8b5a01df86dec8bd76f259725b13ec4aa0f70128c4944a48a62078",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 154.0,
+                    "y_m": 78.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 162.368035,
+                    "y_m": 78.732108,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N5"
+              }
+            ],
+            "version": 1
+          }
+        ],
+        "trajectory_bindings": [
+          {
+            "asset_id": "detection-v2-t01-0-bfb2af335eade2f0",
+            "node_id": 0,
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-1-2edb2ae02e1face9",
+            "node_id": 1,
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-2-c763be7374160861",
+            "node_id": 2,
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-3-fc0d319101552194",
+            "node_id": 3,
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-4-25826b8b9ab13028",
+            "node_id": 4,
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t01-5-638d34623e8b5a01",
+            "node_id": 5,
+            "track_id": "N5",
+            "version": 1
+          }
+        ],
+        "version": 1
+      },
+      "depth_m": 5,
+      "environment_file_sha256": {
+        "field.bin": "6f62dc4b36f8909ce0afbcad39d0f7adf53ccae7df495e9c586610dd93cc084a",
+        "manifest.txt": "e222159a92c390480502d476d73698e44dc9536566ce56f98629655c784f4cde"
+      },
+      "motion_audit": {
+        "fusion_link_ranges_m": [
+          [
+            44.62477944919676,
+            51.62363799656123
+          ],
+          [
+            57.9396237474839,
+            60.71142267213616
+          ],
+          [
+            54.037024344425184,
+            58.1615680833508
+          ],
+          [
+            66.88796603276258,
+            76.90951082590362
+          ],
+          [
+            83.00602387778854,
+            84.25453097540148
+          ]
+        ],
+        "maximum_pair_range_m": 129.28263611173776,
+        "minimum_pair_separation_m": 33.65236499239376,
+        "minimum_target_separation_m": 21.18962010041709,
+        "speeds_m_s": [
+          0.12999999240326146,
+          0.14999999525441468,
+          0.17000000156392986,
+          0.17999999651218054,
+          0.13999999194929427
+        ]
+      },
+      "noise_level": 0,
+      "planning_bound": "GlobalFieldTail: LocalMovingEnvelopeNotCertified",
+      "screened_run": "v22-t01-osdm-qpsk-v2-screen-140-2026122201",
+      "template_sha256": "db9336fea30d7aa766e4176996f10ae8ac88a091e1eac3b882b1110dd9959a86"
+    },
+    "T02": {
+      "definition": {
+        "bearing_evidence_worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715",
+        "detection_task_v2": {
+          "fusion_calculation_ns": 76000,
+          "policy": "DynamicAdaptiveTdma",
+          "state_preparation_ns": 0
+        },
+        "environment": {
+          "asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+          "checksum": "1dc1664b9766dbb1",
+          "format_version": 1
+        },
+        "execution_mode": "PlanningV1",
+        "experiment": {
+          "adaptive_tdma": {
+            "safety_margin_ns": 200000000
+          },
+          "bit_rate_bps": 320,
+          "center_frequency_hz": 25000.0,
+          "deterministic_seed": 2026122202,
+          "flows": [],
+          "fusion_receiver_node_id": 0,
+          "mac_mode": "AdaptiveTdma",
+          "maximum_ber": 0.0001,
+          "maximum_fusion_period_ns": 180000000000,
+          "minimum_bearing_points": 5,
+          "name": "综合性能复测 · T02 · 5 m",
+          "network_update_interval_cycles": 1,
+          "occupied_bandwidth_hz": 4000.0,
+          "osdm": {
+            "block_length": 128,
+            "constellation": "Qpsk",
+            "cyclic_prefix": 32,
+            "maximum_sync_search": 48,
+            "minimum_sync_correlation": 0.2,
+            "receiver_version": 2,
+            "vector_length": 16
+          },
+          "physical_layer": "Channel2Waveform",
+          "planning_cycle_duration_ns": 30000000000,
+          "routing_mode": "Direct",
+          "source_level_db": 140.0,
+          "target_x_m": 160,
+          "target_y_m": 15,
+          "waveform_modulation": "Osdm",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 36.8097304484,
+          "workload": "BearingFusion"
+        },
+        "experiment_id": "detection-v2-t02",
+        "experiment_source_revision": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 0,
+            "x_m": 142,
+            "y_m": 0,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 1,
+            "x_m": 91,
+            "y_m": -35,
+            "z_m": -2
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 2,
+            "x_m": 96,
+            "y_m": 51,
+            "z_m": -2.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 3,
+            "x_m": 150,
+            "y_m": -68,
+            "z_m": -3
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 4,
+            "x_m": 201,
+            "y_m": -45,
+            "z_m": -2
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 5,
+            "x_m": 218,
+            "y_m": 40,
+            "z_m": -3
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 6,
+            "x_m": 163,
+            "y_m": 80,
+            "z_m": -2.5
+          }
+        ],
+        "scenario_id": "detection-v2-scene-t02",
+        "scenario_name": "综合性能复测 · T02 · 5 m",
+        "scenario_source_revision": 1,
+        "schema": "ns3-factory-authored-run-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_assets": [
+          {
+            "asset_id": "detection-v2-t02-0-5a2f67540755d720",
+            "checksum_sha256": "5a2f67540755d72055f2e4d7829529098c53afda6808c0400b82500a8ef2c3f6",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 142.0,
+                    "y_m": 0.0,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N0"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-1-382801ae1005f06c",
+            "checksum_sha256": "382801ae1005f06c32700742e789bf2419a1398a4bd9f1ebd34ba7cb7644fba7",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 91.0,
+                    "y_m": -35.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 99.752695,
+                    "y_m": -44.063681,
+                    "z_m": -2
+                  }
+                ],
+                "track_id": "N1"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-2-32197671835f753b",
+            "checksum_sha256": "32197671835f753b3aef13cbd93e6197b489a540fe6981d2ff9920d048cfa307",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 96.0,
+                    "y_m": 51.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 103.354027,
+                    "y_m": 57.170761,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N2"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-3-8eb8e2bcddb35bf1",
+            "checksum_sha256": "8eb8e2bcddb35bf12f2f2891c84ccf5a12f6c56979ae6070c802da23d84b94ff",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 150.0,
+                    "y_m": -68.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 166.079248,
+                    "y_m": -69.974283,
+                    "z_m": -3
+                  }
+                ],
+                "track_id": "N3"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-4-ad095192b0881485",
+            "checksum_sha256": "ad095192b0881485fb3cd2b161c0ddc5466388570a4f2a337172e2f382fe2356",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 201.0,
+                    "y_m": -45.0,
+                    "z_m": -2
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 214.238581,
+                    "y_m": -34.656887,
+                    "z_m": -2
+                  }
+                ],
+                "track_id": "N4"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-5-86fd82abddbc947f",
+            "checksum_sha256": "86fd82abddbc947f47c53e264a508c586ff5bd9b936b6cdf9dd1ce33054c7a93",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 218.0,
+                    "y_m": 40.0,
+                    "z_m": -3
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 233.448182,
+                    "y_m": 37.8289,
+                    "z_m": -3
+                  }
+                ],
+                "track_id": "N5"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-6-86f2466cc5a2af41",
+            "checksum_sha256": "86f2466cc5a2af41f8a669877c7464a2c9ab2c1d2dcb3be74dffe4f3a3763035",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 163.0,
+                    "y_m": 80.0,
+                    "z_m": -2.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 151.029231,
+                    "y_m": 79.162922,
+                    "z_m": -2.5
+                  }
+                ],
+                "track_id": "N6"
+              }
+            ],
+            "version": 1
+          }
+        ],
+        "trajectory_bindings": [
+          {
+            "asset_id": "detection-v2-t02-0-5a2f67540755d720",
+            "node_id": 0,
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-1-382801ae1005f06c",
+            "node_id": 1,
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-2-32197671835f753b",
+            "node_id": 2,
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-3-8eb8e2bcddb35bf1",
+            "node_id": 3,
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-4-ad095192b0881485",
+            "node_id": 4,
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-5-86fd82abddbc947f",
+            "node_id": 5,
+            "track_id": "N5",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t02-6-86f2466cc5a2af41",
+            "node_id": 6,
+            "track_id": "N6",
+            "version": 1
+          }
+        ],
+        "version": 1
+      },
+      "depth_m": 5,
+      "environment_file_sha256": {
+        "field.bin": "6f62dc4b36f8909ce0afbcad39d0f7adf53ccae7df495e9c586610dd93cc084a",
+        "manifest.txt": "e222159a92c390480502d476d73698e44dc9536566ce56f98629655c784f4cde"
+      },
+      "motion_audit": {
+        "fusion_link_ranges_m": [
+          [
+            60.999372783413456,
+            61.85466837676846
+          ],
+          [
+            68.63649657735894,
+            69.00729774767194
+          ],
+          [
+            68.46897107449476,
+            74.00142205126598
+          ],
+          [
+            74.2024258363566,
+            80.12185969773999
+          ],
+          [
+            85.88364221433555,
+            98.9636077874848
+          ],
+          [
+            79.67618986892788,
+            82.71033792700887
+          ]
+        ],
+        "maximum_pair_range_m": 156.7829010670766,
+        "minimum_pair_separation_m": 52.503144876202775,
+        "minimum_target_separation_m": 23.430749027719962,
+        "speeds_m_s": [
+          0.20999998877829737,
+          0.1600000038505642,
+          0.27000000494320636,
+          0.28000000665889396,
+          0.2600000012367116,
+          0.20000000696489206
+        ]
+      },
+      "noise_level": 1,
+      "planning_bound": "GlobalFieldTail: LocalMovingEnvelopeNotCertified",
+      "screened_run": "v22-t02-osdm-qpsk-v2-screen-140-2026122202",
+      "template_sha256": "db9336fea30d7aa766e4176996f10ae8ac88a091e1eac3b882b1110dd9959a86"
+    },
+    "T03": {
+      "definition": {
+        "bearing_evidence_worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715",
+        "detection_task_v2": {
+          "fusion_calculation_ns": 76000,
+          "policy": "DynamicAdaptiveTdma",
+          "state_preparation_ns": 0
+        },
+        "environment": {
+          "asset_id": "15m-environment-da6a8d67429e-r1",
+          "checksum": "4261fbe8a9ee8583",
+          "format_version": 1
+        },
+        "execution_mode": "PlanningV1",
+        "experiment": {
+          "adaptive_tdma": {
+            "safety_margin_ns": 200000000
+          },
+          "bit_rate_bps": 320,
+          "center_frequency_hz": 25000.0,
+          "deterministic_seed": 2026122203,
+          "flows": [],
+          "fusion_receiver_node_id": 0,
+          "mac_mode": "AdaptiveTdma",
+          "maximum_ber": 0.0001,
+          "maximum_fusion_period_ns": 180000000000,
+          "minimum_bearing_points": 5,
+          "name": "综合性能复测 · T03 · 15 m",
+          "network_update_interval_cycles": 1,
+          "occupied_bandwidth_hz": 4000.0,
+          "osdm": {
+            "block_length": 128,
+            "constellation": "Qpsk",
+            "cyclic_prefix": 32,
+            "maximum_sync_search": 48,
+            "minimum_sync_correlation": 0.2,
+            "receiver_version": 2,
+            "vector_length": 16
+          },
+          "physical_layer": "Channel2Waveform",
+          "planning_cycle_duration_ns": 30000000000,
+          "routing_mode": "Direct",
+          "source_level_db": 140.0,
+          "target_x_m": 160,
+          "target_y_m": 15,
+          "waveform_modulation": "Osdm",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 36.8097304484,
+          "workload": "BearingFusion"
+        },
+        "experiment_id": "detection-v2-t03",
+        "experiment_source_revision": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 0,
+            "x_m": 165,
+            "y_m": -10,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 1,
+            "x_m": 58,
+            "y_m": -37,
+            "z_m": -4
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 2,
+            "x_m": 94,
+            "y_m": 42,
+            "z_m": -6
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 3,
+            "x_m": 157,
+            "y_m": -65,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 4,
+            "x_m": 215,
+            "y_m": -55,
+            "z_m": -9
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 5,
+            "x_m": 260,
+            "y_m": 6,
+            "z_m": -11
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 6,
+            "x_m": 220,
+            "y_m": 58,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 7,
+            "x_m": 129,
+            "y_m": 81,
+            "z_m": -6
+          }
+        ],
+        "scenario_id": "detection-v2-scene-t03",
+        "scenario_name": "综合性能复测 · T03 · 15 m",
+        "scenario_source_revision": 1,
+        "schema": "ns3-factory-authored-run-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_assets": [
+          {
+            "asset_id": "detection-v2-t03-0-dca05c6125e86a3e",
+            "checksum_sha256": "dca05c6125e86a3e049bc38fa331feb1f3376dd42a345e2278e013cf0bbc8f4f",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 165.0,
+                    "y_m": -10.0,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N0"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-1-b4d00ce006898d65",
+            "checksum_sha256": "b4d00ce006898d65d9c2af7d18e8b1e70a45edacae94176a6de57436456b8336",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 58.0,
+                    "y_m": -37.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 71.630099,
+                    "y_m": -39.158796,
+                    "z_m": -4
+                  }
+                ],
+                "track_id": "N1"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-2-a1a2820ba7d6ff4e",
+            "checksum_sha256": "a1a2820ba7d6ff4e27a7e62964ad9c04af6640b3dcce64666c63f1a39117474a",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 94.0,
+                    "y_m": 42.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 111.12139,
+                    "y_m": 49.267599,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N2"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-3-96dbf49a4489fa43",
+            "checksum_sha256": "96dbf49a4489fa4361af2c74798687049884e309041ed55d98502a4a8852b3ae",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 157.0,
+                    "y_m": -65.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 176.013147,
+                    "y_m": -62.327876,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N3"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-4-eab3a5ffaa156e52",
+            "checksum_sha256": "eab3a5ffaa156e52ef8688457d03483f540025eb2373a8fd8eba906588d8c350",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 215.0,
+                    "y_m": -55.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 229.25986,
+                    "y_m": -57.004093,
+                    "z_m": -9
+                  }
+                ],
+                "track_id": "N4"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-5-96b55c6c5491f1c4",
+            "checksum_sha256": "96b55c6c5491f1c4b74cf2a36036290bdd2dd2d6e35b6ac41530071d9918024e",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 260.0,
+                    "y_m": 6.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 256.583589,
+                    "y_m": 18.750221,
+                    "z_m": -11
+                  }
+                ],
+                "track_id": "N5"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-6-f03bca6a0129fa30",
+            "checksum_sha256": "f03bca6a0129fa30f8a3ade76d4f937d531b9c2d4d921ba8ad22ee09b7def653",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 220.0,
+                    "y_m": 58.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 208.120606,
+                    "y_m": 69.879394,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N6"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-7-c72ae2d4c7be4d9c",
+            "checksum_sha256": "c72ae2d4c7be4d9c17a78205ea29885b652332c30e3818c22e501d6526b2bd58",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 129.0,
+                    "y_m": 81.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 113.421379,
+                    "y_m": 80.183559,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N7"
+              }
+            ],
+            "version": 1
+          }
+        ],
+        "trajectory_bindings": [
+          {
+            "asset_id": "detection-v2-t03-0-dca05c6125e86a3e",
+            "node_id": 0,
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-1-b4d00ce006898d65",
+            "node_id": 1,
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-2-a1a2820ba7d6ff4e",
+            "node_id": 2,
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-3-96dbf49a4489fa43",
+            "node_id": 3,
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-4-eab3a5ffaa156e52",
+            "node_id": 4,
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-5-96b55c6c5491f1c4",
+            "node_id": 5,
+            "track_id": "N5",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-6-f03bca6a0129fa30",
+            "node_id": 6,
+            "track_id": "N6",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t03-7-c72ae2d4c7be4d9c",
+            "node_id": 7,
+            "track_id": "N7",
+            "version": 1
+          }
+        ],
+        "version": 1
+      },
+      "depth_m": 15,
+      "environment_file_sha256": {
+        "field.bin": "cc9711de4d67a339e9ddfdcbc19d5972bc22d94f5f2da1b67c75e0208b31fbb8",
+        "manifest.txt": "2d98916c990af9cf5211374ce52e7827c138fde4d5e6474cceaeb6a5ba768bd0"
+      },
+      "motion_audit": {
+        "fusion_link_ranges_m": [
+          [
+            97.8170424666347,
+            110.35397591387454
+          ],
+          [
+            80.09714668299303,
+            88.0056816347672
+          ],
+          [
+            53.35135861133906,
+            55.57877292636101
+          ],
+          [
+            67.26812023536856,
+            79.61604339561373
+          ],
+          [
+            95.90405849997465,
+            96.33794683301072
+          ],
+          [
+            87.45856161634491,
+            90.77501995380928
+          ],
+          [
+            97.86214794290998,
+            103.8914262976889
+          ]
+        ],
+        "maximum_pair_range_m": 206.52602741543257,
+        "minimum_pair_separation_m": 31.001395647965936,
+        "minimum_target_separation_m": 25.495097567963924,
+        "speeds_m_s": [
+          0.22999999934747406,
+          0.30999999585882665,
+          0.3200000023936567,
+          0.2399999976691256,
+          0.21999999979151633,
+          0.2800000017928928,
+          0.26000000436331294
+        ]
+      },
+      "noise_level": 1,
+      "planning_bound": "GlobalFieldTail: LocalMovingEnvelopeNotCertified",
+      "screened_run": "v22-t03-osdm-qpsk-v2-screen-140-2026122203",
+      "template_sha256": "b869365760ecf685e084d467c18d3a4b518717332e2e78ed446921015e3c278e"
+    },
+    "T04": {
+      "definition": {
+        "bearing_evidence_worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715",
+        "detection_task_v2": {
+          "fusion_calculation_ns": 76000,
+          "policy": "DynamicAdaptiveTdma",
+          "state_preparation_ns": 0
+        },
+        "environment": {
+          "asset_id": "15m-environment-da6a8d67429e-r1",
+          "checksum": "4261fbe8a9ee8583",
+          "format_version": 1
+        },
+        "execution_mode": "PlanningV1",
+        "experiment": {
+          "adaptive_tdma": {
+            "safety_margin_ns": 200000000
+          },
+          "bit_rate_bps": 320,
+          "center_frequency_hz": 25000.0,
+          "deterministic_seed": 2026122204,
+          "flows": [],
+          "fusion_receiver_node_id": 0,
+          "mac_mode": "AdaptiveTdma",
+          "maximum_ber": 0.0001,
+          "maximum_fusion_period_ns": 180000000000,
+          "minimum_bearing_points": 5,
+          "name": "综合性能复测 · T04 · 15 m",
+          "network_update_interval_cycles": 1,
+          "occupied_bandwidth_hz": 4000.0,
+          "osdm": {
+            "block_length": 128,
+            "constellation": "Qpsk",
+            "cyclic_prefix": 32,
+            "maximum_sync_search": 48,
+            "minimum_sync_correlation": 0.2,
+            "receiver_version": 2,
+            "vector_length": 16
+          },
+          "physical_layer": "Channel2Waveform",
+          "planning_cycle_duration_ns": 30000000000,
+          "routing_mode": "Direct",
+          "source_level_db": 140.0,
+          "target_x_m": 157,
+          "target_y_m": 39,
+          "waveform_modulation": "Osdm",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 43.0091439623,
+          "workload": "BearingFusion"
+        },
+        "experiment_id": "detection-v2-t04",
+        "experiment_source_revision": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 0,
+            "x_m": 71,
+            "y_m": 12,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 1,
+            "x_m": 42,
+            "y_m": 63,
+            "z_m": -4
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 2,
+            "x_m": 103,
+            "y_m": -29,
+            "z_m": -6
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 3,
+            "x_m": 135,
+            "y_m": 57,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 4,
+            "x_m": 184,
+            "y_m": -60,
+            "z_m": -9
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 5,
+            "x_m": 223,
+            "y_m": -29,
+            "z_m": -11
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 6,
+            "x_m": 263,
+            "y_m": 31,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 7,
+            "x_m": 243,
+            "y_m": 73,
+            "z_m": -6
+          }
+        ],
+        "scenario_id": "detection-v2-scene-t04",
+        "scenario_name": "综合性能复测 · T04 · 15 m",
+        "scenario_source_revision": 1,
+        "schema": "ns3-factory-authored-run-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_assets": [
+          {
+            "asset_id": "detection-v2-t04-0-c55861cdcc1b7489",
+            "checksum_sha256": "c55861cdcc1b7489f61b63d696ca67f12de42726a4b7def0940e4f6c945f0bed",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 71.0,
+                    "y_m": 12.0,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N0"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-1-dbcd2399a98bca7c",
+            "checksum_sha256": "dbcd2399a98bca7c5a0050f1b7216fa42c013486b739ac5590ecf0340f142459",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 42.0,
+                    "y_m": 63.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 53.737771,
+                    "y_m": 60.50506,
+                    "z_m": -4
+                  }
+                ],
+                "track_id": "N1"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-2-f9b17b38738d73e5",
+            "checksum_sha256": "f9b17b38738d73e56dd02638e0fd08dff77c2041b96cdeedb24d8dc532f86d70",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 103.0,
+                    "y_m": -29.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 115.480845,
+                    "y_m": -33.2975,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N2"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-3-4a9757b0baa107ec",
+            "checksum_sha256": "4a9757b0baa107ec86ca3de1480244372e32baa9629c6d42da9802fc549923be",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 135.0,
+                    "y_m": 57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 151.079248,
+                    "y_m": 58.974283,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N3"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-4-90aa0f6838cc0cc8",
+            "checksum_sha256": "90aa0f6838cc0cc8f517dace59196051a40c9f3ce7fda2046e25d11fe68f13a2",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 184.0,
+                    "y_m": -60.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 197.7888,
+                    "y_m": -48.429823,
+                    "z_m": -9
+                  }
+                ],
+                "track_id": "N4"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-5-1aae41fef243de8c",
+            "checksum_sha256": "1aae41fef243de8cfc6dc69aa4866eb35e4ea31dfa071632cf4c5dfc038af9b0",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 223.0,
+                    "y_m": -29.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 239.414944,
+                    "y_m": -17.927981,
+                    "z_m": -11
+                  }
+                ],
+                "track_id": "N5"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-6-bd2576c0c6e4e8b8",
+            "checksum_sha256": "bd2576c0c6e4e8b85b8ce818fb8a519da9bd3ab3d80a79d92c5284e4b3472cbb",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 263.0,
+                    "y_m": 31.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 267.350445,
+                    "y_m": 53.3811,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N6"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-7-1e270037b9b7ba41",
+            "checksum_sha256": "1e270037b9b7ba41676731eb58b2bd5aec3c62ed014c6b770ee91be844736fef",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 243.0,
+                    "y_m": 73.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 224.425491,
+                    "y_m": 73.973449,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N7"
+              }
+            ],
+            "version": 1
+          }
+        ],
+        "trajectory_bindings": [
+          {
+            "asset_id": "detection-v2-t04-0-c55861cdcc1b7489",
+            "node_id": 0,
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-1-dbcd2399a98bca7c",
+            "node_id": 1,
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-2-f9b17b38738d73e5",
+            "node_id": 2,
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-3-4a9757b0baa107ec",
+            "node_id": 3,
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-4-90aa0f6838cc0cc8",
+            "node_id": 4,
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-5-1aae41fef243de8c",
+            "node_id": 5,
+            "track_id": "N5",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-6-bd2576c0c6e4e8b8",
+            "node_id": 6,
+            "track_id": "N6",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t04-7-1e270037b9b7ba41",
+            "node_id": 7,
+            "track_id": "N7",
+            "version": 1
+          }
+        ],
+        "version": 1
+      },
+      "depth_m": 15,
+      "environment_file_sha256": {
+        "field.bin": "cc9711de4d67a339e9ddfdcbc19d5972bc22d94f5f2da1b67c75e0208b31fbb8",
+        "manifest.txt": "2d98916c990af9cf5211374ce52e7827c138fde4d5e6474cceaeb6a5ba768bd0"
+      },
+      "motion_audit": {
+        "fusion_link_ranges_m": [
+          [
+            51.4851958882555,
+            58.66856057549052
+          ],
+          [
+            52.009614495783374,
+            63.485502897622425
+          ],
+          [
+            78.2368199762746,
+            92.84001951534475
+          ],
+          [
+            133.98880550254935,
+            140.4534204398431
+          ],
+          [
+            157.4325252290644,
+            171.05343436850222
+          ],
+          [
+            192.93781381574738,
+            200.66363070797863
+          ],
+          [
+            165.46930129044082,
+            182.49657531033287
+          ]
+        ],
+        "maximum_pair_range_m": 223.3047245357787,
+        "minimum_pair_separation_m": 44.347077302596915,
+        "minimum_target_separation_m": 20.83332152129355,
+        "speeds_m_s": [
+          0.19999999559169515,
+          0.2199999988409249,
+          0.27000000494320636,
+          0.30000000057931914,
+          0.32999999632133703,
+          0.38000000325585703,
+          0.30999999442055653
+        ]
+      },
+      "noise_level": 2,
+      "planning_bound": "GlobalFieldTail: LocalMovingEnvelopeNotCertified",
+      "screened_run": "v22-t04-osdm-qpsk-v2-screen-140-2026122204",
+      "template_sha256": "b869365760ecf685e084d467c18d3a4b518717332e2e78ed446921015e3c278e"
+    },
+    "T05": {
+      "definition": {
+        "bearing_evidence_worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715",
+        "detection_task_v2": {
+          "fusion_calculation_ns": 76000,
+          "policy": "DynamicAdaptiveTdma",
+          "state_preparation_ns": 0
+        },
+        "environment": {
+          "asset_id": "15m-environment-da6a8d67429e-r1",
+          "checksum": "4261fbe8a9ee8583",
+          "format_version": 1
+        },
+        "execution_mode": "PlanningV1",
+        "experiment": {
+          "adaptive_tdma": {
+            "safety_margin_ns": 200000000
+          },
+          "bit_rate_bps": 320,
+          "center_frequency_hz": 25000.0,
+          "deterministic_seed": 2026122205,
+          "flows": [],
+          "fusion_receiver_node_id": 0,
+          "mac_mode": "AdaptiveTdma",
+          "maximum_ber": 0.0001,
+          "maximum_fusion_period_ns": 180000000000,
+          "minimum_bearing_points": 5,
+          "name": "综合性能复测 · T05 · 15 m",
+          "network_update_interval_cycles": 1,
+          "occupied_bandwidth_hz": 4000.0,
+          "osdm": {
+            "block_length": 128,
+            "constellation": "Qpsk",
+            "cyclic_prefix": 32,
+            "maximum_sync_search": 48,
+            "minimum_sync_correlation": 0.2,
+            "receiver_version": 2,
+            "vector_length": 16
+          },
+          "physical_layer": "Channel2Waveform",
+          "planning_cycle_duration_ns": 30000000000,
+          "routing_mode": "Direct",
+          "source_level_db": 140.0,
+          "target_x_m": 160,
+          "target_y_m": 15,
+          "waveform_modulation": "Osdm",
+          "waveform_noise": "Awgn",
+          "waveform_noise_psd_db_re_1upa2_per_hz": 43.0091439623,
+          "workload": "BearingFusion"
+        },
+        "experiment_id": "detection-v2-t05",
+        "experiment_source_revision": 1,
+        "fusion_center_node_id": null,
+        "nodes": [
+          {
+            "can_receive": true,
+            "can_transmit": false,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 0,
+            "x_m": 177,
+            "y_m": 9,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 1,
+            "x_m": 67,
+            "y_m": -19,
+            "z_m": -4
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 2,
+            "x_m": 75,
+            "y_m": 37,
+            "z_m": -6
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 3,
+            "x_m": 125,
+            "y_m": -57,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 4,
+            "x_m": 134,
+            "y_m": 72,
+            "z_m": -9
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 5,
+            "x_m": 186,
+            "y_m": -62,
+            "z_m": -11
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 6,
+            "x_m": 235,
+            "y_m": -37,
+            "z_m": -6
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 7,
+            "x_m": 255,
+            "y_m": 30,
+            "z_m": -7.5
+          },
+          {
+            "can_receive": true,
+            "can_transmit": true,
+            "duplex_mode": "HalfDuplex",
+            "node_id": 8,
+            "x_m": 204,
+            "y_m": 68,
+            "z_m": -9
+          }
+        ],
+        "scenario_id": "detection-v2-scene-t05",
+        "scenario_name": "综合性能复测 · T05 · 15 m",
+        "scenario_source_revision": 1,
+        "schema": "ns3-factory-authored-run-v2",
+        "spatial_domain": {
+          "bottom_clearance_m": 0.5,
+          "model": "ProfileExtrusion",
+          "surface_clearance_m": 0.5,
+          "x_max_m": 300,
+          "x_min_m": 0,
+          "y_max_m": 100,
+          "y_min_m": -100
+        },
+        "trajectory_assets": [
+          {
+            "asset_id": "detection-v2-t05-0-6ee196e59bdf0ffe",
+            "checksum_sha256": "6ee196e59bdf0ffef8e7e078671a717f08428f417df778b58ab0e15c87756a24",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 177.0,
+                    "y_m": 9.0,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N0"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-1-68065feb4b2f6bfe",
+            "checksum_sha256": "68065feb4b2f6bfea64335405be5c02334896388cb8a1ccd27242ca32ef91cd4",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 67.0,
+                    "y_m": -19.0,
+                    "z_m": -4
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 76.9,
+                    "y_m": -36.147303,
+                    "z_m": -4
+                  }
+                ],
+                "track_id": "N1"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-2-90b23c2aa731378b",
+            "checksum_sha256": "90b23c2aa731378bcd194e0c9deffd6bfc89fca2e2280e62e4ab79a82ba29a7f",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 75.0,
+                    "y_m": 37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 80.843863,
+                    "y_m": 51.464068,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N2"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-3-220e49713ee087a5",
+            "checksum_sha256": "220e49713ee087a5507484812ae7306ce70cfbdc6875c12299c7a216b7c21a74",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 125.0,
+                    "y_m": -57.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 147.092116,
+                    "y_m": -47.622453,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N3"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-4-2c9a60db739546da",
+            "checksum_sha256": "2c9a60db739546daca96342602e23aa447caa638a17168855cfd6b134270f666",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 134.0,
+                    "y_m": 72.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 120.962514,
+                    "y_m": 74.064935,
+                    "z_m": -9
+                  }
+                ],
+                "track_id": "N4"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-5-77e4b54878c799b5",
+            "checksum_sha256": "77e4b54878c799b54f5f2b8251c81aead2fc4b2b9edcfbced477c6b234c0fa26",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 186.0,
+                    "y_m": -62.0,
+                    "z_m": -11
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 186.973449,
+                    "y_m": -43.425491,
+                    "z_m": -11
+                  }
+                ],
+                "track_id": "N5"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-6-a9dd5f3b6bb1593b",
+            "checksum_sha256": "a9dd5f3b6bb1593b504b01e3a61923005ea7645b367d90831cea70d1b4f5b0ea",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 235.0,
+                    "y_m": -37.0,
+                    "z_m": -6
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 257.115522,
+                    "y_m": -38.934857,
+                    "z_m": -6
+                  }
+                ],
+                "track_id": "N6"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-7-d44cd5663363e126",
+            "checksum_sha256": "d44cd5663363e126e41233a35023ca7f73d6756184cd60e2e9ce5440b640c82e",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 255.0,
+                    "y_m": 30.0,
+                    "z_m": -7.5
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 242.915091,
+                    "y_m": 41.670261,
+                    "z_m": -7.5
+                  }
+                ],
+                "track_id": "N7"
+              }
+            ],
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-8-86d12c7cb3fe3ed4",
+            "checksum_sha256": "86d12c7cb3fe3ed4bd10e87ebb610368e79e7572b9ee3572f55e3a40597c228c",
+            "source": "V2 engineering trajectory",
+            "tracks": [
+              {
+                "points": [
+                  {
+                    "time_ns": 0,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 60000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 120000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 180000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 240000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 300000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 360000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 420000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 480000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 540000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 600000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 660000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 720000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 780000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 840000000000,
+                    "x_m": 204.0,
+                    "y_m": 68.0,
+                    "z_m": -9
+                  },
+                  {
+                    "time_ns": 900000000000,
+                    "x_m": 184.811696,
+                    "y_m": 68.67007,
+                    "z_m": -9
+                  }
+                ],
+                "track_id": "N8"
+              }
+            ],
+            "version": 1
+          }
+        ],
+        "trajectory_bindings": [
+          {
+            "asset_id": "detection-v2-t05-0-6ee196e59bdf0ffe",
+            "node_id": 0,
+            "track_id": "N0",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-1-68065feb4b2f6bfe",
+            "node_id": 1,
+            "track_id": "N1",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-2-90b23c2aa731378b",
+            "node_id": 2,
+            "track_id": "N2",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-3-220e49713ee087a5",
+            "node_id": 3,
+            "track_id": "N3",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-4-2c9a60db739546da",
+            "node_id": 4,
+            "track_id": "N4",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-5-77e4b54878c799b5",
+            "node_id": 5,
+            "track_id": "N5",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-6-a9dd5f3b6bb1593b",
+            "node_id": 6,
+            "track_id": "N6",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-7-d44cd5663363e126",
+            "node_id": 7,
+            "track_id": "N7",
+            "version": 1
+          },
+          {
+            "asset_id": "detection-v2-t05-8-86d12c7cb3fe3ed4",
+            "node_id": 8,
+            "track_id": "N8",
+            "version": 1
+          }
+        ],
+        "version": 1
+      },
+      "depth_m": 15,
+      "environment_file_sha256": {
+        "field.bin": "cc9711de4d67a339e9ddfdcbc19d5972bc22d94f5f2da1b67c75e0208b31fbb8",
+        "manifest.txt": "2d98916c990af9cf5211374ce52e7827c138fde4d5e6474cceaeb6a5ba768bd0"
+      },
+      "motion_audit": {
+        "fusion_link_ranges_m": [
+          [
+            109.810240725416,
+            113.50770898930169
+          ],
+          [
+            105.0617376389611,
+            105.77334257741882
+          ],
+          [
+            64.03580021436966,
+            84.02380615040002
+          ],
+          [
+            76.27581530209953,
+            85.86993422470069
+          ],
+          [
+            53.36573611922431,
+            71.56814934033156
+          ],
+          [
+            74.02702209328699,
+            93.36084500979483
+          ],
+          [
+            73.56728332177559,
+            80.77747210701756
+          ],
+          [
+            60.17923103697251,
+            64.88451279003334
+          ]
+        ],
+        "maximum_pair_range_m": 198.1001347999741,
+        "minimum_pair_separation_m": 40.10156121507406,
+        "minimum_target_separation_m": 18.027756377319946,
+        "speeds_m_s": [
+          0.330000000073152,
+          0.2599999988629236,
+          0.3999999920467587,
+          0.21999999858233651,
+          0.30999999442055637,
+          0.3699999943479478,
+          0.28000000860436614,
+          0.32000000182348765
+        ]
+      },
+      "noise_level": 2,
+      "planning_bound": "GlobalFieldTail: LocalMovingEnvelopeNotCertified",
+      "screened_run": "v22-t05-osdm-qpsk-v2-screen-140-2026122205",
+      "template_sha256": "b869365760ecf685e084d467c18d3a4b518717332e2e78ed446921015e3c278e"
+    }
+  },
+  "screen_manifest_sha256": "34b7bfb98e11396433578bd55db4ea07824caa37472ef9c2643f9928658f3941",
+  "seeds": {
+    "T01": [
+      1022934141,
+      1456236053,
+      888548841,
+      395180886,
+      1033460283,
+      762477744
+    ],
+    "T02": [
+      1897596428,
+      780799152,
+      1129996008,
+      1692787437,
+      1344325269,
+      1749614116
+    ],
+    "T03": [
+      171677429,
+      983794779,
+      1546153419,
+      218822371,
+      1269392933,
+      2076468867
+    ],
+    "T04": [
+      956508915,
+      278984503,
+      1300601854,
+      215487627,
+      1947861773,
+      1345044534
+    ],
+    "T05": [
+      266133628,
+      1053855550,
+      1350667836,
+      1522373525,
+      487733029,
+      1924440995
+    ]
+  },
+  "source_level_reference_db": 140,
+  "source_revision": "f3e05e9bffbda95e66d6cb88684096cdf35fc6e8",
+  "worker_runtime": "V2.2 pinned binary / ns-3 3.47",
+  "worker_sha256": "5180ba1873ba74b3fdc89d12a9f28846cce0eeb6407e0d4aa7c8bcf264830715"
+}
