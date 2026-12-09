@@ -21,29 +21,29 @@ export function planningConfigurationIssues(value: ExperimentDraft, nodes: Scena
   if (!["Direct", "ShortestPath"].includes(value.routingMode)) issues.push("规划实验仅支持通用直达或最短路径路由，请重新选择。");
   if (!["Tdma", "AdaptiveTdma", "RegisteredMac"].includes(value.macMode)) issues.push("规划实验的 MAC 尚未接入运行。");
   if (value.macMode === "RegisteredMac" && !value.macAlgorithm) issues.push("请选择已安装算法。");
-  if (!/^[1-9]\d*$/.test(value.planningCycleDurationNs ?? "") || BigInt(value.planningCycleDurationNs!) > 9223372036854775807n) issues.push("业务周期必须是有效的正整数纳秒时长。");
-  if (value.macMode === "AdaptiveTdma" && (!/^(0|[1-9]\d*)$/.test(value.adaptiveSafetyMarginNs ?? "") || BigInt(value.adaptiveSafetyMarginNs!) > 9223372036854775807n)) issues.push("自适应 TDMA 安全余量必须是有效的非负整数纳秒时长。");
+  if (!/^[1-9]\d*$/.test(value.planningCycleDurationNs ?? "") || BigInt(value.planningCycleDurationNs!) > 9223372036854775807n) issues.push("请输入大于 0 的业务生成与调度间隔，单位为秒。");
+  if (value.macMode === "AdaptiveTdma" && (!/^(0|[1-9]\d*)$/.test(value.adaptiveSafetyMarginNs ?? "") || BigInt(value.adaptiveSafetyMarginNs!) > 9223372036854775807n)) issues.push("请输入大于或等于 0 的时隙安全余量，单位为秒。");
   const nodeId = (id: string) => /^(0|[1-9]\d*)$/.test(id) && BigInt(id) <= 18446744073709551615n;
   if (value.workload === "BearingFusion") {
-    if (!nodes.some(node => node.node_id === value.fusionReceiverNodeId && node.can_receive)) issues.push("请选择场景内具备接收能力的融合应用接收节点。");
+    if (!nodes.some(node => node.node_id === value.fusionReceiverNodeId && node.can_receive)) issues.push("请选择场景内具备接收能力的融合处理节点。");
     if (!nodes.some(node => node.node_id !== value.fusionReceiverNodeId && node.can_transmit)) issues.push("融合业务至少需要一个可发送的观测节点。");
   } else {
     const flows = value.flows ?? [];
-    if (!flows.length) issues.push("通信性能实验至少需要一条显式通信流。");
+    if (!flows.length) issues.push("通信性能实验至少需要一条通信任务。");
     const pairs = new Set<string>();
     const flowIds = new Set<string>();
     const flowScoped = value.macAlgorithm?.interface === "planning-mac-v2";
     flows.forEach((flow, index) => {
-      const prefix = `通信流 ${index + 1}`;
-      if (!nodeId(flow.source_node_id) || !nodes.some(node => node.node_id === flow.source_node_id && node.can_transmit)) issues.push(`${prefix}的源节点必须存在且可发送。`);
-      if (!nodeId(flow.destination_node_id) || !nodes.some(node => node.node_id === flow.destination_node_id && node.can_receive)) issues.push(`${prefix}的目的节点必须存在且可接收。`);
-      if (flow.source_node_id === flow.destination_node_id) issues.push(`${prefix}的源节点与目的节点必须不同。`);
+      const prefix = `通信任务 ${index + 1}`;
+      if (!nodeId(flow.source_node_id) || !nodes.some(node => node.node_id === flow.source_node_id && node.can_transmit)) issues.push(`${prefix}的发送节点必须存在且可发送。`);
+      if (!nodeId(flow.destination_node_id) || !nodes.some(node => node.node_id === flow.destination_node_id && node.can_receive)) issues.push(`${prefix}的接收节点必须存在且可接收。`);
+      if (flow.source_node_id === flow.destination_node_id) issues.push(`${prefix}的发送节点与接收节点必须不同。`);
       if (!Number.isInteger(flow.packets_per_cycle) || flow.packets_per_cycle < 1 || flow.packets_per_cycle > 1000) issues.push(`${prefix}每周期包数必须是 1～1000 的整数。`);
       const key = `${flow.source_node_id}:${flow.destination_node_id}`;
-      if (!flowScoped && pairs.has(key)) issues.push(`${prefix}与已有通信流方向重复，请调整每周期包数。`);
+      if (!flowScoped && pairs.has(key)) issues.push(`${prefix}与已有通信任务方向重复，请调整每周期包数。`);
       pairs.add(key);
       if (flowScoped) {
-        if (flow.flow_id == null || !nodeId(flow.flow_id) || flowIds.has(flow.flow_id)) issues.push(`${prefix}标识缺失或重复，请重新添加该流。`);
+        if (flow.flow_id == null || !nodeId(flow.flow_id) || flowIds.has(flow.flow_id)) issues.push(`${prefix}标识缺失或重复，请重新添加该任务。`);
         else flowIds.add(flow.flow_id);
       }
     });

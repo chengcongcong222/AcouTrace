@@ -33,8 +33,8 @@ describe("run-scoped edit, repeat and experiment history", () => {
     });
     renderRoute(`/runs/${id}`);
     const repeat = await screen.findByRole("button", { name: "按原配置重新运行" });
-    expect(repeat.getAttribute("title")).toContain("创建新记录，不覆盖当前运行");
-    expect(screen.getByText(/重新运行：使用本次冻结配置，不读取后续草稿修改/)).toBeTruthy();
+    expect(repeat.getAttribute("title")).toContain("并保留当前结果");
+    expect(screen.getByText(/重新运行沿用本次配置/)).toBeTruthy();
     await userEvent.click(repeat);
     expect(await screen.findByText(next)).toBeTruthy();
     expect(screen.queryByText(id)).toBeNull();
@@ -58,7 +58,7 @@ describe("run-scoped edit, repeat and experiment history", () => {
     expect((await screen.findByRole("link", { name: "修改本实验" })).getAttribute("href"))
       .toBe("/workspace/experiment?draft=experiment-specific-27");
     expect(screen.getByRole("link", { name: "修改本实验" }).title).toContain("可能已包含本次运行之后的修改");
-    expect(document.querySelector(".run-action-meaning")?.textContent).toContain("本次冻结配置");
+    expect(document.querySelector(".run-action-meaning")?.textContent).toContain("重新运行沿用本次配置");
     expect(screen.queryByRole("link", { name: "新建实验" })).toBeNull();
   });
 

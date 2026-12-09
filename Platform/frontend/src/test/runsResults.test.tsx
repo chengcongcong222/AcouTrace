@@ -19,7 +19,7 @@ describe("authoritative Run and Result views", () => {
   it("renders a basic Run monitor with captured identities", async () => {
     installApi({ [`/runs/${run.run_id}`]: { body: run } });
     renderRoute(`/runs/${run.run_id}`);
-    expect(await screen.findByText("场景初始几何 · 当前通信事件")).toBeTruthy();
+    expect(await screen.findByText("节点初始位置")).toBeTruthy();
     expect(document.body.textContent).toContain(run.run_id);
     expect(screen.getAllByText(experiment.name).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(new RegExp(run.environment_asset_id))).toBeTruthy();
@@ -43,9 +43,9 @@ describe("authoritative Run and Result views", () => {
     const running = { ...run, lifecycle: "Running", event_stream_complete: false };
     installApi({ [`/runs/${run.run_id}`]: { body: running } });
     renderRoute(`/runs/${run.run_id}`);
-    expect(await screen.findByText("Running")).toBeTruthy();
+    expect(await screen.findByText("运行中")).toBeTruthy();
     await waitFor(() => expect(ControlledEventSource.current).not.toBeNull());
-    for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+    for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
     act(() => {
       ControlledEventSource.current?.listener?.({
         lastEventId: "1",
@@ -67,8 +67,8 @@ describe("authoritative Run and Result views", () => {
       } as MessageEvent<string>);
       ControlledEventSource.current?.onerror?.(new Event("error"));
     });
-    expect(screen.getByText("Running")).toBeTruthy();
-    expect(screen.queryByText("Completed")).toBeNull();
+    expect(screen.getByText("运行中")).toBeTruthy();
+    expect(screen.queryByText("已完成")).toBeNull();
     expect(screen.getByRole("progressbar", { name: "已展示周期进度" }).getAttribute("value")).toBe("50");
     expect(screen.getByText(/事件连接暂时中断，正在重连/)).toBeTruthy();
   });
@@ -88,9 +88,9 @@ describe("authoritative Run and Result views", () => {
     vi.stubGlobal("EventSource", ControlledEventSource);
     installApi({ [`/runs/${run.run_id}`]: { body: { ...run, lifecycle: "Running", event_stream_complete: false } } });
     renderRoute(`/runs/${run.run_id}`);
-    await screen.findByText("Running");
+    await screen.findByText("运行中");
     await waitFor(() => expect(ControlledEventSource.current).not.toBeNull());
-    for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+    for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
     act(() => {
       ControlledEventSource.current?.emit("1", {
         occurred_at_ns: "20",
@@ -104,7 +104,7 @@ describe("authoritative Run and Result views", () => {
       });
     });
     expect(screen.getByRole("button", { name: /节点 2 未获得有效声学到达/ })).toBeTruthy();
-    expect(screen.getByText(/信道计算不是到达事件/)).toBeTruthy();
+    expect(screen.getByText(/“声传播计算”显示传播路径查询结果/)).toBeTruthy();
     expect(screen.queryByTestId("communication-arrow")).toBeNull();
     expect(document.querySelector(".link-inspector")?.textContent).toContain("节点 2");
     expect(document.querySelector('.event-stack time[title="0.00000001 s (10 ns)"]')?.textContent).toBe("1.00e-8 s");
@@ -124,9 +124,9 @@ describe("authoritative Run and Result views", () => {
     vi.stubGlobal("EventSource", ControlledEventSource);
     const fetchMock = installApi({ [`/runs/${run.run_id}`]: { body: run } });
     renderRoute(`/runs/${run.run_id}`);
-    await screen.findByText("Completed");
+    await screen.findByText("已完成");
     await waitFor(() => expect(ControlledEventSource.current).not.toBeNull());
-    for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+    for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
     act(() => {
       ControlledEventSource.current?.emit("1", { occurred_at_ns: "20", kind: "Transmission", payload: { transmission_id: "7", packet_id: "3", sender_node_id: "0", target: { type: "Unicast", node_id: "2" }, started_at_ns: "20", ended_at_ns: "30" } });
       ControlledEventSource.current?.emit("2", { occurred_at_ns: "30", kind: "ChannelOutcome", payload: { transmission_id: "7", receiver_node_id: "2", outcome: { type: "NoArrival" } } });
@@ -135,11 +135,11 @@ describe("authoritative Run and Result views", () => {
     expect(Number(slider.value)).toBeGreaterThanOrEqual(0);
     await userEvent.click(screen.getByRole("button", { name: /节点 0 开始发送/ }));
     expect(Number(slider.value)).toBeGreaterThanOrEqual(0);
-    expect(screen.getByText("Completed")).toBeTruthy();
+    expect(screen.getByText("已完成")).toBeTruthy();
     expect(document.querySelector(".run-topology")?.classList.contains("phase-transmission")).toBe(true);
     await userEvent.click(screen.getByRole("button", { name: "下一事件" }));
     await userEvent.click(screen.getByRole("button", { name: "完整回放" }));
-    expect(screen.getByText("Completed")).toBeTruthy();
+    expect(screen.getByText("已完成")).toBeTruthy();
     expect(screen.getByText(/不重新计算仿真/)).toBeTruthy();
     expect(fetchMock.mock.calls.every(call => (call[1]?.method ?? "GET") === "GET")).toBe(true);
   });
@@ -153,7 +153,7 @@ describe("authoritative Run and Result views", () => {
     expect(await screen.findByText(`900719925474.099312345 s (${large} ns)`)).toBeTruthy();
     expect(screen.queryByText("Pass")).toBeNull(); catalog.unmount();
     renderRoute(`/results/${result.run_id}`);
-    expect(await screen.findByRole("heading", { name: "运行概览" })).toBeTruthy();
+    expect(await screen.findByRole("tab", { name: "运行概览" })).toBeTruthy();
     expect(document.body.textContent).toContain(large);
     expect(screen.queryByText("Pass")).toBeNull();
     expect(screen.queryByText("Fail")).toBeNull();
@@ -163,17 +163,18 @@ describe("authoritative Run and Result views", () => {
     installApi({ [`/runs/${result.run_id}/results`]: { body: { ...result,
       acceptance_report: { ...result.acceptance_report!, overall: "Fail", maximum_ber: null } } } });
     renderRoute(`/results/${result.run_id}`);
-    expect(await screen.findByText("物理模式未随结果提供")).toBeTruthy();
+    expect(await screen.findByText("通信仿真方式未记录")).toBeTruthy();
     expect(screen.queryByText("Fail")).toBeNull();
     expect(screen.queryByRole("columnheader", { name: "帧 CRC" })).toBeNull();
-    expect(screen.getByText(/这是业务统计缺口，与选择模式 A 或 B 无关/)).toBeTruthy();
+    expect(screen.queryByRole("tab", { name: "波形通信" })).toBeNull();
   });
 
   it("shows quantitative values, not backend verdicts even when contradictory", async () => {
     installApi({ [`/runs/${result.run_id}/results`]: { body: { ...result,
       acceptance_report: { ...result.acceptance_report!, overall: "Pass", maximum_ber: 0.9 } } } });
     renderRoute(`/results/${result.run_id}`);
-    expect(await screen.findByText("9.00e-1")).toBeTruthy();
+    expect(await screen.findByText("目标成功接收次数")).toBeTruthy();
+    expect(screen.queryByText("参考要求对照")).toBeNull();
     expect(screen.queryByText("Pass")).toBeNull();
     expect(document.body.textContent).not.toContain("满足要求");
   });
@@ -181,17 +182,18 @@ describe("authoritative Run and Result views", () => {
   it("organizes a waveform result into five scientific sections", async () => {
     installApi({ [`/runs/${acceptance4Result.run_id}/results`]: { body: { ...acceptance4Result, provenance: { physical_layer: "Channel2Waveform" } } } });
     renderRoute(`/results/${acceptance4Result.run_id}`);
-    for (const name of ["运行概览", "网络性能", "水声链路", "波形通信", "探测与融合"])
-      expect(await screen.findByRole("heading", { name })).toBeTruthy();
-    expect(screen.getByText(/不是硬件实测/)).toBeTruthy();
-    expect(screen.getByText(/逐条方位值.*不从发送端报告补造/)).toBeTruthy();
+    for (const name of ["运行概览", "水声链路", "波形通信", "探测融合"])
+      expect(await screen.findByRole("tab", { name })).toBeTruthy();
+    await userEvent.click(screen.getByRole("tab", { name: "探测融合" }));
+    expect(screen.getByText("有效方位维数")).toBeTruthy();
+    expect(screen.queryByText("参考要求对照")).toBeNull();
     expect(document.querySelector(".metric-card")).toBeNull();
   });
 
   it("does not add acceptance requirements to a result without a report", async () => {
     installApi({ [`/runs/${result.run_id}/results`]: { body: { ...result, acceptance_report: null } } });
     renderRoute(`/results/${result.run_id}`);
-    await screen.findByRole("heading", { name: "运行概览" });
+    await screen.findByRole("tab", { name: "运行概览" });
     expect(screen.queryByText("参考条件（最终判断由实验人员完成）")).toBeNull();
   });
 
@@ -201,10 +203,11 @@ describe("authoritative Run and Result views", () => {
       [`/runs/${acceptance4Run.run_id}/results`]: { body: acceptance4Result } });
     renderRoute(`/experiments/${experiment.experiment_id}/versions/${experiment.version}`);
     await userEvent.click(await screen.findByRole("button", { name: "开始仿真" }));
-    expect(await screen.findByText("场景初始几何 · 当前通信事件")).toBeTruthy();
+    expect(await screen.findByText("节点初始位置")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "查看结果" }));
     expect(await screen.findByRole("dialog", { name: "本次运行结果" })).toBeTruthy();
-    expect(await screen.findByRole("heading", { name: "探测与融合" })).toBeTruthy();
+    await userEvent.click(await screen.findByRole("tab", { name: "探测融合" }));
+    expect(screen.getByRole("heading", { name: "探测与融合" })).toBeTruthy();
     expect(screen.queryByText("Pass")).toBeNull();
   });
 });

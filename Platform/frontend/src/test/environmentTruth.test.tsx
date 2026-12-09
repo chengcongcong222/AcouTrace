@@ -48,7 +48,7 @@ it("combines preview and Bellhop configuration without a separate preview step",
   fireEvent.click(button);
   expect(document.querySelector(".environment-builder")?.getAttribute("data-step")).toBe("4");
   expect(screen.getByText("水文预览与计算范围")).toBeTruthy();
-  expect(screen.getByText("Bellhop 离线构建")).toBeTruthy();
+  expect(screen.getByText("Bellhop 声场计算")).toBeTruthy();
 });
 
 it("saves automatic full-depth samples directly through the authoring adapter", async () => {
@@ -89,10 +89,10 @@ it("reopens a completed build using its frozen inputs without saving or recalcul
   renderRoute("/workspace/environment?draft=test5&build=previous");
   await screen.findByText("旧声线未保存");
   expect((screen.getByLabelText("环境名称") as HTMLInputElement).value).toBe("测试5");
-  expect(screen.getByRole("button", { name: "发布为正式环境" }).hasAttribute("disabled")).toBe(false);
+  expect(screen.getByRole("button", { name: "发布环境" }).hasAttribute("disabled")).toBe(false);
   expect(fetch.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
   fireEvent.change(screen.getByLabelText("环境名称"), { target: { value: "编辑后的名称" } });
-  expect(screen.getByRole("button", { name: "发布为正式环境" }).hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("button", { name: "发布环境" }).hasAttribute("disabled")).toBe(true);
 });
 
 it("blocks Test5 before sending a build request and makes a budget adjustment explicit", async () => {
@@ -100,7 +100,7 @@ it("blocks Test5 before sending a build request and makes a budget adjustment ex
   const fetch = installApi({ "/authoring/drafts?kind=environment": { body: [draft] } });
   renderRoute("/workspace/environment?draft=test5");
   await screen.findByDisplayValue("测试5");
-  const start = screen.getByRole("button", { name: "开始离线声场构建", hidden: true });
+  const start = screen.getByRole("button", { name: "开始计算声场", hidden: true });
   expect(start.hasAttribute("disabled")).toBe(true);
   expect(screen.getByLabelText("计算规模检查").textContent).toContain("12,288,000");
   expect(screen.getByLabelText("计算规模检查").textContent).toContain("2～1000");
@@ -120,7 +120,7 @@ it("reopens saved hydrology regardless of JSON key order but still detects chang
   installApi({ "/authoring/drafts?kind=environment": { body: [draft] } });
   renderRoute("/workspace/environment?draft=test5");
   await screen.findByDisplayValue("测试5");
-  const start = screen.getByRole("button", { name: "开始离线声场构建", hidden: true });
+  const start = screen.getByRole("button", { name: "开始计算声场", hidden: true });
   expect(start.hasAttribute("disabled")).toBe(false);
   expect(screen.queryByText(/采集参数已改变/)).toBeNull();
   fireEvent.change(screen.getByLabelText("经度（°）"), { target: { value: "120" } });
@@ -136,12 +136,12 @@ it("shows the returned build failure above the editable form without switching t
   const build = vi.spyOn(apiClient, "createEnvironmentBuild").mockResolvedValue({ build_id: "failed-build", draft_id: "test5", state: "Failed", steps: [], created_at: "", updated_at: "", artifact: null, failure: { code: "EnvironmentBuildFailed", message: "离线计算超时，请减少计算规模" } });
   renderRoute("/workspace/environment?draft=test5");
   await screen.findByDisplayValue("测试5");
-  fireEvent.click(screen.getByRole("button", { name: "开始离线声场构建", hidden: true }));
+  fireEvent.click(screen.getByRole("button", { name: "开始计算声场", hidden: true }));
   await waitFor(() => expect(document.querySelector(".environment-action-feedback [role=alert]")?.textContent).toContain("离线计算超时"));
   expect(document.querySelector(".environment-builder")?.getAttribute("data-view")).toBe("inputs");
   expect(document.querySelector(".environment-builder")?.getAttribute("data-step")).toBe("4");
   expect(screen.queryByText("声场计算未完成，请查看错误信息。")).toBeNull();
-  expect(screen.getByRole("button", { name: "开始离线声场构建" }).hasAttribute("disabled")).toBe(false);
+  expect(screen.getByRole("button", { name: "开始计算声场" }).hasAttribute("disabled")).toBe(false);
   update.mockRestore(); build.mockRestore();
 });
 
@@ -181,9 +181,9 @@ it("has one publish action with pending and success feedback above the result ta
   let complete!: (value: Record<string, unknown>) => void;
   const publish = vi.spyOn(apiClient, "publishEnvironmentBuild").mockImplementation(() => new Promise(resolve => { complete = resolve; }));
   renderRoute("/workspace/environment?draft=water");
-  await userEvent.click(await screen.findByRole("button", { name: "开始离线声场构建" }));
-  const button = await screen.findByRole("button", { name: "发布为正式环境" });
-  expect(screen.getAllByRole("button", { name: "发布为正式环境" })).toHaveLength(1);
+  await userEvent.click(await screen.findByRole("button", { name: "开始计算声场" }));
+  const button = await screen.findByRole("button", { name: "发布环境" });
+  expect(screen.getAllByRole("button", { name: "发布环境" })).toHaveLength(1);
   expect(button.closest(".workspace-toolbar")).toBeTruthy();
   await userEvent.click(button);
   expect(await screen.findByRole("button", { name: "正在发布…" })).toBeTruthy();
@@ -287,11 +287,11 @@ it("reuses a saved profile with its exact query and does not fetch online or exp
   expect(fetchMock.mock.calls.some(call => String(call[0]).includes("/acquisition/"))).toBe(false);
   expect(screen.queryByLabelText("采用平坦海底计算边界（非实测地形）")).toBeNull();
   expect(screen.queryByRole("button", { name: "确认计算水深与范围" })).toBeNull();
-  expect(screen.getByRole("button", { name: "开始离线声场构建" }).hasAttribute("disabled")).toBe(false);
+  expect(screen.getByRole("button", { name: "开始计算声场" }).hasAttribute("disabled")).toBe(false);
   expect(screen.queryByRole("button", { name: "下一步：计算参数" })).toBeNull();
   expect(document.querySelector(".environment-builder")?.getAttribute("data-step")).toBe("4");
   fireEvent.change(screen.getByLabelText("计算水深（m，不超过声速剖面）"), { target: { value: "101" } });
-  expect(screen.getByRole("button", { name: "开始离线声场构建" }).hasAttribute("disabled")).toBe(true);
+  expect(screen.getByRole("button", { name: "开始计算声场" }).hasAttribute("disabled")).toBe(true);
 });
 
 it("shows rejected hydrology imports instead of losing errors in an async file callback", async () => {

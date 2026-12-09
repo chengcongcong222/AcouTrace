@@ -53,6 +53,7 @@ describe("R4 real-evidence studio", () => {
     expect(screen.getByText("失败")).toBeTruthy();
     expect(screen.getByText(/N0 \/ #3/)).toBeTruthy();
     expect(screen.queryByText("Pass")).toBeNull();
-    expect(screen.getByText(/逐条方位值.*不从发送端报告补造/)).toBeTruthy();
+    expect(screen.getByText(/N0 \/ #3/).closest("details")?.open).toBe(false);
+    expect(screen.queryByText("参考要求对照")).toBeNull();
   });
 });

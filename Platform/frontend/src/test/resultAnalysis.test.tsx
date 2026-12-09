@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { ResultDto, RunEventDto } from "../api/types";
 import { matchingRunExperiment, physicalMode, resultEventStatistics, sampleSummary, targetBerReference, waveformSignalToNoise, waveformSummary } from "../domain/resultAnalysis";
@@ -119,147 +119,120 @@ describe("result statistics retain measurement scope", () => {
   });
 });
 
-describe("mode-aware scientific result presentation", () => {
-  it("limits ordinary dB and second displays but preserves small BER and exact time evidence", () => {
-    const precise = events.map(event => event.trace.kind === "ChannelOutcome" && event.trace.payload.outcome.type === "Signal"
-      ? { ...event, trace: { ...event.trace, payload: { ...event.trace.payload, outcome: { ...event.trace.payload.outcome,
-        aggregate_transmission_loss_db: 49.9515, first_arrival_delay_ns: "712345678",
-      } } } } : event.trace.kind === "Reception" && event.trace.payload.quality ? { ...event, trace: { ...event.trace, payload: { ...event.trace.payload,
-        quality: { ...event.trace.payload.quality, bit_error_rate: 1.2341e-9 },
-      } } } : event);
-    const preciseResult = { ...result, projection: { ...result.projection, simulation_duration_ns: "180123456789" } };
-    render(<ResultAnalysis result={preciseResult} events={precise} physicalLayer="Channel1Abstract" />);
-    expect(within(screen.getByText("平均信号衰减").closest("div")!).getByText("49.95")).toBeTruthy();
-    expect(within(screen.getByText("平均信号传播用时").closest("div")!).getByText("0.712")).toBeTruthy();
-    expect(screen.getByTitle("180.123456789 s (180123456789 ns)").textContent).toBe("180.123 s");
-    expect(screen.getAllByText("1.23e-9").length).toBeGreaterThan(0);
-  });
+describe("compact result report", () => {
+  const select = (name: string) => fireEvent.click(screen.getByRole("tab", { name }));
+  const waveResult: ResultDto = { ...result, fusion_results: [], visualization: { positions_complete: true, generated_feature_count: "0", positions: [], fusion_sources: [], waveform: [
+    { transmission_id: "7", receiver_node_id: "2", payload_bit_count: "120", bit_error_count: "6", crc_ok: false },
+    { transmission_id: "7", receiver_node_id: "3", payload_bit_count: "120", bit_error_count: "0", crc_ok: true },
+  ] } };
 
-  it("uses waveform rather than modeled SNR in mode B and reports the partial power coverage", () => {
-    const withPowers = events.map(event => event.trace.kind === "Reception" && event.trace.payload.receiver_node_id === "2"
-      ? { ...event, trace: { ...event.trace, payload: { ...event.trace.payload, waveform: {
-        payload_bit_count: "100", bit_error_count: "2", crc_ok: false, signal_power_upa2: 1000, noise_power_upa2: 1,
-      } } } } : event);
-    const stats = resultEventStatistics(result, withPowers);
-    expect(stats.snr).toEqual([20]);
-    expect(stats.waveformSnr).toEqual([30]);
-    expect(stats.waveformPowerMissing).toBe(1);
-    render(<ResultAnalysis result={result} events={withPowers} physicalLayer="Channel2Waveform" />);
-    const summary = screen.getByText("信号比背景噪声强多少？").closest("div")!;
-    expect(within(summary).getByText("30")).toBeTruthy();
-    expect(within(summary).queryByText("20")).toBeNull();
-    expect(screen.getByText(/波形信噪比：1 次可计算，0 次未加噪声，0 次无信号功率，1 次未保存功率/)).toBeTruthy();
-  });
-
-  it("labels noiseless mode B frames without inventing a finite SNR sample", () => {
-    const noiseless = events.map(event => event.trace.kind === "Reception"
-      ? { ...event, trace: { ...event.trace, payload: { ...event.trace.payload, waveform: {
-        payload_bit_count: "100", bit_error_count: "0", crc_ok: true, signal_power_upa2: 1, noise_power_upa2: 0,
-      } } } } : event);
-    render(<ResultAnalysis result={result} events={noiseless} physicalLayer="Channel2Waveform" />);
-    const summary = screen.getByText("信号比背景噪声强多少？").closest("div")!;
-    expect(within(summary).getByText("未加噪声")).toBeTruthy();
-    expect(screen.queryByRole("rowheader", { name: "接收信噪比 dB" })).toBeNull();
-    expect(screen.getByText(/波形信噪比：0 次可计算，2 次未加噪声/)).toBeTruthy();
-  });
-
-  it("shows readable seconds in the overview and keeps exact nanoseconds in technical detail", () => {
-    render(<ResultAnalysis result={result} />);
-    const duration = within(document.querySelector<HTMLElement>(".analysis-summary")!).getByTitle("180 s (180000000000 ns)");
-    expect(duration.textContent).toBe("180 s");
-    expect(document.querySelector(".analysis-summary")?.textContent).not.toContain("180000000000");
-    expect(screen.getByText("180000000000")).toBeTruthy();
-  });
-  it("shows mode A theory but no waveform CRC table or automated acceptance verdict", () => {
-    render(<ResultAnalysis result={result} events={events} physicalLayer="Channel1Abstract" eventStreamComplete />);
-    expect(screen.getByText("模式 A · 快速抽象仿真")).toBeTruthy();
-    expect(screen.getByText("理论误码率（BPSK 白噪声模型）")).toBeTruthy();
-    expect(screen.queryByRole("columnheader", { name: "帧 CRC" })).toBeNull();
+  it("uses professional metric labels and removes marked commentary and reference sections", () => {
+    render(<ResultAnalysis result={result} experiment={experiment} events={events} physicalLayer="Channel1Abstract" />);
+    expect(screen.getByText("所有节点发送次数")).toBeTruthy();
+    expect(screen.getByText("目标成功接收次数")).toBeTruthy();
+    expect(screen.queryByText("参考要求对照")).toBeNull();
+    expect(screen.queryByText("统计口径与当前数据覆盖")).toBeNull();
+    expect(screen.queryByText(/发出了多少|汇总覆盖完整运行|不是硬件实测|不能用“送达次数/)).toBeNull();
     expect(screen.queryByText(/满足要求|PASS|验收通过/)).toBeNull();
-    expect(screen.getByText(/这是业务统计缺口，与选择模式 A 或 B 无关/)).toBeTruthy();
+    expect(screen.getByText("本次实验的资源版本").closest("details")?.open).toBe(false);
   });
-  it("starts with plain-language quantities and keeps specialist tables collapsed", () => {
-    render(<ResultAnalysis result={result} events={events} physicalLayer="Channel1Abstract" />);
-    expect(screen.getByText("发出了多少次？")).toBeTruthy();
-    expect(screen.getByText("有多少次数据真正送达？")).toBeTruthy();
-    const propagation = screen.getByText("平均信号传播用时").closest("div")!;
-    expect(within(propagation).getByText("0.7")).toBeTruthy();
-    expect(within(propagation).getByText("s")).toBeTruthy();
-    expect(screen.getByText(/一次广播也只记一次/)).toBeTruthy();
-    expect(screen.getByText(/不能用“送达次数 ÷ 发送次数”直接计算业务成功率/)).toBeTruthy();
-    expect(screen.getByRole("img", { name: "信号传播用时趋势" }).querySelector(".analysis-curve")).toBeNull();
-    expect(screen.getByRole("img", { name: "信号传播用时趋势" }).querySelectorAll(".analysis-point")).toHaveLength(2);
-    expect(screen.getByRole("img", { name: "发送次数随时间增加趋势" }).querySelector(".analysis-curve")).toBeTruthy();
-    expect(screen.getByText("累计目标有向链路").closest("details")?.open).toBe(false);
-    expect(screen.getByText("没有传播路径的记录").closest("details")?.open).toBe(false);
-    for (const heading of screen.getAllByText("样本数 n")) expect(heading.closest("details")?.open).toBe(false);
-    for (const table of screen.getAllByRole("table").filter(item => item.getAttribute("aria-label") !== "参考要求与本次记录")) expect(table.closest("details")?.open).toBe(false);
+
+  it("switches panels using tabs and keyboard without changing the result", () => {
+    render(<ResultAnalysis result={waveResult} events={events} physicalLayer="Channel2Waveform" />);
+    expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+    const first=screen.getByRole("tab", {name:"运行概览"});
+    fireEvent.keyDown(first,{key:"ArrowRight"});
+    expect(screen.getByRole("tab",{name:"水声链路"}).getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(screen.getByRole("tab",{name:"水声链路"}));
+    expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+    expect(screen.getByText("平均传播时延").closest('[role="tabpanel"]')?.hasAttribute("hidden")).toBe(false);
+    fireEvent.keyDown(document.activeElement!,{key:"Home"});
+    expect(first.getAttribute("aria-selected")).toBe("true");
   });
-  it("does not interpret a mode B with no received frames as mode A or zero BER", () => {
-    render(<ResultAnalysis result={result} physicalLayer="Channel2Waveform" />);
-    expect(screen.getByText(/选择模式 B，但结果未保存波形接收帧/)).toBeTruthy();
-    expect(screen.queryByText("理论误码率（BPSK 白噪声模型）")).toBeNull();
-  });
-  it("shows actual weighted BER and CRC with explicit receive-frame scope", () => {
-    const item = { ...result, visualization: { positions_complete: true, generated_feature_count: "0", positions: [], fusion_sources: [], waveform: [
-      { transmission_id: "7", receiver_node_id: "2", payload_bit_count: "120", bit_error_count: "6", crc_ok: false },
-      { transmission_id: "7", receiver_node_id: "3", payload_bit_count: "120", bit_error_count: "0", crc_ok: true },
-    ] } };
-    render(<ResultAnalysis result={item} />);
-    const row = screen.getByText("通信误码率 BER（加权）").closest("tr")!;
-    expect(within(row).getByText("2.50e-2")).toBeTruthy();
-    expect(screen.getByText("每次发送 × 接收节点，含旁听")).toBeTruthy();
+
+  it("defaults to declared targets and lets users inspect overhearing without averaging frame rates", () => {
+    render(<ResultAnalysis result={waveResult} events={events} physicalLayer="Channel2Waveform" eventStreamComplete />);
+    select("波形通信");
+    const panel=screen.getByRole("tabpanel");
+    expect(within(screen.getByText("通信误码率 BER").closest("div")!).getByText("5.00e-2")).toBeTruthy();
+    expect(within(panel).getByText("0 通过 / 1 失败")).toBeTruthy();
+    expect((screen.getByLabelText("波形接收范围") as HTMLSelectElement).value).toBe("target");
+    fireEvent.change(screen.getByLabelText("波形接收范围"),{target:{value:"all"}});
+    expect(within(panel).getByText("2.50e-2")).toBeTruthy();
+    expect(within(panel).getByText("1 通过 / 1 失败")).toBeTruthy();
+    fireEvent.click(screen.getByText("逐帧误码与校验记录"));
+    expect(screen.getByRole("table",{name:"逐帧误码与校验"}).querySelectorAll("tbody tr")).toHaveLength(2);
+    fireEvent.click(screen.getByLabelText("仅看 CRC 失败"));
+    expect(screen.getByRole("table",{name:"逐帧误码与校验"}).querySelectorAll("tbody tr")).toHaveLength(1);
     expect(screen.getByText("6 / 120")).toBeTruthy();
-    expect(screen.getByText("失败")).toBeTruthy();
-    expect(screen.getByText("2.5%")).toBeTruthy();
-    expect(screen.getByText("1 次通过 / 1 次未通过")).toBeTruthy();
-    expect(screen.getByText(/通过只表示校验未检出问题，不表示已交给业务程序/)).toBeTruthy();
-    expect(screen.getByText("失败").closest("details")?.open).toBe(false);
-    expect(screen.getByRole("columnheader", { name: "帧 CRC" }).closest("details")?.open).toBe(false);
+    expect(waveResult.visualization?.waveform).toHaveLength(2);
   });
-  it("does not treat CommunicationOnly's lack of fusion as a failure", () => {
-    render(<ResultAnalysis result={{ ...result, fusion_results: [] }} experiment={{ ...experiment, fusion: { ...experiment.fusion, workload: "CommunicationOnly" } }} />);
-    expect(screen.getAllByText(/本实验未启用融合业务/).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/尚未形成融合结果/)).toBeNull();
+
+  it("does not report zero BER for an absent target frame or an empty waveform result", () => {
+    const item={...waveResult,visualization:{...waveResult.visualization!,waveform:waveResult.visualization!.waveform.slice(1)}};
+    const view=render(<ResultAnalysis result={item} events={events} physicalLayer="Channel2Waveform" />);
+    select("波形通信");
+    expect(screen.getByText("暂无目标链路波形记录。")).toBeTruthy();
+    expect(within(screen.getByRole("tabpanel")).queryByText("通信误码率 BER")).toBeNull();
+    fireEvent.change(screen.getByLabelText("波形接收范围"),{target:{value:"all"}});
+    expect(within(screen.getByRole("tabpanel")).getByText("通信误码率 BER")).toBeTruthy();
+    view.rerender(<ResultAnalysis result={result} physicalLayer="Channel2Waveform" />);
+    expect(screen.getByText("未保存波形接收帧。")).toBeTruthy();
   });
-  it("only plots populated event series and retains actual fusion identities", () => {
-    const item = { ...result, visualization: { positions_complete: true, generated_feature_count: "8", positions: [], waveform: [], fusion_sources: [{ fusion_sequence: "1", node_id: "0", observation_sequence: "3" }] } };
+
+  it("keeps waveform SNR independent of an abstract quality model and preserves no-noise values", () => {
+    const measured=events.map(e=>e.trace.kind==="Reception" ? {...e,trace:{...e.trace,payload:{...e.trace.payload,
+      waveform:{payload_bit_count:"120",bit_error_count:"0",crc_ok:true,signal_power_upa2:100,noise_power_upa2:1}}}} : e);
+    const view=render(<ResultAnalysis result={waveResult} events={measured} physicalLayer="Channel2Waveform" />);
+    select("水声链路");
+    expect(within(screen.getByText("平均接收信噪比 SNR").closest("div")!).getByText("20")).toBeTruthy();
+    const quiet=measured.map(e=>e.trace.kind==="Reception" ? {...e,trace:{...e.trace,payload:{...e.trace.payload,waveform:{...e.trace.payload.waveform!,noise_power_upa2:0}}}}:e);
+    view.rerender(<ResultAnalysis result={waveResult} events={quiet} physicalLayer="Channel2Waveform" />);
+    expect(within(screen.getByText("平均接收信噪比 SNR").closest("div")!).getByText("未加噪声")).toBeTruthy();
+  });
+
+  it("keeps cumulative charts as steps and link observations as scatter points", () => {
+    render(<ResultAnalysis result={result} events={events} physicalLayer="Channel1Abstract" />);
+    expect(screen.getByRole("img",{name:"累计发送次数趋势"}).querySelector(".analysis-curve")).toBeTruthy();
+    select("水声链路");
+    const chart=screen.getByRole("img",{name:"传播时延分布趋势"});
+    expect(chart.querySelector(".analysis-curve")).toBeNull();
+    expect(chart.querySelectorAll(".analysis-point")).toHaveLength(2);
+    expect(screen.queryByRole("tab",{name:"波形通信"})).toBeNull();
+    expect(screen.getByText("理论误码率（BPSK / AWGN）").closest("details")?.open).toBe(false);
+  });
+
+  it("uses frozen configuration only and retains exact time in collapsed provenance", () => {
+    render(<ResultAnalysis result={result} experiment={{...experiment,version:"999"}} />);
+    expect(within(screen.getByText("配置速率").closest("div")!).getByText("未记录")).toBeTruthy();
+    const duration=within(document.querySelector<HTMLElement>(".analysis-summary")!).getByTitle("180 s (180000000000 ns)");
+    expect(duration.textContent).toBe("180 s");
+    expect(screen.getByText("180000000000").closest("details")?.open).toBe(false);
+  });
+
+  it("switches actual fusion results with compact labels and retains source identities", () => {
+    const first=result.fusion_results[0];
+    const item={...result,fusion_results:[first,{...first,fusion_sequence:"2",observation_count:"7",fusion_period_ns:"30000000000"}],visualization:{positions_complete:true,generated_feature_count:"8",positions:[],waveform:[],fusion_sources:[{fusion_sequence:first.fusion_sequence,node_id:"0",observation_sequence:"3"}]}};
     render(<ResultAnalysis result={item} />);
-    expect(screen.queryByRole("img", { name: "传播时延趋势" })).toBeNull();
-    expect(screen.getByText(/N0 \/ #3/)).toBeTruthy();
-    expect(screen.getByText(/不从发送端报告补造/)).toBeTruthy();
-    expect(screen.getByText(/同一个节点可以贡献多条观测/)).toBeTruthy();
-    expect(screen.getByText(/不是算法单独计算的耗时/)).toBeTruthy();
-    expect(screen.getByText(/N0 \/ #3/).closest("details")?.open).toBe(false);
+    select("探测融合");
+    expect(screen.getByText("有效方位维数")).toBeTruthy();
+    expect(screen.getByText("观测来源节点")).toBeTruthy();
+    expect(screen.getByText("融合窗口时长")).toBeTruthy();
+    expect(screen.getByText("目标位置估计（X，Y）")).toBeTruthy();
+    expect(screen.getByText("N0 / #3").closest("details")?.open).toBe(false);
+    expect((screen.getByRole("button",{name:"上一轮"}) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button",{name:"下一轮"}));
+    expect((screen.getByLabelText("融合轮次") as HTMLSelectElement).value).toBe("2");
+    expect(within(screen.getByText("融合窗口时长").closest("div")!).getByText("30 s")).toBeTruthy();
+    expect(within(screen.getByText("观测来源节点").closest("div")!).getByText("未记录")).toBeTruthy();
   });
-  it("places reference requirements beside actual frozen settings without inventing a verdict", () => {
-    render(<ResultAnalysis result={result} experiment={{ ...experiment, phy: { ...experiment.phy, bit_rate_bits_per_second: "120" } }} physicalLayer="Channel1Abstract" events={events} />);
-    const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
-    const rate = within(reference).getByRole("rowheader", { name: "通信传输速率" }).closest("tr")!;
-    expect(within(rate).getByText("60 bit/s")).toBeTruthy();
-    expect(within(rate).getByText("120 bit/s")).toBeTruthy();
-    expect(within(rate).getByText(/不.*吞吐量替代/)).toBeTruthy();
-    expect(within(reference).getByText("BER ≤ 1e-4")).toBeTruthy();
-    expect(within(reference).getByText(/模型估计：最大/)).toBeTruthy();
-    expect(screen.queryByText(/满足要求|PASS|验收通过/)).toBeNull();
-  });
-  it("never replaces missing frozen settings with the 60 bit/s reference", () => {
-    render(<ResultAnalysis result={result} experiment={{ ...experiment, version: "999" }} />);
-    const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
-    const row = within(reference).getByRole("rowheader", { name: "通信传输速率" }).closest("tr")!;
-    expect(within(row).getByText("本次配置快照未提供")).toBeTruthy();
-    expect(within(row).getAllByText("60 bit/s")).toHaveLength(1);
-  });
-  it("does not rename a saved fusion window as the full detection period", () => {
-    render(<ResultAnalysis result={result} experiment={experiment} />);
-    const reference = screen.getByRole("table", { name: "参考要求与本次记录" });
-    expect(within(reference).getByText("每轮不少于 5 点")).toBeTruthy();
-    expect(within(reference).getByText("第 1 轮：5 条")).toBeTruthy();
-    expect(within(reference).getByText(/不同来源节点数/)).toBeTruthy();
-    const period = within(reference).getByRole("rowheader", { name: "完整探测周期" }).closest("tr")!;
-    expect(within(period).getByText("≤ 3 min（180 s）")).toBeTruthy();
-    expect(within(period).getByText("缺少逐轮布设或事件证据")).toBeTruthy();
-    expect(within(period).getByText(/已记录的是融合窗口耗时：第 1 轮 120 s/)).toBeTruthy();
-    expect(screen.getByText(/未收齐报告，不计作来源齐备/)).toBeTruthy();
+
+  it("omits fusion tabs for communication-only runs and preserves the C resource boundary", () => {
+    render(<ResultAnalysis result={{...result,fusion_results:[]}} experiment={{...experiment,phy:{...experiment.phy,physical_layer:"Channel3Recorded"},fusion:{...experiment.fusion,workload:"CommunicationOnly"}}} />);
+    expect(screen.queryByRole("tab",{name:"探测融合"})).toBeNull();
+    expect(screen.getByRole("tab",{name:"信道资源"})).toBeTruthy();
+    select("信道资源");
+    expect(screen.getByText("未保存信道资源清单。")).toBeTruthy();
+    expect(screen.queryByText("平均传播损失")).toBeNull();
   });
 });

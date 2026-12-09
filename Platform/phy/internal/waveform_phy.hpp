@@ -25,6 +25,7 @@ struct WaveformPhyConfig final {
   bool ideal_phase_synchronization;
   WaveformFrameFormat frame_format;
   std::size_t maximum_samples;
+  bool first_path_diagnostic = false;
 };
 
 // The planner and encoder use the exact same framed-sample accounting.
@@ -62,6 +63,7 @@ struct WaveformPhyConfig final {
       c.equalization.mode !=
           ChannelEqualizationMode::kTrainingSequenceMmse) ||
      c.frame_format != WaveformFrameFormat::kPayloadWithCrc32 ||
+     (c.first_path_diagnostic && !std::holds_alternative<NoNoiseConfig>(c.noise)) ||
      c.maximum_samples < *minimum_samples) {
     return std::unexpected(Error{ErrorCode::kInvalidArgument,
                                  "Invalid waveform band, equalizer, frame or "
@@ -103,11 +105,32 @@ struct RecordedMixtureSummary final {
   double noise_power_relative;
 };
 
+struct GeometryReceptionDiagnostic final {
+  contracts::TransmissionId transmission_id;
+  contracts::NodeId receiver_node_id;
+  OsdmReceptionFailure failure;
+  double signal_power_upa2;
+  double noise_power_upa2;
+  WaveformDecodeDiagnostics residual;
+  std::span<const MultipathTap> taps;
+  std::size_t input_sample_count;
+  std::size_t applied_path_count;
+};
+
 class IWaveformReceptionObserver {
  public:
   virtual ~IWaveformReceptionObserver() = default;
   virtual void Observe(const WaveformReceptionSummary&) noexcept = 0;
   virtual void ObserveMixture(const RecordedMixtureSummary&) noexcept {}
+  virtual auto WantsGeometryDiagnostics() const noexcept -> bool { return false; }
+  virtual void ObserveGeometryReception(const GeometryReceptionDiagnostic&) noexcept {}
+  virtual void ObserveGeometryTransmission(contracts::TransmissionId, const WaveformBuffer&) noexcept {}
+  virtual void ObserveTransmit(const contracts::TxEncodeRequest&,
+                               const contracts::DigitalPacket&,
+                               std::span<const std::byte>, std::size_t,
+                               double) noexcept {}
+  virtual void ObserveReceivedFrame(contracts::TransmissionId, contracts::NodeId,
+                                    std::span<const std::byte>, bool) noexcept {}
   // Diagnostic-only hard decisions, before CRC rejection. Never application
   // delivery, never used to repair the decoder or change the receive outcome.
   virtual void ObserveBytes(contracts::TransmissionId, contracts::NodeId,
@@ -117,11 +140,12 @@ class IWaveformReceptionObserver {
 class WaveformTxPhy final : public contracts::ITxPhy {
  public:
   [[nodiscard]] static auto Create(WaveformPhyConfig config,
-                                  ITransmissionWaveformArtifacts& artifacts)
+                                  ITransmissionWaveformArtifacts& artifacts,
+                                  IWaveformReceptionObserver* observer = nullptr)
       -> Result<WaveformTxPhy> {
     auto valid = ValidateWaveformPhyConfig(config);
     if(!valid) return std::unexpected(valid.error());
-    return WaveformTxPhy{std::move(config), artifacts};
+    return WaveformTxPhy{std::move(config), artifacts, observer};
   }
 
   [[nodiscard]] auto Encode(const contracts::DigitalPacket& packet,
@@ -162,17 +186,25 @@ class WaveformTxPhy final : public contracts::ITxPhy {
         config_.modulation.acoustic_carrier_hz, config_.occupied_bandwidth_hz,
         20.0 * std::log10(config_.modulation.symbol_amplitude_upa));
     if(!emission) return std::unexpected(emission.error());
+    const auto sample_count = waveform->sample_count();
+    const auto sample_rate = waveform->sample_rate_hz();
+    if(observer_ && observer_->WantsGeometryDiagnostics())
+      observer_->ObserveGeometryTransmission(request.transmission_id, *waveform);
     auto published = artifacts_.get().Publish(TransmissionWaveformArtifact{
         request.transmission_id, packet.packet_id, std::move(*source),
         frame->bit_count(), std::move(*waveform)});
     if(!published) return std::unexpected(published.error());
+    if(observer_) observer_->ObserveTransmit(request, packet, framed_packet.payload,
+                                            sample_count, sample_rate);
     return emission;
   }
 
  private:
-  WaveformTxPhy(WaveformPhyConfig c, ITransmissionWaveformArtifacts& a)
-      : config_(std::move(c)), artifacts_(a) {}
+  WaveformTxPhy(WaveformPhyConfig c, ITransmissionWaveformArtifacts& a,
+                IWaveformReceptionObserver* observer)
+      : config_(std::move(c)), artifacts_(a), observer_(observer) {}
   WaveformPhyConfig config_;
+  IWaveformReceptionObserver* observer_;
   std::reference_wrapper<ITransmissionWaveformArtifacts> artifacts_;
 };
 
@@ -184,7 +216,7 @@ class WaveformRxPhy final : public contracts::IRxPhy {
       const IRecordedWaveformChannel* recorded = nullptr) -> Result<WaveformRxPhy> {
     auto valid = ValidateWaveformPhyConfig(config);
     if(!valid) return std::unexpected(valid.error());
-    if(recorded && (config.ideal_phase_synchronization ||
+    if(recorded && (config.first_path_diagnostic || config.ideal_phase_synchronization ||
         config.equalization.mode==ChannelEqualizationMode::kIdealFrequencyDomainMmse))
       return std::unexpected(Error{ErrorCode::kUnsupported,"Recorded reception cannot use true-channel oracle synchronization/equalization"});
     return WaveformRxPhy{std::move(config), artifacts, observer, recorded};
@@ -252,10 +284,22 @@ class WaveformRxPhy final : public contracts::IRxPhy {
                 mix(signal.receiver_node_id().value() + 0x517cc1b727220a95ULL));
       }
     }, noise);
+    const auto applied_taps = config_.first_path_diagnostic
+        ? std::span<const MultipathTap>{*taps}.first(1) : std::span<const MultipathTap>{*taps};
     OsdmReceptionFailure physical_failure = OsdmReceptionFailure::kNone;
+    const auto observe_geometry = observer_ && !signal.recorded_response() && observer_->WantsGeometryDiagnostics();
+    WaveformDecodeDiagnostics residual{std::numeric_limits<double>::quiet_NaN(),
+                                       std::numeric_limits<double>::quiet_NaN()};
+    WaveformInputPowers powers{};
     auto received = signal.recorded_response() ? ReceiveRecorded(transmitted,request.receiver_window(),frame_bit_count,&physical_failure) : ReceiveWaveform(
-        transmitted, frame_bit_count, config_.modulation, *taps, noise,
-        config_.equalization, config_.ideal_phase_synchronization, &physical_failure);
+        transmitted, frame_bit_count, config_.modulation, applied_taps, noise,
+        config_.equalization, config_.ideal_phase_synchronization, &physical_failure,
+        observe_geometry ? &residual : nullptr, observe_geometry ? &powers : nullptr);
+    if(observe_geometry && (received || physical_failure != OsdmReceptionFailure::kNone)) {
+      observer_->ObserveGeometryReception({signal.transmission_id(), signal.receiver_node_id(),
+          physical_failure, powers.signal_power_upa2, powers.noise_power_upa2, residual, *taps,
+          powers.sample_count, applied_taps.size()});
+    }
     if(!received && physical_failure != OsdmReceptionFailure::kNone) {
       // No bit decisions were made: no payload, CRC success or BER numerator
       // is fabricated. Runtime still completes this Reception normally.
@@ -267,6 +311,8 @@ class WaveformRxPhy final : public contracts::IRxPhy {
     auto frame = RecoverPayloadBytes(received->recovered);
     if(!frame) return std::unexpected(frame.error());
     const bool crc_ok = CheckWaveformCrc(*frame);
+    if(observer_) observer_->ObserveReceivedFrame(
+        signal.transmission_id(), signal.receiver_node_id(), *frame, crc_ok);
     if(observer_ && frame->size() >= kWaveformCrcBytes)
       observer_->ObserveBytes(signal.transmission_id(), signal.receiver_node_id(),
           std::span<const std::byte>(*frame).first(frame->size() - kWaveformCrcBytes), crc_ok);

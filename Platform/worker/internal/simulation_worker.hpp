@@ -46,6 +46,10 @@ struct RunExecutionDefinition final {
   std::map<contracts::NodeId,phy::internal::ModulationScheme> transmitter_modulations{};
   std::vector<assembly::internal::GeneratedFeatureReport> frozen_bearing_inputs{};
   std::vector<std::vector<std::byte>> file_frames{};
+  std::optional<assembly::internal::DetectionTaskTiming> detection_tasks{};
+  phy::internal::ChannelEqualizationMode bfsk_equalization =
+      phy::internal::ChannelEqualizationMode::kDisabled;
+  bool first_path_diagnostic = false;
 };
 
 struct WorkerExecutionSnapshot final {
@@ -120,7 +124,9 @@ class SimulationWorker final {
 
   [[nodiscard]] auto Run(const RunExecutionRequest& request,
                          IWorkerMessageSink& output,
-                         std::optional<RunExecutionDefinition> authored = std::nullopt)
+                         std::optional<RunExecutionDefinition> authored = std::nullopt,
+                         phy::internal::IWaveformReceptionObserver* waveform_evidence = nullptr,
+                         assembly::internal::IAcceptedFeatureObserver* feature_evidence = nullptr)
       -> contracts::Status {
     if(used_) {
       return std::unexpected(
@@ -191,11 +197,17 @@ class SimulationWorker final {
                30.0},
               phy_config.occupied_bandwidth_hz,
               noise,
-              {phy::internal::ChannelEqualizationMode::kDisabled},
+              {definitions->bfsk_equalization},
               true,
               phy::internal::WaveformFrameFormat::kPayloadWithCrc32,
-              1'000'000},
+              1'000'000, definitions->first_path_diagnostic},
           nullptr});
+      if(authored && definitions->experiment.planning() &&
+         definitions->experiment.fusion().workload == application::ApplicationWorkload::kBearingFusion &&
+         request.physical_layer == PhysicalLayerImplementation::kChannel2Waveform) {
+        waveform_options->observer = waveform_evidence;
+        waveform_options->feature_observer = feature_evidence;
+      }
       if(request.waveform_modulation == WaveformModulation::kOsdm) {
         if(!definitions->osdm || !definitions->experiment.planning())
           return EmitFailure(request.run_id, WorkerFailureCategory::kComposition,
@@ -251,6 +263,7 @@ class SimulationWorker final {
     executor.BindPlanningEvidence(planning_evidence_);
     executor.BindFrozenBearingInputs(definitions->frozen_bearing_inputs);
     executor.BindFileFrames(definitions->file_frames);
+    executor.BindDetectionTasks(definitions->detection_tasks);
     application::RunService service{
         scenarios, experiments, runs, executor, events};
     const auto reference = application::ExperimentReference{

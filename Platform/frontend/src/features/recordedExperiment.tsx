@@ -168,12 +168,12 @@ export function RecordedExperimentPage() {
         {!catalog.data?.length && <p role="status">尚无录音资源。请按集成手册在服务器导入官方 MAT 文件，不会使用 Bellhop 环境替代。</p>}
         {source && <RecordedSource source={source} />}
         <div className="form-grid"><label>录音起点（s）<input type="number" min="0" step="0.1" value={value.start} onChange={e => set("start", Number(e.target.value))} /></label>
-          <label>建模传播时延（s）<input type="number" min="0" step="0.1" value={value.delay} onChange={e => set("delay", Number(e.target.value))} /></label></div>
-        <small>时延是本实验的显式假设，不由归一化录音推算距离。它会影响 MAC 排槽和到达时刻。</small>
+          <label>设定传播时延（s）<input type="number" min="0" step="0.1" value={value.delay} onChange={e => set("delay", Number(e.target.value))} /></label></div>
+        <small>设定时延用于安排发送，不是海试测得的传播时间。</small>
         <label>相对发送幅度<input type="number" min="0.001" step="0.1" value={value.amplitude} onChange={e => set("amplitude", Number(e.target.value))} /></label>
       </section>
-      <main className="panel recorded-center"><RecordedLinkScene /><section className="recorded-scope"><h2>当前实验范围</h2><p>一个只发节点 → 一个只收节点，统计波形解码、误码、CRC 与交付。选中的阵元只作为这条接收链路，不虚构阵列组网。</p><p>规划器只使用冻结的时延与接收时长上界，不读取未来录音系数。实验结束与录音覆盖不足均不会补默认数据。</p></section></main>
-      <section className="panel recorded-parameters"><h2>调制、规划与时长</h2>
+      <main className="panel recorded-center"><RecordedLinkScene /><section className="recorded-scope"><h2>当前实验范围</h2><p>一个只发节点 → 一个只收节点，统计波形解码、误码、CRC 与交付。选中的阵元只作为这条接收链路，不虚构阵列组网。</p><p>所选信道片段须覆盖完整实验时长。</p></section></main>
+      <section className="panel recorded-parameters"><h2>通信与运行设置</h2>
         <label>录音资源<select value={value.asset} onChange={e => { const s = catalog.data!.find(x => x.manifest.asset_id === e.target.value); setValue(v => ({ ...v, asset: e.target.value, bandwidth: s?.manifest.usable_bandwidth_hz ?? v.bandwidth })); }}><option value="">请选择录音</option>{catalog.data!.map(s => <option value={s.manifest.asset_id} key={s.manifest.asset_id}>{s.manifest.name} · v{s.manifest.version}</option>)}</select></label>
         <label>调制方式<select value={value.modulation} onChange={e => set("modulation", e.target.value)}><option value="Osdm">OSDM · 训练序列估计</option><option value="Bpsk">BPSK</option><option value="Bfsk">BFSK</option></select></label>
         <p>{value.rate} bit/s · {Number((value.bandwidth / 1000).toPrecision(4))} kHz 带宽</p>
@@ -183,9 +183,9 @@ export function RecordedExperimentPage() {
         {noises.error && <p role="alert">噪声目录读取失败；不会替换已保存的选择。</p>}
         {selectedNoise ? <small>官方统计模型生成 · α={selectedNoise.manifest.alpha} · 幅度 ×{selectedNoise.manifest.amplitude_scale} · 固定编号 {selectedNoise.manifest.seed} · {selectedNoise.manifest.shape[0] / selectedNoise.manifest.sample_rate_hz} s。全程使用同一连续样本，不逐包重抽。</small> : <small>录音是估计的信道，不是带原始背景噪声的音频。</small>}
         <label>周期数<input type="number" min="1" value={value.cycles} onChange={e => set("cycles", e.target.value)} /></label>
-        <p>{value.mac === "AdaptiveTdma" ? "自适应 TDMA" : "配置式 TDMA"} · 直接路由 · 每周期 {value.packets} 包</p>
-        <details><summary>研究设置 · 网络与业务节拍</summary>
-        <label>MAC 规划<select value={value.mac} onChange={e => set("mac", e.target.value)}><option value="AdaptiveTdma">自适应 TDMA</option><option value="Tdma">配置式 TDMA</option></select></label>
+        <p>{value.mac === "AdaptiveTdma" ? "自适应 TDMA" : "手动时隙 TDMA"} · 直接路由 · 每周期 {value.packets} 包</p>
+        <details><summary>通信协议与发送间隔</summary>
+        <label>MAC 规划<select value={value.mac} onChange={e => set("mac", e.target.value)}><option value="AdaptiveTdma">自适应 TDMA</option><option value="Tdma">手动时隙 TDMA</option></select></label>
         <div className="form-grid"><label>业务周期（s）<input type="number" min="0.001" step="1" value={value.period} onChange={e => set("period", Number(e.target.value))} /></label><label>每周期包数<input type="number" min="1" value={value.packets} onChange={e => set("packets", Number(e.target.value))} /></label></div>
         {value.mac === "AdaptiveTdma" ? <label>安全余量（s）<input type="number" min="0" step="0.1" value={value.margin} onChange={e => set("margin", Number(e.target.value))} /></label> : <><label>时隙长度（s）<input type="number" value={value.slot} onChange={e => set("slot", Number(e.target.value))} /></label><label>保护时间（s）<input type="number" value={value.guard} onChange={e => set("guard", Number(e.target.value))} /></label></>}
         <small>实录链路仅支持当前直接路由及两种 TDMA 组合，不支持任意多节点协议。</small></details>

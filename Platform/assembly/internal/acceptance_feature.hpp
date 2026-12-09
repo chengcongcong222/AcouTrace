@@ -158,6 +158,8 @@ class FeatureFusionAccumulator final {
     return seen_identities_.size();
   }
 
+  void DiscardActiveObservations() noexcept { active_observations_.clear(); }
+
  private:
   FeatureFusionAccumulator(
       std::size_t minimum_bearing_points,

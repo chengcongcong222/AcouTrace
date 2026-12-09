@@ -178,11 +178,11 @@ export function ScenarioDesigner({ draft, onChange, trajectories = [], maximumDe
         })}<text x={viewWidth - 50} y="22" textAnchor="end" className="studio-axis-label">X / m</text><text x="25" y="22" className="studio-axis-label">Y / m</text>
         {selected && peer && <line x1={transform.point(selected.initial_position).x} y1={transform.point(selected.initial_position).y}
           x2={transform.point(peer.initial_position).x} y2={transform.point(peer.initial_position).y} className="geometry-link measured" />}
-        {target && Number.isFinite(target.x) && Number.isFinite(target.y) && <g role="button" aria-label="探测目标（拖动或方向键调整）" tabIndex={0} className="scenario-target"
+        {target && Number.isFinite(target.x) && Number.isFinite(target.y) && <g role="button" aria-label="未知目标（拖动或方向键调整）" tabIndex={0} className="scenario-target"
           transform={`translate(${transform.point({ x_meters: target.x, y_meters: target.y }).x} ${transform.point({ x_meters: target.x, y_meters: target.y }).y})`}
           onPointerDown={event => { event.stopPropagation(); event.currentTarget.setPointerCapture?.(event.pointerId); setDragView(transform); draggingTarget.current = true; dragging.current = null; setSelectedIds([]); onTargetSelect?.(); }}
           onKeyDown={event => { const delta: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }; if (delta[event.key] && onTargetChange) { event.preventDefault(); const [dx, dy] = delta[event.key]; onTargetChange({ x: target.x + dx * (event.shiftKey ? 10 : 1), y: target.y + dy * (event.shiftKey ? 10 : 1) }); } }}>
-          <title>模拟目标，不是融合估计结果</title><circle r="18" fill="white" stroke="#a63f12" strokeWidth="2" /><circle r="7" fill="none" stroke="#a63f12" strokeWidth="2" /><path d="M-24 0H24 M0 -24V24" stroke="#a63f12" strokeWidth="2" /><text x="27" y="-5" className="node-label">探测目标</text><text x="27" y="12" className="node-depth">({target.x}, {target.y}) m</text>
+          <title>未知目标 · 拖动调整位置</title><circle r="18" fill="white" stroke="#a63f12" strokeWidth="2" /><circle r="7" fill="none" stroke="#a63f12" strokeWidth="2" /><path d="M-24 0H24 M0 -24V24" stroke="#a63f12" strokeWidth="2" /><text x="27" y="-5" className="node-label">未知目标</text><text x="27" y="12" className="node-depth">({target.x}, {target.y}) m</text>
         </g>}
         {draft.nodes.map(node => { const point = transform.point(node.initial_position); return <g key={node.node_id}
           role="button" aria-label={`选择节点 N${node.node_id}`} tabIndex={0} transform={`translate(${point.x} ${point.y})`}
@@ -230,7 +230,7 @@ export function ScenarioDesigner({ draft, onChange, trajectories = [], maximumDe
           </div><p>只平移位置，不改变航行速度、采样时刻或时长。完成后仍需保存实验。</p><button type="button" onClick={placeTrajectory}>{placing ? "正在另存…" : "另存新轨迹并绑定"}</button><button type="button" onClick={() => setPlacement(null)}>取消</button></fieldset>}
           <h3>硬件收发能力</h3><label className="check"><input type="checkbox" checked={selected.can_transmit} onChange={event => update({ can_transmit: event.target.checked })} /> 可发送</label>
           <label className="check"><input type="checkbox" checked={selected.can_receive} onChange={event => update({ can_receive: event.target.checked })} /> 可接收</label>
-          <p className="property-help">通信流与应用接收点在“环境与实验参数 → 网络”中配置，不属于硬件能力。</p>
+          <p className="property-help">通信任务与融合处理节点在“环境与实验参数 → 网络”中配置，不属于硬件能力。</p>
           <button type="button" className="danger-button" disabled={draft.nodes.length <= 1} onClick={() => {
             const nodes = draft.nodes.filter(node => node.node_id !== selected.node_id);
             onChange({ ...draft, nodes, trajectoryBindings: (draft.trajectoryBindings ?? []).filter(binding => binding.node_id !== selected.node_id),

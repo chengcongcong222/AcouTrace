@@ -20,6 +20,13 @@ app = create_app(
     BackendSettings(
         worker_executable=(_installation.worker if _installation is not None
                            else Path(os.environ.get("PLATFORM_SIM_WORKER", ""))),
+        bearing_evidence_worker=(Path(os.environ['PLATFORM_BEARING_EVIDENCE_WORKER'])
+                                 if os.environ.get('PLATFORM_BEARING_EVIDENCE_WORKER') else None),
+        detection_v2_worker=(Path(os.environ['PLATFORM_DETECTION_V2_WORKER'])
+                             if os.environ.get('PLATFORM_DETECTION_V2_WORKER') else None),
+        detection_v31_worker=(Path(os.environ['PLATFORM_DETECTION_V31_WORKER'])
+                              if os.environ.get('PLATFORM_DETECTION_V31_WORKER') else None),
+        detection_v2_fusion_ns=int(os.environ.get('PLATFORM_DETECTION_V2_FUSION_NS') or '0') or None,
         environment_repository_root=Path(
             os.environ.get("PLATFORM_ENVIRONMENT_REPOSITORY", "")
         ),

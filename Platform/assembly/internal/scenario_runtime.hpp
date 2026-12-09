@@ -67,6 +67,12 @@ enum class MacScheduleUpdatePolicy {
 
 class ScenarioRuntime final {
  public:
+  using TaskPropagationBudget = std::function<contracts::Result<std::vector<TaskPropagationBound>>(
+      const contracts::WorldSnapshot&, std::span<const contracts::NodeTrafficDemand>)>;
+
+  void BindTaskPropagationBudget(TaskPropagationBudget budget) {
+    task_propagation_budget_ = std::move(budget);
+  }
   // Non-null caller-provided trace/application hooks must outlive this
   // runtime. Omitting the trace sink composes the assembly-owned null sink.
   ScenarioRuntime(
@@ -292,6 +298,7 @@ class ScenarioRuntime final {
   MacScheduleUpdatePolicy mac_update_policy_;
   std::optional<std::vector<contracts::NodeAirtime>> planning_airtimes_;
   contracts::SimDuration maximum_propagation_tail_{contracts::SimDuration::Zero()};
+  TaskPropagationBudget task_propagation_budget_;
   bool allow_receiver_overlap_{false};
   contracts::SimDuration emission_quantum_{contracts::SimDuration::FromNanoseconds(1)};
   phy::internal::IPhysicalArtifactLifecycle*
@@ -378,6 +385,7 @@ inline auto ScenarioRuntime::RunOneCycle(
   }
   if(!structure) return std::unexpected(structure.error());
   std::optional<contracts::PlanningInput> planning_input;
+  std::vector<TaskPropagationBound> task_bounds;
   if(planning_airtimes_) {
     std::vector<contracts::NodeTrafficDemand> demands;
     for(const auto& airtime : *planning_airtimes_) {
@@ -389,6 +397,16 @@ inline auto ScenarioRuntime::RunOneCycle(
       }
       if(!ready) return std::unexpected(ready.error());
       demands.push_back({airtime.node_id, *queued, *ready, airtime.maximum_packet_airtime});
+    }
+    if(task_propagation_budget_) {
+      auto bounded = task_propagation_budget_(snapshot, demands);
+      if(!bounded) return std::unexpected(bounded.error());
+      task_bounds = std::move(*bounded);
+      for(auto& demand : demands) {
+        const auto found = std::find_if(task_bounds.begin(), task_bounds.end(),
+            [&](const auto& entry) { return entry.sender == demand.node_id; });
+        if(found != task_bounds.end()) demand.sender_propagation_tail = found->tail;
+      }
     }
     auto input = contracts::PlanningInput::Create(cycle_id, snapshot.version(),
         snapshot.committed_at(), std::move(demands), maximum_propagation_tail_, allow_receiver_overlap_,
@@ -583,7 +601,50 @@ inline auto ScenarioRuntime::RunOneCycle(
               contracts::ErrorCode::kFailedPrecondition,
               "Cycle application input node has no TxOpportunity"});
     }
-    const auto decision_time = plan->timing().closes_at();
+    auto decision_time = plan->timing().closes_at();
+    if(const auto task = application->task_timing()) {
+      using namespace contracts;
+      if(!planning_input || task->calculation_time <= SimDuration::Zero() ||
+         task->state_preparation_time < SimDuration::Zero())
+        return std::unexpected(Error{ErrorCode::kInvalidArgument,"Invalid independent task timing"});
+      const auto legacy_output_time = CheckedSubtract(decision_time, task->state_preparation_time);
+      if(!legacy_output_time) return std::unexpected(Error{ErrorCode::kOverflow,"Task output time overflows"});
+      const auto deadline = task->cycle_end_guard > SimDuration::Zero()
+          ? CheckedSubtract(decision_time, task->cycle_end_guard)
+          : CheckedSubtract(*legacy_output_time, task->calculation_time);
+      if(!deadline || *deadline <= plan->timing().starts_at())
+        return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Independent task timing overruns the cycle"});
+      for(const auto& opportunity : plan->mac_plan().tx_opportunities()) {
+        const auto demands = planning_input->demands();
+        const auto demand = std::find_if(demands.begin(), demands.end(),
+            [&](const auto& row) { return row.node_id == opportunity.sender_node_id; });
+        if(demand == demands.end())
+          return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Missing task sender airtime"});
+        const auto occupied = CheckedAdd(demand->maximum_packet_airtime,
+                                         planning_input->propagation_tail(*demand));
+        if(!occupied) return std::unexpected(Error{ErrorCode::kOverflow,"Task reception bound overflows"});
+        const auto safe_end = CheckedAdd(opportunity.eligible_at, *occupied);
+        if(!safe_end || *safe_end > *deadline)
+          return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Planned reception exceeds task cutoff"});
+      }
+      const auto output_time = CheckedAdd(*deadline, task->calculation_time);
+      if(!output_time || *output_time > *legacy_output_time)
+        return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Task computation exceeds the protection window"});
+      if(task_propagation_budget_) {
+        application->ObserveTaskSchedule(cycle_id, plan->timing().starts_at(), *deadline, *output_time,
+            plan->timing().closes_at(), task_bounds, planning_input->demands(), plan->mac_plan().tx_opportunities());
+      }
+      decision_time = *deadline;
+      application_events.push_back(kernel::internal::ScheduledEventIntent{
+          *output_time, kernel::internal::EventPhase::kRuntimeDecision,
+          [application, gateway, cycle_id, output_at = *output_time]() -> contracts::Status {
+            const auto now = gateway->PlatformNow();
+            if(!now) return std::unexpected(now.error());
+            if(*now != output_at)
+              return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Task output event time mismatch"});
+            return application->OnTaskOutput(cycle_id, *now);
+          }});
+    }
     application_events.push_back(
         kernel::internal::ScheduledEventIntent{
             decision_time,

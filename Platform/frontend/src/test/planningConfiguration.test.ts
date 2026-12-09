@@ -32,7 +32,7 @@ describe("planning business configuration", () => {
   });
   it("validates the application receiver independently of traffic and supports zero", () => {
     expect(planningConfigurationIssues({ ...value, workload: "BearingFusion", fusionReceiverNodeId: "0" }, nodes)).toEqual([]);
-    expect(planningConfigurationIssues({ ...value, workload: "BearingFusion", fusionReceiverNodeId: null }, nodes).join()).toContain("接收节点");
+    expect(planningConfigurationIssues({ ...value, workload: "BearingFusion", fusionReceiverNodeId: null }, nodes).join()).toContain("融合处理节点");
   });
   it("does not retrofit planning requirements onto historical drafts", () => {
     expect(planningConfigurationIssues({ ...value, executionMode: undefined, flows: [] }, nodes)).toEqual([]);

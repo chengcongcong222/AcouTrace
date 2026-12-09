@@ -22,7 +22,7 @@ export function ScenarioTopology({ scenario }: { scenario: ScenarioDto }) {
         className="topology-plot"
         viewBox="0 0 600 320"
         role="img"
-        aria-label="Scenario initial topology"
+        aria-label="节点初始布设"
       >
         <rect x="1" y="1" width="598" height="318" rx="4" className="plot-frame" />
         <line x1="42" y1="278" x2="558" y2="278" className="plot-axis" />
@@ -41,12 +41,12 @@ export function ScenarioTopology({ scenario }: { scenario: ScenarioDto }) {
           );
         })}
       </svg>
-      <div className="topology-legend" aria-label="Topology legend">
-        {fusionCenter && <span><i className="legend-fusion" />案例应用接收节点</span>}
+      <div className="topology-legend" aria-label="布设图例">
+        {fusionCenter && <span><i className="legend-fusion" />初始融合处理节点</span>}
         <span><i className="legend-node" />参与节点</span>
-        <span>箭头：轨迹生成输入速度非零</span>
-        <small>仅显示 Scenario DTO 的初始 x/y 几何；不表示实时轨迹。深度见节点表（m）。</small>
-        <small>正式运行统一查询轨迹；绑定资源详情尚未发布。</small>
+        <span>箭头：初始速度非零</span>
+        <small>节点初始平面位置；深度见节点表（m）。</small>
+
       </div>
     </div>
   );

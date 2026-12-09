@@ -135,10 +135,11 @@ start() {
   echo "$!" >"${pid_dir}/backend.pid"
   start_frontend
 
-  if ! "${backend_python}" - "${backend_port}" <<'PY'
+  if ! "${backend_python}" - "${backend_port}" "${PLATFORM_DEMO_READY_TIMEOUT_S:-60}" <<'PY'
 import json, sys, time, urllib.request
 url = f"http://127.0.0.1:{sys.argv[1]}/ready"
-for _ in range(100):
+deadline = time.monotonic() + float(sys.argv[2])
+while time.monotonic() < deadline:
     try:
         with urllib.request.urlopen(url, timeout=1) as response:
             if json.load(response).get("status") == "ready":

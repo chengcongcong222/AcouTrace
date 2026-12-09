@@ -248,7 +248,7 @@ export function RecordedProxyEditor() {
       <ProxyNetworkCanvas nodes={nodes} edges={pairs} layout={layout} selected={selected} select={setSelected}
         move={(id, x, y) => setLayout(v => ({ ...v, [id]: { x, y } }))} />
       <p>拖动只改变布局，不改变传播。所有可接收方向都需绑定，包括旁听。</p>
-      <button disabled={validate.isPending} onClick={() => validate.mutate(validationInput)}>{validate.isPending ? "检查中…" : "检查并展开链路映射"}</button>
+      <button disabled={validate.isPending} onClick={() => validate.mutate(validationInput)}>{validate.isPending ? "检查中…" : "检查各链路信道配置"}</button>
       {currentValidation && <table><thead><tr><th>方向</th><th>解析信道</th><th>分配 / 片段</th></tr></thead><tbody>{currentValidation.resolved_links.map(l =>
         <tr key={`${l.tx_id}:${l.rx_id}`}><td>N{l.tx_id} → N{l.rx_id}</td><td>{l.manifest.name} · v{l.version}</td><td>{l.origin === "EdgeOverride" ? "单边覆盖" : "全局模板"}<br />起点样本 {l.start_sample} · 时延 {Number(l.modeled_reference_delay_ns) / 1e9} s · 幅度 ×{l.relative_amplitude}</td></tr>)}</tbody></table>}
     </main><aside className="panel proxy-controls">
@@ -285,7 +285,7 @@ export function RecordedProxyEditor() {
         <option value="GlobalSame">全部链路使用同一 CIR</option><option value="GlobalPool">按节点编号顺序循环分配样本池</option><option value="Explicit">逐边显式指定</option></select></label>
       {allocation === "GlobalPool" && records.data?.map(r => <label key={r.manifest.asset_id}><input type="checkbox" checked={pool.includes(r.manifest.asset_id)}
         onChange={e => setPool(v => e.target.checked ? [...v, r.manifest.asset_id] : v.filter(id => id !== r.manifest.asset_id))} />{r.manifest.name}</label>)}
-      <label>默认建模时延（s）<input type="number" value={delay} onChange={e => setDelay(Number(e.target.value))} /></label>
+      <label>默认传播时延（s）<input type="number" value={delay} onChange={e => setDelay(Number(e.target.value))} /></label>
       <label><input type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} />我了解：用实录信道搭建模拟网络，不代表一次真实多节点海试。</label>
       <small>链路是否同时发生、各接收端的噪声和信号强弱由本实验设置，不是录音证明的网络关系。</small>
       <h3>接收端噪声（每个节点只加一次）</h3>

@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -9,6 +10,7 @@
 
 #include "adapter/json_line_message_sink.hpp"
 #include "adapter/authored_run_definition.hpp"
+#include "adapter/bearing_evidence_archive.hpp"
 #include "adapter/algorithm_catalog.hpp"
 #include "adapter/planning_evidence_archive.hpp"
 #include "internal/environment_asset_repository.hpp"
@@ -110,12 +112,27 @@ auto RunWireWorker(const std::filesystem::path& repository_root) -> int {
   worker::adapter::JsonLineWorkerMessageSink output{std::cout};
   worker::adapter::PlanningEvidenceArchive planning_evidence;
   worker::internal::SimulationWorker simulation_worker{*environments,&planning_evidence};
-  const auto executed = simulation_worker.Run(request, output, std::move(authored));
+  std::optional<worker::adapter::BearingEvidenceArchive> evidence;
+  if(const auto* capture = std::getenv("PLATFORM_BEARING_EVIDENCE");
+     capture && std::string_view{capture} == "1" && command->authored_definition_path) {
+    const auto* diagnostics = std::getenv("PLATFORM_GEOMETRY_RX_DIAGNOSTICS");
+    evidence.emplace(diagnostics && std::string_view{diagnostics} == "1");
+  }
+  const auto executed = simulation_worker.Run(request, output, std::move(authored),
+      evidence ? &*evidence : nullptr, evidence ? &*evidence : nullptr);
   if(command->authored_definition_path) {
-    const auto directory=std::filesystem::path{*command->authored_definition_path}.parent_path().parent_path()
-        /"planning-evidence"/command->run_id.value();
+    const auto workspace = std::filesystem::path{*command->authored_definition_path}.parent_path().parent_path();
+    const auto directory = workspace / "planning-evidence" / command->run_id.value();
     const auto saved=planning_evidence.Write(directory);
     if(!saved) std::cerr << saved.error().message << '\n';
+    if(executed && evidence && simulation_worker.last_execution()) {
+      try {
+        evidence->Write(workspace / "bearing-evidence", *command->authored_definition_sha256,
+                        *simulation_worker.last_execution());
+      } catch(const std::exception& error) {
+        std::cerr << "Bearing evidence could not be archived: " << error.what() << '\n';
+      }
+    }
   }
   if(!executed) {
     std::cerr << "platform_sim_worker execution/bridge failure: "

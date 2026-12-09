@@ -1,5 +1,5 @@
 import { scientificBer } from "../domain/format";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { apiClient } from "../api/client";
@@ -9,7 +9,7 @@ import type { ExperimentDto, ResultDto, RunEventDto, ScenarioDto } from "../api/
 import { detectionRounds } from "../domain/detectionRounds";
 import { ErrorState, LoadingState } from "../components/common";
 import { formatNanoseconds } from "../domain/format";
-import { acceptanceReference, matchingRunExperiment, physicalMode, resultEventStatistics, sampleSummary, targetBerReference, waveformSummary, type BerEvidenceSource } from "../domain/resultAnalysis";
+import { matchingRunExperiment, physicalMode, resultEventStatistics, sampleSummary, waveformSummary } from "../domain/resultAnalysis";
 import type { RecordedChannelConfig, RecordedProxyResolved } from "../api/types";
 import { ProxyResultEvidence, type ProxyReceptionEvidence } from "./ProxyResultEvidence";
 import { RecordedSource } from "./recordedExperiment";
@@ -42,8 +42,8 @@ export function StudioResultPage() {
   if (!result.data) return <LoadingState />;
   const implementation = context.data?.execution.physical_layer;
   return <div className="analysis-page"><header className="analysis-page-toolbar"><h1>仿真结果分析</h1><Link to={`/runs/${encodeURIComponent(runId)}`}>返回运行与回放</Link></header>
-    {context.error && <p className="analysis-page-warning">本次运行的配置快照暂未读取；结果仍可查看，不从其他实验补用配置。</p>}
-    {eventIssue && <p className="analysis-page-warning">事件明细连接暂不可用；保留已有事件与正式结果汇总，不把缺失记录计为零。</p>}
+    {context.error && <p className="analysis-page-warning">运行配置暂未载入。</p>}
+    {eventIssue && <p className="analysis-page-warning">事件明细暂不可用。</p>}
     <ResultAnalysis result={result.data} events={projection.timeline} experiment={context.data?.experiment} scenario={context.data?.scenario} physicalLayer={typeof implementation === "string" ? implementation : context.data?.experiment.phy.physical_layer} eventStreamComplete={run.data?.event_stream_complete === true} />
   </div>;
 }
@@ -53,22 +53,77 @@ const berNumber = scientificBer;
 const quantity = (value: number, unit: string) => unit === "BER" || unit === "无量纲" ? berNumber(value) : number(value, unit === "dB" ? 2 : 3);
 const percent = (value: number) => `${number(value * 100)}%`;
 const seconds = (nanoseconds: string) => `${number(Number(BigInt(nanoseconds)) / 1e9)} s`;
-const berSourceLabel: Record<BerEvidenceSource, string> = {
-  Modeled: "模型估计", Measured: "接收质量实测记录", External: "外部质量记录",
-  Waveform: "接收波形逐比特统计（仿真，非硬件实测）", Unspecified: "正式报告（未附证据来源）",
-};
+
+interface DetectionTask {
+  task: number;
+  status: string;
+  started_at_ns: string;
+  feature_ready_at_ns: string;
+  fusion_started_at_ns: string | null;
+  published_at_ns: string | null;
+  next_started_at_ns: string | null;
+  accepted_reception_ids: string[];
+  source_count: number;
+  guard_start_ns?: string;
+  committed_at_ns?: string;
+  active_senders?: number;
+  fallback_senders?: number;
+}
+
+function IndependentDetectionTaskList({ tasks, events }: { tasks: DetectionTask[]; events: readonly RunEventDto[] }) {
+  const [onlyFailed, setOnlyFailed] = useState(false);
+  const byReception = useMemo(() => new Map(events.flatMap(event => event.trace.kind === "Reception"
+    ? [[event.trace.payload.reception_id, BigInt(event.trace.occurred_at_ns)] as const] : [])), [events]);
+  const successful = tasks.filter(row => row.published_at_ns !== null);
+  const localScheduling = tasks.some(row => row.guard_start_ns !== undefined);
+  const elapsed = (start: string, end: string | null) => end === null ? "—" : seconds((BigInt(end) - BigInt(start)).toString());
+  const longest = successful.reduce((max, row) => {
+    const duration = BigInt(row.published_at_ns!) - BigInt(row.started_at_ns);
+    return duration > max ? duration : max;
+  }, 0n);
+  return <section className="analysis-section" aria-label="单轮探测记录">
+    <div className="analysis-section-heading"><h3>单轮探测记录</h3><label className="analysis-filter"><input
+      type="checkbox" checked={onlyFailed} onChange={event => setOnlyFailed(event.target.checked)} />仅看失败轮次</label></div>
+    <div className="analysis-round-summary"><span>探测任务 <b>{tasks.length}</b> 轮</span>
+      <span>成功 <b>{successful.length}</b> 轮</span><span>失败 <b>{tasks.length - successful.length}</b> 轮</span>
+      <span>最大探测耗时 <b>{successful.length ? seconds(longest.toString()) : "—"}</b></span></div>
+    <div className="analysis-scroll analysis-round-scroll"><table><thead><tr><th>轮次</th><th>开始</th><th>特征生成</th>
+      <th>最后入选接收</th><th>融合开始</th><th>结果输出</th><th>探测耗时</th><th>任务周期</th>
+      {localScheduling && <><th>融合计算</th><th>周期末保护</th><th>下一轮启动</th><th>调度节点</th></>}
+      <th>有效方位 / 来源</th><th>状态</th></tr></thead><tbody>{tasks.filter(row => !onlyFailed || row.published_at_ns === null).map(row => {
+        const arrivals = row.accepted_reception_ids.map(id => byReception.get(id)).filter((time): time is bigint => time !== undefined);
+        const lastReception = (localScheduling || row.published_at_ns !== null) && arrivals.length && arrivals.length === row.accepted_reception_ids.length
+          ? arrivals.reduce((latest, time) => time > latest ? time : latest).toString() : null;
+        const completed = row.published_at_ns !== null;
+        const time = (value: string | null) => value === null ? "—" : seconds(value);
+        return <tr key={row.task}><td>第 {row.task} 轮</td><td>{time(row.started_at_ns)}</td><td>{time(row.feature_ready_at_ns)}</td>
+          <td>{time(lastReception)}</td><td>{time(row.fusion_started_at_ns)}</td><td>{time(row.published_at_ns)}</td>
+          <td>{elapsed(row.started_at_ns, row.published_at_ns)}</td><td>{elapsed(row.started_at_ns, row.next_started_at_ns)}</td>
+          {localScheduling && <>
+            <td>{row.fusion_started_at_ns ? elapsed(row.fusion_started_at_ns, row.published_at_ns) : "—"}</td>
+            <td>{row.guard_start_ns ? elapsed(row.guard_start_ns, row.committed_at_ns ?? null) : "—"}</td>
+            <td>{time(row.next_started_at_ns)}</td>
+            <td>{row.active_senders ?? "—"}{row.fallback_senders ? ` · 回退 ${row.fallback_senders}` : ""}</td>
+          </>}
+          <td>{row.accepted_reception_ids.length} / {row.source_count}</td>
+          <td><span className={completed ? "analysis-status complete" : "analysis-status pending"}>
+            {completed ? "已完成" : row.status === "InsufficientSources" ? "有效来源不足" : row.status === "RankDeficient" ? "定位几何不足" : "失败"}
+          </span></td></tr>;
+      })}</tbody></table>{onlyFailed && tasks.length === successful.length && <p className="analysis-empty">无失败轮次。</p>}</div>
+  </section>;
+}
 
 function Facts({ rows }: { rows: Array<[string, string | number, string?]> }) {
   return <table className="analysis-facts"><thead><tr><th>统计量</th><th>本次值</th><th>单位 / 统计口径</th></tr></thead><tbody>{rows.map(([label, value, unit]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td><td>{unit ?? "—"}</td></tr>)}</tbody></table>;
 }
 
-function ExplainedValues({ rows }: { rows: Array<{ label: string; value: string | number; unit?: string; explanation: string }> }) {
-  return <dl className="analysis-explained-values">{rows.map(row => <div key={row.label}><dt>{row.label}<small>{row.explanation}</small></dt><dd>{row.value}{row.unit && <span> {row.unit}</span>}</dd></div>)}</dl>;
+function ExplainedValues({ rows }: { rows: Array<{ label: string; value: string | number; unit?: string; explanation?: string }> }) {
+  return <dl className="analysis-explained-values">{rows.map(row => <div key={row.label}><dt>{row.label}{row.explanation && <small>{row.explanation}</small>}</dt><dd>{row.value}{row.unit && <span> {row.unit}</span>}</dd></div>)}</dl>;
 }
 
 function SampleTable({ rows }: { rows: Array<[string, string, readonly number[]]> }) {
   const populated = rows.flatMap(([label, unit, values]) => { const summary = sampleSummary(values); return summary ? [{ label, unit, ...summary }] : []; });
-  if (!populated.length) return <p className="analysis-note">正在载入事件记录；下方只展示已保存的汇总，不补造缺失样本。</p>;
+  if (!populated.length) return <p className="analysis-note">暂无样本记录。</p>;
   return <table className="analysis-samples"><thead><tr><th>统计量 / 单位</th><th>样本数 n</th><th>最小值</th><th>均值</th><th>最大值</th></tr></thead><tbody>{populated.map(row => <tr key={row.label}><th scope="row">{row.label}<small>{row.unit}</small></th><td>{row.count}</td><td>{quantity(row.minimum, row.unit)}</td><td>{quantity(row.mean, row.unit)}</td><td>{quantity(row.maximum, row.unit)}</td></tr>)}</tbody></table>;
 }
 
@@ -89,112 +144,152 @@ function ObservedChart({ title, unit, points, step = false }: { title: string; u
 }
 
 export function ResultAnalysis({ result, events = [], experiment: experimentInput, scenario, physicalLayer, eventStreamComplete = false, modeControl }: ResultAnalysisProps) {
+  const reportId = useId();
+  const [selectedTab, setTab] = useState("overview");
   const [fusionId, selectFusion] = useState<string | null>(null);
+  const [receiveScope, setReceiveScope] = useState<"auto" | "target" | "all">("auto");
+  const [failedOnly, setFailedOnly] = useState(false);
+  const [incompleteOnly, setIncompleteOnly] = useState(false);
   const stats = useMemo(() => resultEventStatistics(result, events, eventStreamComplete), [result, events, eventStreamComplete]);
   const trends = useMemo(() => cumulativeTrends(stats.events), [stats.events]);
   const experiment = matchingRunExperiment(result, experimentInput);
   const rounds = useMemo(() => detectionRounds(result, stats, experiment, scenario), [result, stats, experiment, scenario]);
-  const mode = physicalMode(result, physicalLayer ?? experiment?.phy.physical_layer), waveform = waveformSummary(result), p = result.projection;
-  const referenceBer = useMemo(() => targetBerReference(result, stats, mode), [result, stats, mode]);
-  const fused = result.fusion_results.find(item => item.fusion_sequence === fusionId) ?? result.fusion_results[0];
+  const mode = physicalMode(result, physicalLayer ?? experiment?.phy.physical_layer), p = result.projection;
+  const hasWaveform = mode === "B" || mode === "C";
+  const independentTasks = result.provenance?.detection_tasks as DetectionTask[] | undefined;
+  const communicationOnly = (experiment?.fusion.workload ?? result.provenance?.workload) === "CommunicationOnly";
+  const sections = [["overview", "运行概览"], ["acoustic", mode === "C" ? "信道资源" : "水声链路"],
+    ...(hasWaveform ? [["waveform", "波形通信"]] : []), ...(!communicationOnly ? [["fusion", "探测融合"]] : []), ...(rounds || independentTasks ? [["rounds", "逐轮记录"]] : [])];
+  const tab = sections.some(([id]) => id === selectedTab) ? selectedTab : "overview";
+  const panel = (id: string) => ({ id: `${reportId}-${id}`, role: "tabpanel", "aria-labelledby": `${reportId}-tab-${id}`, hidden: tab !== id, tabIndex: 0 });
+  const targetScope = receiveScope === "target" || (receiveScope === "auto" && stats.targetAttempts > 0);
+  const frames = useMemo(() => (result.visualization?.waveform ?? []).filter(frame => {
+    if (!targetScope) return true;
+    const tx = stats.transmissions.get(frame.transmission_id);
+    return tx?.payload.target.type === "Unicast" && tx.payload.target.node_id === frame.receiver_node_id;
+  }), [result.visualization?.waveform, stats.transmissions, targetScope]);
+  const waveform = useMemo(() => waveformSummary({ ...result, visualization: result.visualization ? { ...result.visualization, waveform: frames } : undefined }), [result, frames]);
+  const visibleFrames = failedOnly ? frames.filter(f => !f.crc_ok) : frames;
+  const fusedIndex = Math.max(0, result.fusion_results.findIndex(item => item.fusion_sequence === fusionId));
+  const fused = result.fusion_results[fusedIndex];
   const sources = result.visualization?.fusion_sources.filter(item => item.fusion_sequence === fused?.fusion_sequence);
   const distinctSources = sources ? [...new Set(sources.map(item => item.node_id))] : null;
-  const communicationOnly = (experiment?.fusion.workload ?? result.provenance?.workload) === "CommunicationOnly";
-  const observedSnr = (mode === "B" || mode === "C") ? stats.waveformSnr : mode === "A" ? stats.snr : [];
+  const observedSnr = hasWaveform ? stats.waveformSnr : mode === "A" ? stats.snr : [];
   const delaySummary = sampleSummary(stats.delay), lossSummary = sampleSummary(stats.loss), snrSummary = sampleSummary(observedSnr);
-  const unavailableSnr = (mode === "B" || mode === "C") && stats.waveformNoNoise > 0 && stats.waveformNoSignal === 0 && stats.waveformPowerMissing === 0
-    ? "未加噪声" : (mode === "B" || mode === "C") && stats.waveformNoSignal > 0 && stats.waveformNoNoise === 0 && stats.waveformPowerMissing === 0 ? "无信号功率" : "尚无可计算记录";
+  const unavailableSnr = hasWaveform && stats.waveformNoNoise > 0 && stats.waveformNoSignal === 0 && stats.waveformPowerMissing === 0
+    ? "未加噪声" : hasWaveform && stats.waveformNoSignal > 0 && stats.waveformNoNoise === 0 && stats.waveformPowerMissing === 0 ? "无信号功率" : "未记录";
   const modeled = stats.events.flatMap(event => event.trace.kind === "Reception" && event.trace.payload.quality?.source === "Modeled" ? [{ timeNs: event.trace.occurred_at_ns, value: event.trace.payload.quality.bit_error_rate }] : []);
-  const sections = [["overview", "运行概览"], ["network", "网络性能"], ["acoustic", mode === "C" ? "录音依据" : "水声链路"], ...((mode === "B" || mode === "C") ? [["waveform", "波形通信"]] : []), ["fusion", "探测与融合"], ["reference", "参考要求"]];
-  return <article className="result-analysis-paper">
-    <header className="analysis-heading"><h2>{experiment?.name ?? "本次仿真结果"}</h2>{modeControl ?? <div className="analysis-mode">{mode === "A" ? "模式 A · 快速抽象仿真" : mode === "C" ? result.provenance?.recorded_proxy ? "模式 C · 实录样本代理网络" : "模式 C · 实测信道回放" : mode === "B" ? "模式 B · 波形级仿真" : "物理模式未随结果提供"}</div>}</header>
-    <nav className="analysis-nav" aria-label="结果分区">{sections.map(([id, title]) => <a key={id} href={`#analysis-${id}`}>{title}</a>)}</nav>
-    <section id="analysis-overview" className="analysis-section"><h3><span aria-hidden="true">01</span>运行概览</h3><div className="analysis-summary">
-      <div><small>仿真时长</small><strong title={formatNanoseconds(p.simulation_duration_ns)}>{seconds(p.simulation_duration_ns)}</strong></div><div><small>参与节点</small><strong>{p.node_count}<em> 个</em></strong></div><div><small>发送次数</small><strong>{p.transmission_count}<em> 次</em></strong></div><div><small>数据送达</small><strong>{p.local_delivery_count}<em> 次</em></strong></div>
-    </div><p className="analysis-note">汇总覆盖完整运行。{stats.complete ? "图表所需记录已载入。" : `图表目前载入 ${stats.events.length} 条事件，尚未载入的记录不当作零。`}下方解释每个数字的含义，详细记录可按需展开。</p></section>
-    {mode === "C" && <section id="analysis-acoustic" className="analysis-section"><h3>录音资源与实验假设</h3>
-      {result.provenance?.recorded_proxy
-        ? <ProxyResultEvidence source={result.provenance.recorded_proxy as RecordedProxyResolved}
-            receptions={result.provenance.proxy_receptions as ProxyReceptionEvidence[] | undefined} />
-        : result.provenance?.recorded_channel ? <RecordedSource source={result.provenance.recorded_channel as RecordedChannelConfig} /> : <p>此记录没有完整录音来源清单。</p>}
-      <p>下方误码与 CRC 来自本次波形回放解码，不是数据采集时的原始通信结果。录音为归一化信道估计，不提供绝对传播损失或声压级。</p>
-      <SampleTable rows={[["本次接收样本信号 / 噪声功率比（非标定）", "dB", stats.waveformSnr]]} />
-      <p>{stats.waveformNoNoise} 次未额外加噪声。脉冲噪声的样本功率比不解释为理论 SNR。</p>
-    </section>}
-    <div className="analysis-layout">
-      <section id="analysis-network" className="analysis-section"><h3><span aria-hidden="true">02</span>网络性能</h3><div className="analysis-two-column"><ExplainedValues rows={[
-        { label: "通信传输速率", value: (result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "逐节点配置，见录音依据" : experiment?.phy.bit_rate_bits_per_second ?? "配置快照未提供", unit: experiment && !(result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length ? "bit/s" : undefined, explanation: "本次运行冻结的实验配置：节点发送时每秒传出的数据位数，不是整场实验的有效吞吐量。" },
-        { label: "发出了多少次？", value: p.transmission_count, unit: "次", explanation: "所有节点实际发出的次数。一次广播也只记一次；它不是新建业务消息的数量。" },
-        { label: "有多少次数据真正送达？", value: p.local_delivery_count, unit: "次", explanation: "接收的数据交给了目标节点的业务程序。不含旁听或等待中继转发；同一数据再次送达仍可能再计一次。" },
-      ]} /><ObservedChart title="发送次数随时间增加" unit="次" points={trends.transmissions} step /></div>
-        <p className="analysis-note">不能用“送达次数 ÷ 发送次数”直接计算业务成功率：广播、多跳转发和重复送达的计数不同。</p>
-        <details className="analysis-diagnostic"><summary>查看接收分类与网络详细统计</summary><Facts rows={[
-        ["接收处理", p.reception_count, "次；含旁听与未解码"], ["完成通信周期", p.cycle_count, "周期"],
-        ...(stats.events.length ? [["本地交付 / 旁听", `${stats.localDelivery} / ${stats.overheard}`, "已载入接收事件"], ["未解码 / 中继入队", `${stats.notDecoded} / ${stats.relay}`, "已载入接收事件"], ["累计目标有向链路", stats.links.size, "已载入单播发送；去重节点对"], ["去重本地交付", stats.deliveredPairs, "已载入记录；数据包 × 接收节点"]] as Array<[string, string | number, string]> : []),
-        ...(stats.targetDecodeRatio !== null ? [["目标链路解码比例", percent(stats.targetDecodeRatio), `${stats.targetsDecoded} / ${stats.targetAttempts} 次单播发送；不是业务交付率`]] as Array<[string, string, string]> : []),
-        ...(experiment ? [["配置发送比特率", `${experiment.phy.bit_rate_bits_per_second} bit/s`, "发送参数，不等于有效吞吐量"]] as Array<[string, string, string]> : []),
-      ]} />
-        {stats.receiveDurationSeconds.length > 0 && <><SampleTable rows={[["目标链路发送至接收处理结束", "s", stats.receiveDurationSeconds]]} /><p className="analysis-note">上表含发送时长、传播和接收处理，包含成功与失败；并非从业务产生到最终交付的端到端时延。</p></>}
-        <p className="analysis-note">旁听：数据不是发给该节点，但该节点听到了并解出了它。中继入队：节点将数据放入待转发队列，还不等于送达最终业务。</p></details>
-      </section>
-      {mode !== "C" && <section id="analysis-acoustic" className="analysis-section"><h3><span aria-hidden="true">03</span>水声链路</h3>
-        <div className={mode === "B" ? "analysis-acoustic-overview" : "analysis-acoustic-overview analysis-two-column"}><ExplainedValues rows={[
-          { label: "平均信号传播用时", value: delaySummary ? number(delaySummary.mean) : "尚无记录", unit: delaySummary ? "s" : undefined, explanation: "声波从发出到第一条传播路径抵达的平均用时，不含排队和发送数据所需时间。" },
-          ...(lossSummary ? [{ label: "平均信号衰减", value: number(lossSummary.mean, 2), unit: "dB", explanation: "信号经过水中环境后的衰减。同样的发送条件下，数值越大，接收信号通常越弱。" }] : []),
-          { label: "信号比背景噪声强多少？", value: snrSummary ? number(snrSummary.mean, 2) : unavailableSnr, unit: snrSummary ? "dB" : undefined,
-            explanation: mode === "B" ? "由接收波形记录的信号功率与本次生成噪声功率计算；只对可计算的接收帧取平均，不用抽象模型代替。" : "接收信号与噪声的平均强弱差，数值越大通常越容易辨认，但不单独决定能否解码。" },
-        ]} />
-        {trends.delay.length > 0 && <ObservedChart title="信号传播用时" unit="s" points={trends.delay} />}</div>
-        <p className="analysis-note">每个点对应一次接收节点的传播记录；统计也包括不是本次发送目标的节点，不把不同链路连成一条变化曲线。</p>
-        {mode === "B" && <p className="analysis-note">波形信噪比：{stats.waveformSnr.length} 次可计算，{stats.waveformNoNoise} 次未加噪声，{stats.waveformNoSignal} 次无信号功率，{stats.waveformPowerMissing} 次未保存功率；未加噪声和缺失记录均不按 0 dB 计入均值。</p>}
-        <details className="analysis-diagnostic"><summary>查看传播记录、误码模型与详细统计</summary><div className="analysis-inline-stats"><span>存在传播路径的接收节点记录 <b>{p.channel_signal_count}</b></span><span>没有传播路径的记录 <b>{p.channel_no_arrival_count}</b></span></div>
-        <p className="analysis-note">“没有传播路径”表示声波未能有效到达，不等于“声波到了但数据没有解出来”。两种情况分开记录。</p>
-        <SampleTable rows={[["首条路径传播时延", "s", stats.delay], ["传播损失", "dB", stats.loss], ["多径数量", "条", stats.paths], ["接收信噪比", "dB", observedSnr], ...(mode === "A" ? [["理论误码率（BPSK 白噪声模型）", "无量纲", stats.modeledBer] as [string, string, readonly number[]]] : [])]} />
-        <div className="analysis-charts"><ObservedChart title="传播损失" unit="dB" points={trends.loss} />{mode === "A" && modeled.length > 0 && <ObservedChart title="理论误码率" unit="BER" points={modeled} />}</div>
-        {mode === "A" && <p className="analysis-note">模式 A 使用抽象接收模型；理论误码率不是逐比特波形解调结果，因此不显示波形帧 CRC 或实际误码数。</p>}
-        <details><summary>逐链路观测记录</summary><div className="analysis-scroll"><table><thead><tr><th>仿真时间 / s</th><th>发送序号</th><th>发送 → 接收节点</th><th>传播时延 / s</th><th>传播损失 / dB</th><th>多径 / 条</th></tr></thead><tbody>{stats.events.map(event => {
-          if (event.trace.kind !== "ChannelOutcome" || event.trace.payload.outcome.type !== "Signal") return null;
-          const item = event.trace.payload, outcome = event.trace.payload.outcome, tx = stats.transmissions.get(item.transmission_id);
-          return <tr key={event.sequence}><td>{number(Number(BigInt(event.trace.occurred_at_ns)) / 1e9)}</td><td>{item.transmission_id}</td><td>{tx ? `N${tx.payload.sender_node_id}` : "未载入发送记录"} → N{item.receiver_node_id}</td><td>{number(Number(BigInt(outcome.first_arrival_delay_ns)) / 1e9)}</td><td>{number(outcome.aggregate_transmission_loss_db, 2)}</td><td>{outcome.path_count}</td></tr>;
-        })}</tbody></table></div><p className="analysis-note">来源为信道查询结果，不将查询时间称为信号到达时间；含非目标接收节点。</p></details></details>
-      </section>}
-      {(mode === "B" || mode === "C") && <section id="analysis-waveform" className="analysis-section"><h3><span aria-hidden="true">04</span>波形通信</h3>{waveform.frames ? <><ExplainedValues rows={[
-        { label: "解出的数据中有多少错误比特？", value: String(waveform.errors), unit: "bit", explanation: `把收到的 0、1 和发送内容逐位比较；这次共比较 ${waveform.bits} bit。` },
-        { label: "错误比特占比", value: waveform.ber === null ? "无法计算" : percent(waveform.ber), explanation: "错误比特数除以比较比特总数。它描述数据位的错误，不是消息丢失率。" },
-        { label: "数据完整性检查", value: `${waveform.crcPassed} 次通过 / ${waveform.crcFailed} 次未通过`, explanation: "使用随数据携带的校验码（CRC）检查是否损坏。通过只表示校验未检出问题，不表示已交给业务程序。" },
-      ]} /><p className="analysis-note">这里统计所有接收节点，包括旁听。因此校验通过次数与上面的“数据送达”次数可能不同。</p>
-      <details className="analysis-diagnostic"><summary>查看逐次接收的数据校验记录</summary><Facts rows={[
-        ["接收帧记录", waveform.frames, "每次发送 × 接收节点，含旁听"], ["实际误码数 / 比较比特数", `${waveform.errors} / ${waveform.bits}`, "各接收帧相加"], ["通信误码率 BER（加权）", waveform.ber === null ? "—" : berNumber(waveform.ber), "Σ 误码数 / Σ 比较比特数"], ["帧 CRC 通过 / 失败", `${waveform.crcPassed} / ${waveform.crcFailed}`, "帧完整性检查，不等于上层交付"], ["帧 CRC 通过比例", percent(waveform.crcPassed / waveform.frames), "已记录接收帧"],
-      ]} /><h4>逐帧误码与校验</h4><p className="analysis-note">一帧是一次接收的数据块；同一次发送在两个节点被接收，会留下两行记录。</p><div className="analysis-scroll"><table><thead><tr><th>发送 / 接收节点</th><th>实际误码数 / 比较比特数（bit）</th><th>通信误码率 BER</th><th>帧 CRC</th></tr></thead><tbody>{result.visualization?.waveform.map((item, index) => <tr key={`${item.transmission_id}-${item.receiver_node_id}-${index}`}><td>{item.transmission_id} / N{item.receiver_node_id}</td><td>{item.bit_error_count} / {item.payload_bit_count}</td><td>{BigInt(item.payload_bit_count) ? berNumber(Number(item.bit_error_count) / Number(item.payload_bit_count)) : "—"}</td><td><span className={item.crc_ok ? "crc-intact" : "crc-damaged"}>{item.crc_ok ? "通过" : "失败"}</span></td></tr>)}</tbody></table></div></details></> : <p className="analysis-note">本次选择模式 {mode}，但结果未保存波形接收帧；没有记录不表示误码为零。</p>}<p className="analysis-note">这些数值来自接收波形解调与发送比特比较，不是硬件实测。</p></section>}
-      <section id="analysis-fusion" className="analysis-section"><h3><span aria-hidden="true">{(mode === "B" || mode === "C") ? "05" : "04"}</span>探测与融合</h3>{communicationOnly ? <p className="analysis-note">本实验未启用融合业务。网络、声学与适用模式的波形统计正常展示，无融合不代表运行失败。</p> : <>
-        <div className="analysis-process"><span>产生特征报告 <b>{result.visualization?.generated_feature_count ?? "—"}</b></span><i>→</i><span>网络交付后筛选有效观测</span><i>→</i><span>形成融合结果 <b>{result.fusion_results.length}</b> 轮</span></div>
-        {fused ? <div className="analysis-fusion-layout"><div className="analysis-fusion-list">{result.fusion_results.map(item => <button key={item.fusion_sequence} type="button" aria-pressed={item.fusion_sequence === fused.fusion_sequence} onClick={() => selectFusion(item.fusion_sequence)}><strong>第 {item.fusion_sequence} 轮结果</strong><span title={formatNanoseconds(item.completed_at_ns)}>{seconds(item.completed_at_ns)} · {item.observation_count} 条观测</span></button>)}</div><div><ExplainedValues rows={[
-          { label: "用了多少条有效观测？", value: fused.observation_count, unit: "条", explanation: "这一轮实际采用的方位观测。同一个节点可以贡献多条观测，因此它不等于参与节点数。" },
-          { label: "观测来自哪些节点？", value: distinctSources?.length ? distinctSources.map(node => `N${node}`).join("、") : "尚无来源记录", explanation: distinctSources?.length ? `共有 ${distinctSources.length} 个不同节点。这些来源对应实际被采用的观测。` : "结果未提供来源明细，不根据场景中的节点数推算。" },
-          { label: "这一轮得到结果用了多久？", value: seconds(fused.fusion_period_ns), explanation: "从首条观测采样到本轮融合完成，包括网络传输与等待；不是算法单独计算的耗时。" },
-          { label: "估计目标在哪里？", value: `(${number(fused.estimated_target_x_meters)}, ${number(fused.estimated_target_y_meters)})`, unit: "m", explanation: "本轮估计的目标平面位置（x，y），采用场景的局部坐标；这是估计值，不是真实目标位置。" },
-        ]} /><details className="analysis-diagnostic"><summary>查看本轮观测来源与时间记录</summary><p className="analysis-note">观测窗口开始：{fused.started_at_ns} ns；完成：{fused.completed_at_ns} ns；耗时：{fused.fusion_period_ns} ns。</p>{sources?.length ? <p className="analysis-note">采用的观测身份：{sources.map(source => `N${source.node_id} / #${source.observation_sequence}`).join("，")}</p> : null}<p className="analysis-note">逐条方位值、采样时间和无效观测未保存在当前结果中，不从发送端报告补造。</p></details></div></div> : <p className="analysis-note">尚未形成融合结果；有效交付数量或观测几何可能不足，不能据此推断具体失败原因。</p>}
-      </>}</section>
+  const mixedRates = Boolean((result.provenance?.recorded_proxy as RecordedProxyResolved | undefined)?.transmitter_modulations?.length);
+  const airtime = result.provenance?.payload_airtime as { payload_bits: string; duration_ns: string } | null | undefined;
+  const payloadRate = airtime && Number(airtime.duration_ns) > 0
+    ? Number(airtime.payload_bits) * 1e9 / Number(airtime.duration_ns) : null;
+  const framedRate = airtime && result.provenance?.transmitted_frame_bits
+    ? Number(result.provenance.transmitted_frame_bits) * 1e9 / Number(airtime.duration_ns) : null;
+  const goodput = independentTasks && airtime && Number(p.transmission_count) > 0 && Number(p.simulation_duration_ns) > 0
+    ? Number(p.local_delivery_count) * Number(airtime.payload_bits) / Number(p.transmission_count) * 1e9 / Number(p.simulation_duration_ns)
+    : null;
+  const longestFusion = result.fusion_results.reduce<bigint | null>((longest, item) => {
+    const duration = BigInt(item.fusion_period_ns);
+    return longest === null || duration > longest ? duration : longest;
+  }, null);
+  return <article className="result-analysis-paper report-v2">
+    <header className="analysis-heading"><div><small>实验结果</small><h2>{experiment?.name ?? "本次仿真结果"}</h2></div>{modeControl ?? <div className="analysis-mode">{mode === "A" ? "模式 A · 快速抽象仿真" : mode === "C" ? result.provenance?.recorded_proxy ? "模式 C · 实录样本代理网络" : "模式 C · 实录信道回放" : mode === "B" ? "模式 B · 波形级仿真" : "通信仿真方式未记录"}</div>}</header>
+    <nav className="analysis-nav" role="tablist" aria-label="结果分区">{sections.map(([id, title], index) => <button type="button" role="tab" id={`${reportId}-tab-${id}`} aria-controls={`${reportId}-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} key={id} onClick={() => setTab(id)} onKeyDown={event => {
+      const next = event.key === "ArrowRight" ? (index + 1) % sections.length : event.key === "ArrowLeft" ? (index + sections.length - 1) % sections.length : event.key === "Home" ? 0 : event.key === "End" ? sections.length - 1 : null;
+      if (next !== null) { event.preventDefault(); setTab(sections[next][0]); event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus(); }
+    }}>{title}</button>)}</nav>
+    {!stats.complete && <p className="analysis-load-state" role="status">事件明细尚未完整载入 · 已载入 {stats.events.length} 条</p>}
+
+    <div {...panel("overview")} className="analysis-panel">
+      <div className="analysis-summary" aria-label="运行汇总">
+        <div><small>仿真时长</small><strong title={formatNanoseconds(p.simulation_duration_ns)}>{seconds(p.simulation_duration_ns)}</strong></div>
+        <div><small>参与节点</small><strong>{p.node_count}<em> 个</em></strong></div>
+        <div><small>通信周期</small><strong>{p.cycle_count}<em> 轮</em></strong></div>
+        <div><small>{communicationOnly ? "业务类型" : "融合结果"}</small><strong>{communicationOnly ? "通信传输" : <>{result.fusion_results.length}<em> 轮</em></>}</strong></div>
+      </div>
+      <section className="analysis-section"><h3>网络性能</h3><div className="analysis-two-column"><ExplainedValues rows={[
+        { label: "通信传输速率（载荷）", value: payloadRate === null ? "未记录" : number(payloadRate), unit: payloadRate === null ? undefined : "bit/s" },
+        framedRate !== null ? { label: "整帧发射速率", value: number(framedRate), unit: "bit/s" }
+          : { label: "配置速率", value: mixedRates ? "逐节点配置" : experiment?.phy.bit_rate_bits_per_second ?? "未记录", unit: experiment && !mixedRates ? "bit/s" : undefined },
+        ...(goodput === null ? [] : [{ label: "有效载荷吞吐率", value: number(goodput), unit: "bit/s" }]),
+        { label: "所有节点发送次数", value: p.transmission_count, unit: "次" },
+        { label: "目标成功接收次数", value: p.local_delivery_count, unit: "次" },
+      ]} /><ObservedChart title="累计发送次数" unit="次" points={trends.transmissions} step /></div>
+      <details className="analysis-diagnostic"><summary>网络统计明细</summary><Facts rows={[
+        ["接收处理", p.reception_count, "次 · 含旁听"],
+        ...(airtime ? [["发射载荷", airtime.payload_bits, "bit"], ["累计发射时长", formatNanoseconds(airtime.duration_ns), ""]] as Array<[string, string, string]> : []),
+        ...(stats.events.length ? [["目标交付 / 旁听", `${stats.localDelivery} / ${stats.overheard}`, "次"], ["未解码 / 中继入队", `${stats.notDecoded} / ${stats.relay}`, "次"], ["目标有向链路", stats.links.size, "条"], ["去重目标交付", stats.deliveredPairs, "数据包 × 接收节点"]] as Array<[string, string | number, string]> : []),
+        ...(stats.targetDecodeRatio !== null ? [["目标链路解码比例", percent(stats.targetDecodeRatio), `${stats.targetsDecoded} / ${stats.targetAttempts}`]] as Array<[string, string, string]> : []),
+      ]} />{stats.receiveDurationSeconds.length > 0 && <SampleTable rows={[["发送至接收处理结束时长", "s", stats.receiveDurationSeconds]]} />}</details></section>
+      {result.provenance?.bearing_capture_available === true && <a className="button" download href={apiClient.url(`/runs/${encodeURIComponent(result.run_id)}/bearing-evidence`)}>下载原始通信与方位记录</a>}
     </div>
-    {rounds && <section className="analysis-section" aria-label="分布式探测逐轮核对"><h3>分布式探测 · 逐轮核对</h3>
-      <p className="analysis-note">{rounds.expected.map(id => `N${id}`).join("、")} → N{rounds.receiver}。周期结束不等于收齐报告；有效观测只取本轮完成且采样起点不早于本轮的融合结果。</p>
-      <div className="analysis-scroll"><table><thead><tr><th>轮次</th><th>起止 / s</th><th>周期耗时</th><th>已发送节点</th><th>已交付节点</th><th>有效观测 / 来源节点</th><th>记录状态</th></tr></thead><tbody>{rounds.rows.map(r => <tr key={r.number}><td>第 {r.number} 轮</td><td>{seconds(r.startNs)} – {seconds(r.endNs)}</td><td>{seconds(r.durationNs)}</td><td>{r.sent} / {rounds.expected.length}</td><td>{r.delivered} / {rounds.expected.length}</td><td>{r.observations} / {r.sources ?? "未记录"}</td><td>{r.complete ? "本轮来源齐备" : rounds.eventCoverageComplete ? "未收齐本轮观测" : "事件证据未载全"}</td></tr>)}</tbody></table></div>
-      <p className="analysis-note">参考：一轮不超过 180 s；每轮至少 5 条有效方位观测。表格核对记录，不代替第三方验收结论。</p>
+
+    <div {...panel("acoustic")} className="analysis-panel">
+    {mode === "C" ? <section className="analysis-section"><h3>实录信道资源</h3>
+      {result.provenance?.recorded_proxy ? <ProxyResultEvidence source={result.provenance.recorded_proxy as RecordedProxyResolved} receptions={result.provenance.proxy_receptions as ProxyReceptionEvidence[] | undefined} />
+        : result.provenance?.recorded_channel ? <RecordedSource source={result.provenance.recorded_channel as RecordedChannelConfig} /> : <p className="analysis-empty">未保存信道资源清单。</p>}
+      <span className="analysis-scope">归一化 CIR · 波形回放</span>
+      <SampleTable rows={[["样本信号 / 噪声功率比（非标定）", "dB", stats.waveformSnr]]} />
+    </section> : <section className="analysis-section"><div className="analysis-section-heading"><h3>水声链路</h3><span className="analysis-scope">全部接收链路 · 含旁听</span></div>
+      <div className="analysis-two-column"><ExplainedValues rows={[
+        { label: "平均传播时延", value: delaySummary ? number(delaySummary.mean) : "未记录", unit: delaySummary ? "s" : undefined },
+        { label: "平均传播损失", value: lossSummary ? number(lossSummary.mean, 2) : "未记录", unit: lossSummary ? "dB" : undefined },
+        { label: mode === "A" ? "平均接收信噪比 SNR（模型）" : "平均接收信噪比 SNR", value: snrSummary ? number(snrSummary.mean, 2) : unavailableSnr, unit: snrSummary ? "dB" : undefined },
+      ]} /><ObservedChart title="传播时延分布" unit="s" points={trends.delay} /></div>
+      <details className="analysis-diagnostic"><summary>链路统计明细</summary><div className="analysis-inline-stats"><span>有传播路径 <b>{p.channel_signal_count}</b></span><span>无传播路径 <b>{p.channel_no_arrival_count}</b></span></div>
+        <SampleTable rows={[["首达时延", "s", stats.delay], ["传播损失", "dB", stats.loss], ["多径数量", "条", stats.paths], ["接收信噪比", "dB", observedSnr], ...(mode === "A" ? [["理论误码率（BPSK / AWGN）", "BER", stats.modeledBer] as [string, string, readonly number[]]] : [])]} />
+        <div className="analysis-charts"><ObservedChart title="传播损失分布" unit="dB" points={trends.loss} />{mode === "A" && <ObservedChart title="理论误码率" unit="BER" points={modeled} />}</div>
+      </details>
+      <details className="analysis-diagnostic"><summary>逐链路记录</summary><div className="analysis-scroll"><table><thead><tr><th>时间 / s</th><th>发送序号</th><th>链路</th><th>时延 / s</th><th>传播损失 / dB</th><th>多径数</th></tr></thead><tbody>{stats.events.map(event => {
+        if (event.trace.kind !== "ChannelOutcome" || event.trace.payload.outcome.type !== "Signal") return null;
+        const item = event.trace.payload, outcome = event.trace.payload.outcome, tx = stats.transmissions.get(item.transmission_id);
+        return <tr key={event.sequence}><td>{number(Number(BigInt(event.trace.occurred_at_ns)) / 1e9)}</td><td>{item.transmission_id}</td><td>{tx ? `N${tx.payload.sender_node_id}` : "—"} → N{item.receiver_node_id}</td><td>{number(Number(BigInt(outcome.first_arrival_delay_ns)) / 1e9)}</td><td>{number(outcome.aggregate_transmission_loss_db, 2)}</td><td>{outcome.path_count}</td></tr>;
+      })}</tbody></table></div></details>
     </section>}
-    <section id="analysis-reference" className="analysis-section analysis-reference"><h3>参考要求对照</h3><p className="analysis-note">参考项目验收基线，供实验人员核对；普通实验不会因此被改成验收案例，页面不生成自动结论。</p>
-      <div className="analysis-reference-table"><table aria-label="参考要求与本次记录"><thead><tr><th>对照内容</th><th>参考要求</th><th>本次记录与含义</th></tr></thead><tbody>
-        <tr><th scope="row">多节点协同</th><td>{experiment?.fusion.acceptance_profile === "Acceptance4Node" ? "旧案例：3–4 个节点" : "本次布设与实际交付分别核对"}</td><td>{p.node_count} 个节点<small>来自本次运行结果，不代表每个节点都已成功交付数据。</small></td></tr>
-        <tr><th scope="row">通信传输速率</th><td>{acceptanceReference.communication_rate_bits_per_second} bit/s</td><td>{experiment ? `${experiment.phy.bit_rate_bits_per_second} bit/s` : "本次配置快照未提供"}<small>来自本次运行冻结的实验配置，不用接收数量或吞吐量替代。</small></td></tr>
-        <tr><th scope="row">通信误码率 BER</th><td>BER ≤ {acceptanceReference.maximum_bit_error_rate.toExponential()}</td><td>{referenceBer.groups.length ? referenceBer.groups.map(group => <div key={group.source}>{berSourceLabel[group.source]}：{group.weighted === undefined ? "最大" : "累计"} <b>{berNumber(group.weighted ?? group.maximum)}</b><small>{group.bits !== undefined ? `${group.errors} / ${group.bits} bit；` : ""}{group.count} 个已记录目标接收；不含旁听。</small></div>) : "尚无可核对的目标接收误码记录"}{!referenceBer.complete && <small>目标接收证据尚不完整，已有样本不能代表整次运行。</small>}</td></tr>
-        <tr><th scope="row">特征级融合</th><td>网络传输后融合特征</td><td>{communicationOnly ? "本实验未启用融合业务" : result.fusion_results.length ? `已形成 ${result.fusion_results.length} 轮结果` : "尚未形成融合结果"}<small>输入是成功送达融合中心的方位与位置特征，不是直接把各节点的原始波形合并。</small></td></tr>
-        <tr><th scope="row">有效方位观测</th><td>每轮不少于 {acceptanceReference.minimum_bearing_points} 点</td><td>{result.fusion_results.length ? <div className="analysis-reference-rounds">{result.fusion_results.map(item => <span key={item.fusion_sequence}>第 {item.fusion_sequence} 轮：{item.observation_count} 条</span>)}</div> : communicationOnly ? "本实验未启用" : "尚无已完成窗口"}<small>观测点按节点与观测序号去重；本案例同时核对每轮的不同来源节点数。</small></td></tr>
-        <tr><th scope="row">完整探测周期</th><td>≤ {String(BigInt(acceptanceReference.maximum_fusion_period_ns) / 60_000_000_000n)} min（{seconds(acceptanceReference.maximum_fusion_period_ns)}）</td><td>{communicationOnly ? "本实验未启用融合业务" : rounds ? `见上方逐轮核对：${rounds.rows.filter(r => r.complete).length} 轮来源齐备 / ${rounds.rows.length} 轮已结束` : "缺少逐轮布设或事件证据"}{result.fusion_results.length > 0 && <small>已记录的是融合窗口耗时：{result.fusion_results.map(item => `第 ${item.fusion_sequence} 轮 ${seconds(item.fusion_period_ns)}`).join("；")}。</small>}</td></tr>
-      </tbody></table></div>
-      <p className="analysis-note">融合窗口耗时从本轮最早的有效观测采样时刻算起，到通信周期结束时产生融合结果为止，包含传输和等待；不是算法计算耗时。通信轮次按正式 CycleCommit 边界核对发送、交付与本轮融合来源；只结束周期而未收齐报告，不计作来源齐备。</p>
-    </section>
-    <details className="analysis-methods"><summary>统计口径与当前数据覆盖</summary><p>业务交付率、业务丢包率、端到端时延和有效吞吐量需要业务包产生总数、产生时间、有效字节及最终去重交付；当前记录不齐全，因此暂不计算。这是业务统计缺口，与选择模式 A 或 B 无关。</p><p>未发送的排队数据不会出现在发送事件中。重传与多跳转发也不能仅凭重复数据包编号区分；不从未解码次数推导碰撞。最大多径时延扩展、完整波形样本目前未随结果提供。</p><p>各类信道与接收统计覆盖已保存的真实接收节点，包括旁听。只有累计计数绘制阶梯线；来自不同链路的观测使用散点，不冒充单条链路的连续变化。模式 C 回放实测信道估计；不将仿真解调统计称为海试实测误码。</p>
-      <p>参考要求读取 2026-11-04 项目指标（CooperativeBearingV2）；旧 Acceptance4Node 的内部判定保持不变。误码对照按每次单播的目标接收分组，展示各证据来源的最大值，不把模型估计、仿真逐比特结果或实测记录混为同一种证据；没有路径或没有解码证据时不补零。</p>
-    </details>
+    </div>
+
+    {hasWaveform && <div {...panel("waveform")} className="analysis-panel"><section className="analysis-section">
+      <div className="analysis-section-heading"><h3>波形通信</h3><label className="analysis-select">接收范围<select aria-label="波形接收范围" value={targetScope ? "target" : "all"} onChange={e => setReceiveScope(e.target.value as "target" | "all")}><option value="target">目标链路（单播）</option><option value="all">全部接收（含旁听）</option></select></label></div>
+      <span className="analysis-scope">波形解调统计 · {waveform.frames} 帧</span>
+      {waveform.frames ? <><div className="analysis-waveform-metrics"><ExplainedValues rows={[
+        { label: "解调后错误比特", value: String(waveform.errors), unit: "bit" },
+        { label: "已比较比特", value: String(waveform.bits), unit: "bit" },
+        { label: "通信误码率 BER", value: waveform.ber === null ? "—" : berNumber(waveform.ber) },
+        { label: "CRC 校验", value: `${waveform.crcPassed} 通过 / ${waveform.crcFailed} 失败` },
+      ]} /></div>
+      <details className="analysis-diagnostic"><summary>逐帧误码与校验记录</summary>
+        <div className="analysis-table-toolbar"><label><input type="checkbox" checked={failedOnly} onChange={e => setFailedOnly(e.target.checked)} />仅看 CRC 失败</label><span>{visibleFrames.length} 帧</span></div>
+        <div className="analysis-scroll"><table aria-label="逐帧误码与校验"><thead><tr><th>发送序号</th><th>链路</th><th>错误 / 比较比特</th><th>BER</th><th>CRC</th></tr></thead><tbody>{visibleFrames.map((item, index) => {
+          const tx = stats.transmissions.get(item.transmission_id);
+          return <tr key={`${item.transmission_id}-${item.receiver_node_id}-${index}`}><td>{item.transmission_id}</td><td>{tx ? `N${tx.payload.sender_node_id}` : "—"} → N{item.receiver_node_id}</td><td>{item.bit_error_count} / {item.payload_bit_count}</td><td>{BigInt(item.payload_bit_count) ? berNumber(Number(item.bit_error_count) / Number(item.payload_bit_count)) : "—"}</td><td><span className={item.crc_ok ? "crc-intact" : "crc-damaged"}>{item.crc_ok ? "通过" : "失败"}</span></td></tr>;
+        })}</tbody></table>{!visibleFrames.length && <p className="analysis-empty">无符合条件的记录。</p>}</div>
+      </details></> : <p className="analysis-empty">{targetScope ? "暂无目标链路波形记录。" : "未保存波形接收帧。"}</p>}
+    </section></div>}
+
+    {!communicationOnly && <div {...panel("fusion")} className="analysis-panel"><section className="analysis-section"><div className="analysis-section-heading"><h3>探测与融合</h3><span className="analysis-scope">特征级融合</span></div>
+      <div className="analysis-process"><span>特征报告 <b>{result.visualization?.generated_feature_count ?? "—"}</b></span><span>融合结果 <b>{result.fusion_results.length}</b></span><span>最大融合窗口 <b>{longestFusion === null ? "—" : seconds(longestFusion.toString())}</b></span></div>
+      {fused ? <><div className="analysis-fusion-controls"><label className="analysis-select">融合轮次<select aria-label="融合轮次" value={fused.fusion_sequence} onChange={e => selectFusion(e.target.value)}>{result.fusion_results.map(f => <option key={f.fusion_sequence} value={f.fusion_sequence}>第 {f.fusion_sequence} 轮 · {seconds(f.completed_at_ns)}</option>)}</select></label>
+        <div><button type="button" disabled={fusedIndex === 0} onClick={() => selectFusion(result.fusion_results[fusedIndex - 1].fusion_sequence)}>上一轮</button><button type="button" disabled={fusedIndex === result.fusion_results.length - 1} onClick={() => selectFusion(result.fusion_results[fusedIndex + 1].fusion_sequence)}>下一轮</button></div></div>
+        <div className="analysis-fusion-metrics"><ExplainedValues rows={[
+          { label: "有效方位维数", value: fused.observation_count, unit: "条" },
+          { label: "观测来源节点", value: distinctSources?.length ? distinctSources.map(id => `N${id}`).join("、") : "未记录" },
+          { label: "融合窗口时长", value: seconds(fused.fusion_period_ns) },
+          { label: "目标位置估计（X，Y）", value: `(${number(fused.estimated_target_x_meters)}, ${number(fused.estimated_target_y_meters)})`, unit: "m" },
+        ]} /></div>
+        <details className="analysis-diagnostic"><summary>观测来源与时间记录</summary><div className="analysis-inline-stats"><span>窗口开始 <b>{seconds(fused.started_at_ns)}</b></span><span>融合完成 <b>{seconds(fused.completed_at_ns)}</b></span></div>
+        {sources?.length ? <div className="analysis-source-chips">{sources.map(s => <span key={`${s.node_id}-${s.observation_sequence}`}>N{s.node_id} / #{s.observation_sequence}</span>)}</div> : <p className="analysis-empty">未记录来源明细。</p>}</details>
+      </> : <p className="analysis-empty">尚未形成融合结果。</p>}
+    </section></div>}
+
+    {independentTasks && <div {...panel("rounds")} className="analysis-panel"><IndependentDetectionTaskList tasks={independentTasks} events={stats.events} /></div>}
+    {!independentTasks && rounds && <div {...panel("rounds")} className="analysis-panel"><section className="analysis-section" aria-label="分布式探测逐轮核对"><div className="analysis-section-heading"><h3>分布式探测 · 逐轮记录</h3><label className="analysis-filter"><input type="checkbox" checked={incompleteOnly} onChange={e => setIncompleteOnly(e.target.checked)} />仅看观测未收齐轮次</label></div>
+      <div className="analysis-round-summary"><span>{rounds.expected.map(id => `N${id}`).join("、")} → N{rounds.receiver}</span><span>已完成 <b>{rounds.rows.length}</b> 轮</span><span>观测收齐 <b>{rounds.rows.filter(r => r.complete).length}</b> 轮</span></div>
+      <div className="analysis-scroll analysis-round-scroll"><table><thead><tr><th>轮次</th><th>起止 / s</th><th>周期时长</th><th>发送节点</th><th>交付节点</th><th>同周期观测 / 来源节点</th><th>状态</th></tr></thead><tbody>{rounds.rows.filter(r => !incompleteOnly || !r.complete).map(r => {
+        const crossCycle = result.fusion_results.some(f => f.completed_at_ns === r.endNs && BigInt(f.started_at_ns) < BigInt(r.startNs));
+        return <tr key={r.number}><td>第 {r.number} 轮</td><td>{seconds(r.startNs)} – {seconds(r.endNs)}</td><td>{seconds(r.durationNs)}</td><td>{r.sent} / {rounds.expected.length}</td><td>{r.delivered} / {rounds.expected.length}</td><td>{r.observations} / {r.sources ?? "未记录"}</td><td><span className={r.complete ? "analysis-status complete" : "analysis-status pending"}>{r.complete ? "观测收齐" : !rounds.eventCoverageComplete ? "记录未载全" : crossCycle ? "跨周期融合" : "来源未齐备"}</span></td></tr>;
+      })}</tbody></table>{incompleteOnly && rounds.rows.every(r => r.complete) && <p className="analysis-empty">无符合条件的轮次。</p>}</div>
+    </section></div>}
+
     <details className="analysis-methods"><summary>本次实验的资源版本</summary><Facts rows={[["实验", result.experiment_id, `版本 ${result.experiment_version}`], ["场景", result.scenario_id, `版本 ${result.scenario_version}`], ["环境", result.environment_asset_id, `格式版本 ${result.environment_format_version}`], ["最终状态快照", p.final_snapshot_version], ["运行编号", result.run_id], ["仿真时长原始值", p.simulation_duration_ns, "ns"]]} /></details>
   </article>;
 }

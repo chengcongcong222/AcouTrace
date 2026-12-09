@@ -71,7 +71,7 @@ describe("Run-scoped frozen definition and safe historical degradation", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("本次冻结配置的校验失败。");
     expect(screen.getByText("DefinitionIntegrityFailure")).toBeTruthy();
     expect(screen.queryByRole("img", { name: "运行画布" })).toBeNull();
-    expect(screen.queryByText(/旧服务的历史回放/)).toBeNull();
+    expect(screen.queryByText(/此历史实验仅保留位置记录/)).toBeNull();
   });
 
   it("supports an older absent endpoint using only actual recorded node identities and positions", async () => {
@@ -80,7 +80,7 @@ describe("Run-scoped frozen definition and safe historical degradation", () => {
     const fetchMock = installApi({ [paths.run]: { body: capturedRun }, [paths.result]: { body: capturedResult }, [paths.context]: { status: 404, body: { detail: "Not Found" } } });
     renderRoute(paths.run);
     expect(await screen.findByRole("img", { name: "运行画布" })).toBeTruthy();
-    expect(screen.getByText(/旧服务的历史回放/)).toBeTruthy();
+    expect(screen.getByText(/此历史实验仅保留位置记录/)).toBeTruthy();
     await waitFor(() => expect(RecordedEventSource.current?.listener).toBeTruthy());
     act(() => RecordedEventSource.current?.emitTransmission());
     expect(screen.getByRole("button", { name: "节点 71" })).toBeTruthy();

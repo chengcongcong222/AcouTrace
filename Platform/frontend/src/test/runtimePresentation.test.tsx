@@ -43,7 +43,7 @@ async function prepare(lifecycle: "Completed" | "Running" | "Failed" = "Complete
   await screen.findByRole("img", { name: "运行画布" });
   await waitFor(() => expect(ObservedStream.current).not.toBeNull());
   // Explicit diagnostic display for exhaustive playback tests.
-  for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+  for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
   return fetch;
 }
 
@@ -112,7 +112,7 @@ describe("new run progressive observation", () => {
 
   it("explains a completed NoArrival-only run without enabling hidden kinds or inventing arrivals", async () => {
     await prepare();
-    for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+    for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
     act(() => {
       ObservedStream.current!.emit("1", "Transmission", "0", tx);
       ObservedStream.current!.emit("2", "ChannelOutcome", "0", { transmission_id: "7", receiver_node_id: "2", outcome: { type: "NoArrival" } });
@@ -125,13 +125,13 @@ describe("new run progressive observation", () => {
     expect(screen.getByText(/当前观看进度已记录 1 次无传播路径/)).toBeTruthy();
     expect(screen.queryByText("等待首个事件，或使用下方时间轴开始观看。")).toBeNull();
     expect(screen.getByRole("button", { name: "开始发送" }).getAttribute("aria-pressed")).toBe("false");
-    expect(screen.getByRole("button", { name: "信道计算" }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByRole("button", { name: "声传播计算" }).getAttribute("aria-pressed")).toBe("false");
     expect(eventDots()).toHaveLength(0);
     expect(screen.queryAllByTestId("communication-arrow")).toHaveLength(0);
     const metrics = screen.getByRole("region", { name: "当前展示进度统计" });
     expect(within(within(metrics).getByText("累计发送").parentElement!).getByText("1")).toBeTruthy();
     expect(within(within(metrics).getByText("解码失败").parentElement!).getByText("0")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "信道计算" }));
+    fireEvent.click(screen.getByRole("button", { name: "声传播计算" }));
     expect(screen.getByRole("button", { name: "检查事件序列 2" })).toBeTruthy();
     expect(screen.queryByText(/当前显示类型没有事件/)).toBeNull();
   });
@@ -141,12 +141,12 @@ describe("new run progressive observation", () => {
     act(() => ObservedStream.current!.end("0"));
     expect(screen.getByText("等待首个事件，或使用下方时间轴开始观看。")).toBeTruthy();
     expect(screen.queryByText(/当前显示类型没有事件/)).toBeNull();
-    expect(screen.getByText("Running")).toBeTruthy();
+    expect(screen.getByText("运行中")).toBeTruthy();
   });
 
   it("plays and seeks only displayed events while retaining hidden transmissions and final cycle statistics", async () => {
     await prepare();
-    for (const name of ["开始发送", "信道计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
+    for (const name of ["开始发送", "声传播计算", "周期完成"]) fireEvent.click(screen.getByRole("button", { name }));
     vi.useFakeTimers();
     act(() => {
       ObservedStream.current!.emit("1", "Transmission", "0", tx);
@@ -214,7 +214,7 @@ describe("new run progressive observation", () => {
     expect(screen.queryByText("通信误码率 BER（模型）")).toBeNull();
     expect(screen.getByText("2.00e-2")).toBeTruthy();
     expect(screen.getByText(/错误比特 2 \/ 已比较比特 100/)).toBeTruthy();
-    expect(screen.getByText(/1\/1 次已处理目标接收有质量记录/)).toBeTruthy();
+    expect(screen.getByText(/1\/1 次记录完整/)).toBeTruthy();
     const progress = screen.getByRole("region", { name: "当前发送的接收进度" });
     expect(within(progress).getByText("0.5 s")).toBeTruthy();
     expect(within(progress).getByText("数据已交付")).toBeTruthy();
@@ -239,7 +239,7 @@ describe("new run progressive observation", () => {
     expect([...root.children].map(child => child.className)).toEqual(["r4-studio-layout", "studio-history"]);
     fireEvent.click(screen.getByRole("button", { name: `节点 ${scenario.nodes[0].node_id}` }));
     expect(within(right).getByRole("region", { name: "节点检查器" })).toBeTruthy();
-    expect(within(right).getByRole("heading", { name: "实时事件堆栈" })).toBeTruthy();
+    expect(within(right).getByRole("heading", { name: "通信事件记录" })).toBeTruthy();
     fireEvent.click(within(right).getByRole("button", { name: "返回事件" }));
     expect(within(right).queryByRole("region", { name: "节点检查器" })).toBeNull();
   });
@@ -248,7 +248,7 @@ describe("new run progressive observation", () => {
     const fetch = await prepare();
     expect(visibleCount()).toBe("0");
     expect(eventDots()).toHaveLength(0);
-    expect(screen.getByText("Completed")).toBeTruthy();
+    expect(screen.getByText("已完成")).toBeTruthy();
     expect(screen.getByText(/本次真实运行采用逐步展示/)).toBeTruthy();
     vi.useFakeTimers();
     act(() => {
@@ -262,7 +262,7 @@ describe("new run progressive observation", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(100); });
     expect(visibleCount()).toBe("1"); expect(eventDots()).toHaveLength(1);
     expect(document.querySelector(".run-topology")?.classList.contains("phase-transmission")).toBe(true);
-    expect(screen.getByText("Completed")).toBeTruthy();
+    expect(screen.getByText("已完成")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "暂停" }));
     await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
     expect(visibleCount()).toBe("1");
@@ -272,7 +272,7 @@ describe("new run progressive observation", () => {
     fireEvent.click(screen.getByRole("button", { name: "完整回放" }));
     expect(eventDots()).toHaveLength(4);
     expect(document.querySelector(".studio-product")?.getAttribute("data-presentation")).toBe("replay");
-    expect(screen.getByText("Completed")).toBeTruthy();
+    expect(screen.getByText("已完成")).toBeTruthy();
     expect(fetch.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
   });
 
@@ -292,8 +292,8 @@ describe("new run progressive observation", () => {
     expect(ObservedStream.current!.closed).toBe(true);
     expect(screen.getByRole("button", { name: "播放" })).toBeTruthy();
     // Reading the end of the log cannot manufacture Completed lifecycle.
-    expect(screen.getByText("Running")).toBeTruthy();
-    expect(screen.queryByText("Completed")).toBeNull();
+    expect(screen.getByText("运行中")).toBeTruthy();
+    expect(screen.queryByText("已完成")).toBeNull();
     expect(fetch.mock.calls.every(([, init]) => (init?.method ?? "GET") === "GET")).toBe(true);
   });
 

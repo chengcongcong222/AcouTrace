@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { RunEventDto } from "../api/types";
 import { result, experiment, scenario } from "./fixtures";
 import { detectionRounds } from "../domain/detectionRounds";
@@ -53,7 +53,10 @@ describe("read-only distributed detection rounds", () => {
     expect(audit.rows.map(r => [r.number, r.sent, r.delivered, r.observations, r.sources, r.durationNs, r.complete]))
       .toEqual([["1", 5, 5, "5", 5, "30000000000", true], ["2", 5, 5, "5", 5, "30000000000", true]]);
     render(<ResultAnalysis result={output} events={events} experiment={exp} scenario={scene} eventStreamComplete />);
-    expect(within(screen.getByRole("region", { name: "分布式探测逐轮核对" })).getAllByText("本轮来源齐备")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("tab", {name: "逐轮记录"}));
+    expect(within(screen.getByRole("region", { name: "分布式探测逐轮核对" })).getAllByText("观测收齐", {selector:"td span"})).toHaveLength(2);
+    fireEvent.click(screen.getByLabelText("仅看观测未收齐轮次"));
+    expect(screen.getByText("无符合条件的轮次。")).toBeTruthy();
   });
   it("does not treat a commit, a partial stream, duplicates or cross-round fusion as a complete round", () => {
     const { scene, exp, events, output } = fixture();

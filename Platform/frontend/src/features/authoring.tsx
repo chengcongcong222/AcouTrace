@@ -451,7 +451,7 @@ export function EnvironmentAuthoringPage() {
       </section>
       <section className="workspace-toolbar environment-classic-toolbar">
         <div>
-          <small>{sourceId ? "已发布环境的输入 · 修改后另存新版本" : "环境建设 · 服务器草稿"}</small>
+          <small>{sourceId ? "已发布环境的输入 · 修改后另存新版本" : "环境建设 · 草稿"}</small>
           <Link to="/environments">← 环境目录</Link>
         </div>
         <label>
@@ -469,7 +469,7 @@ export function EnvironmentAuthoringPage() {
         >
           {save.isPending ? "正在保存…" : "保存草稿"}
         </button>
-        {build?.state === "Completed" && <button className="primary-button" disabled={publish.isPending || startBuild.isPending || !matchesBuild || publishedBuildId === build.build_id} onClick={() => { if (requireName()) { setNotice("正在发布…"); publish.mutate(); } }}>{publish.isPending ? "正在发布…" : publishedBuildId === build.build_id ? "已发布" : "发布为正式环境"}</button>}
+        {build?.state === "Completed" && <button className="primary-button" disabled={publish.isPending || startBuild.isPending || !matchesBuild || publishedBuildId === build.build_id} onClick={() => { if (requireName()) { setNotice("正在发布…"); publish.mutate(); } }}>{publish.isPending ? "正在发布…" : publishedBuildId === build.build_id ? "已发布" : "发布环境"}</button>}
       </section>
       <div className="environment-action-feedback" aria-live="polite">
         {nameError && <p role="alert">{nameError}</p>}
@@ -552,7 +552,7 @@ export function EnvironmentAuthoringPage() {
                   <label>纬度（°）<input type="number" min="-90" max="90" value={acquisition.latitudeDeg} onChange={(e) => setAcquisition({ ...acquisition, latitudeDeg: Number(e.target.value) })} /></label>
                   <label>经度（°）<input type="number" min="-180" max="180" value={acquisition.longitudeDeg} onChange={(e) => setAcquisition({ ...acquisition, longitudeDeg: Number(e.target.value) })} /></label>
                   <label>月份<input type="number" min="1" max="12" value={acquisition.month ?? ""} placeholder="留空为年平均" onChange={(e) => setAcquisition({ ...acquisition, month: e.target.value === "" ? null : Number(e.target.value) })} /></label>
-                  <label>请求 SSP 深度上限（m）<input type="number" min="1" value={acquisition.requestedSspDepthMeters} onChange={(e) => setAcquisition({ ...acquisition, requestedSspDepthMeters: Number(e.target.value) })} /></label>
+                  <label>水文数据最大深度（m）<input type="number" min="1" value={acquisition.requestedSspDepthMeters} onChange={(e) => setAcquisition({ ...acquisition, requestedSspDepthMeters: Number(e.target.value) })} /></label>
                 </div>
                 {!acquisition.useReferenceCache && capabilities.data?.woa_online_available === false && <p role="status">{String(capabilities.data.woa_unavailable_reason)}</p>}
                 <div className="acquisition-actions"><button type="button" onClick={() => woa.mutate(sourceQuery(acquisition, "ssp"))} disabled={woa.isPending || (!acquisition.useReferenceCache && capabilities.data?.woa_online_available === false)}>{woa.isPending ? "正在获取…" : acquisition.useReferenceCache ? "载入参考声速剖面" : "获取 WOA 数据"}</button>{woa.isPending && <button type="button" onClick={() => woaAbort.current?.abort()}>取消获取</button>}</div>
@@ -608,7 +608,7 @@ export function EnvironmentAuthoringPage() {
           <section className="builder-section">
             <div className="section-number">03</div>
             <div>
-              <h2>Bellhop 离线构建</h2>
+              <h2>Bellhop 声场计算</h2>
               <div className="form-grid">
                 <label>
                   工作频率（Hz）
@@ -650,7 +650,7 @@ export function EnvironmentAuthoringPage() {
               >
                 {startBuild.isPending
                   ? "正在计算声场…"
-                  : "开始离线声场构建"}
+                  : "开始计算声场"}
               </button>
             </div>
           </section>
@@ -687,7 +687,7 @@ export function EnvironmentAuthoringPage() {
                 <div className="publish-ready">
                   <div>
                     <strong>当前环境计算已完成</strong>
-                    <span>{matchesBuild ? "发布时将完整校验声场并保存本次输入快照；已有运行使用的版本不会改变。" : "输入已修改。请按当前参数重新计算，不能把旧计算结果作为当前环境发布。"}</span>
+                    <span>{matchesBuild ? "发布后可用于实验；已完成实验保持原配置。" : "输入已修改。请按当前参数重新计算，不能把旧计算结果作为当前环境发布。"}</span>
                   </div>
                 </div>
               )}
@@ -823,6 +823,7 @@ export function ExperimentAuthoringPage() {
   const [pairedRun, setPairedRun] = useState(!requestedDraftId);
   useEffect(() => { if (!planning) setPairedRun(false); }, [planning]);
   const [waveformModulation, setWaveformModulation] = useState<"Bpsk" | "Bfsk" | "Osdm">("Bpsk");
+  const [detectionPolicy, setDetectionPolicy] = useState("accumulate");
   const [osdm, setOsdm] = useState<OsdmConfig | null>(null);
   const [waveformNoise, setWaveformNoise] = useState<"None" | "Awgn">("None");
   const [waveformNoisePsd, setWaveformNoisePsd] = useState(0);
@@ -887,6 +888,7 @@ export function ExperimentAuthoringPage() {
     });
     setPhysicalLayer(text("physical_layer", "Channel1Abstract") === "Channel2Waveform" ? "Channel2Waveform" : "Channel1Abstract");
     const savedModem = text("waveform_modulation", "Bpsk");
+    setDetectionPolicy(String(source.detection_task_policy ?? "accumulate"));
     setWaveformModulation(savedModem === "Osdm" ? "Osdm" : savedModem === "Bfsk" ? "Bfsk" : "Bpsk");
     if (source.osdm && typeof source.osdm === "object") setOsdm(source.osdm as typeof osdm);
     setWaveformNoise(text("waveform_noise", "None") === "Awgn" ? "Awgn" : "None");
@@ -895,6 +897,10 @@ export function ExperimentAuthoringPage() {
     setEquivalentNoise(number("equivalent_noise_power_db_re_1upa2", 45));
     setTarget({ x: number("target_x_m", 200), y: number("target_y_m", 150) });
   }, [experimentDrafts.data, requestedDraftId, server?.draft_id]);
+  const canUseIndependentDetection = planning && !pairedRun && physicalLayer === "Channel2Waveform"
+    && (waveformModulation === "Bfsk" || waveformModulation === "Osdm") && value.workload === "BearingFusion"
+    && value.routingMode === "Direct" && value.macMode === "AdaptiveTdma";
+  const independentDetection = detectionPolicy !== "accumulate";
   const payload: Record<string, unknown> = {
     ...server?.payload,
     scenario_id: value.scenarioId,
@@ -921,6 +927,11 @@ export function ExperimentAuthoringPage() {
     target_y_m: target.y,
   };
   delete payload.osdm;
+  delete payload.detection_task_policy;
+  if (canUseIndependentDetection && independentDetection) {
+    payload.detection_task_policy = detectionPolicy === "DynamicAdaptiveTdma" && waveformModulation === "Bfsk"
+      ? detectionPolicy : "MotionBoundAdaptiveTdma";
+  }
   if ((physicalLayer === "Channel2Waveform" || planning && pairedRun) && waveformModulation === "Osdm") payload.osdm = osdm;
   if (planning) {
     payload.execution_mode = "PlanningV1";
@@ -1039,9 +1050,9 @@ export function ExperimentAuthoringPage() {
         <div className="experiment-inspector" data-section={inspectorSection}>
           <div className="studio-pane-title"><strong>环境与实验参数</strong></div>
           <nav className="inspector-tabs" aria-label="实验参数分组"><button type="button" className={inspectorSection === "basic" ? "selected" : ""} onClick={() => setInspectorSection("basic")}>常用设置</button>
-            {[["network", "网络"], ["phy", "物理模式"], ["execution", "运行"]].map(([id, label]) => <button type="button" key={id} className={id === inspectorSection ? "selected" : ""} onClick={() => setInspectorSection(id)}>{label}</button>)}
+            {[["network", "网络"], ["phy", "通信仿真方式"], ["execution", "运行"]].map(([id, label]) => <button type="button" key={id} className={id === inspectorSection ? "selected" : ""} onClick={() => setInspectorSection(id)}>{label}</button>)}
           </nav>
-          {planning && sceneBusinessReset && needsBusinessEndpoints && <p className="property-help" role="status">场景已切换，通信流和应用接收点已清空。请在“网络”中为新场景重新指定业务端点。</p>}
+          {planning && sceneBusinessReset && needsBusinessEndpoints && <p className="property-help" role="status">场景已切换，请在“网络”中重新设置通信任务和融合处理节点。</p>}
           {value.executionMode !== undefined && !planning && <p role="alert">此草稿的执行模式不受当前工作台支持，不能按历史模式运行。可以新建实验重新配置。</p>}
           <section id="basic" className="panel form-panel">
             <h2>场景与资源</h2>
@@ -1072,10 +1083,10 @@ export function ExperimentAuthoringPage() {
               <option value="">请选择已发布环境</option>{environments.data!.map((environment, index) => <option key={environment.environment_asset_id} value={environment.environment_asset_id}>{String((environmentNames.data?.[environment.environment_asset_id] as { name?: string } | undefined)?.name ?? (environment.environment_asset_id === "reference-shallow-water-v1" ? "南海浅水参考环境" : `已发布环境 ${index + 1}`))} · v{environment.asset_format_version}</option>)}
             </select></label>
             <p className="property-help">点击节点设置轨迹和收发能力。</p>
-            {scene.spatialDomain && <p className="property-help">此历史场景保留原边界校验，以免改变已有实验。地形关联编辑已冻结；新场景不启用该功能。</p>}
+            {scene.spatialDomain && <p className="property-help">本场景沿用原有试验范围。</p>}
             <h3>实验任务与通信方案</h3>
-            <label>实验任务<select value={value.workload} onChange={e => set("workload", e.target.value as ExperimentDraft["workload"])}><option value="CommunicationOnly">通信性能实验</option><option value="BearingFusion">方位探测与定位</option></select></label>
-            <p className="property-help">{installedAlgorithm?.label ?? (value.macMode === "AdaptiveTdma" ? "自适应 TDMA" : value.macMode === "Tdma" ? "配置式 TDMA" : "已保存算法方案")} · {value.routingMode === "Direct" ? "直接发送" : value.routingMode === "ShortestPath" ? "最短路径" : "案例路由"}</p>
+            <label>实验任务<select aria-label="实验任务（常用设置）" value={value.workload} onChange={e => set("workload", e.target.value as ExperimentDraft["workload"])}><option value="CommunicationOnly">通信性能实验</option><option value="BearingFusion">方位探测与定位</option></select></label>
+            <p className="property-help">{installedAlgorithm?.label ?? (value.macMode === "AdaptiveTdma" ? "自适应 TDMA" : value.macMode === "Tdma" ? "手动时隙 TDMA" : "已保存算法方案")} · {value.routingMode === "Direct" ? "直接发送" : value.routingMode === "ShortestPath" ? "最短路径" : "案例路由"}</p>
             {value.workload === "BearingFusion" && <p className="property-help">集中式方位交汇 · 至少 {value.minimumBearingPoints} 条有效观测。目标可在画布中调整。</p>}
             {needsBusinessEndpoints && <button type="button" onClick={() => setInspectorSection("network")}>配置必要的通信对象</button>}
             <label>运行周期数<input type="number" min="1" step="1" value={value.simulationCycleCount} onChange={e => set("simulationCycleCount", e.target.value)} /></label>
@@ -1083,7 +1094,7 @@ export function ExperimentAuthoringPage() {
           </section>
           <section id="network" className="panel form-panel">
             <h2>网络与协议</h2>
-            {!planning && <><label>业务接收 / 融合节点<select value={scene.fusionCenterNodeId ?? ""} onChange={event => setScene({ ...scene, fusionCenterNodeId: event.target.value || null })}><option value="">未指定</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id}>N{node.node_id}</option>)}</select></label><p className="property-help">保留此历史草稿的配置式执行方式。新建实验可使用显式通信流与自适应 TDMA；预置案例需从有轨迹的场景派生。</p></>}
+            {!planning && <><label>业务接收 / 融合节点<select value={scene.fusionCenterNodeId ?? ""} onChange={event => setScene({ ...scene, fusionCenterNodeId: event.target.value || null })}><option value="">未指定</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id}>N{node.node_id}</option>)}</select></label><p className="property-help">此实验沿用原通信方案。新建实验可选择自适应 TDMA。</p></>}
             <div className="form-grid">
               <label>
                 路由
@@ -1110,13 +1121,13 @@ export function ExperimentAuthoringPage() {
                 >
                   {planning && <optgroup label="已安装算法">{algorithmCatalog.data?.algorithms.map(a => <option key={algorithmKey(a)} value={algorithmKey(a)}>{a.label} · v{a.version}</option>)}</optgroup>}
                   {planning && value.macMode === "RegisteredMac" && !installedAlgorithm && <option value={value.macAlgorithm ? algorithmKey(value.macAlgorithm) : "RegisteredMac"} disabled>{value.macAlgorithm ? "原算法版本不可用" : algorithmCatalog.isError ? "算法目录不可用" : "正在加载算法"}</option>}
-                  <optgroup label="历史实验兼容"><option value="Tdma">配置式 TDMA · 节点按时隙轮流发送</option>
-                  {planning && <option value="AdaptiveTdma">自适应 TDMA · 历史配置兼容</option>}</optgroup>
+                  <optgroup label="内置方案"><option value="Tdma">手动时隙 TDMA · 节点按时隙轮流发送</option>
+                  {planning && <option value="AdaptiveTdma">自适应 TDMA</option>}</optgroup>
                 </select>
               </label>
               <label>
-                业务负载
-                <select aria-label="业务负载" value={value.workload}
+                实验任务
+                <select aria-label="实验任务" value={value.workload}
                   onChange={(e) => set("workload", e.target.value as ExperimentDraft["workload"])}>
                   <option value="CommunicationOnly">通信性能实验</option>
                   <option value="BearingFusion">探测与定位实验</option>
@@ -1126,38 +1137,39 @@ export function ExperimentAuthoringPage() {
             </div>
             {planning && algorithmCatalog.isError && <p role="alert">算法目录加载失败。<button type="button" onClick={() => void algorithmCatalog.refetch()}>重试</button></p>}
             {planning && value.macMode === "RegisteredMac" && installedAlgorithm && value.macAlgorithm && <AlgorithmParameters algorithm={installedAlgorithm} value={value.macAlgorithm} onChange={selection => set("macAlgorithm", selection)} />}
+            {planning && value.macMode === "AdaptiveTdma" && <details className="parameter-detail"><summary>配置详情</summary><small>内置自适应 TDMA，沿用此实验保存的通信方案。</small></details>}
             {planning && algorithmErrors.length > 0 && <p role="alert">{algorithmErrors.join("；")}</p>}
-            {planning && value.workload === "CommunicationOnly" && <section className="parameter-detail" aria-label="显式通信流">
-              <h3>通信流 · 源节点 → 目的节点</h3><p>双向通信添加两条相反方向的流。</p>
-              {!value.flows?.length && <p className="property-help">请先添加通信流。</p>}
+            {planning && value.workload === "CommunicationOnly" && <section className="parameter-detail" aria-label="自定义通信任务">
+              <h3>通信任务 · 发送节点 → 接收节点</h3><p>双向通信需分别添加两个方向的任务。</p>
+              {!value.flows?.length && <p className="property-help">请先添加通信任务。</p>}
               {(value.flows ?? []).map((flow, index) => <div className="form-grid" key={index}>
-                <label>源节点 {index + 1}<select value={flow.source_node_id} onChange={event => set("flows", value.flows!.map((item, i) => i === index ? { ...item, source_node_id: event.target.value } : item))}><option value="">请选择</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_transmit}>N{node.node_id}{node.can_transmit ? "" : " · 不可发送"}</option>)}</select></label>
-                <label>目的节点 {index + 1}<select value={flow.destination_node_id} onChange={event => set("flows", value.flows!.map((item, i) => i === index ? { ...item, destination_node_id: event.target.value } : item))}><option value="">请选择</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_receive}>N{node.node_id}{node.can_receive ? "" : " · 不可接收"}</option>)}</select></label>
+                <label>发送节点 {index + 1}<select value={flow.source_node_id} onChange={event => set("flows", value.flows!.map((item, i) => i === index ? { ...item, source_node_id: event.target.value } : item))}><option value="">请选择</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_transmit}>N{node.node_id}{node.can_transmit ? "" : " · 不可发送"}</option>)}</select></label>
+                <label>接收节点 {index + 1}<select value={flow.destination_node_id} onChange={event => set("flows", value.flows!.map((item, i) => i === index ? { ...item, destination_node_id: event.target.value } : item))}><option value="">请选择</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_receive}>N{node.node_id}{node.can_receive ? "" : " · 不可接收"}</option>)}</select></label>
                 <label>每周期包数 {index + 1}<input type="number" min="1" max="1000" step="1" value={Number.isFinite(flow.packets_per_cycle) ? flow.packets_per_cycle : ""} onChange={event => set("flows", value.flows!.map((item, i) => i === index ? { ...item, packets_per_cycle: Number(event.target.value) } : item))} /></label>
-                <button type="button" onClick={() => set("flows", value.flows!.filter((_, i) => i !== index))}>删除通信流 {index + 1}</button>
+                <button type="button" onClick={() => set("flows", value.flows!.filter((_, i) => i !== index))}>删除通信任务 {index + 1}</button>
               </div>)}
-              <button type="button" onClick={() => set("flows", [...(value.flows ?? []), { source_node_id: "", destination_node_id: "", packets_per_cycle: 1 }])}>添加单向通信流</button>
+              <button type="button" onClick={() => set("flows", [...(value.flows ?? []), { source_node_id: "", destination_node_id: "", packets_per_cycle: 1 }])}>添加单向通信任务</button>
             </section>}
             {planning && <ExperimentParticipation nodes={scene.nodes} workload={value.workload} fusionReceiverNodeId={value.fusionReceiverNodeId ?? null} simulationCycleCount={value.simulationCycleCount} minimumBearingPoints={Number(value.minimumBearingPoints)} flows={value.flows} />}
             {value.workload === "BearingFusion" && <details className="parameter-detail"><summary>定位算法 · 集中式方位交汇</summary>
               <small>按方位角交汇定位（AOA），目前采用单中心处理。</small>
-              {planning && <label>当前算法的固定处理节点<select value={value.fusionReceiverNodeId ?? ""} onChange={event => set("fusionReceiverNodeId", event.target.value || null)}><option value="">请选择可接收节点</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_receive}>N{node.node_id}{!node.can_receive ? " · 不可接收" : ""}</option>)}</select></label>}
-              <details><summary>算法高级设置：积累 {value.minimumBearingPoints} 条后尝试定位</summary><label>本算法的报告积累门槛<input type="number" min="5" step="1" value={value.minimumBearingPoints} onChange={e => set("minimumBearingPoints", e.target.value)} /></label>
+              {planning && <label>融合处理节点<select value={value.fusionReceiverNodeId ?? ""} onChange={event => set("fusionReceiverNodeId", event.target.value || null)}><option value="">请选择可接收节点</option>{scene.nodes.map(node => <option key={node.node_id} value={node.node_id} disabled={!node.can_receive}>N{node.node_id}{!node.can_receive ? " · 不可接收" : ""}</option>)}</select></label>}
+              <details><summary>算法高级设置：积累 {value.minimumBearingPoints} 条后尝试定位</summary><label>定位所需最少有效观测数<input type="number" min="5" step="1" value={value.minimumBearingPoints} onChange={e => set("minimumBearingPoints", e.target.value)} /></label>
               <small>收到足够报告后尝试定位；条数不是节点数。</small></details>
             </details>}
-            {value.workload === "BearingFusion" && <details className="parameter-detail" open={targetExpanded} onToggle={event => setTargetExpanded(event.currentTarget.open)}><summary>探测目标位置</summary><div className="form-grid"><label>目标 X（m）<input type="number" value={target.x} onChange={e => setTarget({ ...target, x: Number(e.target.value) })} /></label><label>目标 Y（m）<input type="number" value={target.y} onChange={e => setTarget({ ...target, y: Number(e.target.value) })} /></label></div><small>可拖动画布上的目标。此位置用于生成观测，不是定位结果。</small></details>}
-            {value.macMode === "Tdma" && <details className="parameter-detail"><summary>配置式 TDMA · 私有高级参数</summary>
+            {value.workload === "BearingFusion" && <details className="parameter-detail" open={targetExpanded} onToggle={event => setTargetExpanded(event.currentTarget.open)}><summary>未知目标位置</summary><div className="form-grid"><label>目标 X（m）<input type="number" value={target.x} onChange={e => setTarget({ ...target, x: Number(e.target.value) })} /></label><label>目标 Y（m）<input type="number" value={target.y} onChange={e => setTarget({ ...target, y: Number(e.target.value) })} /></label></div><small>拖动目标或输入坐标设置位置。</small></details>}
+            {value.macMode === "Tdma" && <details className="parameter-detail"><summary>手动时隙 TDMA · 算法参数</summary>
               <small>按手工时隙轮流发送。</small>
               <div className="form-grid"><label>每个时隙（s）<input type="number" min="0.001" step="0.1" value={Number(slotDurationNs) / 1e9} onChange={e => setSlotDurationNs(String(Math.round(Number(e.target.value) * 1e9)))} /></label><label>时隙保护时间（s）<input type="number" min="0" step="0.1" value={guardSeconds} onChange={e => set("guardIntervalNs", String(Math.round(Number(e.target.value) * 1e9)))} /></label></div>
               <small>保护时间包含在时隙内，给传播和接收留出余量。</small>
               {!planning && <><label>重新规划间隔（周期）<input type="number" min="1" step="1" value={value.networkUpdateIntervalCycles} onChange={e => set("networkUpdateIntervalCycles", e.target.value)} /></label><p>当前每 {value.networkUpdateIntervalCycles} 个通信周期重新计算网络结构与计划；不是向 TDMA 读取调度表的频率。较短间隔表示更频繁更新，尚不代表已实现自适应参数算法。</p></>}
             </details>}
-            {planning && value.macMode === "AdaptiveTdma" && <details className="parameter-detail"><summary>自适应 TDMA · 私有高级参数</summary><small>按待发数据、发送时长和传播时间自动排槽。</small><label>时隙安全余量（s）<input type="number" min="0" step="0.001" value={planningSecondsInput(value.adaptiveSafetyMarginNs)} onChange={event => set("adaptiveSafetyMarginNs", planningNanosecondsInput(event.target.value))} /></label><small>额外预留时间，通常保持 0。</small></details>}
-            {planning && <details className="parameter-detail"><summary>业务产生节拍（高级）</summary><label>当前规划方案的业务周期（s）<input type="number" min="0.000000001" step="1" value={planningSecondsInput(value.planningCycleDurationNs)} onChange={event => set("planningCycleDurationNs", planningNanosecondsInput(event.target.value))} /></label><small>每周期产生新业务并重新规划；不是手工时隙长度。</small></details>}
+            {planning && value.macMode === "AdaptiveTdma" && <details className="parameter-detail"><summary>自适应 TDMA · 算法参数</summary><small>按待发数据、发送时长和传播时间自动排槽。</small><label>时隙安全余量（s）<input type="number" min="0" step="0.001" value={planningSecondsInput(value.adaptiveSafetyMarginNs)} onChange={event => set("adaptiveSafetyMarginNs", planningNanosecondsInput(event.target.value))} /></label><small>额外预留时间，通常保持 0。</small></details>}
+            {planning && <details className="parameter-detail"><summary>业务与调度周期</summary><label>业务生成与调度间隔（s）<input type="number" min="0.000000001" step="1" value={planningSecondsInput(value.planningCycleDurationNs)} onChange={event => set("planningCycleDurationNs", planningNanosecondsInput(event.target.value))} /></label><small>每轮生成数据并安排发送。</small></details>}
           </section>
           <section id="phy" className="panel form-panel">
-            <h2>物理模式</h2>
-            <label>运行模式<select aria-label="物理层实现" value={planning && pairedRun ? "Both" : physicalLayer} onChange={e => { setPairedRun(e.target.value === "Both"); setPhysicalLayer(e.target.value === "Both" ? "Channel2Waveform" : e.target.value as "Channel1Abstract" | "Channel2Waveform"); }}>
+            <h2>通信仿真方式</h2>
+            <label>运行模式<select aria-label="通信仿真方式" value={planning && pairedRun ? "Both" : physicalLayer} onChange={e => { setPairedRun(e.target.value === "Both"); setPhysicalLayer(e.target.value === "Both" ? "Channel2Waveform" : e.target.value as "Channel1Abstract" | "Channel2Waveform"); }}>
               <option value="Channel1Abstract">模式 A · 快速网络仿真</option><option value="Channel2Waveform">模式 B · 波形通信仿真</option>
               {planning && <option value="Both">A+B · 同一场景顺序运行</option>}
             </select></label>
@@ -1180,13 +1192,27 @@ export function ExperimentAuthoringPage() {
               <label>占用带宽（Hz）<input type="number" min="1" value={value.occupiedBandwidthHz} onChange={e => set("occupiedBandwidthHz", Number(e.target.value))} /></label>
               <label>声源级（dB re 1 μPa @ 1 m）<input type="number" value={value.sourceLevelDb} onChange={e => set("sourceLevelDb", Number(e.target.value))} /></label>
               {(physicalLayer === "Channel1Abstract" || planning && pairedRun) && <label>等效接收噪声功率（dB re 1 μPa²）<input type="number" value={equivalentNoise} onChange={e => setEquivalentNoise(Number(e.target.value))} /><small>抽象接收模型的带内噪声功率，不是模式 B 的每赫兹噪声谱密度。</small></label>}
-            </div><p>参数实际进入运行。中心频率必须在所选环境的离线计算覆盖范围内；更改速率会影响发送时长；自适应模式需检查业务周期容量，配置式 TDMA 需同时检查手工时隙。配置速率不等于有效吞吐量。</p></details>
+            </div><p>参数实际进入运行。中心频率必须在所选环境的离线计算覆盖范围内；更改速率会影响发送时长；自适应模式需检查业务周期容量，手动时隙 TDMA 需同时检查手工时隙。配置速率不等于有效吞吐量。</p></details>
           </section>
           <section id="execution" className="panel form-panel">
             <h2>运行时长</h2>
             <label>通信周期数<input type="number" min="1" step="1" value={value.simulationCycleCount} onChange={e => set("simulationCycleCount", e.target.value)} /></label>
-            {planning ? <p className="property-help">每轮长度取自所选 MAC 的私有规划配置，不再在通用运行设置中编辑。业务不足以在本轮发完时排队到后续轮次；运行结束不会假装全部发送成功。</p> : <p className="property-help">历史执行方式保留原有周期语义；不是轨迹采样次数，也不是每秒帧数。</p>}
-            <div className="duration-preview"><strong>预计仿真时段</strong><b>{coverage.endNs === null ? "请检查周期设置" : `0～${Number(coverage.endNs) / 1e9} s`}</b><small>{planning ? `${Number(value.planningCycleDurationNs) / 1e9} s / 业务周期 × ${value.simulationCycleCount} 周期` : `${Math.max(0, scene.nodes.length - 1)} 个发送节点 × ${Number(slotDurationNs) / 1e9} s / 时隙 × ${value.simulationCycleCount} 周期`}</small></div>
+            {canUseIndependentDetection && <label>探测任务方式<select value={detectionPolicy} onChange={e => setDetectionPolicy(e.target.value)}>
+              <option value="accumulate">跨周期累计观测</option>
+              <option value="MotionBoundAdaptiveTdma">单轮探测 · 按位置规划周期</option>
+              {detectionPolicy === "DynamicAdaptiveTdma" && <option value="DynamicAdaptiveTdma">单轮探测 · 原动态周期</option>}
+            </select></label>}
+            {canUseIndependentDetection && independentDetection
+              ? <p className="property-help">每轮单独汇聚和融合。本轮有效来源不足时记录失败。周期预算最多 180 s。</p>
+              : planning ? <p className="property-help">按所选通信计划执行。未能在本轮发出的业务留待后续轮次。</p> : null}
+            <div className="duration-preview">
+              <strong>{canUseIndependentDetection && independentDetection ? "轨迹覆盖预检上限" : "预计仿真时段"}</strong>
+              <b>{coverage.endNs === null ? "请检查周期设置" : `0～${Number(coverage.endNs) / 1e9} s`}</b>
+              <small>{canUseIndependentDetection && independentDetection
+                ? `${Number(value.planningCycleDurationNs) / 1e9} s / 轮预算 × ${value.simulationCycleCount} 轮`
+                : planning ? `${Number(value.planningCycleDurationNs) / 1e9} s / 业务周期 × ${value.simulationCycleCount} 周期`
+                  : `${Math.max(0, scene.nodes.length - 1)} 个发送节点 × ${Number(slotDurationNs) / 1e9} s / 时隙 × ${value.simulationCycleCount} 周期`}</small>
+            </div>
             {coverage.issues.length > 0 && <details className="parameter-detail coverage-warning"><summary>轨迹覆盖待检查 · {coverage.issues.length} 项</summary>{coverage.issues.map((issue, i) => <p key={i}>{issue}</p>)}</details>}
             <details className="parameter-detail"><summary>重复实验设置（高级）</summary><label>随机序列编号（随机种子）<input inputMode="numeric" value={value.deterministicSeed} onChange={e => set("deterministicSeed", e.target.value)} /></label><small>同一配置和编号可重复实验；换编号用于比较不同随机噪声。</small></details>
           </section>
@@ -1205,13 +1231,13 @@ export function ExperimentAuthoringPage() {
     {savedIssues.length > 0 && <section className="studio-save-note" aria-label="保存校验" aria-live="polite">
       <strong>草稿已保存，以下问题尚待完善，暂不能运行</strong>
       <ul>{savedIssues.map((issue, index) => <li key={index}>{issue}</li>)}</ul>
-      <p>点击“环境与实验参数”，在“资源”中检查环境，在“网络”中配置通信流或应用接收节点；轨迹与收发能力请点击对应节点检查。</p>
+      <p>点击“环境与实验参数”，在“资源”中检查环境，在“网络”中配置通信任务或融合处理节点；轨迹与收发能力请点击对应节点检查。</p>
       <p>{signature === savedSignature ? "修改后再次保存以更新检查结果。启动时还会检查轨迹覆盖与运行条件。" : "以上为上次保存的检查结果；当前有未保存修改，请再次保存更新。"}</p>
     </section>}
     <p className="experiment-control-help">在中间布设节点，右侧编辑所选节点。点击画布空白处或“环境与实验参数”，切回网络与运行配置。</p>
   </section>;
   return <div className="unified-experiment-page authoring-layout" aria-busy={sceneSwitching}>
-    {pendingSceneId !== null && <div className="scene-switch-backdrop"><section role="alertdialog" aria-modal="true" aria-labelledby="scene-switch-title" className="scene-switch-dialog" onKeyDown={event => { if (event.key === "Escape") setPendingSceneId(null); }}><h2 id="scene-switch-title">切换节点场景？</h2><p>未保存的节点修改将丢弃，通信流和处理节点需重新选择。</p><div><button autoFocus onClick={() => setPendingSceneId(null)}>保留当前场景</button><button className="primary-button" onClick={() => switchScene(pendingSceneId)}>确认切换</button></div></section></div>}
+    {pendingSceneId !== null && <div className="scene-switch-backdrop"><section role="alertdialog" aria-modal="true" aria-labelledby="scene-switch-title" className="scene-switch-dialog" onKeyDown={event => { if (event.key === "Escape") setPendingSceneId(null); }}><h2 id="scene-switch-title">切换节点场景？</h2><p>未保存的节点修改将丢弃，通信任务和融合处理节点需重新选择。</p><div><button autoFocus onClick={() => setPendingSceneId(null)}>保留当前场景</button><button className="primary-button" onClick={() => switchScene(pendingSceneId)}>确认切换</button></div></section></div>}
     {sceneSwitching && <div className="scene-switch-progress" role="status">正在切换场景…</div>}
     <fieldset className="studio-editing-surface" disabled={save.isPending || run.isPending || sceneSwitching || pendingSceneId !== null}>
       <ScenarioDesigner draft={scene} onChange={setScene} trajectories={trajectories.data} globalInspector={inspector}
@@ -1247,7 +1273,7 @@ export function ServerWorkspacePage() {
     <>
       <PageHeader
         title="Workspace 资源管理"
-        detail="正式草稿保存在后端项目工作区；浏览器只保存界面偏好。"
+        detail="草稿保存在服务器，可继续编辑。"
       />
       <div className="catalog-actions">
         <Link className="button-link" to="/workspace/environment">

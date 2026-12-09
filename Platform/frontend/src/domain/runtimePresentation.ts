@@ -3,7 +3,7 @@ import { physicalMode, waveformSignalToNoise, type PhysicalMode } from "./result
 import { scientificBer } from "./format";
 
 export const defaultEventKinds = ["SignalArrival", "Reception", "Fusion"];
-export const eventLabels: Record<string, string> = { Transmission: "开始发送", ChannelOutcome: "信道计算", SignalArrival: "实际到达", Reception: "接收完成", Fusion: "融合结果", CycleCommit: "周期完成" };
+export const eventLabels: Record<string, string> = { Transmission: "开始发送", ChannelOutcome: "声传播计算", SignalArrival: "实际到达", Reception: "接收完成", Fusion: "融合结果", CycleCommit: "周期完成" };
 
 /** Pure display selection. The caller retains the original journal for state/statistics. */
 export function displayEvents(events: readonly RunEventDto[], kinds: ReadonlySet<string>, overheard = false) {
@@ -65,7 +65,7 @@ export function qualityAt(events: readonly RunEventDto[], waveformMode: boolean 
   if (waveformMode === true && bits > 0n) ber = scientificBer(Number(errors) / Number(bits));
   return { snr, ber, bits: String(bits), errors: String(errors), crcPass, crcFail,
     receptions, evaluated, missing: receptions - evaluated,
-    basis: waveformMode === "unknown" ? "历史记录未标明物理模式，不推测误码率" : waveformMode ? "已接收帧累计实际误码率" : "最近接收链路 · 理论 BPSK/AWGN" };
+    basis: waveformMode === "unknown" ? "未记录通信仿真方式，无法确定误码率" : waveformMode ? "已接收帧累计实际误码率" : "最近接收链路 · 理论 BPSK/AWGN" };
 }
 
 /** Only the watched event prefix is used; never reveal a future cycle boundary. */

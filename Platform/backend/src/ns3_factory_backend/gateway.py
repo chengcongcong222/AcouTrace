@@ -4,6 +4,7 @@ import asyncio
 import inspect
 import hashlib
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Awaitable, Callable
@@ -49,14 +50,18 @@ def verify_algorithm_process(command: StartRunCommand, pid: int) -> None:
     content = Path(command.authored_definition_path).read_bytes()
     if hashlib.sha256(content).hexdigest() != command.authored_definition_sha256:
         raise WorkerProcessFailure("Frozen run definition checksum mismatch")
-    config = json.loads(content).get("experiment", {})
-    if config.get("mac_mode") != "RegisteredMac":
+    definition = json.loads(content)
+    config = definition.get("experiment", {})
+    expected = definition.get('bearing_evidence_worker_sha256')
+    registered = config.get("mac_mode") == "RegisteredMac"
+    if registered:
+        expected = config.get("mac_algorithm", {}).get("worker_sha256")
+    if expected is None and not registered:
         return
-    expected = config.get("mac_algorithm", {}).get("worker_sha256")
     with Path(f"/proc/{pid}/exe").open("rb") as executable:
         actual = hashlib.file_digest(executable, "sha256").hexdigest()
     if actual != expected:
-        raise WorkerProcessFailure("Actual Worker does not match the frozen algorithm executable")
+        raise WorkerProcessFailure("Actual Worker does not match the frozen executable")
 
 
 def completed_matches_command(
@@ -97,9 +102,15 @@ class WorkerGateway:
         self,
         executable: Path,
         environment_repository_root: Path,
+        bearing_evidence_worker: Path | None = None,
+        detection_v2_worker: Path | None = None,
+        detection_v31_worker: Path | None = None,
     ) -> None:
         self._executable = executable
         self._environment_repository_root = environment_repository_root
+        self._bearing_evidence_worker = bearing_evidence_worker
+        self._detection_v2_worker = detection_v2_worker
+        self._detection_v31_worker = detection_v31_worker
         self.last_stderr_diagnostics = ""
         self._active_processes: set[asyncio.subprocess.Process] = set()
         self._shutting_down = False
@@ -128,14 +139,32 @@ class WorkerGateway:
         process: asyncio.subprocess.Process | None = None
         stderr_task: asyncio.Task[str] | None = None
         try:
+            executable = self._executable
+            child_env = None
+            if command.authored_definition_path:
+                raw = await asyncio.to_thread(Path(command.authored_definition_path).read_bytes)
+                if hashlib.sha256(raw).hexdigest() != command.authored_definition_sha256:
+                    raise WorkerProcessFailure('Frozen run definition checksum mismatch')
+                definition = json.loads(raw)
+                if 'bearing_evidence_worker_sha256' in definition:
+                    task = definition.get('detection_task_v2')
+                    if task and task.get('policy') == 'MotionBoundAdaptiveTdma':
+                        evidence_worker = self._detection_v31_worker
+                    else:
+                        evidence_worker = self._detection_v2_worker if task else self._bearing_evidence_worker
+                    if evidence_worker is None:
+                        raise WorkerProcessFailure('The frozen bearing evidence Worker is unavailable')
+                    executable = evidence_worker
+                    child_env = {**os.environ, 'PLATFORM_BEARING_EVIDENCE': '1'}
             try:
                 process = await asyncio.create_subprocess_exec(
-                    str(self._executable),
+                    str(executable),
                     str(self._environment_repository_root),
                     stdin=asyncio.subprocess.PIPE,
                     stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.PIPE,
                     limit=MAXIMUM_OUTPUT_MESSAGE_BYTES + 2,
+                    env=child_env,
                 )
                 self._active_processes.add(process)
                 if self._shutting_down:

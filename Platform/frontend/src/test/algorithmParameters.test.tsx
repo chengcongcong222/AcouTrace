@@ -22,10 +22,14 @@ describe("installed algorithm configuration", () => {
     expect(screen.getByRole("status").textContent).toBe("25000000");
   });
   it("keeps integer nanoseconds exact and displays durations in seconds", () => {
-    const algorithm = algorithmCatalog.algorithms[0];
+    const base = algorithmCatalog.algorithms[0];
+    const algorithm = { ...base, parameters: base.parameters.map(p => ({ ...p, help: "自动计算物理占用后追加的间隔，通常保持 0。" })) };
+    const original = structuredClone(algorithm);
     const value = algorithmDefaults(algorithm);
     const onChange = vi.fn();
     render(<AlgorithmParameters algorithm={algorithm} value={value} onChange={onChange} />);
+    expect(screen.getByText("在发送和传播时间之外增加的保护间隔，通常保持 0。")).toBeTruthy();
+    expect(algorithm).toEqual(original);
     fireEvent.change(screen.getByLabelText(/额外安全间隔/), { target: { value: "0.000000001" } });
     expect(onChange).toHaveBeenCalledWith({ ...value, parameters: { safety_margin_ns: "1" } });
     expect(screen.queryByLabelText(/时隙长度/)).toBeNull();

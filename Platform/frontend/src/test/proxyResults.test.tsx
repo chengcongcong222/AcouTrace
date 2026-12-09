@@ -32,7 +32,7 @@ test("proxy result filters real sender/receiver and does not invent BER for unde
 test("missing archived reception evidence is explicitly unavailable", () => {
   render(<ProxyResultEvidence source={source} />);
   expect(screen.getByText(/未保存逐链路接收记录/).textContent).toContain("实际 BER：不可用");
-  expect(screen.getByText(/不代表实测多发一收海试/)).toBeTruthy();
+  expect(screen.getByText(/不是同一次多节点海试记录/)).toBeTruthy();
 });
 
 test("receiver and sender filters compose into an exact directed link", async () => {
