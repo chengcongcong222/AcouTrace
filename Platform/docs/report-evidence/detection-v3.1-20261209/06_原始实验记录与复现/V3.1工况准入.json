@@ -1,0 +1,65 @@
+[
+  {
+    "complete": 24,
+    "delivered": 120,
+    "group": "T01",
+    "median_snr": 57.57291461296183,
+    "p05_snr": 47.52720196517756,
+    "passed": true,
+    "sent": 120
+  },
+  {
+    "complete": 24,
+    "delivered": 144,
+    "group": "T02",
+    "median_snr": 42.11535684094686,
+    "p05_snr": 35.10488076268935,
+    "passed": true,
+    "sent": 144
+  },
+  {
+    "complete": 24,
+    "delivered": 168,
+    "group": "T03",
+    "median_snr": 32.242493145884666,
+    "p05_snr": 25.643657698393845,
+    "passed": true,
+    "sent": 168
+  },
+  {
+    "complete": 24,
+    "delivered": 168,
+    "group": "T04",
+    "median_snr": 26.303879738404618,
+    "p05_snr": 18.484871190530313,
+    "passed": true,
+    "sent": 168
+  },
+  {
+    "complete": 24,
+    "delivered": 168,
+    "group": "T04-Reserve",
+    "median_snr": 29.356978785470652,
+    "p05_snr": 21.39091713358351,
+    "passed": true,
+    "sent": 168
+  },
+  {
+    "complete": 24,
+    "delivered": 192,
+    "group": "T05",
+    "median_snr": 22.379761847249252,
+    "p05_snr": 16.681990114452503,
+    "passed": true,
+    "sent": 192
+  },
+  {
+    "complete": 24,
+    "delivered": 192,
+    "group": "T05-Reserve",
+    "median_snr": 25.45402182670973,
+    "p05_snr": 19.69513252312651,
+    "passed": true,
+    "sent": 192
+  }
+]

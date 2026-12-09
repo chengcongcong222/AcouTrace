@@ -1,0 +1,21 @@
+[100%] Building CXX object assembly/CMakeFiles/platform_assembly_scenario_runtime_test.dir/tests/scenario_runtime_test.cpp.o
+[100%] Linking CXX executable platform_assembly_scenario_runtime_test
+[100%] Built target platform_assembly_scenario_runtime_test
+[  0%] Building CXX object planning/CMakeFiles/platform_planning_composite_protocol_cycle_planner_test.dir/tests/composite_protocol_cycle_planner_test.cpp.o
+[100%] Linking CXX executable platform_planning_composite_protocol_cycle_planner_test
+[100%] Built target platform_planning_composite_protocol_cycle_planner_test
+[  0%] Building CXX object assembly/CMakeFiles/platform_assembly_channel2_feature_link_test.dir/tests/channel2_feature_link_test.cpp.o
+[100%] Linking CXX executable platform_assembly_channel2_feature_link_test
+[100%] Built target platform_assembly_channel2_feature_link_test
+Internal ctest changing into directory: /home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/build
+Test project /home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/build
+    Start 48: platform_planning_composite_protocol_cycle_planner_test
+1/3 Test #48: platform_planning_composite_protocol_cycle_planner_test ...   Passed    0.00 sec
+    Start 73: platform_assembly_channel2_feature_link_test
+2/3 Test #73: platform_assembly_channel2_feature_link_test ..............   Passed    0.03 sec
+    Start 80: platform_assembly_scenario_runtime_test
+3/3 Test #80: platform_assembly_scenario_runtime_test ...................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.04 sec

@@ -1,0 +1,77 @@
+{
+  "verified": [
+    {
+      "group": "D02",
+      "run_id": "v31-d02-1421902515",
+      "event_count": 28519,
+      "compared_bits": 19080,
+      "error_bits": 1115,
+      "published_tasks": 1,
+      "shown_ber": "5.84e-2",
+      "max_task_ns": 18938922097
+    },
+    {
+      "group": "D01",
+      "run_id": "v31-d01-281367913",
+      "event_count": 28709,
+      "compared_bits": 19200,
+      "error_bits": 117,
+      "published_tasks": 20,
+      "shown_ber": "6.09e-3",
+      "max_task_ns": 18944677869
+    },
+    {
+      "group": "T05",
+      "run_id": "v31-t05-1952109179",
+      "event_count": 43059,
+      "compared_bits": 28800,
+      "error_bits": 1,
+      "published_tasks": 30,
+      "shown_ber": "3.47e-5",
+      "max_task_ns": 18945459269
+    },
+    {
+      "group": "T04",
+      "run_id": "v31-t04-1448889761",
+      "event_count": 30128,
+      "compared_bits": 25200,
+      "error_bits": 4,
+      "published_tasks": 30,
+      "shown_ber": "1.59e-4",
+      "max_task_ns": 16640815888
+    },
+    {
+      "group": "T03",
+      "run_id": "v31-t03-676765383",
+      "event_count": 30128,
+      "compared_bits": 25200,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 16590641060
+    },
+    {
+      "group": "T02",
+      "run_id": "v31-t02-359729089",
+      "event_count": 20077,
+      "compared_bits": 21600,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 13887044708
+    },
+    {
+      "group": "T01",
+      "run_id": "v31-t01-1715130460",
+      "event_count": 12546,
+      "compared_bits": 18000,
+      "error_bits": 0,
+      "published_tasks": 30,
+      "shown_ber": "0",
+      "max_task_ns": 11482915697
+    }
+  ],
+  "exceptions": [],
+  "origin": "127.0.0.1:8021",
+  "method": "Chromium CDP, replay of formal frozen runs by the same Worker, event and evidence equality checked"
+}
