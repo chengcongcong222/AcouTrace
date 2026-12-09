@@ -1,6 +1,6 @@
 # AcouTrace 水声网络仿真平台
 
-[English](README.md) · [平台介绍页](docs/about/zh-CN.html) · [快速入门](#快速入门) · [技术文档](#技术文档)
+[在线介绍页](https://chengcongcong222.github.io/AcouTrace/about/zh-CN.html) · [English](README.md) · [快速入门](#快速入门) · [技术文档](#技术文档)
 
 AcouTrace 融合海洋环境驱动的声学传播建模、实录信道驱动的通信实验与 ns-3 离散事件网络仿真，为水声通信、网络协议及协同感知定位研究提供可配置、可追溯的实验环境。
 

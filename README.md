@@ -4,7 +4,7 @@
 
 Environment-driven acoustics. Measurement-based channels. Event-driven networks.
 
-[中文介绍](README.zh-CN.md) · [Project introduction](docs/about/index.html) · [Getting started](#getting-started) · [Documentation](#documentation)
+[Project website](https://chengcongcong222.github.io/AcouTrace/) · [中文说明](README.zh-CN.md) · [Getting started](#getting-started) · [Documentation](#documentation)
 
 AcouTrace integrates environment-driven acoustic propagation, measurement-based channel experiments, and ns-3 discrete-event network simulation. It provides a common experimental environment for research on underwater acoustic communication, network protocols, and cooperative sensing and localization.
 
@@ -70,7 +70,7 @@ When reporting experiments using AcouTrace, identify the software repository and
 
 ```text
 AcouTrace: Underwater Acoustic Network Simulation Platform.
-Software repository: https://github.com/chengcongcong222/NS3-BELLHOP-Platform
+Software repository: https://github.com/chengcongcong222/AcouTrace
 Version: the release tag or full commit used in the experiment
 ```
 

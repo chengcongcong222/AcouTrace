@@ -1,6 +1,6 @@
 # AcouTrace 静态介绍页
 
-[English](index.html) · [中文](zh-CN.html) · [技术文档总览](../../Platform/docs/README.md) · [GitHub 信息](repository-metadata.md)
+[在线介绍](https://chengcongcong222.github.io/AcouTrace/) · [English 离线页](index.html) · [中文离线页](zh-CN.html) · [技术文档总览](../../Platform/docs/README.md) · [GitHub 信息](repository-metadata.md)
 
 两页共用本地 CSS 和图像，可直接用浏览器打开。需要通过 HTTP 预览时，从仓库根目录执行：
 
@@ -12,7 +12,7 @@ python3 -m http.server 8768 --bind 127.0.0.1
 
 ## GitHub Pages
 
-在仓库 **Settings → Pages** 中，选择 **Deploy from a branch**，将发布来源设为 `main` 分支的 `/docs` 目录。 `/docs/index.html` 会打开英文介绍页，页首可切换中文。GitHub 记录发布成功后，在 Pages 设置中可以打开网站。
+线上站点从 `main` 分支的 `/docs` 目录发布。 `/docs/index.html` 会打开英文介绍页，页首可切换中文。发布状态和来源在仓库的 **Settings → Pages** 中查看。
 
 上线后，页面中的快速入门和技术资料链接指向 GitHub 仓库。本地离线查阅技术资料可从本文件上方的「技术文档总览」进入。
 
