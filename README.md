@@ -40,6 +40,7 @@ The setup guide covers the reference experiment, recovery of the editable cooper
 ## Documentation
 
 The [documentation index](Platform/docs/README.md) connects installation, research workflows, and archived evidence.
+The [V3.1 acceptance baseline](Platform/docs/acceptance/stable-v3.1-20261209.md) links the tested source, run evidence, and reproducible configuration.
 
 | Topic | Entry point |
 |---|---|

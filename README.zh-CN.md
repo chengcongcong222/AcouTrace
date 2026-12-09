@@ -32,6 +32,7 @@ AcouTrace 融合海洋环境驱动的声学传播建模、实录信道驱动的�
 ## 技术文档
 
 [文档总览](Platform/docs/README.md)连接安装、实验工作流、历史验证和取证记录。
+[V3.1 验收主线](Platform/docs/acceptance/stable-v3.1-20261209.md)提供受测源码、运行证据和复现入口。
 
 | 内容 | 文档入口 |
 |---|---|

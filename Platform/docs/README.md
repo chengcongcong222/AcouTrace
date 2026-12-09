@@ -20,6 +20,7 @@
 
 ## 历史验证 / Verification archives
 
+- [当前验收主线 / Current acceptance baseline](acceptance/stable-v3.1-20261209.md)
 - [系统版本与回退节点 / System checkpoints](acceptance/system-checkpoint-20261105.md)
 - [验收证据索引 / Acceptance evidence index](acceptance/acceptance_evidence_index.md)
 - [V3.0 复测归档](https://github.com/chengcongcong222/NS3-BELLHOP-Platform/tree/docs/detection-v3.0-20261209/Platform/docs/report-evidence/detection-v3.0-20261209)

@@ -69,7 +69,7 @@ def test_slow_catalog_refresh_does_not_block_other_http_routes(tmp_path, monkeyp
     entered, release = threading.Event(), threading.Event()
     calls = []
     catalog = resource_catalog()
-    def load(*_args):
+    def load(*_args, **_kwargs):
         calls.append(1)
         entered.set()
         assert release.wait(5)
@@ -94,7 +94,7 @@ def test_slow_catalog_refresh_does_not_block_other_http_routes(tmp_path, monkeyp
 
 
 def test_invalid_catalog_http_response_is_explicit_and_never_serves_old_data(tmp_path, monkeypatch):
-    def rejected(*_args):
+    def rejected(*_args, **_kwargs):
         raise ResourceCatalogConfigurationError("invalid package")
     monkeypatch.setattr(ResourceCatalog, "from_adapter", rejected)
     app = create_app(BackendSettings(Path("/missing/worker"), tmp_path,
