@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="融合海洋环境建模、实录信道与离散事件网络仿真。">
+  <meta name="theme-color" content="#f3f8fb">
+  <title>AcouTrace 水声网络仿真平台</title>
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="主导航">
+      <a class="brand" href="#overview"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#123e58"/><path d="M5 24Q12 6 20 24T35 16M6 29Q13 18 20 29T34 24" fill="none" stroke="#8fd3cd" stroke-width="2.6" stroke-linecap="round"/></svg>AcouTrace</a>
+      <div class="nav-links">
+        <a href="#overview">概览</a><a href="#architecture">系统架构</a><a href="#experiments">实验能力</a><a href="#start">快速入门</a>
+        <a class="language" lang="en" hreflang="en" href="index.html">English</a>
+        <a href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <h1>AcouTrace</h1>
+          <p class="subtitle">水声网络仿真平台</p>
+          <p>融合海洋环境建模、实录信道与离散事件网络仿真。 面向水声通信、协议评估与协同感知定位，提供输入可冻结、收发可追踪、结果可复核的实验环境。</p>
+          <div class="actions">
+            <a class="action primary" href="#start">快速入门</a>
+            <a class="action" href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">查看仓库 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="../assets/acoustic-event-preview.svg" width="490" height="330" alt="声线路径、实录信道冲激响应和离散事件时间轴示意">
+          <figcaption>声学传播、实录信道与网络事件示意</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="architecture">
+        <div class="section-heading">
+          <div><p class="eyebrow">系统架构</p><h2>从信道资源到网络事件</h2></div>
+          <p>每个实验按配置选择信道路径。几何声场使用离线传播模型。实录信道实验使用 CIR 文件声明的链路及记录条件。</p>
+        </div>
+        <figure class="architecture-desktop">
+          <img src="../assets/architecture.svg" width="1160" height="520" alt="海洋资料经 BELLHOP 形成传播资产，或导入实录冲激响应用于相应实验。ns-3 产生可追溯的收发事件和结果。">
+        </figure>
+        <ul class="architecture-mobile">
+          <li><strong>环境驱动输入</strong>根据支持的水文与地形数据离线构建 BELLHOP 到达资产。</li>
+          <li><strong>实录信道输入</strong>导入相容的信道冲激响应，选择记录所对应的链路配置。</li>
+          <li><strong>实验执行</strong>配置节点、业务、调度及物理层，由 ns-3.47 推进离散事件。</li>
+          <li><strong>运行记录</strong>查阅冻结输入、各节点收发事件和实验结果。</li>
+        </ul>
+        <p class="figure-note">实录结果的适用范围由所选链路、记录时段、频带和标定条件决定。</p>
+      </section>
+      <section class="section" id="experiments">
+        <div class="section-heading"><h2>实验能力</h2><p>在明确的声场、轨迹和通信配置下，检查协议与波形收发过程。</p></div>
+        <div class="cards">
+          <article class="card"><h3>几何声场实验</h3><p>配置移动节点、业务、声场版本和调度。查看实际发送、传播到达及各节点的独立接收结果。</p></article>
+          <article class="card recorded"><h3>实录信道实验</h3><p>直接分析 CIR，回放相容波形，或在相容记录间对照文件恢复情况。</p></article>
+          <article class="card protocol"><h3>协议评估</h3><p>比较配置式 TDMA 和自适应调度。按版本化的 C++ 规划接口接入受支持的 MAC 算法。</p></article>
+        </div>
+        <div class="screens">
+          <figure class="screen">
+            <a href="../assets/geometric-run.png"><img src="../assets/geometric-run.png" width="1800" height="1050" loading="lazy" alt="实际几何声场回放，展示移动节点、深度和通信事件"></a>
+            <figcaption><strong>几何声场运行回放</strong>V3.1 浅水仿真实验中的节点位置、深度剖面和收发事件。</figcaption>
+          </figure>
+          <figure class="screen">
+            <a href="../assets/recorded-channel.png"><img src="../assets/recorded-channel.png" width="1600" height="1050" loading="lazy" alt="实际 Blue 1 信道冲激响应热图"></a>
+            <figcaption><strong>实录信道分析</strong>公开 Blue 1 信道记录的时变冲激响应。</figcaption>
+          </figure>
+        </div>
+        <h3 class="workflow-title">实验配置与复现</h3>
+        <ol class="workflow">
+          <li><h3>配置</h3><p>选择场景、节点、信道与业务。</p></li>
+          <li><h3>冻结</h3><p>绑定资产版本和执行设置。</p></li>
+          <li><h3>执行</h3><p>启动对应模式并记录收发事件。</p></li>
+          <li><h3>复核</h3><p>按原始配置查看或重放结果。</p></li>
+        </ol>
+      </section>
+      <section class="section" id="start">
+        <div class="section-heading"><h2>快速入门</h2><p>正式实现位于 Platform/。构建说明涵盖 C++23、ns-3.47、离线依赖与声场资产。</p></div>
+        <div class="quick">
+          <div class="setup">
+            <h3>已有部署</h3>
+            <pre><code>./start-platform.sh start
+./start-platform.sh status</code></pre>
+            <p>启动后使用程序报告的访问地址，保存的运行配置会随原入口加载。</p>
+            <h3>新部署</h3>
+            <p>按平台指南准备依赖及参考环境，再启动参考实验。</p>
+          </div>
+          <ul class="resource-links">
+            <li><a href="../../Platform/README.md">平台使用说明</a><span>安装、启动与状态检查</span></li>
+            <li><a href="../../Platform/BUILDING.md">构建要求</a><span>C++23、ns-3.47 与离线依赖</span></li>
+            <li><a href="../../Platform/docs/README.md">技术文档总览</a><span>查阅声场来源、实录信道、算法及历史记录</span></li>
+            <li><a href="../../Platform/docs/acceptance/yellow-river-cases-20261105/README.md">浅水案例恢复</a><span>恢复可编辑的协同通信工程案例</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" id="citation">
+        <div class="section-heading"><h2>数据来源与引用</h2><p>引用时记录实际使用的发布标签或完整提交 SHA，并附冻结配置、声场与信道版本。原始科学资料的出处及软件依赖许可见仓库说明。</p></div>
+        <ul class="source-links">
+          <li><a href="https://www.nsnam.org/">ns-3</a></li>
+          <li><a href="https://oalib-acoustics.org/">BELLHOP</a></li>
+          <li><a href="https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/">NOAA WOA23</a></li>
+          <li><a href="https://www.gebco.net/">GEBCO</a></li>
+          <li><a href="https://uwa-channels.github.io/">UWA Channel Library</a></li>
+        </ul>
+        <p class="citation"><a href="../../Platform/docs/distribution-sources.md">软件及数据来源</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><a href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">AcouTrace on GitHub</a><span>历史名称 NS3-BELLHOP-Platform</span></div>
+  </footer>
+</body>
+</html>

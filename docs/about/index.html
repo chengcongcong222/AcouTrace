@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Environment-driven acoustics. Measurement-based channels. Event-driven networks.">
+  <meta name="theme-color" content="#f3f8fb">
+  <title>AcouTrace — Underwater Acoustic Network Simulation Platform</title>
+  <link rel="alternate" hreflang="zh-CN" href="zh-CN.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#overview"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#123e58"/><path d="M5 24Q12 6 20 24T35 16M6 29Q13 18 20 29T34 24" fill="none" stroke="#8fd3cd" stroke-width="2.6" stroke-linecap="round"/></svg>AcouTrace</a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#experiments">Experiments</a><a href="#start">Get started</a>
+        <a class="language" lang="zh-CN" hreflang="zh-CN" href="zh-CN.html">中文</a>
+        <a href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <h1>AcouTrace</h1>
+          <p class="subtitle">Underwater Acoustic Network Simulation Platform</p>
+          <p>Environment-driven acoustics. Measurement-based channels. Event-driven networks. Configure acoustic communication, network protocols, and cooperative sensing experiments with traceable inputs and outputs.</p>
+          <div class="actions">
+            <a class="action primary" href="#start">Get started</a>
+            <a class="action" href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">View repository <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="../assets/acoustic-event-preview.svg" width="490" height="330" alt="Schematic of acoustic paths, a recorded channel response, and a network event timeline">
+          <figcaption>Illustrative acoustic paths, recorded responses, and network events</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="container">
+      <section class="section" id="architecture">
+        <div class="section-heading">
+          <div><p class="eyebrow">Architecture</p><h2>From channel inputs to network events</h2></div>
+          <p>Each experiment selects its channel source. The geometric path uses a modeled acoustic field. The recorded path runs with the link and recording conditions declared in its CIR data.</p>
+        </div>
+        <figure class="architecture-desktop">
+          <img src="../assets/architecture.svg" width="1160" height="520" alt="Environment-derived BELLHOP assets or recorded channel impulse responses supply an ns-3 experiment. Frozen inputs, event traces and results support review.">
+        </figure>
+        <ul class="architecture-mobile">
+          <li><strong>Environment-driven input</strong>Build BELLHOP arrival assets offline from supported oceanographic and bathymetric inputs.</li>
+          <li><strong>Recorded input</strong>Import a compatible channel impulse response and select its link configuration.</li>
+          <li><strong>Experiment execution</strong>Configure nodes, traffic, scheduling and the physical layer. ns-3.47 advances the discrete-event execution.</li>
+          <li><strong>Run evidence</strong>Review the frozen inputs, transmitter and receiver events, and recorded results.</li>
+        </ul>
+        <p class="figure-note">Recorded-channel results apply to their selected link, time window, frequency and calibration conditions.</p>
+      </section>
+      <section class="section" id="experiments">
+        <div class="section-heading"><h2>Research workflows</h2><p>Review communication behavior under configured environmental or recorded conditions.</p></div>
+        <div class="cards">
+          <article class="card"><h3>Geometric network experiments</h3><p>Set up mobile nodes, traffic, a versioned acoustic field and a scheduling policy. Review transmission, propagation and separate reception outcomes.</p></article>
+          <article class="card recorded"><h3>Recorded-channel experiments</h3><p>Analyze a CIR directly, replay a compatible signal, or compare file recovery across compatible recordings.</p></article>
+          <article class="card protocol"><h3>Protocol evaluation</h3><p>Compare configured TDMA and adaptive scheduling. The documented C++ MAC interface supports extensions within its versioned planning contract.</p></article>
+        </div>
+        <div class="screens">
+          <figure class="screen">
+            <a href="../assets/geometric-run.png"><img src="../assets/geometric-run.png" width="1800" height="1050" loading="lazy" alt="Actual AcouTrace geometric replay showing a node map, a depth profile and communication events"></a>
+            <figcaption><strong>Geometric experiment replay</strong>Nodes, depth profile and Tx/Rx timeline in a V3.1 shallow-water simulation.</figcaption>
+          </figure>
+          <figure class="screen">
+            <a href="../assets/recorded-channel.png"><img src="../assets/recorded-channel.png" width="1600" height="1050" loading="lazy" alt="Actual AcouTrace recorded-channel analysis showing a Blue 1 impulse response heatmap"></a>
+            <figcaption><strong>Recorded-channel analysis</strong>Time-varying CIR analysis for the public Blue 1 recording.</figcaption>
+          </figure>
+        </div>
+        <h3 class="workflow-title">From inputs to a reproducible run</h3>
+        <ol class="workflow">
+          <li><h3>Configure</h3><p>Select a scenario, channel and traffic.</p></li>
+          <li><h3>Freeze</h3><p>Bind asset versions and execution settings.</p></li>
+          <li><h3>Execute</h3><p>Run the selected mode and record events.</p></li>
+          <li><h3>Evaluate</h3><p>Review or replay results against the original inputs.</p></li>
+        </ol>
+      </section>
+      <section class="section" id="start">
+        <div class="section-heading"><h2>Get started</h2><p>The maintained implementation lives in Platform/. The setup guides cover C++23, ns-3.47, offline tooling, and acoustic assets.</p></div>
+        <div class="quick">
+          <div class="setup">
+            <h3>Existing installation</h3>
+            <pre><code>./start-platform.sh start
+./start-platform.sh status</code></pre>
+            <p>Open the address reported by the launcher. Saved profiles hold the working configuration.</p>
+            <h3>New installation</h3>
+            <p>Use the setup guide to prepare the reference assets and dependencies before starting the reference experiment.</p>
+          </div>
+          <ul class="resource-links">
+            <li><a href="../../Platform/README.md">Platform guide</a><span>Install, start and inspect the service</span></li>
+            <li><a href="../../Platform/BUILDING.md">Build requirements</a><span>C++23, ns-3.47 and offline dependencies</span></li>
+            <li><a href="../../Platform/docs/README.md">Experiment documentation</a><span>Environment provenance, CIR analysis, algorithms and archived evidence</span></li>
+            <li><a href="../../Platform/docs/acceptance/yellow-river-cases-20261105/README.md">Recover cooperative cases</a><span>Editable shallow-water engineering examples</span></li>
+          </ul>
+        </div>
+      </section>
+      <section class="section" id="citation">
+        <div class="section-heading"><h2>Sources and citation</h2><p>Cite the actual platform release tag or full commit SHA alongside the experiment configuration, channel assets, and source data. Attribution and dependency notices are documented in the repository.</p></div>
+        <ul class="source-links">
+          <li><a href="https://www.nsnam.org/">ns-3</a></li>
+          <li><a href="https://oalib-acoustics.org/">BELLHOP</a></li>
+          <li><a href="https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/">NOAA WOA23</a></li>
+          <li><a href="https://www.gebco.net/">GEBCO</a></li>
+          <li><a href="https://uwa-channels.github.io/">UWA Channel Library</a></li>
+        </ul>
+        <p class="citation"><a href="../../Platform/docs/distribution-sources.md">Software and data sources</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><a href="https://github.com/chengcongcong222/NS3-BELLHOP-Platform">AcouTrace on GitHub</a><span>Formerly NS3-BELLHOP-Platform</span></div>
+  </footer>
+</body>
+</html>

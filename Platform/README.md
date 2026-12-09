@@ -1,7 +1,8 @@
-# NS3-BELLHOP Platform
+# AcouTrace Platform
 
-This directory is the C++23/ns-3.47 Platform implementation. The current main
-version and deployed usage are described in the [repository entry](../README.md).
+This directory contains the maintained C++23/ns-3.47 implementation.
+See the [project introduction](../docs/about/index.html), [中文首页](../README.zh-CN.md)
+or [technical documentation index](docs/README.md) for navigation.
 The editable 5 m / 15 m cooperative cases are installed with
 `scripts/install_yellow_river_cases.py`; their full inputs are versioned in
 `acceptance/yellow_river_cases_v1.json`.
@@ -9,7 +10,16 @@ The editable 5 m / 15 m cooperative cases are installed with
 `Acceptance4Node` and `Extended6Node` remain historical compatibility presets.
 The original bootstrap below creates `reference-shallow-water-v1`; it does not
 restore a user's current drafts, results, or locally installed UWA datasets.
-Existing deployments should use `../start-platform.sh` and their saved profile.
+Existing deployments use their saved profile. Run these commands from the repository root:
+
+```sh
+./start-platform.sh start
+./start-platform.sh status
+```
+
+To rebuild the editable shallow-water cases on a configured installation, use the
+[case recovery instructions](docs/acceptance/yellow-river-cases-20261105/README.md).
+Existing Windows desktop shortcuts can continue to open the saved WSL deployment.
 
 ## Offline preparation and one-command launch
 
@@ -68,7 +78,7 @@ P0-S5-05 is built only from a clean committed revision. The canonical builder
 performs an ns-3 ON Release build and test, builds the frontend from the
 repository-supplied npm cache, assembles the locked Python wheelhouse and
 reference environment, audits binary dependencies, and emits a deterministic
-archive plus SHA-256 sidecar:
+archive plus SHA-256 sidecar. Run the builder from the repository root:
 
 ```sh
 python3 Platform/release/build_release.py \
