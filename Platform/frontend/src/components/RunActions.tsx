@@ -18,8 +18,8 @@ export function RunActions({ runId, compact = false, lifecycle }: { runId: strin
   const { edit, rerun, timing } = action.data;
   return <div className={`run-actions ${compact ? "compact" : ""}`}>
     <div className="run-action-buttons">{edit.available && edit.experiment_draft_id ? <Link title="打开原实验的当前草稿；可能已包含本次运行之后的修改" to={`/workspace/experiment?draft=${encodeURIComponent(edit.experiment_draft_id)}`}>修改本实验</Link> : <span title={edit.reason ?? undefined}>原草稿不可编辑</span>}
-      <button disabled={!rerun.available || repeat.isPending} title={rerun.reason ?? "用本次冻结配置重新计算；创建新记录，不覆盖当前运行"} onClick={() => repeat.mutate()}>{repeat.isPending ? "正在创建新运行…" : "按原配置重新运行"}</button></div>
-    {!compact && <><p className="run-action-meaning">修改：打开原实验的当前草稿；重新运行：使用本次冻结配置，不读取后续草稿修改。
+      <button disabled={!rerun.available || repeat.isPending} title={rerun.reason ?? "按本次实验配置重新运行，并保留当前结果"} onClick={() => repeat.mutate()}>{repeat.isPending ? "正在创建新运行…" : "按原配置重新运行"}</button></div>
+    {!compact && <><p className="run-action-meaning">修改实验可继续编辑；重新运行沿用本次配置。
       {edit.reason && <span className="run-edit-reason"> {edit.reason}</span>}</p>
       {timing && !timing.slot_contains_airtime_and_guard && <p className="run-timing-warning">本次配置的时隙为 {formatNanoseconds(timing.configured_slot_duration_ns).split(" (")[0]}，仅数据发送与保护时间就至少需要 {formatNanoseconds(timing.minimum_slot_duration_ns).split(" (")[0]}。请先修改时隙；直接重跑同一配置仍会失败。</p>}</>}
     {repeat.error && <ErrorState error={repeat.error} />}

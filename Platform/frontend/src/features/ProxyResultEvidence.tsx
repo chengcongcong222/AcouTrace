@@ -23,7 +23,7 @@ export function ProxyResultEvidence({ source, receptions }: {
   const bits = decisions.reduce((sum, r) => sum + BigInt(r.payload_bit_count), 0n);
   const errors = decisions.reduce((sum, r) => sum + BigInt(r.bit_error_count), 0n);
   return <div className="proxy-result-evidence">
-    <p>实录样本驱动的代理网络。链路共时性、建模时延和噪声分配是仿真假设，不代表实测多发一收海试。</p>
+    <p>使用实录信道样本组成模拟网络；不是同一次多节点海试记录。</p>
     {!!source.transmitter_modulations?.length && <p>逐节点混合调制：
       {source.transmitter_modulations.map(m => `N${m.node_id} ${m.modulation.toUpperCase()}${m.modulation !== "Osdm" && source.receiver_clock ? ` ${source.receiver_clock.baseband_rate_hz/100} bit/s` : ""}`).join("；")}。
       其他发送节点继承全局 OSDM；接收机使用冻结的发送节点调制配置，不进行盲识别。</p>}

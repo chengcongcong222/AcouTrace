@@ -20,7 +20,7 @@ it("distinguishes backend NotFound from transport unavailable", async () => {
 
   installApi({ "/authoring/drafts?kind=environment": { body: [] }, "/environments/offline/authoring-inputs": new Error("connection refused") });
   renderRoute("/environments/offline");
-  expect(await screen.findByText("后端连接不可用")).toBeTruthy();
+  expect(await screen.findByText("无法连接仿真服务")).toBeTruthy();
   expect(screen.getByText("TransportUnavailable")).toBeTruthy();
 });
 
@@ -38,7 +38,7 @@ it("offers Chinese recovery guidance and keeps API diagnostics collapsed by defa
 it("shows actionable proxy binding errors without requiring technical details", () => {
   render(<ErrorState error={new ApiFailure("ApiFailure","RecordedProxyInvalid",
     "缺少物理接收链路 N1 → N2，包含旁听链路也须绑定；未推断反向信道。")} />);
-  expect(screen.getByRole("alert").querySelector("span")!.textContent).toContain("缺少物理接收链路 N1 → N2");
+  expect(screen.getByRole("alert").querySelector("span")!.textContent).toContain("链路 N1 → N2 未配置信道");
   expect(screen.getByRole("alert").querySelector("details")!.open).toBe(false);
 });
 

@@ -140,6 +140,9 @@ class PlanningExecutionPlanner final : public planning::internal::IProtocolCycle
   PlanningExecutionPlanner(const ExperimentDefinition& definition,std::string run_id,PlanningEnvironment environment,
       contracts::IPlanningEvidenceSink* evidence=nullptr)
       : definition_(definition),run_id_(std::move(run_id)),environment_(std::move(environment)),evidence_(evidence) {}
+  void BindDynamicEndWindow(contracts::SimDuration duration) noexcept {
+    dynamic_end_window_ = duration;
+  }
   auto uses_flow_planning() const noexcept -> bool override {
     const auto& d=definition_.get();
     return d.planning() && d.planning()->mac_algorithm && d.planning()->mac_algorithm->interface=="planning-mac-v2";
@@ -195,7 +198,7 @@ class PlanningExecutionPlanner final : public planning::internal::IProtocolCycle
     if(d.mac().mode == MacMode::kAdaptiveTdma) {
       auto policy = AdaptiveTdmaPolicy::Create(d.planning()->cycle_duration, d.planning()->safety_margin);
       if(!policy) return std::unexpected(policy.error());
-      AdaptiveTdmaMacPlanner mac{*policy};
+      AdaptiveTdmaMacPlanner mac{*policy, dynamic_end_window_};
       return CompositeProtocolCyclePlanner{routing, mac}.Build(world, structure, input);
     }
     if(d.mac().mode == MacMode::kRegistered) {
@@ -210,6 +213,7 @@ class PlanningExecutionPlanner final : public planning::internal::IProtocolCycle
   std::string run_id_;
   std::optional<PlanningEnvironment> environment_;
   contracts::IPlanningEvidenceSink* evidence_{};
+  contracts::SimDuration dynamic_end_window_ = contracts::SimDuration::Zero();
 };
 
 inline auto MaximumAssetPropagationTail(const environment::internal::AcousticFieldAsset& asset)

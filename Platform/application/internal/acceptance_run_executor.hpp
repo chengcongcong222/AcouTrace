@@ -43,6 +43,7 @@
 #include "internal/waveform_phy.hpp"
 #include "internal/node_waveform_phy.hpp"
 #include "internal/planning_execution.hpp"
+#include "internal/local_propagation_budget.hpp"
 
 namespace ns3_factory::application::internal {
 
@@ -336,6 +337,7 @@ struct WaveformExecutionOptions final {
   phy::internal::WaveformPhyConfig phy;
   phy::internal::IWaveformReceptionObserver* observer = nullptr;
   std::map<contracts::NodeId,phy::internal::WaveformPhyConfig> node_modems{};
+  assembly::internal::IAcceptedFeatureObserver* feature_observer = nullptr;
 };
 
 struct ScalarSamplingExecutionOptions final {
@@ -372,6 +374,9 @@ class RunExecutionExecutor final : public IRunExecutor {
     file_frames_=std::move(frames);
   }
   void BindPlanningEvidence(contracts::IPlanningEvidenceSink* sink) noexcept { planning_evidence_=sink; }
+  void BindDetectionTasks(std::optional<assembly::internal::DetectionTaskTiming> timing) noexcept {
+    detection_tasks_ = timing;
+  }
   explicit RunExecutionExecutor(
       const environment::internal::EnvironmentAssetRepository& environments)
       noexcept
@@ -491,11 +496,21 @@ class RunExecutionExecutor final : public IRunExecutor {
     std::optional<phy::internal::NodeWaveformPhy> node_waveform;
     struct ResultObserver final : phy::internal::IWaveformReceptionObserver {
       phy::internal::IWaveformReceptionObserver* downstream = nullptr;
+      auto WantsGeometryDiagnostics() const noexcept -> bool override {
+        return downstream && downstream->WantsGeometryDiagnostics();
+      }
+      void ObserveGeometryReception(const phy::internal::GeometryReceptionDiagnostic& row) noexcept override {
+        if(downstream) downstream->ObserveGeometryReception(row);
+      }
       std::vector<WaveformSummary> rows;
       std::vector<phy::internal::WaveformReceptionSummary> measurements;
       std::vector<phy::internal::RecordedMixtureSummary> mixtures;
       bool capture_file_bytes = false;
       std::map<std::uint64_t, std::pair<bool, std::vector<std::uint8_t>>> decisions;
+      void ObserveReceivedFrame(contracts::TransmissionId id, contracts::NodeId receiver,
+          std::span<const std::byte> frame, bool crc) noexcept override {
+        if(downstream) downstream->ObserveReceivedFrame(id, receiver, frame, crc);
+      }
       void ObserveBytes(contracts::TransmissionId id, contracts::NodeId,
                         std::span<const std::byte> data, bool crc) noexcept override {
         if(!capture_file_bytes || decisions.size() >= 512 || data.size() > 2104) return;
@@ -546,7 +561,7 @@ class RunExecutionExecutor final : public IRunExecutor {
             "Waveform settings do not match the Experiment PHY configuration"});
       }
       auto created_tx =
-          phy::internal::WaveformTxPhy::Create(waveform_->phy, waveform_store);
+          phy::internal::WaveformTxPhy::Create(waveform_->phy, waveform_store, waveform_->observer);
       auto created_rx = phy::internal::WaveformRxPhy::Create(
           waveform_->phy, waveform_store, &result_observer, recorded_.get());
       if(!created_tx) return std::unexpected(created_tx.error());
@@ -598,6 +613,8 @@ class RunExecutionExecutor final : public IRunExecutor {
             &trace);
       if(!created) return std::unexpected(created.error());
       feature_application.emplace(std::move(*created));
+      if(waveform_) feature_application->BindEvidenceObserver(waveform_->feature_observer);
+      if(detection_tasks_) feature_application->BindTaskTiming(*detection_tasks_);
       if(!frozen_bearing_inputs_.empty()) {
         auto frozen=feature_application->BindFrozenInputs(frozen_bearing_inputs_);
         if(!frozen)return std::unexpected(frozen.error());
@@ -676,6 +693,13 @@ class RunExecutionExecutor final : public IRunExecutor {
       generic_planner=PlanningExecutionPlanner{experiment,run_id.value(),PlanningEnvironment{
           std::cref(*acoustic_channel),scenario.environment().asset_id,"fnv1a64:"+checksum,checksum},planning_evidence_};
     }
+    if(detection_tasks_ && detection_tasks_->dynamic_period) {
+      const auto end_window = detection_tasks_->cycle_end_guard > SimDuration::Zero()
+          ? std::optional{detection_tasks_->cycle_end_guard}
+          : CheckedAdd(detection_tasks_->calculation_time, detection_tasks_->state_preparation_time);
+      if(!end_window) return std::unexpected(Error{ErrorCode::kOverflow,"Detection end window overflows"});
+      generic_planner.BindDynamicEndWindow(*end_window);
+    }
     ConstantNoise noise{
         experiment.phy().equivalent_noise_power_db_re_1upa2};
     DeterministicRxPhy deterministic_rx;
@@ -741,9 +765,26 @@ class RunExecutionExecutor final : public IRunExecutor {
         }
         airtimes.push_back({n.node_id,n.capability.can_transmit ? duration : SimDuration::Zero()});
       }
-      const auto tail = recorded_ ? RecordedPropagationTail(*recorded_,*airtime)
+      auto tail = recorded_ ? RecordedPropagationTail(*recorded_,*airtime)
                                   : MaximumAssetPropagationTail(*asset);
       if(!tail) return std::unexpected(tail.error());
+      if(detection_tasks_ && detection_tasks_->cycle_end_guard > SimDuration::Zero()) {
+        if(recorded_ || !waveform_)
+          return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Local TDMA requires geometric waveform execution"});
+        const auto padding = SimDuration::FromNanoseconds(static_cast<NanosecondCount>(
+            std::ceil(1.0e9 / waveform_->phy.modulation.sample_rate_hz)) + 1);
+        const auto global = CheckedAdd(*tail, padding);
+        if(!global) return std::unexpected(Error{ErrorCode::kOverflow,"Sample padding exceeds propagation budget"});
+        tail = *global;
+        const auto frequency = frequency_policy->Select(asset->frequency_hz(), experiment.phy().center_frequency_hz);
+        if(!frequency) return std::unexpected(frequency.error());
+        const auto* bound_tracks = dynamic_cast<const trajectory::BoundTrajectories*>(trajectories_.get());
+        runtime.BindTaskPropagationBudget([asset, frequency = *frequency, bound_tracks,
+            horizon = experiment.planning()->cycle_duration, padding, global = *global]
+            (const WorldSnapshot& snapshot, std::span<const NodeTrafficDemand> demands) {
+          return BuildLocalPropagationBudget(*asset, frequency, bound_tracks, snapshot, demands, horizon, padding, global);
+        });
+      }
       auto occupied = CheckedAdd(*airtime, *tail);
       if(occupied) occupied = CheckedAdd(*occupied, experiment.planning()->safety_margin);
       if(!occupied || *occupied > experiment.planning()->cycle_duration)
@@ -891,6 +932,7 @@ class RunExecutionExecutor final : public IRunExecutor {
       const environment::internal::EnvironmentAssetRepository>
       environments_;
   std::optional<WaveformExecutionOptions> waveform_;
+  std::optional<assembly::internal::DetectionTaskTiming> detection_tasks_;
   std::vector<assembly::internal::GeneratedFeatureReport> frozen_bearing_inputs_;
   std::vector<std::vector<std::byte>> file_frames_;
   std::shared_ptr<const contracts::INodeTrajectory> trajectories_;

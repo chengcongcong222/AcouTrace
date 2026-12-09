@@ -120,6 +120,10 @@ class BackendSettings:
     authoring_reference_asset_root: Path | None = None
     trajectory_generator_executable: Path | None = None
     environment_asset_publisher_executable: Path | None = None
+    bearing_evidence_worker: Path | None = None
+    detection_v2_worker: Path | None = None
+    detection_v31_worker: Path | None = None
+    detection_v2_fusion_ns: int | None = None
 
 
 class HttpModel(BaseModel):
@@ -457,7 +461,9 @@ def create_app(
     ocean_acquisition_lock = asyncio.Lock()
     algorithms = AlgorithmCatalog(settings.worker_executable)
     selected_gateway = gateway or WorkerGateway(
-        settings.worker_executable, settings.environment_repository_root
+        settings.worker_executable, settings.environment_repository_root,
+        settings.bearing_evidence_worker, settings.detection_v2_worker,
+        settings.detection_v31_worker,
     )
     run_manifests: dict[str, RunManifest] = {}
     run_executions: dict[str, Execution] = {}
@@ -910,6 +916,30 @@ def create_app(
                 payload["waveform_noise_psd_db_re_1upa2_per_hz"] = 0.0
                 payload.pop("osdm", None)
         planning = payload.get("execution_mode") == "PlanningV1"
+        bearing_worker_sha256 = None
+        detection_policy = payload.get('detection_task_policy')
+        motion_bound = detection_policy == 'MotionBoundAdaptiveTdma'
+        if detection_policy not in (None, 'DynamicAdaptiveTdma', 'MotionBoundAdaptiveTdma'):
+            raise CatalogError('InvalidRequest', '无效的探测任务方式。')
+        if detection_policy or payload.get('capture_bearing_evidence') is True:
+            if (not planning or physical_override is not None
+                    or payload.get('physical_layer') != 'Channel2Waveform'
+                    or payload.get('waveform_modulation') not in (('Bfsk', 'Osdm') if motion_bound else ('Bfsk',))
+                    or payload.get('workload') != 'BearingFusion'
+                    or payload.get('mac_mode') != 'AdaptiveTdma'
+                    or payload.get('routing_mode') != 'Direct'):
+                raise CatalogError('InvalidRequest', '请选择兼容的模式 B 调制、直接发送及自适应 TDMA。')
+            if motion_bound:
+                worker = settings.detection_v31_worker
+            else:
+                worker = settings.detection_v2_worker if detection_policy else settings.bearing_evidence_worker
+            if worker is None or (detection_policy and (settings.detection_v2_fusion_ns or 0) <= 0):
+                raise CatalogError('EvidenceUnavailable', '该探测方式的运行程序尚未配置。')
+            from .algorithm_installation import digest as executable_digest
+            try:
+                bearing_worker_sha256 = await run_in_threadpool(executable_digest, worker)
+            except OSError as error:
+                raise CatalogError('EvidenceUnavailable', '无法读取复测采集程序。') from error
         frozen_algorithm = await algorithms.freeze(payload)
         flow_scoped = frozen_algorithm is not None and frozen_algorithm["interface"] == "planning-mac-v2"
         current_issues = validate_payload("experiment", payload)
@@ -1107,6 +1137,19 @@ def create_app(
         if flow_scoped:
             from .planning_authoring import v3_integer_boundary
             definition = v3_integer_boundary(definition, encode=True)
+        if bearing_worker_sha256 is not None:
+            definition['bearing_evidence_worker_sha256'] = bearing_worker_sha256
+        if detection_policy:
+            experiment = definition['experiment']
+            if (int(experiment['minimum_bearing_points']) < 5 or
+                    int(experiment['planning_cycle_duration_ns']) > 180_000_000_000):
+                raise CatalogError('InvalidRequest', '单轮探测至少需要 5 个独立方位来源，周期预算最多 180 秒。')
+            definition['detection_task_v2'] = {
+                'policy': detection_policy, 'fusion_calculation_ns': settings.detection_v2_fusion_ns,
+                'state_preparation_ns': 0,
+            }
+            if motion_bound:
+                definition['detection_task_v2']['cycle_end_guard_ns'] = 100_000_000
         encoded = json.dumps(definition, ensure_ascii=False, sort_keys=True,
                              separators=(",", ":")).encode()
         digest = hashlib.sha256(encoded).hexdigest()
@@ -1436,7 +1479,8 @@ def create_app(
     @app.get("/runs/{run_id}/definition-context", response_model=RunDefinitionContext)
     async def get_run_definition_context(run_id: str) -> RunDefinitionContext:
         snapshot = await catalog.get(run_id)
-        context = make_run_context(snapshot, run_executions.get(run_id), run_manifests.get(run_id))
+        execution = run_executions.get(run_id) or (await catalog.captured_command(run_id)).execution
+        context = make_run_context(snapshot, execution, run_manifests.get(run_id))
         return context.model_copy(update={"actions": await actions_for(run_id)})
 
     async def validate_repeat(snapshot: RunSnapshot, command, *, full: bool = False):
@@ -1521,6 +1565,8 @@ def create_app(
             for run_id in ids:
                 run_manifests.pop(run_id, None)
                 run_executions.pop(run_id, None)
+                (authoring_root / 'bearing-evidence' / f'{run_id}.json').unlink(missing_ok=True)
+                (authoring_root / 'bearing-evidence' / f'{run_id}.json.partial').unlink(missing_ok=True)
             # Frozen definitions can be shared by repeats. Only reclaim ones no
             # remaining run/group references; never remove environments or tracks.
             referenced = {s.authored_definition_sha256 for s in await catalog.list_runs()}
@@ -1549,6 +1595,19 @@ def create_app(
         if provenance and "recorded_proxy" in provenance:
             from .recorded_proxy import reception_evidence
             provenance["proxy_receptions"] = await reception_evidence(catalog, run_id)
+        if provenance and provenance.get('physical_layer') == 'Channel2Waveform':
+            from .bearing_evidence import airtime_summary, detection_task_summary, load_bearing_capture
+            capture = await run_in_threadpool(load_bearing_capture, authoring_root,
+                                              snapshot.run_id, snapshot.authored_definition_sha256)
+            if capture:
+                provenance['bearing_capture_available'] = True
+                provenance['payload_airtime'] = airtime_summary(capture[1], int(result.projection.transmission_count))
+                tasks = detection_task_summary(capture[1], int(result.projection.cycle_count))
+                if tasks is not None:
+                    provenance['detection_tasks'] = tasks
+                    if provenance['payload_airtime']:
+                        provenance['transmitted_frame_bits'] = str(sum(
+                            4 * len(frame['frame_hex']) for frame in capture[1]['tx_frames']))
         return RunResultResource(
             run_id=result.run_id,
             experiment_id=snapshot.experiment_id,
@@ -1564,6 +1623,20 @@ def create_app(
             visualization=result.visualization,
             provenance=provenance,
         )
+
+    @app.get('/runs/{run_id}/bearing-evidence', response_class=Response)
+    async def get_bearing_evidence(run_id: str) -> Response:
+        from .bearing_evidence import load_bearing_capture
+
+        await catalog.get_result(run_id)
+        snapshot = await catalog.get(run_id)
+        capture = await run_in_threadpool(load_bearing_capture, authoring_root,
+                                          snapshot.run_id, snapshot.authored_definition_sha256)
+        if capture is None:
+            raise CatalogError('EvidenceUnavailable', '本次运行没有保存原始通信和方位记录。')
+        return Response(capture[0], media_type='application/json', headers={
+            'Content-Disposition': f'attachment; filename="{snapshot.run_id}-bearing-evidence.json"',
+        })
 
     async def evidence_for(run_id: str) -> AcceptanceEvidenceBundle:
         result = await catalog.get_result(run_id)

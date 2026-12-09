@@ -37,7 +37,7 @@ function ResourcePlots({ environmentId, buildId }: { environmentId?: string; bui
     Math.abs(ray.source_depth_m - data.source_depths_m[source]) <= Math.max(1e-5, Math.abs(ray.source_depth_m) * 1e-6);
   const selectedRays = matchingRay ? ray.rays.filter(r => rayAngle === "all" || String(r.angle_degrees) === rayAngle) : [];
   return <section className="acoustic-plots" aria-label="Bellhop 信道图">
-    <header><div><h2>水声信道</h2><small>{data?.available ? `${compactNumber(data.frequency_hz / 1000)} kHz · 离线计算结果` : "读取正式离线计算结果"}</small></div>
+    <header><div><h2>水声信道</h2><small>{data?.available ? `${compactNumber(data.frequency_hz / 1000)} kHz · 离线计算结果` : "正在加载声线图…"}</small></div>
       <strong>声线路径</strong></header>
     {query.isPending && <p role="status">正在校验并读取声线…</p>}{query.error && <><ErrorState error={query.error} /><button onClick={() => query.refetch()}>重试</button></>}
     {data && !data.available && <p>{data.reason}</p>}

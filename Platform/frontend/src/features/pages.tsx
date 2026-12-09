@@ -21,6 +21,7 @@ import {
 import { ScenarioTopology } from "../components/ScenarioTopology";
 import { PublishedEnvironmentProfile } from "../components/EnvironmentProfile";
 import { formatBer, formatFrequency, formatNanoseconds } from "../domain/format";
+import { configurationLabel, physicalModeLabel, productLabel } from "../productLanguage";
 import { PRODUCT_METADATA } from "../productMetadata";
 
 function useRequiredParams(...names: string[]): string[] | null {
@@ -52,23 +53,23 @@ export function OverviewPage() {
   const recentResult = results.data?.at(-1);
   return (
     <>
-      <PageHeader title="平台概览" detail="来自后端按 Run 创建顺序发布的实时只读摘要，无浏览器伪造指标。" />
+      <PageHeader title="平台概览" detail="最近实验与结果概览" />
       <section className="metric-grid">
         <MetricCard label="环境" value={environments.data?.length ?? 0} />
         <MetricCard label="场景版本" value={scenarios.data?.length ?? 0} />
         <MetricCard label="实验" value={experiments.data?.length ?? 0} />
         <MetricCard label="运行" value={runItems.length} />
-        <MetricCard label="Completed" value={runItems.filter((item) => item.lifecycle === "Completed").length} />
-        <MetricCard label="Failed" value={runItems.filter((item) => item.lifecycle === "Failed").length} />
+        <MetricCard label="已完成" value={runItems.filter((item) => item.lifecycle === "Completed").length} />
+        <MetricCard label="运行失败" value={runItems.filter((item) => item.lifecycle === "Failed").length} />
       </section>
       <section className="two-column">
         <article className="panel">
-          <h2>最近一次 Run</h2>
-          {recentRun ? <Link to={`/runs/${recentRun.run_id}`}>#{recentRun.catalog_sequence} · {recentRun.run_id} · {recentRun.lifecycle}</Link> : <p>暂无 Run</p>}
+          <h2>最近运行</h2>
+          {recentRun ? <Link to={`/runs/${recentRun.run_id}`}>{experiments.data?.find(e => e.experiment_id === recentRun.experiment_id && e.version === recentRun.experiment_version)?.name ?? "查看运行"} · {productLabel(recentRun.lifecycle)}</Link> : <p>暂无运行</p>}
         </article>
         <article className="panel">
-          <h2>最近正式 Result</h2>
-          {recentResult ? <Link to={`/results/${recentResult.run_id}`}>#{recentResult.catalog_sequence} · {recentResult.run_id}</Link> : <p>暂无 Result</p>}
+          <h2>最近结果</h2>
+          {recentResult ? <Link to={`/results/${recentResult.run_id}`}>{experiments.data?.find(e => e.experiment_id === recentResult.experiment_id && e.version === recentResult.experiment_version)?.name ?? "查看结果"}</Link> : <p>暂无结果</p>}
         </article>
       </section>
     </>
@@ -128,13 +129,31 @@ export function ScenarioDetailPage() {
   if (!params) return <ErrorState error={new ApiFailure("NotFound", "NotFound", "Scenario route is malformed.")} />;
   if (query.isPending || query.error) return <QueryState query={query} />;
   const item = query.data;
-  return <><PageHeader title={`${item.name} · v${item.version}`} detail="节点能力、初始几何和环境绑定的只读版本。" /><section className="panel"><dl className="inline-fields"><Field label="ScenarioId">{item.scenario_id}</Field><Field label="Environment"><Link to={`/environments/${item.environment.environment_asset_id}`}>{item.environment.environment_asset_id}</Link> · v{item.environment.asset_format_version}</Field><Field label="轨迹输入">运行前生成并绑定轨迹；资源详情尚未发布</Field><Field label="案例应用接收点">{item.fusion_center_node_id === null ? "未指定" : `Node ${item.fusion_center_node_id}`}</Field></dl></section><section className="panel"><h2>Initial topology</h2><ScenarioTopology scenario={item} /></section><section className="panel"><h2>Nodes</h2><table><thead><tr><th>ID / role</th><th>初始配置</th><th>TX / RX</th><th>Duplex</th><th>Initial position (m)</th><th>轨迹生成输入速度 (m/s)</th></tr></thead><tbody>{item.nodes.map((node) => { const velocity = node.initial_velocity; const moving = velocity.x_meters_per_second !== 0 || velocity.y_meters_per_second !== 0 || velocity.z_meters_per_second !== 0; return <tr key={node.node_id}><td>{node.node_id}{node.node_id === item.fusion_center_node_id ? " · 应用接收点" : " · Participant"}</td><td>{moving ? "Moving" : "Fixed"}</td><td>{node.can_transmit ? "TX" : "—"} / {node.can_receive ? "RX" : "—"}</td><td>{node.duplex_mode}</td><td>{node.initial_position.x_meters}, {node.initial_position.y_meters}, {node.initial_position.z_meters}</td><td>{velocity.x_meters_per_second}, {velocity.y_meters_per_second}, {velocity.z_meters_per_second}</td></tr>; })}</tbody></table></section></>;
+  return <><PageHeader title={`${item.name} · 版本 ${item.version}`} detail="场景节点、初始位置与通信能力。" />
+    <section className="panel"><dl className="inline-fields"><Field label="实验环境"><Link to={`/environments/${item.environment.environment_asset_id}`}>查看实验环境</Link></Field>
+      <Field label="初始融合处理节点">{item.fusion_center_node_id === null ? "未指定" : `N${item.fusion_center_node_id}`}</Field></dl></section>
+    <section className="panel"><h2>节点布设</h2><ScenarioTopology scenario={item} /></section>
+    <section className="panel"><h2>节点配置</h2><table><thead><tr><th>节点编号</th><th>收发能力</th><th>双工方式</th><th>初始位置（m）</th><th>初始速度（m/s）</th></tr></thead><tbody>
+      {item.nodes.map(node => <tr key={node.node_id}><td>N{node.node_id}</td><td>{node.can_transmit ? "可发送" : "不可发送"} / {node.can_receive ? "可接收" : "不可接收"}</td>
+        <td>{configurationLabel(node.duplex_mode)}</td><td>{node.initial_position.x_meters}, {node.initial_position.y_meters}, {node.initial_position.z_meters}</td>
+        <td>{node.initial_velocity.x_meters_per_second}, {node.initial_velocity.y_meters_per_second}, {node.initial_velocity.z_meters_per_second}</td></tr>)}</tbody></table></section></>;
+
 }
 
 export function ExperimentCatalogPage() {
   const query = useQuery(queries.experiments());
   if (query.isPending || query.error) return <QueryState query={query} />;
-  return <><PageHeader title="网络实验" detail="选择已发布实验直接运行，或在工作区配置网络、通信和仿真参数。" /><div className="catalog-actions"><Link className="button-link" to="/workspace/experiment">配置新实验</Link><span>真实 Run 只能由已发布 Experiment version 创建。</span></div><div className="card-grid">{query.data.map((item) => <article className="panel" key={`${item.experiment_id}:${item.version}`}><div className="panel-title"><Link to={`/experiments/${item.experiment_id}/versions/${item.version}`}>{item.name}</Link><span>v{item.version}</span></div><dl><Field label="用途">{item.fusion.acceptance_profile === "Acceptance4Node" ? "Acceptance4Node · 第三方验收基准" : "Extended6Node · 扩展示例（非第三方验收）"}</Field><Field label="节点场景">{item.scenario.scenario_id} · v{item.scenario.version}</Field><Field label="路由 / 信道接入">{item.routing.mode} / {item.mac.mode}</Field><Field label="通信配置">{item.phy.bit_rate_bits_per_second} bit/s · {item.phy.rx_quality_mode}</Field><Field label="仿真周期">{item.simulation_cycle_count}</Field></dl></article>)}</div></>;
+  return <><PageHeader title="网络实验" detail="选择已保存的实验开始运行，或进入工作台配置新的实验。" />
+    <div className="catalog-actions"><Link className="button-link" to="/workspace/experiment">配置新实验</Link></div>
+    <div className="card-grid">{query.data.map(item => <article className="panel" key={`${item.experiment_id}:${item.version}`}><div className="panel-title">
+      <Link to={`/experiments/${item.experiment_id}/versions/${item.version}`}>{item.name}</Link><span>版本 {item.version}</span></div><dl>
+      <Field label="实验任务">{item.fusion.workload === "CommunicationOnly" ? "通信性能实验" : "方位探测与定位"}</Field>
+      <Field label="节点场景"><Link to={`/scenarios/${item.scenario.scenario_id}/versions/${item.scenario.version}`}>查看节点布设</Link></Field>
+      <Field label="路由 / MAC">{configurationLabel(item.routing.mode)} / {configurationLabel(item.mac.mode)}</Field>
+      <Field label="通信仿真方式">{physicalModeLabel(item.phy.physical_layer)}</Field>
+      <Field label="通信传输速率">{item.phy.bit_rate_bits_per_second} bit/s</Field>
+      <Field label="通信周期数">{item.simulation_cycle_count}</Field></dl></article>)}</div></>;
+
 }
 
 function RunExperimentButton({ experiment }: { experiment: ExperimentDto }) {
@@ -147,7 +166,7 @@ function RunExperimentButton({ experiment }: { experiment: ExperimentDto }) {
       navigate(`/runs/${run.run_id}`);
     },
   });
-  return <div><button type="button" disabled={mutation.isPending} onClick={() => mutation.mutate()}>{mutation.isPending ? "正在创建真实运行…" : "开始仿真"}</button>{mutation.error && <ErrorState error={mutation.error} />}</div>;
+  return <div><button type="button" disabled={mutation.isPending} onClick={() => mutation.mutate()}>{mutation.isPending ? "正在启动…" : "开始仿真"}</button>{mutation.error && <ErrorState error={mutation.error} />}</div>;
 }
 
 export function ExperimentDetailPage() {
@@ -156,8 +175,22 @@ export function ExperimentDetailPage() {
   if (!params) return <ErrorState error={new ApiFailure("NotFound", "NotFound", "Experiment route is malformed.")} />;
   if (query.isPending || query.error) return <QueryState query={query} />;
   const item = query.data;
-  const profile = item.fusion.acceptance_profile === "Acceptance4Node" ? "Acceptance4Node · 第三方验收基准" : "Extended6Node · 扩展示例（非第三方验收）";
-  return <><PageHeader title={`${item.name} · v${item.version}`} detail="完整 backend DTO，只读；Run 仅提交 Experiment identity/version。" /><section className="panel action-panel"><div><strong>{profile}</strong><p>Experiment → Start Run → Monitor → Result → Acceptance</p></div><RunExperimentButton experiment={item} /></section><section className="two-column"><article className="panel"><h2>Protocol</h2><dl><Field label="Scenario"><Link to={`/scenarios/${item.scenario.scenario_id}/versions/${item.scenario.version}`}>{item.scenario.scenario_id} · v{item.scenario.version}</Link></Field><Field label="Routing">{item.routing.mode}</Field><Field label="MAC">{item.mac.mode}</Field><Field label="Slot / Guard">{item.mac.slot_duration_ns === null ? "自动规划" : formatNanoseconds(item.mac.slot_duration_ns)} / {item.mac.guard_interval_ns === null ? "算法内计算" : formatNanoseconds(item.mac.guard_interval_ns)}</Field><Field label="Fusion period limit">{formatNanoseconds(item.fusion.maximum_fusion_period_ns)}</Field></dl></article><article className="panel"><h2>PHY / Execution</h2><dl><Field label="Rate">{item.phy.bit_rate_bits_per_second} bit/s</Field><Field label="Center / Bandwidth">{formatFrequency(item.phy.center_frequency_hz)} / {formatFrequency(item.phy.occupied_bandwidth_hz)}</Field><Field label="Source / noise">{item.phy.source_level_db_re_1upa_at_1m} dB / {item.phy.equivalent_noise_power_db_re_1upa2} dB</Field><Field label="BER evidence">{item.phy.rx_quality_mode}</Field><Field label="Cycles / Seed">{item.simulation_cycle_count} / {item.deterministic_seed}</Field></dl></article></section></>;
+  return <><PageHeader title={`${item.name} · 版本 ${item.version}`} detail="实验配置" />
+    <section className="panel action-panel"><strong>{item.fusion.workload === "CommunicationOnly" ? "通信性能实验" : "方位探测与定位"}</strong><RunExperimentButton experiment={item} /></section>
+    <section className="two-column"><article className="panel"><h2>通信协议</h2><dl>
+      <Field label="节点场景"><Link to={`/scenarios/${item.scenario.scenario_id}/versions/${item.scenario.version}`}>查看节点布设</Link></Field>
+      <Field label="路由">{configurationLabel(item.routing.mode)}</Field><Field label="MAC">{configurationLabel(item.mac.mode)}</Field>
+      <Field label="时隙长度 / 保护时间">{item.mac.slot_duration_ns === null ? "自动规划" : formatNanoseconds(item.mac.slot_duration_ns)} / {item.mac.guard_interval_ns === null ? "自动计算" : formatNanoseconds(item.mac.guard_interval_ns)}</Field>
+    </dl></article><article className="panel"><h2>通信参数</h2><dl>
+      <Field label="通信仿真方式">{physicalModeLabel(item.phy.physical_layer)}</Field>
+      <Field label="通信传输速率">{item.phy.bit_rate_bits_per_second} bit/s</Field>
+      <Field label="中心频率 / 带宽">{formatFrequency(item.phy.center_frequency_hz)} / {formatFrequency(item.phy.occupied_bandwidth_hz)}</Field>
+      <Field label="声源级">{item.phy.source_level_db_re_1upa_at_1m} dB re 1 μPa @ 1 m</Field>
+      {item.phy.physical_layer === "Channel1Abstract" && <><Field label="接收噪声功率">{item.phy.equivalent_noise_power_db_re_1upa2} dB re 1 μPa²</Field><Field label="接收模型">{configurationLabel(item.phy.rx_quality_mode)}</Field></>}
+    </dl></article><article className="panel"><h2>运行设置</h2><dl>
+      <Field label="通信周期数">{item.simulation_cycle_count}</Field><Field label="随机序列编号">{item.deterministic_seed}</Field>
+    </dl></article></section></>;
+
 }
 
 export { RunCatalogPage } from "./runLibrary";

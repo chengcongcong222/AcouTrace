@@ -21,8 +21,8 @@
 .resource-experiment-shell .recorded-setup { grid-column:1; grid-row:1; overflow:auto; }
 .resource-experiment-shell .recorded-parameters { grid-column:3; grid-row:1; overflow:auto; }
 .resource-experiment-shell .recorded-center .recorded-link-scene { height:65%; }
-.resource-experiment-shell .inspector-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
-.resource-experiment-shell .inspector-tabs button { padding:8px 4px; white-space:nowrap; }
+.resource-experiment-shell .inspector-tabs { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.65fr) minmax(0,.8fr); gap:4px; }
+.resource-experiment-shell .experiment-inspector .inspector-tabs button { min-width:0; padding:8px 4px; white-space:normal; }
 .run-mode-select { width:auto; min-width:0; max-width:100%; padding:6px; font-size:13px; }
 .runtime-stat-heading { flex-wrap:wrap; gap:6px; }
 .osdm-settings > p { margin:6px 0; font-size:13px; }

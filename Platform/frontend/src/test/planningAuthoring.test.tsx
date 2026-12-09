@@ -44,9 +44,9 @@ async function openNew() {
 }
 
 async function addFlow(source: string, destination: string, index: number) {
-  await userEvent.click(screen.getByRole("button", { name: "添加单向通信流" }));
-  await userEvent.selectOptions(screen.getByLabelText(`源节点 ${index}`), source);
-  await userEvent.selectOptions(screen.getByLabelText(`目的节点 ${index}`), destination);
+  await userEvent.click(screen.getByRole("button", { name: "添加单向通信任务" }));
+  await userEvent.selectOptions(screen.getByLabelText(`发送节点 ${index}`), source);
+  await userEvent.selectOptions(screen.getByLabelText(`接收节点 ${index}`), destination);
 }
 
 describe("PlanningV1 experiment authoring", () => {
@@ -54,11 +54,11 @@ describe("PlanningV1 experiment authoring", () => {
     const twoNodes = { ...scene, payload: { ...scene.payload, nodes: nodes.slice(0, 2), trajectory_bindings: (scene.payload.trajectory_bindings as Array<{ node_id: string }>).slice(0, 2) } };
     const { records, fetch } = server(undefined, twoNodes); await openNew();
     expect(screen.queryByText(/支持 3～6 个节点/)).toBeNull();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
     await addFlow("0", "1", 1); await addFlow("1", "0", 2);
-    expect(screen.getByLabelText("物理层实现").getAttribute("disabled")).toBeNull();
-    expect((screen.getByLabelText("物理层实现") as HTMLSelectElement).value).toBe("Both");
-    await userEvent.selectOptions(screen.getByLabelText("物理层实现"), "Channel1Abstract");
+    expect(screen.getByLabelText("通信仿真方式").getAttribute("disabled")).toBeNull();
+    expect((screen.getByLabelText("通信仿真方式") as HTMLSelectElement).value).toBe("Both");
+    await userEvent.selectOptions(screen.getByLabelText("通信仿真方式"), "Channel1Abstract");
     await userEvent.click(screen.getByRole("button", { name: "保存并运行" }));
     await waitFor(() => expect(fetch.mock.calls.some(([url]) => String(url) === "/authoring/experiments/planning-experiment/runs")).toBe(true));
     expect(records.get("scenario")!.payload.nodes).toHaveLength(2);
@@ -69,26 +69,26 @@ describe("PlanningV1 experiment authoring", () => {
     const nativeConfirm = vi.spyOn(window, "confirm");
     const alternate = { ...scene, draft_id: "other-scene", name: "同编号的另一场景" };
     server(undefined, scene, [alternate]); await openNew();
-    await userEvent.selectOptions(screen.getByLabelText("当前算法的固定处理节点"), "0");
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
+    await userEvent.selectOptions(screen.getByLabelText("融合处理节点"), "0");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
     await addFlow("0", "1", 1);
     await userEvent.selectOptions(screen.getByLabelText("使用已有节点场景"), "other-scene");
     expect(screen.getByRole("alertdialog", { name: "切换节点场景？" })).toBeTruthy();
     expect(nativeConfirm).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "保留当前场景" }));
-    expect(screen.getByLabelText("源节点 1")).toBeTruthy();
+    expect(screen.getByLabelText("发送节点 1")).toBeTruthy();
     await userEvent.selectOptions(screen.getByLabelText("使用已有节点场景"), "other-scene");
     await userEvent.click(screen.getByRole("button", { name: "确认切换" }));
     await screen.findByDisplayValue("同编号的另一场景");
-    expect(screen.queryByLabelText("源节点 1")).toBeNull();
-    expect(screen.getByText(/通信流和应用接收点已清空/)).toBeTruthy();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "BearingFusion");
-    expect((screen.getByLabelText("当前算法的固定处理节点") as HTMLSelectElement).value).toBe("");
-    await userEvent.selectOptions(screen.getByLabelText("当前算法的固定处理节点"), "1");
-    expect(screen.queryByText(/通信流和应用接收点已清空/)).toBeNull();
+    expect(screen.queryByLabelText("发送节点 1")).toBeNull();
+    expect(screen.getByText(/场景已切换，请在“网络”中重新设置通信任务和融合处理节点/)).toBeTruthy();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "BearingFusion");
+    expect((screen.getByLabelText("融合处理节点") as HTMLSelectElement).value).toBe("");
+    await userEvent.selectOptions(screen.getByLabelText("融合处理节点"), "1");
+    expect(screen.queryByText(/场景已切换，请在“网络”中重新设置通信任务和融合处理节点/)).toBeNull();
     await userEvent.selectOptions(screen.getByLabelText("使用已有节点场景"), "");
     await userEvent.click(screen.getByRole("button", { name: "确认切换" }));
-    expect((screen.getByLabelText("当前算法的固定处理节点") as HTMLSelectElement).value).toBe("");
+    expect((screen.getByLabelText("融合处理节点") as HTMLSelectElement).value).toBe("");
     expect((screen.getByLabelText("场景名称") as HTMLInputElement).value).toBe("未命名节点场景");
   });
 
@@ -133,8 +133,8 @@ describe("PlanningV1 experiment authoring", () => {
     expect((screen.getByLabelText("MAC") as HTMLSelectElement).value).toMatch(/^platform.adaptive-tdma@1.0.0@/);
     expect(screen.queryByLabelText("每个时隙（s）")).toBeNull();
     expect(screen.queryByLabelText("时隙保护时间（s）")).toBeNull();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
-    expect(screen.queryByLabelText("当前算法的固定处理节点")).toBeNull();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
+    expect(screen.queryByLabelText("融合处理节点")).toBeNull();
     await addFlow("0", "1", 1); await addFlow("1", "0", 2); await addFlow("0", "2", 3);
     fireEvent.change(screen.getByLabelText("每周期包数 3"), { target: { value: "2" } });
     await userEvent.click(screen.getByRole("button", { name: "保存实验草稿" }));
@@ -146,15 +146,15 @@ describe("PlanningV1 experiment authoring", () => {
     for (const field of ["slot_duration_ns", "guard_interval_ns", "adaptive_tdma", "fusion_receiver_node_id", "target_x_m", "minimum_bearing_points", "network_update_interval_cycles"]) expect(payload).not.toHaveProperty(field);
     expect(records.get("scenario")!.payload.fusion_center_node_id).toBeNull();
     page.unmount(); renderRoute("/workspace/experiment?draft=planning-experiment");
-    await waitFor(() => expect((screen.getByLabelText("源节点 1") as HTMLSelectElement).value).toBe("0"));
-    expect((screen.getByLabelText("目的节点 2") as HTMLSelectElement).value).toBe("0");
+    await waitFor(() => expect((screen.getByLabelText("发送节点 1") as HTMLSelectElement).value).toBe("0"));
+    expect((screen.getByLabelText("接收节点 2") as HTMLSelectElement).value).toBe("0");
     expect((screen.getByLabelText("每周期包数 3") as HTMLInputElement).value).toBe("2");
     expect(screen.getByText("0～60 s")).toBeTruthy();
   });
 
   it("removes inactive algorithm and workload parameters when switching a saved draft", async () => {
     const { records } = server(); const page = await openNew();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
     await addFlow("0", "1", 1);
     await userEvent.selectOptions(screen.getByLabelText("MAC"), "Tdma");
     expect(screen.queryByLabelText("时隙安全余量（s）")).toBeNull();
@@ -165,38 +165,38 @@ describe("PlanningV1 experiment authoring", () => {
     expect(records.get("experiment")!.payload).not.toHaveProperty("adaptive_tdma");
     await userEvent.selectOptions(screen.getByLabelText("MAC"), "AdaptiveTdma");
     fireEvent.change(screen.getByLabelText("时隙安全余量（s）"), { target: { value: "0.25" } });
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "BearingFusion");
-    await userEvent.selectOptions(screen.getByLabelText("当前算法的固定处理节点"), "0");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "BearingFusion");
+    await userEvent.selectOptions(screen.getByLabelText("融合处理节点"), "0");
     await userEvent.click(screen.getByRole("button", { name: "保存实验草稿" }));
     await waitFor(() => expect(records.get("experiment")?.revision).toBe(2));
     expect(records.get("experiment")!.payload).toMatchObject({ fusion_receiver_node_id: "0", adaptive_tdma: { safety_margin_ns: "250000000" } });
     for (const field of ["flows", "slot_duration_ns", "guard_interval_ns"]) expect(records.get("experiment")!.payload).not.toHaveProperty(field);
     expect(records.get("scenario")!.payload.fusion_center_node_id).toBeNull();
     page.unmount(); renderRoute("/workspace/experiment?draft=planning-experiment");
-    await waitFor(() => expect((screen.getByLabelText("当前算法的固定处理节点") as HTMLSelectElement).value).toBe("0"));
-    expect(screen.queryByText(/通信流和应用接收点已清空/)).toBeNull();
+    await waitFor(() => expect((screen.getByLabelText("融合处理节点") as HTMLSelectElement).value).toBe("0"));
+    expect(screen.queryByText(/场景已切换，请在“网络”中重新设置通信任务和融合处理节点/)).toBeNull();
   });
 
   it("saves incomplete communication drafts but never launches implicit traffic", async () => {
     const { fetch, records } = server(); await openNew();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
-    expect(screen.getByText("请先添加通信流。")).toBeTruthy();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
+    expect(screen.getByText("请先添加通信任务。")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "保存并运行" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("至少需要一条显式通信流");
+    expect((await screen.findByRole("alert")).textContent).toContain("至少需要一条通信任务");
     expect(records.get("experiment")!.payload.flows).toEqual([]);
     expect(fetch.mock.calls.some(([url]) => String(url).endsWith("/runs"))).toBe(false);
   });
 
   it("shows both server validation lists after a successful draft save and keeps stale checks explicit while editing", async () => {
-    const issues = { scenario: ["每个节点必须且只能绑定一条正式轨迹"], experiment: ["普通通信必须配置至少一条显式业务流"] };
+    const issues = { scenario: ["每个节点必须且只能绑定一条节点轨迹"], experiment: ["普通通信必须配置至少一条显式业务流"] };
     const { fetch, records } = server(undefined, scene, [], issues); await openNew();
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
     await userEvent.click(screen.getByRole("button", { name: "保存实验草稿" }));
     const checks = await screen.findByRole("region", { name: "保存校验" });
-    expect(within(checks).getByText("节点场景：每个节点必须且只能绑定一条正式轨迹")).toBeTruthy();
+    expect(within(checks).getByText("节点场景：每个节点必须且只能绑定一条节点轨迹")).toBeTruthy();
     expect(within(checks).getByText("实验配置：普通通信必须配置至少一条显式业务流")).toBeTruthy();
     expect(within(checks).getByText(/暂不能运行/)).toBeTruthy();
-    expect(within(checks).getByText(/在“网络”中配置通信流或应用接收节点/)).toBeTruthy();
+    expect(within(checks).getByText(/在“网络”中配置通信任务或融合处理节点/)).toBeTruthy();
     expect(screen.getByText(/已保存 · 尚有待完善项/)).toBeTruthy();
     expect(fetch.mock.calls.some(([url]) => String(url).endsWith("/runs"))).toBe(false);
     await addFlow("0", "1", 1);

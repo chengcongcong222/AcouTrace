@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <optional>
 #include <cstdint>
 #include <limits>
 #include <span>
@@ -30,6 +31,7 @@ struct NodeTrafficDemand final {
   std::uint64_t queued_packet_count;
   std::uint64_t ready_packet_count;
   SimDuration maximum_packet_airtime;
+  std::optional<SimDuration> sender_propagation_tail{};
 };
 
 class PlanningInput final {
@@ -53,6 +55,9 @@ class PlanningInput final {
             "Planning demand contains a duplicate node"});
       }
       if(demand.maximum_packet_airtime < SimDuration::Zero() ||
+         (demand.sender_propagation_tail &&
+          (*demand.sender_propagation_tail < SimDuration::Zero() ||
+           *demand.sender_propagation_tail > maximum_propagation_tail)) ||
          ((demand.queued_packet_count || demand.ready_packet_count) &&
           demand.maximum_packet_airtime == SimDuration::Zero())) {
         return std::unexpected(Error{ErrorCode::kInvalidArgument,
@@ -76,6 +81,9 @@ class PlanningInput final {
   }
   auto demands() const noexcept -> std::span<const NodeTrafficDemand> { return demands_; }
   auto maximum_propagation_tail() const noexcept -> SimDuration { return tail_; }
+  auto propagation_tail(const NodeTrafficDemand& demand) const noexcept -> SimDuration {
+    return demand.sender_propagation_tail.value_or(tail_);
+  }
   auto allow_receiver_overlap() const noexcept -> bool { return allow_receiver_overlap_; }
   auto emission_quantum() const noexcept -> SimDuration { return emission_quantum_; }
 
@@ -169,7 +177,7 @@ class PlanningInput final {
           "Planned sender has no valid airtime or transmit capability"});
     }
     const auto occupied = CheckedAdd(found->maximum_packet_airtime,
-                                    input.maximum_propagation_tail());
+                                    input.propagation_tail(*found));
     if(!occupied) return std::unexpected(Error{ErrorCode::kOverflow,
         "Planned physical occupancy overflows"});
     const auto end = CheckedAdd(opportunity.eligible_at, *occupied);

@@ -38,7 +38,7 @@ describe("simulation workbench user journeys", () => {
     expect(screen.getByRole("heading", { name: "通信与运行参数" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "基于此案例创建实验" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "运行默认实验" }));
-    expect(await screen.findByText("场景初始几何 · 当前通信事件")).toBeTruthy();
+    expect(await screen.findByText("节点初始位置")).toBeTruthy();
     expect(document.body.textContent).toContain("case-launched-run");
     const post = fetchMock.mock.calls.find((call) => call[1]?.method === "POST");
     expect(JSON.parse(String(post?.[1]?.body))).toEqual({ experiment_id: experiment.experiment_id, experiment_version: experiment.version });
@@ -55,7 +55,7 @@ describe("simulation workbench user journeys", () => {
     renderRoute("/workspace/environment");
     expect(await screen.findByRole("img", { name: "草稿声速剖面" })).toBeTruthy();
     expect(screen.queryByText("高级手工编辑")).toBeNull();
-    expect(screen.getByLabelText("请求 SSP 深度上限（m）")).toBeTruthy();
+    expect(screen.getByLabelText("水文数据最大深度（m）")).toBeTruthy();
     expect(screen.getByLabelText("声场计算距离（m）")).toBeTruthy();
     expect(screen.queryByText("地形来源")).toBeNull();
     const name = screen.getByLabelText("环境名称");
@@ -99,13 +99,13 @@ describe("simulation workbench user journeys", () => {
     installApi({ ...catalog, "/authoring/drafts?kind=experiment": { body: [{ kind: "experiment", draft_id: "legacy-tdma", name: "旧配置式实验", payload: {}, revision: 1, created_at: "2026-09-17", updated_at: "2026-09-17", validation_issues: [] }] } }); renderRoute("/workspace/experiment?draft=legacy-tdma");
     await screen.findByLabelText("MAC");
     await userEvent.click(screen.getByRole("button", { name: "网络" }));
-    const group = screen.getByText("配置式 TDMA · 私有高级参数").closest("details")!;
+    const group = screen.getByText("手动时隙 TDMA · 算法参数").closest("details")!;
     expect(group.open).toBe(false);
     for (const label of ["每个时隙（s）", "时隙保护时间（s）", "重新规划间隔（周期）"]) {
       expect(screen.getByLabelText(label).closest("details")).toBe(group);
     }
     expect(group.textContent).toContain("按手工时隙轮流发送");
-    expect(screen.getByRole("option", { name: "配置式 TDMA · 节点按时隙轮流发送" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "手动时隙 TDMA · 节点按时隙轮流发送" })).toBeTruthy();
     expect(screen.queryByRole("option", { name: /^自适应 TDMA/ })).toBeNull();
   });
 
@@ -143,25 +143,25 @@ describe("simulation workbench user journeys", () => {
       "/runs/channel2-run": { body: launched },
     });
     renderRoute("/workspace/experiment");
-    expect(await screen.findByLabelText("物理层实现")).toBeTruthy();
+    expect(await screen.findByLabelText("通信仿真方式")).toBeTruthy();
     await userEvent.selectOptions(screen.getByLabelText("使用已有节点场景"), "scene-a");
-    await userEvent.click(screen.getByRole("button", { name: "物理模式" }));
+    await userEvent.click(screen.getByRole("button", { name: "通信仿真方式" }));
     expect(screen.getByRole("option", { name: "模式 A · 快速网络仿真" })).toBeTruthy();
     expect(screen.getByRole("option", { name: "模式 B · 波形通信仿真" })).toBeTruthy();
     expect(screen.queryByLabelText("通信速率（bit/s）")).toBeNull();
     await userEvent.click(screen.getByText("通信设备参数 · 高级设置"));
     expect(screen.getByText("发送比特率")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "网络" }));
-    await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
-    await userEvent.click(screen.getByRole("button", { name: "添加单向通信流" }));
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
+    await userEvent.click(screen.getByRole("button", { name: "添加单向通信任务" }));
     const source = nodes.find(node => node.can_transmit)!;
     const destination = nodes.find(node => node.can_receive && node.node_id !== source.node_id)!;
-    await userEvent.selectOptions(screen.getByLabelText("源节点 1"), source.node_id);
-    await userEvent.selectOptions(screen.getByLabelText("目的节点 1"), destination.node_id);
+    await userEvent.selectOptions(screen.getByLabelText("发送节点 1"), source.node_id);
+    await userEvent.selectOptions(screen.getByLabelText("接收节点 1"), destination.node_id);
     expect(screen.queryByLabelText("算法最少有效观测数")).toBeNull();
     await userEvent.selectOptions(screen.getByLabelText("路由"), "ShortestPath");
-    await userEvent.click(screen.getByRole("button", { name: "物理模式" }));
-    await userEvent.selectOptions(screen.getByLabelText("物理层实现"), "Channel2Waveform");
+    await userEvent.click(screen.getByRole("button", { name: "通信仿真方式" }));
+    await userEvent.selectOptions(screen.getByLabelText("通信仿真方式"), "Channel2Waveform");
     await userEvent.selectOptions(screen.getByLabelText("接收波形噪声"), "Awgn");
     fireEvent.change(screen.getByLabelText(/噪声功率谱密度/), { target: { value: "75" } });
     await userEvent.click(screen.getByRole("button", { name: "保存实验草稿" }));
@@ -176,7 +176,7 @@ describe("simulation workbench user journeys", () => {
     // Changing configuration after the explicit save must be saved again before launch.
     await userEvent.selectOptions(screen.getByLabelText("调制方式"), "Bfsk");
     await userEvent.click(await screen.findByRole("button", { name: "保存并运行" }));
-    expect(await screen.findByText("场景初始几何 · 当前通信事件")).toBeTruthy();
+    expect(await screen.findByText("节点初始位置")).toBeTruthy();
     const update = fetchMock.mock.calls.find(call => call[1]?.method === "PUT" && String(call[0]).includes("/experiment/"));
     expect(JSON.parse(String(update?.[1]?.body)).payload.waveform_modulation).toBe("Bfsk");
     expect(fetchMock).toHaveBeenCalledWith("/authoring/experiments/experiment-waveform/runs", expect.objectContaining({ method: "POST", headers: { "If-Match": "2" } }));
@@ -201,8 +201,8 @@ describe("simulation workbench user journeys", () => {
     });
     renderRoute("/workspace/experiment?draft=experiment-waveform");
     expect(await screen.findByDisplayValue("波形链路实验")).toBeTruthy();
-    expect((screen.getByLabelText("物理层实现") as HTMLSelectElement).value).toBe("Channel2Waveform");
-    expect((screen.getByLabelText("业务负载") as HTMLSelectElement).value).toBe("CommunicationOnly");
+    expect((screen.getByLabelText("通信仿真方式") as HTMLSelectElement).value).toBe("Channel2Waveform");
+    expect((screen.getByRole("combobox", { name: "实验任务" }) as HTMLSelectElement).value).toBe("CommunicationOnly");
     expect((screen.getByLabelText("接收波形噪声") as HTMLSelectElement).value).toBe("Awgn");
     expect((screen.getByLabelText(/噪声功率谱密度/) as HTMLInputElement).value).toBe("72");
   });

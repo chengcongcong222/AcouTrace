@@ -8,16 +8,16 @@ import { waveformSummary } from "../domain/resultAnalysis";
 
 const labels: Record<string, string> = { Queued: "排队中", Running: "运行中", RunningA: "正在运行 A", RunningB: "正在运行 B",
   RunningC: "正在运行 C",
-  Completed: "已完成", PartialFailed: "部分完成", Failed: "运行失败", Canceled: "已取消", Interrupted: "已中断", ArchiveFailed: "归档失败" };
+  Completed: "已完成", PartialFailed: "部分完成", Failed: "运行失败", Canceled: "已取消", Interrupted: "已中断", ArchiveFailed: "结果保存失败" };
 const label = (state: string) => labels[state] ?? state;
 
 export function RunGroupCatalogPage() {
   const query = useQuery({ queryKey: ["run-groups"], queryFn: apiClient.listRunGroups, refetchInterval: 1000 });
   if (query.error) return <ErrorState error={query.error} />;
   if (!query.data) return <LoadingState />;
-  return <section className="panel"><h1>A/B 对照与 C 代理实验归档</h1><Link to="/runs">返回运行列表</Link>
+  return <section className="panel"><h1>对照与代理网络实验记录</h1><Link to="/runs">返回运行列表</Link>
     {!query.data.length && <p>尚无对照实验。在几何声场工作台中选择“A+B 顺序对照”。</p>}
-    <table><thead><tr><th>实验归档</th><th>状态</th><th>运行成员</th></tr></thead><tbody>{query.data.map(group =>
+    <table><thead><tr><th>实验记录</th><th>状态</th><th>各模式运行</th></tr></thead><tbody>{query.data.map(group =>
       <tr key={group.group_id}><td><Link to={`/${group.common_snapshot?.family === "CFileTransfer" ? "channel-tests" : "run-groups"}/${group.group_id}`}>{group.group_id}</Link></td>
         <td>{label(group.state)}</td><td>{group.members.map(m => `${m.member}：${label(m.state)}`).join(" / ")}</td></tr>)}</tbody></table>
   </section>;
@@ -42,20 +42,20 @@ export function RunGroupPage() {
   if (group.common_snapshot?.family === "CFileTransfer") return <Navigate replace to={`/channel-tests/${id}`} />;
   if (group.members.length === 1 && group.members[0].member === "C") {
     const member = group.members[0];
-    return <div className="analysis-page"><header className="analysis-page-toolbar"><h1>实录样本代理网络归档</h1>
-      <span role="status">{label(group.state)}</span><Link to="/run-groups">全部实验归档</Link></header>
-      <section className="panel"><p>跨链路时间关系、噪声分配与建模时延均是冻结的仿真假设，不代表实测多发一收海试。</p>
+    return <div className="analysis-page"><header className="analysis-page-toolbar"><h1>实录样本代理网络记录</h1>
+      <span role="status">{label(group.state)}</span><Link to="/run-groups">全部实验记录</Link></header>
+      <section className="panel"><p>使用实录信道样本组成模拟网络；发送时间、噪声和传播时延由本实验设置。</p>
         <p>运行：{member.run_id} · 业务包：{group.workload.count}</p>
         {!group.archived && <Link to={`/runs/${member.run_id}`}>查看运行与回放</Link>}
-        {group.archived && <p>结果与配置已归档；历史事件未归档，不提供虚假回放。</p>}
+        {group.archived && <p>结果与配置已保存；此记录没有可回放的通信事件。</p>}
         {member.failure && <p role="alert">{member.failure.message}</p>}
         {group.rerun_available && <button disabled={repeat.isPending} onClick={() => repeat.mutate()}>按原配置重跑 C</button>}
-        {group.archive_failure && <button disabled={archive.isPending} onClick={() => archive.mutate()}>重试保存归档</button>}
+        {group.archive_failure && <button disabled={archive.isPending} onClick={() => archive.mutate()}>重新保存结果</button>}
         {(repeat.error || archive.error) && <ErrorState error={repeat.error || archive.error} />}
-        <a href={apiClient.url(`/run-groups/${encodeURIComponent(id)}/export`)} download={`${id}.json`}>下载冻结配置与结果</a>
+        <a href={apiClient.url(`/run-groups/${encodeURIComponent(id)}/export`)} download={`${id}.json`}>下载配置与结果</a>
       </section>
       {member.result ? <ResultAnalysis result={member.result} physicalLayer="Channel3Recorded" eventStreamComplete={false} />
-        : <p>尚无正式结果；失败或未完成不记为零误码。</p>}
+        : <p>尚无结果；通信误码率未统计。</p>}
     </div>;
   }
   const selected = group.members.find(m => m.member === tab);
@@ -66,13 +66,13 @@ export function RunGroupPage() {
       <div className="form-grid">{group.members.map(m => <article key={m.member} className="panel"><h2>{m.member === "A" ? "A · 快速网络实验" : "B · 波形通信实验"}</h2>
         <p>{label(m.state)}</p>{m.failure && <p role="alert">{m.failure.message}</p>}
         {!group.archived && <Link to={`/runs/${m.run_id}`}>查看运行与回放</Link>}
-        {group.archived && <p>历史结果已归档；事件回放未归档。</p>}</article>)}</div>
+        {group.archived && <p>历史结果已保存；此记录没有可回放的通信事件。</p>}</article>)}</div>
       {!group.archived && group.members[1].state === "Queued" && <button disabled={cancel.isPending} onClick={() => cancel.mutate()}>取消尚未开始的 B</button>}
       {group.rerun_available && <button disabled={repeat.isPending} onClick={() => repeat.mutate()}>{repeat.isPending ? "正在校验原配置…" : "按原配置重跑 A+B"}</button>}
-      {group.archive_failure && !group.archived && <button disabled={archive.isPending} onClick={() => archive.mutate()}>重试保存归档</button>}
+      {group.archive_failure && !group.archived && <button disabled={archive.isPending} onClick={() => archive.mutate()}>重新保存结果</button>}
       {(repeat.error || archive.error) && <ErrorState error={repeat.error || archive.error} />}
       {cancel.error && <ErrorState error={cancel.error} />}{group.archive_failure && <p role="alert">{group.archive_failure.message}</p>}
-      <details><summary>冻结输入与结果导出</summary>
+      <details><summary>配置与结果导出</summary>
         <a href={apiClient.url(`/run-groups/${encodeURIComponent(id)}/export`)} download={`${id}.json`}>下载对照组归档</a></details>
     </section>
     <nav aria-label="对照结果视图">{[["Compare", "对照"], ["A", "A 结果"], ["B", "B 结果"]].map(([key, name]) =>

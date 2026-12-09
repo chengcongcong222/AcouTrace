@@ -63,7 +63,14 @@ inline auto ValidatePlanningV2Document(const nlohmann::json& document,bool flow_
     keys(document, {"schema", "execution_mode", "scenario_id", "scenario_source_revision",
         "scenario_name", "spatial_domain", "experiment_id", "experiment_source_revision",
         "version", "environment", "fusion_center_node_id", "nodes", "trajectory_bindings",
-        "trajectory_assets", "experiment", "recorded_channel", "recorded_proxy", "bearing_inputs", "file_transfer"}, "document keys");
+        "trajectory_assets", "experiment", "recorded_channel", "recorded_proxy", "bearing_inputs", "file_transfer",
+        "bearing_evidence_worker_sha256", "detection_task_v2", "bfsk_receiver",
+        "geometry_channel_diagnostic"}, "document keys");
+    if(document.contains("bearing_evidence_worker_sha256")) {
+      const auto& checksum = document.at("bearing_evidence_worker_sha256");
+      require(checksum.is_string() && checksum.get_ref<const std::string&>().size() == 64U,
+              "bearing evidence executable identity");
+    }
     integer(document.at("version"), u64, "version");
     for(const auto field : {"scenario_source_revision", "experiment_source_revision"})
       if(document.contains(field)) integer(document.at(field), u64, field);
@@ -454,6 +461,60 @@ inline auto LoadAuthoredRunDefinition(
     internal::RunExecutionDefinition result{
         std::move(*scenario), std::move(*experiment), std::move(*bound), std::move(osdm),
         std::move(recorded),std::move(modulations)};
+    if(document.contains("geometry_channel_diagnostic")) {
+      if(document.at("geometry_channel_diagnostic") != "FirstPathOnly" ||
+         request.physical_layer != PhysicalLayerImplementation::kChannel2Waveform ||
+         request.waveform_noise != WaveformNoiseModel::kNone || !document.contains("detection_task_v2"))
+        throw std::invalid_argument("First-path control requires a noiseless geometric detection task");
+      result.first_path_diagnostic = true;
+    }
+    if(document.contains("bfsk_receiver")) {
+      if(request.physical_layer != PhysicalLayerImplementation::kChannel2Waveform ||
+         request.waveform_modulation != WaveformModulation::kBfsk ||
+         !result.experiment.planning() ||
+         result.experiment.fusion().workload != application::ApplicationWorkload::kBearingFusion)
+        throw std::invalid_argument("BFSK receiver selection requires a geometric waveform bearing experiment");
+      const auto receiver = document.at("bfsk_receiver").get<std::string>();
+      if(receiver == "IdealKnownChannelMmse")
+        result.bfsk_equalization = phy::internal::ChannelEqualizationMode::kIdealFrequencyDomainMmse;
+      else if(receiver != "Unequalized")
+        throw std::invalid_argument("Unknown BFSK receiver preset");
+    }
+    if(document.contains("detection_task_v2")) {
+      using namespace contracts;
+      const auto& task = document.at("detection_task_v2");
+      const auto& definition = result.experiment;
+      const auto launch = task.at("policy").get<std::string>();
+      const auto compute = task.at("fusion_calculation_ns").get<std::int64_t>();
+      const auto prepare = task.at("state_preparation_ns").get<std::int64_t>();
+      const auto local = launch == "MotionBoundAdaptiveTdma";
+      const auto dynamic = local || launch == "DynamicAdaptiveTdma";
+      const auto guard = local ? task.at("cycle_end_guard_ns").get<std::int64_t>() : 0;
+      if(task.size() != (local ? 4U : 3U) ||
+         (local && (!task.at("cycle_end_guard_ns").is_number_unsigned() || guard <= 0 ||
+                    !definition.planning() || definition.planning()->mac_algorithm.has_value())) ||
+         !task.at("fusion_calculation_ns").is_number_unsigned() ||
+         !task.at("state_preparation_ns").is_number_unsigned() || compute <= 0 || prepare < 0 ||
+         request.physical_layer != PhysicalLayerImplementation::kChannel2Waveform ||
+         (request.waveform_modulation != WaveformModulation::kBfsk &&
+          request.waveform_modulation != WaveformModulation::kOsdm) || !definition.planning() ||
+         definition.fusion().workload != application::ApplicationWorkload::kBearingFusion ||
+         definition.routing().mode != application::RoutingMode::kDirect ||
+         definition.fusion().minimum_bearing_points < 5 ||
+         definition.planning()->cycle_duration.nanoseconds() > 180'000'000'000LL ||
+         (!dynamic && launch != "FixedBoundary") ||
+         (dynamic && definition.mac().mode != application::MacMode::kAdaptiveTdma) ||
+         (definition.mac().mode != application::MacMode::kAdaptiveTdma &&
+          definition.mac().mode != application::MacMode::kTdma))
+        throw std::invalid_argument("Invalid independent bearing task policy or physical settings");
+      const auto reserved = CheckedAdd(SimDuration::FromNanoseconds(compute), SimDuration::FromNanoseconds(prepare));
+      const auto protection = SimDuration::FromNanoseconds(guard);
+      if(!reserved || *reserved >= definition.planning()->cycle_duration ||
+         (local && (protection < *reserved || protection >= definition.planning()->cycle_duration)))
+        throw std::invalid_argument("Task compute window exceeds the configured budget");
+      result.detection_tasks = assembly::internal::DetectionTaskTiming{
+          SimDuration::FromNanoseconds(compute), SimDuration::FromNanoseconds(prepare), dynamic, protection};
+    }
     if(file_mode) {
       const auto& f=document.at("file_transfer");
       if(f.size()!=3 || !f.contains("sha256") || !f.contains("bytes_hex") || !f.contains("chunk_bytes") ||

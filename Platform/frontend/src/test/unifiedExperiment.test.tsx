@@ -92,10 +92,10 @@ it("switches node/background inspector without losing protocol settings or using
   const canvas = await screen.findByRole("img", { name: "可编辑场景画布" });
   expect((screen.getByLabelText("实验环境") as HTMLSelectElement).value).toBe("");
   expect((screen.getByLabelText("使用已有节点场景") as HTMLSelectElement).value).toBe("");
-  await userEvent.selectOptions(screen.getByLabelText("物理层实现"), "Channel2Waveform");
+  await userEvent.selectOptions(screen.getByLabelText("通信仿真方式"), "Channel2Waveform");
   await userEvent.selectOptions(screen.getByLabelText("调制方式"), "Bfsk");
   fireEvent.pointerDown(screen.getByRole("button", { name: "选择节点 N0" }));
-  expect(screen.queryByLabelText("物理层实现")).toBeNull();
+  expect(screen.queryByLabelText("通信仿真方式")).toBeNull();
   await userEvent.selectOptions(screen.getByLabelText("绑定轨迹资源"), JSON.stringify(["chosen-track", 3, "N0"]));
   expect((screen.getByLabelText("X（m）") as HTMLInputElement).value).toBe("0");
   expect((screen.getByLabelText("X（m）") as HTMLInputElement).disabled).toBe(false);
@@ -105,7 +105,7 @@ it("switches node/background inspector without losing protocol settings or using
 
 it("freezes OSDM framing with the experiment and removes it when changing modem", async () => {
   const { records } = server(); renderRoute("/workspace/experiment");
-  await userEvent.selectOptions(await screen.findByLabelText("物理层实现"), "Channel2Waveform");
+  await userEvent.selectOptions(await screen.findByLabelText("通信仿真方式"), "Channel2Waveform");
   await userEvent.selectOptions(screen.getByLabelText("调制方式"), "Osdm");
   await userEvent.click(screen.getByText("OSDM 分块与同步"));
   fireEvent.change(await screen.findByLabelText("循环前缀"), { target: { value: "96" } });
@@ -160,15 +160,15 @@ it("saves scene then experiment and freezes the exact scene revision before a re
     await userEvent.selectOptions(screen.getByLabelText("绑定轨迹资源"), JSON.stringify(["chosen-track", 3, "N0"]));
   }
   await userEvent.click(screen.getByRole("button", { name: "环境与实验参数" }));
-  await userEvent.selectOptions(screen.getByLabelText("业务负载"), "CommunicationOnly");
-  await userEvent.click(screen.getByRole("button", { name: "添加单向通信流" }));
-  await userEvent.selectOptions(screen.getByLabelText("源节点 1"), "0");
-  await userEvent.selectOptions(screen.getByLabelText("目的节点 1"), "1");
+  await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "CommunicationOnly");
+  await userEvent.click(screen.getByRole("button", { name: "添加单向通信任务" }));
+  await userEvent.selectOptions(screen.getByLabelText("发送节点 1"), "0");
+  await userEvent.selectOptions(screen.getByLabelText("接收节点 1"), "1");
   await userEvent.click(screen.getByRole("button", { name: "保存实验草稿" }));
   await waitFor(() => expect(records.get("experiment")?.payload.scenario_revision).toBe(1));
   expect(records.get("scenario")?.payload.trajectory_bindings).toEqual([0, 1, 2].map(node_id => ({ node_id: String(node_id), asset_id: "chosen-track", version: 3, track_id: "N0", placement_mode: "RelativeToNodeStart" })));
   expect((records.get("scenario")?.payload.nodes as typeof scenario.nodes)[0].initial_position.x_meters).toBe(0);
-  await userEvent.selectOptions(screen.getByLabelText("物理层实现"), "Channel2Waveform");
+  await userEvent.selectOptions(screen.getByLabelText("通信仿真方式"), "Channel2Waveform");
   await userEvent.click(screen.getByRole("button", { name: "保存并运行" }));
   await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => String(url) === "/authoring/experiments/experiment-exact/runs")).toBe(true));
   expect(records.get("experiment")?.payload.scenario_revision).toBe(2);
@@ -215,25 +215,25 @@ it("persists advanced execution parameters, uses the chosen slot for coverage an
   }
   await userEvent.click(screen.getByRole("button", { name: "环境与实验参数" }));
   await userEvent.click(screen.getByRole("button", { name: "网络" }));
-  await userEvent.selectOptions(screen.getByLabelText("业务负载"), "BearingFusion");
+  await userEvent.selectOptions(screen.getByRole("combobox", { name: "实验任务" }), "BearingFusion");
   expect(screen.getByText(/条数不是节点数/)).toBeTruthy();
   expect(screen.queryByText(/这是算法策略，不是预计的实测结果/)).toBeNull();
-  const minimum = screen.getByLabelText("本算法的报告积累门槛");
+  const minimum = screen.getByLabelText("定位所需最少有效观测数");
   expect(minimum.getAttribute("min")).toBe("5");
   expect(minimum.closest("details")?.open).toBe(false);
   await userEvent.click(screen.getByText("定位算法 · 集中式方位交汇"));
   fireEvent.change(minimum, { target: { value: "6" } });
   expect(screen.queryByText("结果对照条件 · 不控制仿真")).toBeNull();
-  await userEvent.click(screen.getByText("探测目标位置"));
+  await userEvent.click(screen.getByText("未知目标位置"));
   fireEvent.change(screen.getByLabelText("目标 X（m）"), { target: { value: "520" } });
   fireEvent.change(screen.getByLabelText("目标 Y（m）"), { target: { value: "-190" } });
-  const targetMarker = screen.getByRole("button", { name: "探测目标（拖动或方向键调整）" });
+  const targetMarker = screen.getByRole("button", { name: "未知目标（拖动或方向键调整）" });
   fireEvent.keyDown(targetMarker, { key: "ArrowRight" });
   expect((screen.getByLabelText("目标 X（m）") as HTMLInputElement).value).toBe("521");
   fireEvent.keyDown(targetMarker, { key: "ArrowLeft" });
-  await userEvent.click(screen.getByText("配置式 TDMA · 私有高级参数"));
+  await userEvent.click(screen.getByText("手动时隙 TDMA · 算法参数"));
   fireEvent.change(screen.getByLabelText("重新规划间隔（周期）"), { target: { value: "3" } });
-  await userEvent.click(screen.getByRole("button", { name: "物理模式" }));
+  await userEvent.click(screen.getByRole("button", { name: "通信仿真方式" }));
   await userEvent.click(screen.getByText("通信设备参数 · 高级设置"));
   fireEvent.change(screen.getByLabelText("发送比特率（bit/s）"), { target: { value: "120" } });
   fireEvent.change(screen.getByLabelText("中心频率（Hz）"), { target: { value: "26000" } });

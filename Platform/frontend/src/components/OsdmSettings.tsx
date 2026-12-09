@@ -21,7 +21,7 @@ export function OsdmSettings({ layer, value, onChange, allowInitialPreset }: {
     {presets.error && <ErrorState error={presets.error} />}
     {!allowInitialPreset && !value && <p role="alert">历史实验缺少完整 OSDM 配置，请明确选择预设；不会自动覆盖历史值。</p>}
     <details className="parameter-detail"><summary>OSDM 分块与同步</summary>
-      <small>固定工程预设，不是在线自适应。完整参数随实验保存。</small>
+      <small>预设参数，可展开修改；随实验保存。</small>
       {preset && <button type="button" onClick={() => onChange({ ...preset.osdm })}>恢复该版本预设</button>}
       {value && <>
         <label>星座<select value={value.constellation} onChange={e => onChange({ ...value, constellation: e.target.value })}><option value="Bpsk">BPSK</option><option value="Qpsk">QPSK</option></select></label>

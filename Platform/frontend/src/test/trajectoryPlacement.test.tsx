@@ -85,7 +85,7 @@ describe("explicit immutable trajectory placement", () => {
     installApi({ "GET /trajectories": { body: [source] } });
     const zero: ScenarioDraft = { ...initial, fusionCenterNodeId: null, trajectoryBindings: [], nodes: [{ ...initial.nodes[0], node_id: "0" }] };
     render(<QueryClientProvider client={new QueryClient()}><Harness start={zero} /></QueryClientProvider>);
-    expect(screen.getByText(/通信流与应用接收点在“环境与实验参数 → 网络”中配置/)).toBeTruthy();
+    expect(screen.getByText(/通信任务与融合处理节点在“环境与实验参数 → 网络”中配置/)).toBeTruthy();
     expect(screen.queryByText(/业务角色在/)).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "新增轨迹" }));
     expect(await screen.findByRole("dialog", { name: "节点轨迹" })).toBeTruthy();

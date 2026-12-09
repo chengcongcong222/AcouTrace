@@ -24,7 +24,7 @@ function loadFileDraft(): FileDraft | null {
 
 export const fileState = (s: string) => s.startsWith("Running") ? "正在运行" :
   ({Queued: "排队中", Completed: "执行完成", Failed: "执行失败", PartialFailed: "部分执行失败",
-    Interrupted: "已中断", ArchiveFailed: "归档失败", Canceled: "已取消"}[s] ?? s);
+    Interrupted: "已中断", ArchiveFailed: "结果保存失败", Canceled: "已取消"}[s] ?? s);
 const state = fileState;
 const number = (n: number) => !Number.isFinite(n) ? "未记录" :
   n !== 0 && Math.abs(n) < .001 ? n.toExponential(2) :
@@ -104,8 +104,8 @@ export function FileWorkbench() {
             <label>标称比特率（bit/s）<input type="number" min={1} value={rate} onChange={e => setRate(Number(e.target.value))}/></label>
             <label>每包文件字节数<input type="number" min={16} max={2048} value={chunk} onChange={e => setChunk(Number(e.target.value))}/></label>
             <label>发送相对幅度<input type="number" min={0.001} step={0.1} value={amplitude} onChange={e => setAmplitude(Number(e.target.value))}/></label>
-            <label>建模传播参考时延（s）<input type="number" min={.001} max={10} step={.1} value={delay} onChange={e => setDelay(Number(e.target.value))}/></label>
-          </div><p>参考时延是调度假设，不是实测距离推算。固定种子 23；包头 56 字节。每包独立解码，不自动重传；OSDM 使用版本化预设，不是在线自适应。</p></details>
+            <label>设定传播时延（s）<input type="number" min={.001} max={10} step={.1} value={delay} onChange={e => setDelay(Number(e.target.value))}/></label>
+          </div><p>设定时延用于安排发送，不是海试测得的传播时间。每包独立解码，不自动重传。</p></details>
         </fieldset>
         <div className="file-link" aria-label="单向文件传输链路"><span>发送端<br/><b>文件分包 → 调制</b></span><strong>→ CIR →</strong><span>接收端<br/><b>解码 → CRC → 重组</b></span></div>
       </section>
@@ -145,7 +145,7 @@ export function FileWorkbench() {
       {current ? <p role="status">{current.packet_count} 包 × {current.channel_count} 个信道 · 每信道 {number(current.duration_per_channel_s)} s · {current.notice}</p> :
         <p>先校验录音时长、波形带宽和噪声兼容性；修改输入后需重新检查。</p>}</div>
       <div><button disabled={busy || !file || !selections.length || !name.trim()} onClick={() => recommend.mutate()}>{recommend.isPending ? "正在匹配参数…" : "推荐可运行配置"}</button><button disabled={busy || !file || !selections.length || !name.trim()} onClick={() => check.mutate()}>{check.isPending ? "正在检查…" : "检查配置"}</button>
-        <button className="primary" disabled={busy || !current} onClick={() => run.mutate()}>{run.isPending ? "正在冻结输入…" : "开始文件传输测试"}</button></div>
+        <button className="primary" disabled={busy || !current} onClick={() => run.mutate()}>{run.isPending ? "正在保存配置并启动…" : "开始文件传输测试"}</button></div>
       {error != null && <ErrorState error={error}/>}
     </section>
   </div>;
@@ -167,7 +167,7 @@ export function FileResultPage() {
   return <div className="file-bench"><RecordedWorkspaceNav/><header className="file-hero"><div><small>模式 C · 文件接收对照</small><h1>{r.request.name}</h1>
     <p role="status">{state(r.state)} · {r.request.filename} · {r.plan.file_bytes} 字节 · {r.plan.packet_count} 包</p></div>
     <Link to="/workspace/channel-history">返回实验记录</Link></header>
-    <section className="file-card"><h2>各信道接收结果</h2><p>执行完成不代表文件传输成功。未判决帧单列，不计为零误码；下载需 CRC 交付和整文件 SHA-256 一致。</p>
+    <section className="file-card"><h2>各信道接收结果</h2><p>完整接收并通过校验后，可下载恢复文件。</p>
       {r.members.some(m => m.metrics?.crc_fail) && <p>无额外噪声仍可能受多径和时变影响；CRC 失败表示当前波形 / 接收机未正确还原该帧。</p>}
       <div className="file-table"><table><thead><tr><th>CIR / 任务状态</th><th>完整文件</th><th>已收 / 应收包</th><th>CRC 通过 / 失败</th><th>未判决</th><th>错误位 / 比较位</th><th>BER（含包头）</th><th>接收文件</th></tr></thead>
         <tbody>{r.members.map(m => <tr key={m.member}><td>{m.channel}<small>{state(m.state)}</small></td>
@@ -194,11 +194,11 @@ export function FileResultPage() {
             <td>{e.waveform ? `${e.waveform.bit_error_count} / ${e.waveform.payload_bit_count}` : "未评估"}</td><td>{e.waveform ? `${number(e.waveform.signal_power_relative)} / ${number(e.waveform.noise_power_relative)}` : "—"}</td></tr>)}</tbody></table></div>}
       </details>)}
     </section>
-    <section className="file-card file-launch"><div><h2>冻结配置与复现</h2><p>原文件字节、CIR、噪声实现、分包和波形参数随实验归档；重跑不读取后续编辑。</p>
+    <section className="file-card file-launch"><div><h2>本次测试配置</h2><p>保留原文件、信道和通信参数，可按相同配置重新测试。</p>
       <details><summary>查看实际设置</summary><p>{r.request.modulation} · {r.request.bit_rate_bps} bit/s · 每包文件 {r.request.chunk_bytes} 字节 · 相对幅度 {r.request.relative_amplitude} · 种子 {r.request.deterministic_seed}</p>
         {r.request.modulation === "Osdm" && <p>接收方法：{r.request.receiver_version === 3 ? "弱路径保留 · v3（实验性对照）" : r.request.receiver_version === 2 ? "时变跟踪 · v2" : "固定训练估计 · v1"}</p>}
         <p>预设 {r.plan.preset} · 每包发送 {number(r.plan.airtime_per_frame_s)} s · 调度间隔 {number(r.plan.cycle_s)} s · 建模参考时延 {r.request.modeled_delay_s} s（非实测）。</p></details></div>
-      <button disabled={!r.rerun_available || repeat.isPending} onClick={() => repeat.mutate()}>{repeat.isPending ? "校验并重跑…" : "按冻结配置重跑"}</button>
+      <button disabled={!r.rerun_available || repeat.isPending} onClick={() => repeat.mutate()}>{repeat.isPending ? "校验并重跑…" : "按原配置重新测试"}</button>
       {r.members.some(m => m.state === "Queued") && <button disabled={cancel.isPending} onClick={() => cancel.mutate()}>取消尚未开始的信道测试</button>}
       <a href={apiClient.url(`/run-groups/${encodeURIComponent(id)}/export`)} download>导出完整实验记录</a>
       {repeat.error && <ErrorState error={repeat.error}/>}

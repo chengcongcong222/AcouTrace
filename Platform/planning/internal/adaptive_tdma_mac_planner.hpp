@@ -15,7 +15,9 @@ namespace ns3_factory::planning::internal {
 // Slot widths are derived from declared physical bounds, never user slots.
 class AdaptiveTdmaMacPlanner final : public IMacPlanner {
  public:
-  explicit AdaptiveTdmaMacPlanner(AdaptiveTdmaPolicy policy) : policy_(policy) {}
+  explicit AdaptiveTdmaMacPlanner(AdaptiveTdmaPolicy policy,
+      contracts::SimDuration end_window = contracts::SimDuration::Zero())
+      : policy_(policy), end_window_(end_window) {}
 
   auto Build(const contracts::WorldSnapshot&,
              const contracts::StructureSnapshot&) const
@@ -38,6 +40,9 @@ class AdaptiveTdmaMacPlanner final : public IMacPlanner {
     auto timing = CycleTiming::Create(structure.cycle_id(), world.version(),
                                      world.committed_at(), *close);
     if(!timing) return std::unexpected(timing.error());
+    const auto communication_end = CheckedSubtract(*close, end_window_);
+    if(!communication_end || *communication_end < world.committed_at())
+      return std::unexpected(Error{ErrorCode::kInvalidArgument,"End window exceeds the task budget"});
     struct Demand {
       NodeId node_id;
       std::uint64_t remaining;
@@ -48,7 +53,7 @@ class AdaptiveTdmaMacPlanner final : public IMacPlanner {
       const auto count = row.queued_packet_count + row.ready_packet_count;
       if(count == 0) continue;
       const auto physical = CheckedAdd(row.maximum_packet_airtime,
-                                      input.maximum_propagation_tail());
+                                      input.propagation_tail(row));
       if(!physical) return std::unexpected(Error{ErrorCode::kOverflow,
           "Adaptive TDMA physical occupancy overflows"});
       const auto width = CheckedAdd(*physical, policy_.safety_margin());
@@ -80,7 +85,7 @@ class AdaptiveTdmaMacPlanner final : public IMacPlanner {
           const auto index = (cursor + step) % active.size();
           auto& row = active[index];
           if(row.remaining == 0) continue;
-          const auto remaining_time = CheckedSubtract(timing->closes_at(), slot_start);
+          const auto remaining_time = CheckedSubtract(*communication_end, slot_start);
           if(!remaining_time) return std::unexpected(Error{ErrorCode::kOverflow,
               "Adaptive TDMA remaining frame duration overflows"});
           if(row.slot_width > *remaining_time) continue;
@@ -97,11 +102,21 @@ class AdaptiveTdmaMacPlanner final : public IMacPlanner {
         if(!allocated) break;
       }
     }
+    if(end_window_ > SimDuration::Zero()) {
+      if(std::any_of(active.begin(), active.end(), [](const auto& demand) { return demand.remaining != 0; }))
+        return std::unexpected(Error{ErrorCode::kFailedPrecondition,
+            "Independent bearing task budget cannot schedule all report frames"});
+      const auto dynamic_close = CheckedAdd(slot_start, end_window_);
+      if(!dynamic_close) return std::unexpected(Error{ErrorCode::kOverflow,"Dynamic TDMA cycle end overflows"});
+      timing = CycleTiming::Create(structure.cycle_id(), world.version(), world.committed_at(), *dynamic_close);
+      if(!timing) return std::unexpected(timing.error());
+    }
     return MacPlanningResult::Create(*timing, std::move(opportunities));
   }
 
  private:
   AdaptiveTdmaPolicy policy_;
+  contracts::SimDuration end_window_;
 };
 
 }  // namespace ns3_factory::planning::internal

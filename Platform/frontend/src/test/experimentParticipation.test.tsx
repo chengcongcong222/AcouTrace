@@ -21,7 +21,7 @@ describe("experiment participation readiness", () => {
     expect(within(n0).getByText("不产生方位报告")).toBeTruthy();
     const n3 = within(table).getByRole("rowheader", { name: "N3" }).closest("tr")!;
     expect(within(n3).getByText("可发送")).toBeTruthy();
-    expect(within(n3).getByText("固定应用接收点，不生成报告")).toBeTruthy();
+    expect(within(n3).getByText("融合处理节点，不生成方位报告")).toBeTruthy();
     expect(screen.getByText(/报告源：N1、N2、N4/)).toBeTruthy();
     expect(screen.getByText("6 条")).toBeTruthy();
     expect(screen.getByText(/数量上限不足：最多 6 条，低于融合门槛 7 条/)).toBeTruthy();
@@ -58,7 +58,7 @@ describe("experiment participation readiness", () => {
 
   it("shows zero report sources explicitly and leaves invalid counts unevaluated", () => {
     const { rerender } = render(<ExperimentParticipation {...props} nodes={nodes.map(node => ({ ...node, can_transmit: node.node_id === "3" }))} />);
-    expect(screen.getByText(/没有可发送的报告源/)).toBeTruthy();
+    expect(screen.getByText(/没有可发送方位报告的节点/)).toBeTruthy();
     expect(screen.getByText("0 条")).toBeTruthy();
     rerender(<ExperimentParticipation {...props} simulationCycleCount="" minimumBearingPoints={Number.NaN} />);
     expect(screen.getByText(/暂不推算是否达到数量门槛/)).toBeTruthy();
@@ -75,11 +75,11 @@ describe("experiment participation readiness", () => {
       { source_node_id: "1", destination_node_id: "0", packets_per_cycle: 1 },
       { source_node_id: "1", destination_node_id: "2", packets_per_cycle: 2 },
     ]} />);
-    expect(screen.getByText(/已配置通信流来源：N1；目的：N0、N2/)).toBeTruthy();
+    expect(screen.getByText(/通信任务发送节点：N1；接收节点：N0、N2/)).toBeTruthy();
     expect(screen.getByText(/纯通信实验不产生方位报告/)).toBeTruthy();
     expect(screen.queryByText(/理论报告上限|融合数量门槛|数量上限不足/)).toBeNull();
     fireEvent.click(screen.getByText("查看各节点能力与业务"));
     const n3 = screen.getByRole("rowheader", { name: "N3" }).closest("tr")!;
-    expect(within(n3).getByText("未配置通信流")).toBeTruthy();
+    expect(within(n3).getByText("未配置通信任务")).toBeTruthy();
   });
 });

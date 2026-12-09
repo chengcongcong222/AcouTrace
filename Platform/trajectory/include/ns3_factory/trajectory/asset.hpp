@@ -143,6 +143,8 @@ class Repository final {
 };
 
 struct NodeBinding { NodeId node_id; Reference trajectory; };
+struct PositionEnvelope final { Position3d minimum, maximum; };
+
 class BoundTrajectories final : public INodeTrajectory {
  public:
   static auto Create(const Repository& repository, std::vector<NodeBinding> bindings)
@@ -162,6 +164,28 @@ class BoundTrajectories final : public INodeTrajectory {
     const auto it = bindings_.find(node);
     if(it == bindings_.end()) return std::unexpected(Error{ErrorCode::kNotFound, "Node has no trajectory binding"});
     return it->second.asset->Query(it->second.track, time);
+  }
+  auto Enclose(NodeId node, SimTime start, SimTime end) const -> Result<PositionEnvelope> {
+    const auto first = Query(node, start);
+    const auto last = Query(node, end);
+    if(!first) return std::unexpected(first.error());
+    if(!last) return std::unexpected(last.error());
+    PositionEnvelope box{first->position, first->position};
+    const auto extend = [&box](const Position3d& p) {
+      box.minimum = {std::min(box.minimum.x_meters, p.x_meters),
+                     std::min(box.minimum.y_meters, p.y_meters),
+                     std::min(box.minimum.z_meters, p.z_meters)};
+      box.maximum = {std::max(box.maximum.x_meters, p.x_meters),
+                     std::max(box.maximum.y_meters, p.y_meters),
+                     std::max(box.maximum.z_meters, p.z_meters)};
+    };
+    extend(last->position);
+    const auto& binding = bindings_.at(node);
+    const auto& points = binding.asset->Find(binding.track)->points;
+    auto point = std::upper_bound(points.begin(), points.end(), start,
+        [](SimTime time, const Point& row) { return time < row.time; });
+    for(; point != points.end() && point->time < end; ++point) extend(point->position);
+    return box;
   }
  private:
   struct Entry { std::shared_ptr<const Asset> asset; std::string track; };

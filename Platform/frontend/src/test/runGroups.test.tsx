@@ -34,10 +34,10 @@ test("archived comparison keeps A result without pretending interrupted B succee
   expect(screen.getAllByText("尚无结果").length).toBe(3);
   expect(screen.queryByText("查看运行与回放")).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "A 结果" }));
-  expect(screen.getByText("运行概览", { selector: "a" })).toBeTruthy();
+  expect(screen.getByRole("tab", { name: "运行概览" })).toBeTruthy();
   await userEvent.click(screen.getByRole("button", { name: "B 结果" }));
   expect(screen.getByText("该成员尚无可用结果。请查看上方运行状态。")).toBeTruthy();
-  await userEvent.click(screen.getByText("冻结输入与结果导出"));
+  await userEvent.click(screen.getByText("配置与结果导出"));
   expect(screen.getByRole("link", { name: "下载对照组归档" }).getAttribute("href")).toBe("/run-groups/group-test/export");
 });
 

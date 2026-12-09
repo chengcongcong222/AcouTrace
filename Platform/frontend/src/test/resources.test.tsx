@@ -99,8 +99,8 @@ describe("real resource routes", () => {
     expect(screen.queryByRole("link", { name: "场景设计" })).toBeNull();
     catalog.unmount();
     renderRoute(`/scenarios/${scenario.scenario_id}/versions/${scenario.version}`);
-    expect(await screen.findByText(`Node ${scenario.fusion_center_node_id}`)).toBeTruthy();
-    expect(screen.getByText(/TX.*RX/)).toBeTruthy();
+    expect((await screen.findByText("初始融合处理节点", { selector: "dt" })).parentElement?.textContent).toContain(`N${scenario.fusion_center_node_id}`);
+    expect(screen.getByRole("columnheader", { name: "收发能力" })).toBeTruthy();
   });
 
   it("renders only Scenario DTO initial geometry and movement classification", async () => {
@@ -108,10 +108,10 @@ describe("real resource routes", () => {
       [`/scenarios/${acceptance4Scenario.scenario_id}/versions/${acceptance4Scenario.version}`]: { body: acceptance4Scenario },
     });
     renderRoute(`/scenarios/${acceptance4Scenario.scenario_id}/versions/${acceptance4Scenario.version}`);
-    expect(await screen.findByRole("img", { name: "Scenario initial topology" })).toBeTruthy();
-    expect(screen.getByText("仅显示 Scenario DTO 的初始 x/y 几何；不表示实时轨迹。深度见节点表（m）。")).toBeTruthy();
-    expect(screen.getAllByText("Moving")).toHaveLength(3);
-    expect(screen.getByText("Fixed")).toBeTruthy();
+    expect(await screen.findByRole("img", { name: "节点初始布设" })).toBeTruthy();
+    expect(screen.getByText("节点初始平面位置；深度见节点表（m）。")).toBeTruthy();
+    expect(document.querySelectorAll(".node-motion")).toHaveLength(3);
+    expect(screen.getByRole("columnheader", { name: "初始速度（m/s）" })).toBeTruthy();
   });
 
   it("renders Experiment detail and launches only by identity/version", async () => {
@@ -126,7 +126,7 @@ describe("real resource routes", () => {
     catalog.unmount();
     renderRoute(`/experiments/${experiment.experiment_id}/versions/${experiment.version}`);
     await userEvent.click(await screen.findByRole("button", { name: "开始仿真" }));
-    expect(await screen.findByText("场景初始几何 · 当前通信事件")).toBeTruthy();
+    expect(await screen.findByText("节点初始位置")).toBeTruthy();
     expect(document.body.textContent).toContain("launched-run");
     const post = fetchMock.mock.calls.find((call) => call[1]?.method === "POST");
     expect(JSON.parse(String(post?.[1]?.body))).toEqual({
@@ -135,7 +135,7 @@ describe("real resource routes", () => {
     });
   });
 
-  it("labels Extended6Node as an extension rather than third-party acceptance", async () => {
+  it("shows the experiment task without turning a preset identifier into an acceptance claim", async () => {
     const extended = {
       ...experiment,
       experiment_id: "extended6-experiment",
@@ -146,6 +146,7 @@ describe("real resource routes", () => {
       [`/experiments/${extended.experiment_id}/versions/${extended.version}`]: { body: extended },
     });
     renderRoute(`/experiments/${extended.experiment_id}/versions/${extended.version}`);
-    expect(await screen.findByText("Extended6Node · 扩展示例（非第三方验收）")).toBeTruthy();
+    expect(await screen.findByText("方位探测与定位")).toBeTruthy();
+    expect(screen.queryByText(/验收通过|第三方验收基准|Extended6Node/)).toBeNull();
   });
 });

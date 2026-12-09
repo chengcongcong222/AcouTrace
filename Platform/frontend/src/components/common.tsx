@@ -4,7 +4,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { ApiFailure } from "../api/client";
 import { queries } from "../api/queries";
 import { PRODUCT_METADATA } from "../productMetadata";
-import { productLabel } from "../productLanguage";
+import { errorGuidance, productLabel } from "../productLanguage";
 
 export function AppShell({ children }: PropsWithChildren) {
   const system = useQuery(queries.systemInfo());
@@ -85,27 +85,26 @@ export function ErrorState({ error }: { error: unknown }) {
   const cause = error instanceof Error && error.cause instanceof Error ? error.cause : null;
   const title = failure ? {
     NotFound: "资源不存在",
-    BackendBusy: "后端正忙",
+    BackendBusy: "当前有实验正在运行",
     RunNotReady: "结果尚未就绪",
-    RunFailed: "运行未产生正式结果",
-    ProtocolFailure: "协议数据无效",
-    TransportUnavailable: "后端连接不可用",
-    ApiFailure: "后端拒绝了请求",
+    RunFailed: "本次运行未完成",
+    ProtocolFailure: "实验数据读取失败",
+    TransportUnavailable: "无法连接仿真服务",
+    ApiFailure: "操作未完成",
   }[failure.kind] : "操作未完成";
   const guidance = {
     NotFound: "请返回资源目录，确认所选资源及版本仍然存在，再重新选择。系统不会自动改用其他资源。",
     BackendBusy: "当前已有实验占用运行服务，请在运行列表查看进度，结束后再试。",
     RunNotReady: "请先查看运行状态；运行完成并保存结果后再打开分析。",
     RunFailed: "请查看这次运行的失败原因，修改相关配置后重新运行。",
-    ProtocolFailure: "收到的数据格式不符合当前版本。请检查前端、后端和运行程序是否一起更新。",
+    ProtocolFailure: "收到的数据格式与当前系统不兼容，请刷新重试；仍失败时请联系系统管理员。",
     TransportUnavailable: "请检查本机仿真服务是否已启动，再刷新重试。连接中断本身不代表仿真失败。",
     ApiFailure: "请求未完成，请检查输入和资源绑定后重试；需要排查时可展开技术详情。",
   }[failure?.kind ?? "ApiFailure"];
   // API diagnostics may contain implementation names and paths. Keep them
   // available for support without making them the user's primary instruction.
-  const userFacingCodes = ["RecordedProxyInvalid", "AnalysisCoverage", "AnalysisBusy",
-    "AnalysisTimeout", "AnalysisUnavailable", "AnalysisFailed"];
-  const localValidation = (!failure || userFacingCodes.includes(failure.code)) && message && /[\u3400-\u9fff]/.test(message) ? message : null;
+  const localValidation = failure ? errorGuidance(failure.code, failure.message)
+    : message && /[\u3400-\u9fff]/.test(message) ? message : null;
   return (
     <div className="state-panel error" role="alert">
       <strong>{title}</strong>
@@ -119,7 +118,7 @@ export function EmptyState({ children }: PropsWithChildren) {
   return <div className="state-panel">{children}</div>;
 }
 
-export function Status({ value }: { value: string }) { return <span className={`status status-${value.toLowerCase()}`} title={value}>{productLabel(value)}<span className="status-raw">{value}</span></span>; }
+export function Status({ value }: { value: string }) { return <span className={`status status-${value.toLowerCase()}`}>{productLabel(value)}</span>; }
 
 export function MetricCard({ label, value }: { label: string; value: ReactNode }) {
   return (

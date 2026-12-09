@@ -2,6 +2,8 @@
 
 #include <span>
 #include <cstdint>
+#include <optional>
+#include <string_view>
 
 #include <ns3_factory/contracts/errors.hpp>
 #include <ns3_factory/contracts/identity.hpp>
@@ -15,6 +17,22 @@ namespace ns3_factory::assembly::internal {
 enum class ApplicationInputTiming {
   kLegacyFirstTxOpportunity,
   kCycleStart,
+};
+
+struct DetectionTaskTiming final {
+  contracts::SimDuration calculation_time;
+  contracts::SimDuration state_preparation_time;
+  bool dynamic_period;
+  contracts::SimDuration cycle_end_guard{contracts::SimDuration::Zero()};
+};
+
+struct TaskPropagationBound final {
+  contracts::NodeId sender;
+  contracts::SimDuration first_arrival;
+  contracts::SimDuration excess_delay;
+  contracts::SimDuration tail;
+  double maximum_range_m{};
+  std::string_view fallback_reason;
 };
 
 class IScenarioCycleApplication {
@@ -52,6 +70,17 @@ class IScenarioCycleApplication {
       contracts::SimTime now,
       const runtime::internal::CycleWorkingState& working_state)
       -> contracts::Status = 0;
+
+  [[nodiscard]] virtual auto task_timing() const noexcept
+      -> std::optional<DetectionTaskTiming> { return std::nullopt; }
+
+  virtual auto OnTaskOutput(contracts::PlanningCycleId, contracts::SimTime)
+      -> contracts::Status { return {}; }
+
+  virtual void ObserveTaskSchedule(contracts::PlanningCycleId, contracts::SimTime,
+      contracts::SimTime, contracts::SimTime, contracts::SimTime,
+      std::span<const TaskPropagationBound>, std::span<const contracts::NodeTrafficDemand>,
+      std::span<const contracts::TxOpportunity>) noexcept {}
 };
 
 }  // namespace ns3_factory::assembly::internal
