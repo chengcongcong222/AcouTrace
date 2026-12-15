@@ -19,3 +19,9 @@
 - 训练上扫频覆盖 5.2 kHz，评分取 ±2 kHz（8192 点 FFT），完整线性卷积接收窗内加一次复高斯噪声。误差为 10 log10(误差能量/参考能量)，不补拟合增益、时移或相位。匹配滤波、SVD 普通 LS、增广 QR 正则化共用同一噪声。正则项为 0.005 倍训练能量。独立下扫频和新 BFSK 无噪参考仅评分。[防泄漏测试](../tests/test_known.py) 禁止求解器读取真值和留出波形。
 - 20 dB 正则化五种子中位数，带内 −36.694、下扫频 −36.585、BFSK −38.015、抽头 −12.688 dB。普通 LS 带内 −37.337 dB 但 BFSK +26.849 dB、抽头 +65.451 dB，训练带外病态放大值得保留。建议线仅用于原预检。各档复用五组噪声方向，不视为 25 个独立种子。
 - [图源](../scripts/figures.py) 从 [训练](../results/known/train.csv)、[下扫频](../results/known/down.csv)、[BFSK](../results/known/bfsk.csv)、[复抽头](../results/known/cir.csv) 与全表生成 [波形](../results/figures/waveforms.svg)、[CIR、PDP 与频响](../results/figures/response.svg)、[预测残差](../results/figures/prediction.svg)、[全分布](../results/figures/sweep.svg)。单次图统一 20 dB、20261215。散点仅横向错开辨识，折线为中位数。所有 SVG 同名 PNG 均为 168 mm、900 dpi。
+
+## G3 数据不足
+
+[周期 01](../results/public/cycle01.log) · [周期 14](../results/public/cycle14.log) · [相关入口](../scripts/pair_lf.py) · [官方脚本入口](../reference/run_official.m)。有数据后先检查原文件头和时间戳，再执行相关入口。相关峰是候选定位，0 基半开样点区间，保留两侧各 0.5 秒。幅度尺度为 PCM 满量程分数。不能直接等同首达或训练段，不使用 Green 序号作配对。官方脚本须在专项根目录用 MATLAB 调用，依赖已固定版本及第 1 轮 WAV。
+
+未执行的必要工作包括核对增益与时标、重复脉冲独立切分、下变频与漂移估计、同段官方和自主 CIR 的相干与 PDP 比较及留出实收误差。无实测图或实测资产，不将下游仿真算入此关。
