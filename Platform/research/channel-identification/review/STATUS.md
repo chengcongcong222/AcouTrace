@@ -17,3 +17,7 @@ G1 已推送 99f14ac8c8eade0f59f9f59f680d32bbb876806c。执行 python scripts/kn
 ## G3 BLOCKED
 
 G2 已推送 fb25e6991f6676d3034faf0d64e369b0970726e0。执行 python scripts/pair_lf.py 01 和 14，均按预期以 2 退出。未运行官方实测估计，未产生海试候选。合成的符号反转、16/15 采样率和已知偏移仅用于单测。用户要求暂跳过，继续 G4、G5 的已知参考部分。
+
+## G4 PARTIAL
+
+G3 已推送 52e606cafbc1e3a7a14c503f9e53e7b38f839b01。执行 bash scripts/build.sh、python scripts/publish.py、python -m unittest discover -s tests，共 6 项通过。原有 Blue 在后端 Python 下通过 scripts/blue.py 复核，科学计算解释器缺 FastAPI。第一次验证发现 128 抽头经浮点秒转换后输出 129 格，额外一格幅度 1.168×10⁻¹⁹。改为保留整个输出，与零补齐原信号比较，未删末格或改解码。仿真资产通过，实测发布仍缺 G3。G5 参数先冻结。

@@ -1,0 +1,26 @@
+{
+  "bandwidth_hz": 4000,
+  "byte_order": "little",
+  "center_frequency_hz": 25000,
+  "center_frequency_tolerance_hz": 0,
+  "cir_origin_delay_ns": 39059162,
+  "complex_layout": "iq_interleaved",
+  "data_file": "taps.c128le",
+  "delay_bin_count": 128,
+  "delay_sample_rate_hz": 8000,
+  "format_version": 1,
+  "minimum_tap_magnitude": 0,
+  "receiver_bindings": [
+    {
+      "node_id": 0,
+      "receiver_index": 0
+    }
+  ],
+  "receiver_count": 1,
+  "scalar_encoding": "float64",
+  "sender_node_id": 1,
+  "snapshot_count": 1,
+  "snapshot_origin_ns": 0,
+  "snapshot_rate_hz": 1,
+  "tensor_layout": "snapshot_receiver_delay"
+}

@@ -1,0 +1,59 @@
+{
+  "active_tail_ns": 15875000,
+  "asset_id": "ci-5m-60m-estimate",
+  "descriptor_sha256": "bdae10b0790351476b459c55d194b3729cd278f55dccf2e8e410a88446bbc3a7",
+  "equipment_response": "none",
+  "exclusive_scope": "simulation_study",
+  "first_arrival_basis": "known BELLHOP model trigger",
+  "frequency_interval_hz": [
+    23000,
+    27000
+  ],
+  "fs_time_hz": null,
+  "gain_mode": "absolute_simulated_pressure_ratio",
+  "gain_normalization": "none",
+  "geometry_m": {
+    "rx": [
+      0,
+      0,
+      -2
+    ],
+    "tx": [
+      60,
+      0,
+      -2
+    ]
+  },
+  "original_delay_grid_hz": 8000,
+  "phase": "relative_to_first_arrival",
+  "quality_report": "results/known/metrics.csv",
+  "receiver_noise": "separate_once_after_channel",
+  "reference_plane": "propagation",
+  "representation": "complex_baseband",
+  "samples_sha256": "a0ec354759fcf10d7196d751011a4605fc12e1b7ba5e33935ba4a8ecb7c6d451",
+  "solver": "augmented_qr_v1",
+  "source_kind": "simulation_bellhop_static",
+  "source_sha256": {
+    "25000.arr.gz": "0c0cfe93c769502b377a822c13956d3df22df9cb603ce26779efd3350623a080",
+    "cir.csv": "2c6859ef09536434ee50940ed0a9ae602b0e594b33a0f2b45131339d43009ff2",
+    "metrics.csv": "4ee9af1745ae9d53ac51d744c8c123a73fe85b4b22417b2286fce9b375ced241",
+    "run.json": "8e4af4cc65e060370728154e13e920d0e06a7080b883559f361ead32f4722874",
+    "train.csv": "63226cbd906e8dbe3cc49d42da93dff18081564b29bc0e6debed18af16cdeb9c"
+  },
+  "static": true,
+  "target_delay_grid_hz": 8000,
+  "training": {
+    "method": "ridge",
+    "seed": 20261215,
+    "snr_db": 20
+  },
+  "training_rx_interval": [
+    0,
+    4223
+  ],
+  "validity_ns": [
+    0,
+    60000000000
+  ],
+  "version": 1
+}

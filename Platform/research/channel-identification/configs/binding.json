@@ -1,0 +1,20 @@
+{
+  "schema": "study-directed-static-v1",
+  "source": "simulation_bellhop_static",
+  "geometry_asset": "results/known/25000.arr.gz",
+  "variants": ["geometry", "reference", "estimate"],
+  "node_xyz_m": [[0,0,-2],[60,0,-2],[0,80,-2],[-60,0,-2],[0,-80,-2],[60,80,-2]],
+  "scenarios": {"single":[1], "mixed":[1,2,3,4,5]},
+  "cycles_per_run": 1,
+  "binding": [1,0], "target_xy_m":[36,27],
+  "minimum_sources": 5, "slot_ns": 2000000000, "guard_ns": 250000000,
+  "valid_until_ns": 60000000000, "emission_bandwidth_hz": 4000,
+  "modem": "BFSK", "source_db": 120, "fs_hz":8000, "fc_hz":25000,
+  "baud":100,"deviation_hz":500,"payload_bytes":15,"crc_bytes":4,
+  "equalizer":"disabled","ideal_phase_synchronization":false,
+  "awgn_psd_db":37.61,"seed":20261218,
+  "assets": {
+    "reference":"61bf2d4edc0fb20c46105b635af04805377c1d40d1bfb99a9d93e0774fcf9187",
+    "estimate":"c9b8ffc0492937455b91428014b4820e1cb08fd4c8a02b92fec5d0dc05a51628"
+  }
+}

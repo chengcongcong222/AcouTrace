@@ -25,3 +25,11 @@
 [周期 01](../results/public/cycle01.log) · [周期 14](../results/public/cycle14.log) · [相关入口](../scripts/pair_lf.py) · [官方脚本入口](../reference/run_official.m)。有数据后先检查原文件头和时间戳，再执行相关入口。相关峰是候选定位，0 基半开样点区间，保留两侧各 0.5 秒。幅度尺度为 PCM 满量程分数。不能直接等同首达或训练段，不使用 Green 序号作配对。官方脚本须在专项根目录用 MATLAB 调用，依赖已固定版本及第 1 轮 WAV。
 
 未执行的必要工作包括核对增益与时标、重复脉冲独立切分、下变频与漂移估计、同段官方和自主 CIR 的相干与 PDP 比较及留出实收误差。无实测图或实测资产，不将下游仿真算入此关。
+
+## G4 仿真资源
+
+[发布命令](../scripts/publish.py) · [原生加载测试](../integration/check_fir.cpp) · [往返核对](../results/publication/native.csv) · [既有 Blue 校验](../results/publication/blue.log) · [估计资源](../assets/ci-5m-60m-estimate/1/provenance.json) · [参考资源](../assets/ci-5m-60m-reference/1/provenance.json)。
+
+- 外部描述文件 external.json 与 IQ 小端双精度二进制由原适配器实际读回。静态单快照的 snapshot_rate_hz=1 仅满足 v1 正数要求，fs_time_hz 为空。来源、几何、首达依据、训练区间和版本由 provenance.json 独立核对。全程无设备补偿和归一化。
+- 时延网格由 8 kHz 细化至 16 kHz，离散冲激间插入一格零，保持相同物理延时和系数，不将其用作接收音频插值。在 ±2 kHz 取 1001 点比较复频响。参考和估计相对 L2 均小于 7×10⁻¹⁵。−300 dB 为显示下限。首达一致，参考网格活跃尾 8 ms，估计 15.875 ms，未将前者截给后者。
+- 反向、未绑定接收者、6 kHz 查询和超带宽被单资源拒绝。元数据、参考面、时间、二进制破坏均被拒绝。仅适用于 [本轮冻结条件](../configs/binding.json)，G5 只替换 N1→N0，其余由原几何模型提供。每组一次闭周期，避免跨轮融合。BFSK 是既有接收机的专项复用测试，未改正式 OSDM 案例。
