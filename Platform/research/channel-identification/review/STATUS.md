@@ -9,3 +9,7 @@
 ## G1 BLOCKED
 
 G0 已推送 bc31a9da9d2bf10ba5174b79a700eecc44d0bf0d。初次 SSH 22 端口关闭，沿用本机原仓库 SSH 443 配置后成功。已核实许可、官方代码与 Green 发布信息。执行 python scripts/inventory.py，原始 WAV 缺 8 份，0 个确证配对。仅缓存一份 Green，下载完整前不认定通过。授权暂缓 IEEE 登录项。G2 独立，配置于本提交预注册。
+
+## G2 DONE
+
+G1 已推送 99f14ac8c8eade0f59f9f59f680d32bbb876806c。执行 python scripts/known.py --bellhop "$BH"、python -m unittest discover -s tests、python scripts/figures.py。三项测试通过。初次试拼 .env 缺海底行，BELLHOP 返回 Receiver ranges must be positive，未产生数据。改为按原输入只缩减深度轴并显式提供平底 .bty，五个频率计算成功。G3 仍缺原始 WAV。

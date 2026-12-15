@@ -1,0 +1,42 @@
+{
+  "source": "simulation_bellhop_static",
+  "channel_file_sha256": "0c0cfe93c769502b377a822c13956d3df22df9cb603ce26779efd3350623a080",
+  "config_sha256": "56b060374ac6975a887d17365f93765bb8ce43dbe1fb86a51977ccd1f8a4c475",
+  "solver_sha256": "7b1ee8a9758b005e52baa0c7717ed95ac8c6c927d99e47adb6e6f107f875e39e",
+  "first_arrival_ns": 39059162,
+  "max_excess_s": 0.007884145,
+  "paths": 17,
+  "ls_rank": 128,
+  "ridge_lambda": 19.195312481607168,
+  "train_slice": [
+    0,
+    4096
+  ],
+  "train_rx_slice": [
+    0,
+    4223
+  ],
+  "holdouts": {
+    "down": {
+      "tx": [
+        0,
+        3200
+      ],
+      "rx": [
+        0,
+        3327
+      ]
+    },
+    "bfsk": {
+      "tx": [
+        0,
+        12160
+      ],
+      "rx": [
+        0,
+        12287
+      ]
+    }
+  },
+  "note": "All ranges zero-based, stop excluded. Independent finite input records."
+}

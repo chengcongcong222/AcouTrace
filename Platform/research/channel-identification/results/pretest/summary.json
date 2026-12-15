@@ -1,0 +1,62 @@
+[
+  {
+    "snr_db": 0,
+    "method": "matched_filter",
+    "inband_nmse_db": -0.8366912186872479,
+    "holdout_nmse_db": -0.9875318603628547
+  },
+  {
+    "snr_db": 0,
+    "method": "ridge",
+    "inband_nmse_db": -14.797659080536638,
+    "holdout_nmse_db": -14.342664975612875
+  },
+  {
+    "snr_db": 5,
+    "method": "matched_filter",
+    "inband_nmse_db": -1.333101643318876,
+    "holdout_nmse_db": -1.4747471792160187
+  },
+  {
+    "snr_db": 5,
+    "method": "ridge",
+    "inband_nmse_db": -19.806319716034416,
+    "holdout_nmse_db": -19.296592555610545
+  },
+  {
+    "snr_db": 10,
+    "method": "matched_filter",
+    "inband_nmse_db": -1.517740409999071,
+    "holdout_nmse_db": -1.5953266199250855
+  },
+  {
+    "snr_db": 10,
+    "method": "ridge",
+    "inband_nmse_db": -24.784784262158148,
+    "holdout_nmse_db": -24.184216480451198
+  },
+  {
+    "snr_db": 20,
+    "method": "matched_filter",
+    "inband_nmse_db": -1.580166497962097,
+    "holdout_nmse_db": -1.598293719083145
+  },
+  {
+    "snr_db": 20,
+    "method": "ridge",
+    "inband_nmse_db": -33.78445994192399,
+    "holdout_nmse_db": -33.17176280406346
+  },
+  {
+    "snr_db": 30,
+    "method": "matched_filter",
+    "inband_nmse_db": -1.57531574095171,
+    "holdout_nmse_db": -1.5789281846676833
+  },
+  {
+    "snr_db": 30,
+    "method": "ridge",
+    "inband_nmse_db": -38.81495603341742,
+    "holdout_nmse_db": -38.63903748669833
+  }
+]

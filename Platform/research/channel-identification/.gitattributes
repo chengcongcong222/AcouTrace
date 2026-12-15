@@ -1,0 +1,5 @@
+*.prt -diff
+reference/pretest/metrics.csv -diff
+results/pretest/metrics.csv -diff
+reference/baseline_environment/*.csv whitespace=cr-at-eol
+*.svg -diff
