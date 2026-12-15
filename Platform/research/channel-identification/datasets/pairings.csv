@@ -1,0 +1,8 @@
+source_kind,cycle,receiver,tx,rx,UTC,tx_samples,rx_samples,Green_index,confidence,basis
+public_sea_trial,01,R1,A-PRBS-LF-16s.wav,LF_R1_cycle01.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,01,R1,LFM-225-LF.wav,LF_R1_cycle01.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,01,R1,LFM-3000-LF.wav,LF_R1_cycle01.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,14,R1,A-PRBS-LF.wav,LF_R1_cycle14.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,14,R1,LFM-250-LF.wav,LF_R1_cycle14.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,14,R1,LFM-25-LF.wav,LF_R1_cycle14.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"
+public_sea_trial,14,R1,LFM-3000-LF.wav,LF_R1_cycle14.wav,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNPAIRED,"SODAC Fig.3 / Table V, schedule only"

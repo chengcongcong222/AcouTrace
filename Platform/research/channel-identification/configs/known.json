@@ -1,0 +1,14 @@
+{
+  "source_kind": "simulation_bellhop_static",
+  "water_depth_m": 5, "tx_depth_m": 2, "rx_depth_m": 2, "range_m": 60,
+  "fc_hz": 25000, "subband_checks_hz": [23000,24000,26000,27000],
+  "fs_hz": 8000, "occupied_hz": 4000, "probe_hz": 5200, "length": 128,
+  "training_samples": 4096, "holdout_samples": 3200, "holdout_sweep_hz": 3400,
+  "alpha": 0.005, "training_snr_db": [0,5,10,20,30],
+  "seeds": [20261215,20261216,20261217,20261218,20261219],
+  "example": {"snr_db":20, "seed":20261215, "method":"ridge"},
+  "bfsk_seed": 52067, "bfsk_baud": 100, "bfsk_hz": 500,
+  "nfft": 8192, "synchronization": "known_first_arrival_trigger",
+  "nmse_band_hz": [-2000,2000], "noise": "complex AWGN at receiver over full linear convolution",
+  "diagnostic_median_target_db_20dB": -20
+}
