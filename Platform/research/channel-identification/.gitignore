@@ -1,0 +1,7 @@
+datasets/raw/
+*.wav
+*.mat
+*.zip
+*.npz
+.local/
+.venv/
