@@ -1,0 +1,9 @@
+> ns3-bellhop-platform-frontend@0.0.0 build
+> tsc -b && vite build
+
+src/domain/resultAnalysis.ts(2,32): error TS2307: Cannot find module '../../../acceptance/cooperative_bearing_v2.json' or its corresponding type declarations.
+src/test/fixtures.ts(1,32): error TS2307: Cannot find module '../../../backend/tests/fixtures/environment_detail.json' or its corresponding type declarations.
+src/test/fixtures.ts(2,31): error TS2307: Cannot find module '../../../backend/tests/fixtures/experiment_detail.json' or its corresponding type declarations.
+src/test/fixtures.ts(3,27): error TS2307: Cannot find module '../../../backend/tests/fixtures/result_detail.json' or its corresponding type declarations.
+src/test/fixtures.ts(4,24): error TS2307: Cannot find module '../../../backend/tests/fixtures/run_detail.json' or its corresponding type declarations.
+src/test/fixtures.ts(5,29): error TS2307: Cannot find module '../../../backend/tests/fixtures/scenario_detail.json' or its corresponding type declarations.

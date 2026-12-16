@@ -1,0 +1,6 @@
+label,run,policy,events,receptions,target_frames,target_errors,target_bits,selected_frames,deliveries,fusions,definition_sha256
+native,run-40e22373c12f432da7fae674025ac9d8,native_geometry,1462,100,20,0,2400,4,20,4,30b08ef370b49634bb8cc9d3525b4999a0c6bb8687419d4f63f537a702fc4ff4
+repeat,run-8f4148acc32246e0932c5b634ec10c6f,native_geometry,1462,100,20,0,2400,4,20,4,30b08ef370b49634bb8cc9d3525b4999a0c6bb8687419d4f63f537a702fc4ff4
+controlled,run-9095a7d4edef493abb3e50316578df09,counterfactual_static,1558,100,20,0,2400,4,20,4,2e2540c9444da1e1ce6a0e79cde9874bcc9bf4027051c3b67f5a0ee2a2530443
+archived-repeat,run-88af6df69d0849628fb8dcb19b79aa0b,counterfactual_static,1558,100,20,0,2400,4,20,4,2e2540c9444da1e1ce6a0e79cde9874bcc9bf4027051c3b67f5a0ee2a2530443
+motion,run-77fa5101be6a4588bed7b111ac6abb53,MotionBoundAdaptiveTdma,1582,100,20,0,2400,0,20,4,e4835183e0365c7c482b045c739b70aa7917e5c3397fa03ed2c0fec2987a0a12

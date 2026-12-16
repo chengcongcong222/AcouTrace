@@ -1,0 +1,1138 @@
+[
+  {
+    "case": "center_frequency_hz",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "e2416cf3a095922aaa7ea5a16d9e22e5a9c31e3381369bc19f8fc0ad93d5ddbf",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "FC_MISMATCH",
+          "field": "center_frequency_hz",
+          "actual": 6000.0,
+          "expected": 25000,
+          "reason": "不能跨载频复用",
+          "suggestion": "调整中心频率或改选资源",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_OUTSIDE",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "工作频带超界",
+          "suggestion": "调整波形带宽",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "occupied_bandwidth_hz",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "5ec8681b833d96b53c43afcba843a7c6671f56b855f328471c828b31e2f99a5a",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_OUTSIDE",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4100.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "工作频带超界",
+          "suggestion": "调整波形带宽",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "bit_rate_bits_per_second",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "88c42a151bc18356a3ceaf02cfea551db9e972c084b7206c4e55b5a45d688d91",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "SAMPLE_GRID",
+          "field": "bit_rate_bits_per_second",
+          "actual": 6000,
+          "expected": 8000,
+          "reason": "采样网格不匹配",
+          "suggestion": "选择 80 bit/s 的 BFSK",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "simulation_cycle_count",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "64662783e79ffc76932ddad9fa1b9604f1562104ca04870ab0257ddb3978a4c1",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "TRACK_WINDOW",
+          "field": "can_transmit",
+          "actual": "1",
+          "expected": 70000000000,
+          "reason": "轨迹覆盖不足",
+          "suggestion": "延长轨迹",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "TRACK_WINDOW",
+          "field": "can_receive",
+          "actual": "0",
+          "expected": 70000000000,
+          "reason": "轨迹覆盖不足",
+          "suggestion": "延长轨迹",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "DURATION",
+          "field": "simulation_cycle_count",
+          "actual": 70000000000,
+          "expected": "60000000000",
+          "reason": "超出静态复用时窗",
+          "suggestion": "缩短总时长",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "planning_cycle_duration_ns",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "c06fcb2dd2194c28445cf86a91ace95ca6f49386cb3148201e9d35bac971ccf1",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "TAIL",
+          "field": "planning_cycle_duration_ns",
+          "actual": "10000000000",
+          "expected": 10569412385,
+          "reason": "周期无法覆盖发射、完整传播与保护时间",
+          "suggestion": "延长单周期或减少业务",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "waveform_modulation",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "2f6d755ea22afb58545b53bd6f9334c47aa9061d73c9e023c2317a3a8ec3455b",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "MODE",
+          "field": "waveform_modulation",
+          "actual": "Osdm",
+          "expected": "Bfsk",
+          "reason": "当前协议或物理模式不支持静态覆盖",
+          "suggestion": "选择单独模式 B、BFSK、直接发送、自适应 TDMA",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "physical_layer",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "9eb1169989209d87fd3896556af9a7c8342a1033f5e1f786f316f0d9aadb6e97",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "MODE",
+          "field": "physical_layer",
+          "actual": "Channel1Abstract",
+          "expected": "Channel2Waveform",
+          "reason": "当前协议或物理模式不支持静态覆盖",
+          "suggestion": "选择单独模式 B、BFSK、直接发送、自适应 TDMA",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "mac_mode",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "07b9d457854fc68203c9399d9d67b55112bf04e53bce7e39671b9b283a913f1c",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "MODE",
+          "field": "mac_mode",
+          "actual": "FixedTdma",
+          "expected": "AdaptiveTdma",
+          "reason": "当前协议或物理模式不支持静态覆盖",
+          "suggestion": "选择单独模式 B、BFSK、直接发送、自适应 TDMA",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "static_channel",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "7e4f030e7863ef6ea9991be1a241f0331bccd24982817eff162939c27fda0fa7",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "PROFILE",
+          "field": "execution_mode",
+          "actual": "PlanningV1",
+          "expected": "PlanningV1",
+          "reason": "仅支持普通规划业务中的一条有向覆盖",
+          "suggestion": "关闭对照、旧绑定和独立探测",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "pair",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "2c3b5d2e02fc42cf01338726803e2e43280cc0ca56256c2b27010f6817980e57",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "PROFILE",
+          "field": "execution_mode",
+          "actual": "PlanningV1",
+          "expected": "PlanningV1",
+          "reason": "仅支持普通规划业务中的一条有向覆盖",
+          "suggestion": "关闭对照、旧绑定和独立探测",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "gain",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "$.extra_loss_db · -1 is less than the minimum of 0",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "loss",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "$.extra_loss_db · 60.1 is greater than the maximum of 60",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "nonfinite",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "$.extra_loss_db · 'NaN' is not of type 'number'",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "self",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "请选择不同的现有收发节点",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "disabled",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "c66e73614121fa696f3bcd6a2870ec5c08fde14283644527bfcb778031b31e67",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "ROLE",
+          "field": "can_transmit",
+          "actual": "0",
+          "expected": true,
+          "reason": "端点收发能力未启用",
+          "suggestion": "检查节点能力",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "GEOMETRY_NATIVE",
+          "field": "geometry",
+          "actual": [
+            [
+              0,
+              0,
+              -2
+            ],
+            [
+              60,
+              0,
+              -2
+            ]
+          ],
+          "expected": [
+            [
+              60,
+              0,
+              -2
+            ],
+            [
+              0,
+              0,
+              -2
+            ]
+          ],
+          "reason": "位置与原信道不一致",
+          "suggestion": "恢复原位置或选择受控静态回放",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "DIRECTION",
+          "field": "flows",
+          "actual": [
+            "0",
+            "1"
+          ],
+          "expected": "发送 → 业务接收",
+          "reason": "未找到该方向的业务",
+          "suggestion": "检查目的节点和路由",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "unused",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "d43763bc03418d67d0aa9d7420cc1604798ab8d474fa3c89b269aedfdc8e1ac9",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "GEOMETRY_NATIVE",
+          "field": "geometry",
+          "actual": [
+            [
+              60,
+              0,
+              -2
+            ],
+            [
+              0,
+              80,
+              -2
+            ]
+          ],
+          "expected": [
+            [
+              60,
+              0,
+              -2
+            ],
+            [
+              0,
+              0,
+              -2
+            ]
+          ],
+          "reason": "位置与原信道不一致",
+          "suggestion": "恢复原位置或选择受控静态回放",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "DIRECTION",
+          "field": "flows",
+          "actual": [
+            "1",
+            "2"
+          ],
+          "expected": "发送 → 业务接收",
+          "reason": "未找到该方向的业务",
+          "suggestion": "检查目的节点和路由",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "duplicate",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "$ · Additional properties are not allowed ('second' was unexpected)",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "unknown",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "INVALID_INPUT",
+          "field": "binding",
+          "actual": null,
+          "expected": "有效版本及场景",
+          "reason": "[Errno 2] No such file or directory: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9work/preflight/final/workspace/identification/assets/cir-c2b30e5d88eadd624da724d4a1536862/999/manifest.json'",
+          "suggestion": "核对环境、轨迹、收发节点和资源版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "relative-only",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "89c40946048703b9d3b66dc47c932689fa5a55fdce0b891d24f76bca550a04f4",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "CAPABILITY",
+          "field": "asset",
+          "actual": "analysis_only",
+          "expected": "static-bfsk-8k",
+          "reason": "缺少受检的绝对传播参考或有效时窗",
+          "suggestion": "选择已批准的静态传播版本",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "SAMPLE_GRID",
+          "field": "bit_rate_bits_per_second",
+          "actual": 8000,
+          "expected": 8000,
+          "reason": "采样网格不匹配",
+          "suggestion": "选择 80 bit/s 的 BFSK",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "FC_MISMATCH",
+          "field": "center_frequency_hz",
+          "actual": 25000.0,
+          "expected": 6000,
+          "reason": "不能跨载频复用",
+          "suggestion": "调整中心频率或改选资源",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "BAND_OUTSIDE",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            4000,
+            8000
+          ],
+          "reason": "工作频带超界",
+          "suggestion": "调整波形带宽",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "FIELD",
+          "field": "environment_asset_id",
+          "actual": "4b5c62785eed1508",
+          "expected": null,
+          "reason": "基础声场与源记录不同",
+          "suggestion": "选用配套的 5 m 声场",
+          "severity": "BLOCK",
+          "ack_required": false
+        },
+        {
+          "code": "DURATION",
+          "field": "simulation_cycle_count",
+          "actual": 56000000000,
+          "expected": null,
+          "reason": "超出静态复用时窗",
+          "suggestion": "缩短总时长",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "bypass",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "请重新核对当前场景的信道配置"
+      }
+    }
+  },
+  {
+    "case": "stale",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "请重新核对当前场景的信道配置"
+      }
+    }
+  },
+  {
+    "case": "foreign-band",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "不能跨载频复用；工作频带超界"
+      }
+    }
+  },
+  {
+    "case": "motion",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "6c4dec72091e9165401672a59af473d3f75344d21559fad3fa6c87947f38409b",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "MOTION",
+          "field": "can_transmit",
+          "actual": "1",
+          "expected": "固定端点",
+          "reason": "起点与轨迹不一致或存在移动",
+          "suggestion": "绑定固定轨迹",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "strict",
+    "layer": "preflight",
+    "result": {
+      "schema": "acoutrace.channel_preflight/v1",
+      "fingerprint": "27b450873fa5eb0051d03df00f8a19372c6bd226671736d2cf9a3cc613fc618e",
+      "rules_revision": "stationary-pressure-1",
+      "capability_profile": "static-bfsk-8k",
+      "can_run_without_ack": false,
+      "can_run_after_ack": false,
+      "issues": [
+        {
+          "code": "BAND_WITHIN",
+          "field": "occupied_bandwidth_hz",
+          "actual": 4000.0,
+          "expected": [
+            23000,
+            27000
+          ],
+          "reason": "业务频带落在有效范围内",
+          "suggestion": "保持当前带宽",
+          "severity": "INFO",
+          "ack_required": false
+        },
+        {
+          "code": "GEOMETRY_NATIVE",
+          "field": "geometry",
+          "actual": [
+            [
+              80,
+              0,
+              -2
+            ],
+            [
+              0,
+              0,
+              -2
+            ]
+          ],
+          "expected": [
+            [
+              60,
+              0,
+              -2
+            ],
+            [
+              0,
+              0,
+              -2
+            ]
+          ],
+          "reason": "位置与原信道不一致",
+          "suggestion": "恢复原位置或选择受控静态回放",
+          "severity": "BLOCK",
+          "ack_required": false
+        }
+      ]
+    }
+  },
+  {
+    "case": "no-ack",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "请确认当前几何差异并填写试验目的"
+      }
+    }
+  },
+  {
+    "case": "change-after-ack",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "请重新核对当前场景的信道配置"
+      }
+    }
+  },
+  {
+    "case": "blank",
+    "layer": "submit",
+    "result": {
+      "error": {
+        "code": "InvalidReference",
+        "message": "请确认当前几何差异并填写试验目的"
+      }
+    }
+  },
+  {
+    "case": "missing",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Identified channel requires an intact v8 definition"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "extra",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Directed CIR requires a complete v7 definition"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "iq",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "ack",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: [json.exception.type_error.304] cannot use at() with null"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "policy",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "role",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Scenario fusion center is outside node universe"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "direction",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "field",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "slot",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "geometry",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "time",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "duration",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "gain",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "reference",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "spectrum",
+    "layer": "Worker",
+    "result": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid identified channel or binding"
+      },
+      "run": null,
+      "run_id": "run-9095a7d4edef493abb3e50316578df09",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  }
+]

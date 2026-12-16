@@ -1,0 +1,32 @@
+[
+  {
+    "name": "黄河五移动节点协同通信与方位融合-5m",
+    "source_run_id": "run-00afd996501046dc867bcf4574f68359",
+    "history_sha256": "af53e7839481f9996265f5e9c4e5a06239ae3873ddcbe04462aa9ec066e5613e",
+    "definition_sha256": "fa9e0b7e10676cacf37c99bba463544610dd3c41d6457988a9bbfa46d345ab03",
+    "worker_sha256": "6a4dfa7a80f85e1c1585c6476c994d36e91eed5d8325007eec9b138abb6717de",
+    "bits": 18000,
+    "errors": 1,
+    "targets": 150,
+    "messages": 12367,
+    "actual_sha256": "ab3c9a8e1997e08cb766036a0f86a9bc936f9edb5bdc31535cd9807597d660bc",
+    "identical_events": 12365,
+    "identical_result_sha256": "99b3b486af8eb0bbc76c8b9929307977399849ce1098257c715d8942c97f1868",
+    "fusions": 29
+  },
+  {
+    "name": "黄河7移动节点协同通信与方位融合-15m",
+    "source_run_id": "run-b58a5d9047ee4cf6ab6088ee949e7159",
+    "history_sha256": "d09e3d2b9d42ffbe7d5ace12799ae400a35f61122a653f9d77e61808ec2c3d61",
+    "definition_sha256": "70bfab7c9d16c49128f0577f2e434ade3cc1ef88934e318c1bf9688d185ab185",
+    "worker_sha256": "6a4dfa7a80f85e1c1585c6476c994d36e91eed5d8325007eec9b138abb6717de",
+    "bits": 25200,
+    "errors": 2,
+    "targets": 210,
+    "messages": 27490,
+    "actual_sha256": "9dc840775b090c21b3456bb20d9aed8380caa2c026df8531073cbcbc17961a0b",
+    "identical_events": 27488,
+    "identical_result_sha256": "8d3daefba152ed05830c19a3f0dc9924612addd3f12d8ce09c1800f74b69c711",
+    "fusions": 30
+  }
+]

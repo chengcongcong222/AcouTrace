@@ -1,0 +1,70 @@
+{
+  "native": {
+    "option": "浅水 5 m · BELLHOP · v2",
+    "issues": [
+      {
+        "code": "BAND_WITHIN",
+        "field": "occupied_bandwidth_hz",
+        "actual": 4000,
+        "expected": [
+          23000,
+          27000
+        ],
+        "reason": "业务频带落在有效范围内",
+        "suggestion": "保持当前带宽",
+        "severity": "INFO",
+        "ack_required": false
+      }
+    ]
+  },
+  "controlled": {
+    "option": "浅水 5 m · BELLHOP · v2",
+    "issues": [
+      {
+        "code": "BAND_WITHIN",
+        "field": "occupied_bandwidth_hz",
+        "actual": 4000,
+        "expected": [
+          23000,
+          27000
+        ],
+        "reason": "业务频带落在有效范围内",
+        "suggestion": "保持当前带宽",
+        "severity": "INFO",
+        "ack_required": false
+      },
+      {
+        "code": "GEOMETRY_REPLAY",
+        "field": "geometry",
+        "actual": [
+          [
+            80,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            -2
+          ]
+        ],
+        "expected": [
+          [
+            60,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            -2
+          ]
+        ],
+        "reason": "将原响应施加于不同固定位置，保留原时延与增益",
+        "suggestion": "确认模型假设并填写目的",
+        "severity": "WARN",
+        "ack_required": true
+      }
+    ]
+  }
+}

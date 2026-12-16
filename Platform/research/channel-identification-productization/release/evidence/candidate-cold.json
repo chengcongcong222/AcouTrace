@@ -1,0 +1,9 @@
+{
+  "mode": "cold-isolated-only",
+  "revision": "374dad2e2c6802835719e14f474f66f01411ee36",
+  "files": 119,
+  "archive_sha256": "0da92fa476ef71c5823d002a0c70c971060000d8308dcfa91ac439f4e4f66ae8",
+  "bytes": 3666948,
+  "sqlite_integrity": "ok",
+  "runs": 5
+}

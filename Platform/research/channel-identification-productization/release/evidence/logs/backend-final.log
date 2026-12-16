@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 430 items
+
+backend/tests/acceptance_http_integration_test.py .                      [  0%]
+backend/tests/acoustic_plots_test.py ........................            [  5%]
+backend/tests/algorithm_catalog_test.py ...........                      [  8%]
+backend/tests/algorithm_installation_test.py ..                          [  8%]
+backend/tests/algorithm_v2_e2e_test.py s                                 [  9%]
+backend/tests/api_test.py ...........                                    [ 11%]
+backend/tests/authoring_api_test.py ...                                  [ 12%]
+backend/tests/backend_dependency_isolation_test.py ..                    [ 12%]
+backend/tests/channel_analysis_test.py ....                              [ 13%]
+backend/tests/delivery_package_test.py .....                             [ 14%]
+backend/tests/dependency_lock_test.py ...                                [ 15%]
+backend/tests/environment_inputs_test.py ........................        [ 21%]
+backend/tests/environment_location_test.py ...                           [ 21%]
+backend/tests/evidence_test.py ...                                       [ 22%]
+backend/tests/experiment_presets_test.py ..                              [ 23%]
+backend/tests/file_experiments_test.py ..........                        [ 25%]
+backend/tests/file_history_test.py .                                     [ 25%]
+backend/tests/file_receiver_quality_gate_test.py ...                     [ 26%]
+backend/tests/gateway_test.py ..............                             [ 29%]
+backend/tests/hydrology_reuse_api_test.py .......                        [ 31%]
+backend/tests/legacy_trace_identity_test.py sss                          [ 31%]
+backend/tests/ocean_acquisition_test.py .........                        [ 33%]
+backend/tests/ocean_cache_test.py .....................                  [ 38%]
+backend/tests/osdm_authoring_test.py ...........                         [ 41%]
+backend/tests/planning_authoring_test.py ............................... [ 48%]
+...........................                                              [ 54%]
+backend/tests/planning_v3_test.py ...                                    [ 55%]
+backend/tests/product_chain_e2e_test.py ...                              [ 56%]
+backend/tests/ray_preview_repair_test.py .....                           [ 57%]
+backend/tests/receiver_v2_test.py ...s                                   [ 58%]
+backend/tests/recorded_channel_e2e_test.py ..                            [ 58%]
+backend/tests/recorded_proxy_e2e_test.py .......                         [ 60%]
+backend/tests/recorded_proxy_test.py ...............                     [ 63%]
+backend/tests/reference_environment_http_integration_test.py .           [ 64%]
+backend/tests/resource_catalog_test.py ..............                    [ 67%]
+backend/tests/resource_index_test.py ........                            [ 69%]
+backend/tests/run_actions_test.py ........                               [ 71%]
+backend/tests/run_batch_catalog_test.py .......                          [ 72%]
+backend/tests/run_definition_context_test.py .....                       [ 73%]
+backend/tests/run_groups_runtime_test.py ....                            [ 74%]
+backend/tests/run_groups_test.py .........                               [ 76%]
+backend/tests/run_history_test.py .....                                  [ 78%]
+backend/tests/scenario_trajectory_placement_test.py .................... [ 82%]
+..............                                                           [ 86%]
+backend/tests/scene_domain_api_test.py ...........                       [ 88%]
+backend/tests/scene_domain_test.py .................                     [ 92%]
+backend/tests/static_channels_test.py .......                            [ 94%]
+backend/tests/trajectory_authoring_test.py ...                           [ 94%]
+backend/tests/trajectory_derivation_test.py ........                     [ 96%]
+backend/tests/wire_conformance_test.py ..............                    [100%]
+
+=============================== warnings summary ===============================
+backend/src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+tests/ocean_acquisition_test.py::test_existing_truncated_netcdf_is_preserved_and_replaced_by_a_complete_download
+tests/ocean_acquisition_test.py::test_existing_truncated_netcdf_is_preserved_and_replaced_by_a_complete_download
+  /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend/tests/ocean_acquisition_test.py:127: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    dataset.createVariable(f"{variable}_an", "f8", ("time", "depth", "lat", "lon"))[:] = 20 if variable == "t" else 35
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] backend/tests/algorithm_v2_e2e_test.py:17: explicit ALG02 gate requires an installed v2 package and ns-3 authority adapters
+SKIPPED [3] backend/tests/legacy_trace_identity_test.py:16: requires historical frozen definitions/resources and actual worker
+SKIPPED [1] backend/tests/receiver_v2_test.py:42: archived user case required
+============ 425 passed, 5 skipped, 3 warnings in 132.69s (0:02:12) ============

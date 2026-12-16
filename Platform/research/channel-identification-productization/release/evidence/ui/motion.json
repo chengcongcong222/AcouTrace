@@ -1,0 +1,228 @@
+{
+  "run": "run-77fa5101be6a4588bed7b111ac6abb53",
+  "worker": "bed5ddaa874b67a0f7ec33d973b4cc1702f975f89b2de9ab554c3013615271b1",
+  "scene": {
+    "environment_asset_id": "ci-g6-5m-25k",
+    "environment_version": 1,
+    "nodes": [
+      {
+        "node_id": "0",
+        "can_transmit": false,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "1",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 60,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "2",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": 80,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "3",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": -60,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "4",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": -80,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "5",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 60,
+          "y_meters": 80,
+          "z_meters": -2
+        }
+      }
+    ],
+    "trajectory_bindings": [
+      {
+        "node_id": "0",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N0"
+      },
+      {
+        "node_id": "1",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N1"
+      },
+      {
+        "node_id": "2",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N2"
+      },
+      {
+        "node_id": "3",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N3"
+      },
+      {
+        "node_id": "4",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N4"
+      },
+      {
+        "node_id": "5",
+        "asset_id": "station-release-motion",
+        "version": 1,
+        "track_id": "N5"
+      }
+    ],
+    "fusion_center_node_id": "0"
+  },
+  "payload": {
+    "scenario_id": "scenario-ea3ea41ac29c",
+    "execution_mode": "PlanningV1",
+    "routing_mode": "Direct",
+    "workload": "BearingFusion",
+    "mac_mode": "AdaptiveTdma",
+    "planning_cycle_duration_ns": "14000000000",
+    "adaptive_tdma": {
+      "safety_margin_ns": "0"
+    },
+    "physical_layer": "Channel2Waveform",
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 37.61,
+    "deterministic_seed": "612161",
+    "simulation_cycle_count": "4",
+    "bit_rate_bits_per_second": "80",
+    "center_frequency_hz": 25000,
+    "occupied_bandwidth_hz": 4000,
+    "source_level_db": 120,
+    "fusion_receiver_node_id": "0",
+    "target_x_m": 36,
+    "target_y_m": 27,
+    "minimum_bearing_points": "5",
+    "maximum_fusion_period_ns": "180000000000",
+    "detection_task_policy": "MotionBoundAdaptiveTdma"
+  },
+  "tasks": [
+    {
+      "task": 1,
+      "status": "Completed",
+      "started_at_ns": "0",
+      "feature_ready_at_ns": "0",
+      "fusion_started_at_ns": "10038539978",
+      "published_at_ns": "10038615978",
+      "next_started_at_ns": "10138539978",
+      "accepted_reception_ids": [
+        "2000",
+        "2006",
+        "2010",
+        "2015",
+        "2022"
+      ],
+      "source_count": 5,
+      "guard_start_ns": "10038539978",
+      "committed_at_ns": "10138539978",
+      "active_senders": 5,
+      "fallback_senders": 0
+    },
+    {
+      "task": 2,
+      "status": "Completed",
+      "started_at_ns": "10138539978",
+      "feature_ready_at_ns": "10138539978",
+      "fusion_started_at_ns": "20177189957",
+      "published_at_ns": "20177265957",
+      "next_started_at_ns": "20277189957",
+      "accepted_reception_ids": [
+        "2025",
+        "2031",
+        "2035",
+        "2040",
+        "2047"
+      ],
+      "source_count": 5,
+      "guard_start_ns": "20177189957",
+      "committed_at_ns": "20277189957",
+      "active_senders": 5,
+      "fallback_senders": 0
+    },
+    {
+      "task": 3,
+      "status": "Completed",
+      "started_at_ns": "20277189957",
+      "feature_ready_at_ns": "20277189957",
+      "fusion_started_at_ns": "30315949939",
+      "published_at_ns": "30316025939",
+      "next_started_at_ns": "30415949939",
+      "accepted_reception_ids": [
+        "2051",
+        "2055",
+        "2060",
+        "2067",
+        "2070"
+      ],
+      "source_count": 5,
+      "guard_start_ns": "30315949939",
+      "committed_at_ns": "30415949939",
+      "active_senders": 5,
+      "fallback_senders": 0
+    },
+    {
+      "task": 4,
+      "status": "Completed",
+      "started_at_ns": "30415949939",
+      "feature_ready_at_ns": "30415949939",
+      "fusion_started_at_ns": "40454819924",
+      "published_at_ns": "40454895924",
+      "next_started_at_ns": null,
+      "accepted_reception_ids": [
+        "2075",
+        "2080",
+        "2087",
+        "2090",
+        "2096"
+      ],
+      "source_count": 5,
+      "guard_start_ns": "40454819924",
+      "committed_at_ns": "40554819924",
+      "active_senders": 5,
+      "fallback_senders": 0
+    }
+  ]
+}

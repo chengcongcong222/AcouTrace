@@ -1,0 +1,140 @@
+{
+  "scene": {
+    "environment_asset_id": "ci-g6-5m-25k",
+    "environment_version": 1,
+    "nodes": [
+      {
+        "node_id": "10",
+        "can_transmit": false,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "11",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 80,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "2",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": 80,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "3",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": -60,
+          "y_meters": 0,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "4",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 0,
+          "y_meters": -80,
+          "z_meters": -2
+        }
+      },
+      {
+        "node_id": "5",
+        "can_transmit": true,
+        "can_receive": true,
+        "duplex_mode": "HalfDuplex",
+        "initial_position": {
+          "x_meters": 60,
+          "y_meters": 80,
+          "z_meters": -2
+        }
+      }
+    ],
+    "trajectory_bindings": [
+      {
+        "node_id": "10",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N10"
+      },
+      {
+        "node_id": "11",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N11"
+      },
+      {
+        "node_id": "2",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N2"
+      },
+      {
+        "node_id": "3",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N3"
+      },
+      {
+        "node_id": "4",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N4"
+      },
+      {
+        "node_id": "5",
+        "asset_id": "station-demo-controlled",
+        "version": 1,
+        "track_id": "N5"
+      }
+    ],
+    "fusion_center_node_id": "10"
+  },
+  "experiment": {
+    "scenario_id": "scenario-ba201d201217",
+    "execution_mode": "PlanningV1",
+    "routing_mode": "Direct",
+    "workload": "BearingFusion",
+    "mac_mode": "AdaptiveTdma",
+    "planning_cycle_duration_ns": "14000000000",
+    "adaptive_tdma": {
+      "safety_margin_ns": "0"
+    },
+    "physical_layer": "Channel2Waveform",
+    "waveform_modulation": "Bfsk",
+    "waveform_noise": "Awgn",
+    "waveform_noise_psd_db_re_1upa2_per_hz": 37.61,
+    "deterministic_seed": "612161",
+    "simulation_cycle_count": "4",
+    "bit_rate_bits_per_second": "80",
+    "center_frequency_hz": 25000,
+    "occupied_bandwidth_hz": 4000,
+    "source_level_db": 120,
+    "fusion_receiver_node_id": "10",
+    "target_x_m": 36,
+    "target_y_m": 27,
+    "minimum_bearing_points": "5",
+    "maximum_fusion_period_ns": "180000000000"
+  },
+  "source_run": "run-9095a7d4edef493abb3e50316578df09"
+}

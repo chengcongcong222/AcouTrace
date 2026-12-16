@@ -1,0 +1,19 @@
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 149 modules transformed.
+
+(!) outDir /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9work/preflight/formal-ui is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../.runtime/g9work/preflight/formal-ui/index.html                   0.45 kB │ gzip:   0.30 kB
+../.runtime/g9work/preflight/formal-ui/assets/index-tCFphdPG.css  202.02 kB │ gzip:  38.52 kB
+../.runtime/g9work/preflight/formal-ui/assets/index-1vKL52JQ.js   686.00 kB │ gzip: 211.12 kB
+
+✓ built in 314ms
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

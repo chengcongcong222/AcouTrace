@@ -1,5 +1,9 @@
 # 信道辨识与复用 · 发布候选审阅
 
+**2026-12-16 发布前复核**　[收尾结论与实际差异](../release/README.md) · [操作指南](../release/GUIDE.md) · [21 张界面与科研图](../release/MEDIA.md) · [发布步骤](../release/DEPLOY.md)
+
+受测应用为 374dad2。下文保留 e21c2d3 阶段验收记录。RC4 待批准，正式服务未切换。
+
 [44 项验收](acceptance.csv) · [阶段提交](STATUS.md) · [真实界面与图件](SCREENSHOTS.md) · [原始运行](../evidence/rc/raw/) · [证据清单](../evidence/manifest.csv) · [复现和回滚](RELEASE.md)
 
 ## 一、基线及版本

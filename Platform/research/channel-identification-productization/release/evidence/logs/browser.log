@@ -1,0 +1,45 @@
+UI01 http://127.0.0.1:18673/workspace/channel-identification
+UI02 http://127.0.0.1:18673/workspace/channel-identification?view=%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8
+UI03 http://127.0.0.1:18673/workspace/channel-identification?view=%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8
+CIR magnitude ticks [ 0.01921, 0.01537, 0.01153, 0.007685, 0.003843, 0 ]
+UI04 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI05-pdp http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI05 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI05-phase http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI06 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI07 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%B8%80%E8%87%B4%E6%80%A7%E4%B8%8E%E8%AF%84%E4%BB%B7&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46
+UI08 http://127.0.0.1:18673/workspace/channel-identification?view=%E8%B5%84%E6%BA%90%E5%8F%91%E5%B8%83&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=6019893ec0ba477dafd6b5087ca1ce46&version=d45ccb9882c7f0a00aa0427a26364510ddb1c6e23f01d4882d1c10d5878032a4
+UI15 http://127.0.0.1:18673/workspace/channel-identification?view=%E8%B5%84%E6%BA%90%E5%8F%91%E5%B8%83&data=ds-0958beae7530fb413fe5d8cad99ed3535a0de4a598c23971931e6985f184022d&task=fe929a6026b84adbbcd063fa04f3b629&version=e7011ae7bb06d1af29d2cdc712cce7d55a084eb3ea802c73dbe0d413ee1eca22
+[ [ 'FC_MISMATCH', '不能跨载频复用' ], [ 'BAND_OUTSIDE', '工作频带超界' ] ]
+UI11 http://127.0.0.1:18673/workspace/experiment?draft=experiment-415fcde6588c
+[ [ 'BAND_WITHIN', '业务频带落在有效范围内' ] ]
+UI09 http://127.0.0.1:18673/workspace/experiment?draft=experiment-415fcde6588c
+UI12 http://127.0.0.1:18673/runs/run-40e22373c12f432da7fae674025ac9d8?presentation=live
+UI13-overview http://127.0.0.1:18673/runs/run-40e22373c12f432da7fae674025ac9d8?presentation=live
+UI13 http://127.0.0.1:18673/runs/run-40e22373c12f432da7fae674025ac9d8?presentation=live
+UI13-fusion http://127.0.0.1:18673/runs/run-40e22373c12f432da7fae674025ac9d8?presentation=live
+UI14 http://127.0.0.1:18673/runs/run-8f4148acc32246e0932c5b634ec10c6f?presentation=live
+[
+  [ 'BAND_WITHIN', '业务频带落在有效范围内' ],
+  [ 'GEOMETRY_NATIVE', '位置与原信道不一致' ]
+]
+[
+  [ 'BAND_WITHIN', '业务频带落在有效范围内' ],
+  [ 'GEOMETRY_REPLAY', '将原响应施加于不同固定位置，保留原时延与增益' ]
+]
+controlled 1280 {"formTop":199,"tabsBottom":199,"boxWidth":16,"boxHeight":16,"offset":0,"visible":true}
+controlled 1440 {"formTop":199,"tabsBottom":199,"boxWidth":16,"boxHeight":16,"offset":0,"visible":true}
+controlled 1920 {"formTop":199,"tabsBottom":199,"boxWidth":16,"boxHeight":16,"offset":0,"visible":true}
+UI10 http://127.0.0.1:18673/workspace/experiment?draft=experiment-914e8f9795f8
+replay-result http://127.0.0.1:18673/runs/run-9095a7d4edef493abb3e50316578df09?presentation=live
+Traceback (most recent call last):
+  File "/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification-productization/tests/history.py", line 9, in <module>
+    old = json.loads(gzip.decompress((out / "raw" / (r + ".json.gz")).read_bytes()))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification-productization/release/evidence/ui/raw/run-9095a7d4edef493abb3e50316578df09.json.gz'
