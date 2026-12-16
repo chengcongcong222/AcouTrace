@@ -112,5 +112,8 @@ def install(app, root, settings):
     def signals(id: str, version: int, pair: int = 0, limit: int = 4096):
         return preview(*db.dataset(id, version)[:2], pair, limit)
 
+    from . import solver
+
+    solver.install(router, db)
     app.include_router(router)
     return db
