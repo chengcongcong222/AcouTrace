@@ -84,3 +84,7 @@
 ### G6.1
 
 [运行身份](../../channel-identification-g6/results/green/identity.json) · [完整指标](../../channel-identification-g6/results/green/metrics.csv) · [回放图](../../channel-identification-g6/figures/green-replay.svg)。固定快照与平台时变回放的 9 段独立下扫频预测 NMSE 中位数为 −57.071 与 −17.728 dB。后者范围 −19.046 至 −15.169 dB。时变场景用起点快照直接预测的中位数为 −14.447 dB。保留全部记录。结果限于公开 CIR 驱动的回放，未验证原始海试收发反演。
+
+### G6.2
+
+[方法与数据](../../channel-identification-g6/README.md) · [同步及时窗](../../channel-identification-g6/figures/window-sync.svg)。非整数转换保留复增益，记录同步参照偏差、幅值归一化反例、不同能量窗的预算与波形代价。
