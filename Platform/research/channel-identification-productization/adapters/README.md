@@ -1,0 +1,3 @@
+在 Platform 下使用带 NumPy、SciPy 和 h5py 的 Python，GREEN 指向单份已校验 green.mat，执行 python research/channel-identification-productization/adapters/examples.py。文件在 backend/src/ns3_factory_backend/identification/demos。来源、许可、转换说明见两包 manifest.json。Green 为 [Zhengnan Li 等，Zenodo v1.0](https://doi.org/10.5281/zenodo.21287414) 的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 衍生回放。fixtures 下合成小样仅测格式。
+
+SODAC 的 TX-waveforms.zip、RX-LF.zip 尚缺。先按 pairing.csv 核验同轮、同通道、同探测序列及许可。在外部工具按起止点导出 tx.wav、rx.wav 两个单声道 PCM 切片。依 dataset.schema.json 填 pairing.json，source.original_files 保留原录音身份，training 的 tx/rx 各填切片、中心频率、有效频带、单位及比例，time_reference 只填有依据的值。validation_pairs 为 []，reference_cir 为 null。以 backend/src 在 PYTHONPATH 执行 python sodac.py 输入目录 输出.zip。适配器填头信息和片段校验值，不自动认定配对关系。

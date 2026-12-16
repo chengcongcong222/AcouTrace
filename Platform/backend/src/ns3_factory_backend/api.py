@@ -537,10 +537,14 @@ def create_app(
         finally:
             await catalog.shutdown()
             await groups.shutdown()
+            if channels is not None:
+                channels.executor.shutdown(wait=True)
 
     app = FastAPI(
         title="NS3-BELLHOP Platform Run API", version="1", lifespan=lifespan
     )
+    from . import identification
+    channels = identification.attach(app, authoring_root, settings)
     from . import static_channels
     static_root = authoring_root / "static-channels"
 
