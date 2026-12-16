@@ -1,0 +1,26 @@
+[0/2] Re-checking globbed directories...
+[1/12] Building CXX object environment/CMakeFiles/platform_reference_environment_builder.dir/tools/reference_environment_builder.cpp.o
+[2/12] Linking CXX executable environment/platform_reference_environment_builder
+[3/12] Building CXX object worker/CMakeFiles/platform_trajectory_generator_bridge.dir/adapter/trajectory_generator_bridge.cpp.o
+[4/12] Linking CXX executable worker/platform_trajectory_generator_bridge
+[5/12] Building CXX object worker/CMakeFiles/platform_environment_asset_publisher.dir/adapter/environment_asset_publisher.cpp.o
+[6/12] Linking CXX executable worker/platform_environment_asset_publisher
+[7/12] Building CXX object worker/CMakeFiles/platform_resource_catalog_adapter.dir/adapter/resource_catalog_adapter.cpp.o
+[8/12] Linking CXX executable worker/platform_resource_catalog_adapter
+[9/12] Building CXX object worker/CMakeFiles/platform_worker_json_codec.dir/codec/json_codec.cpp.o
+[10/12] Linking CXX static library worker/libplatform_worker_json_codec.a
+[11/12] Building CXX object worker/CMakeFiles/platform_sim_worker.dir/main.cpp.o
+[12/12] Linking CXX executable worker/platform_sim_worker
+[0/2] Re-checking globbed directories...
+[1/12] Building CXX object environment/CMakeFiles/platform_reference_environment_builder.dir/tools/reference_environment_builder.cpp.o
+[2/12] Linking CXX executable environment/platform_reference_environment_builder
+[3/12] Building CXX object worker/CMakeFiles/platform_trajectory_generator_bridge.dir/adapter/trajectory_generator_bridge.cpp.o
+[4/12] Linking CXX executable worker/platform_trajectory_generator_bridge
+[5/12] Building CXX object worker/CMakeFiles/platform_environment_asset_publisher.dir/adapter/environment_asset_publisher.cpp.o
+[6/12] Linking CXX executable worker/platform_environment_asset_publisher
+[7/12] Building CXX object worker/CMakeFiles/platform_resource_catalog_adapter.dir/adapter/resource_catalog_adapter.cpp.o
+[8/12] Linking CXX executable worker/platform_resource_catalog_adapter
+[9/12] Building CXX object worker/CMakeFiles/platform_worker_json_codec.dir/codec/json_codec.cpp.o
+[10/12] Linking CXX static library worker/libplatform_worker_json_codec.a
+[11/12] Building CXX object worker/CMakeFiles/platform_sim_worker.dir/main.cpp.o
+[12/12] Linking CXX executable worker/platform_sim_worker

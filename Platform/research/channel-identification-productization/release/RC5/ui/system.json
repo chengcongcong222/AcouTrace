@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "platform_name": "NS3-BELLHOP Platform",
+  "platform_version": "0.1.0",
+  "product_baseline": "P0-S5-05",
+  "release_id": "ACOUTRACE-RC5-978D802",
+  "build_target": "linux-x86_64",
+  "reference_environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+  "reference_environment_checksum": "1dc1664b9766dbb1",
+  "build": {
+    "source_revision": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+    "configuration": "ns3-on-offline-demo",
+    "cxx_standard": "23"
+  },
+  "simulation": {
+    "engine": "ns-3",
+    "version": "3.47",
+    "time_authority": "ns3::Simulator",
+    "scheduler_authority": "ns3::Simulator",
+    "scheduling_gateway": "M1 / Ns3KernelGateway"
+  },
+  "interfaces": {
+    "api_schema_version": "1",
+    "worker_wire_schema_version": "1",
+    "acceptance_evidence_schema_version": "1",
+    "frontend_release": "index-1vKL52JQ.js"
+  },
+  "runtime_mode": "single-active-run-durable-history"
+}

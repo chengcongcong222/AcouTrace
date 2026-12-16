@@ -1,0 +1,27 @@
+{
+  "run": "run-a79e3517496c41518e1e45930778d64e",
+  "repeat": "run-3e3eb70226484d8a82318135c570e183",
+  "equal_events": 1558,
+  "references": {
+    "runs": [
+      "run-03464f7546064c418d82c29154fea417",
+      "run-98a57143cd2b4ddda18eec80a784e130",
+      "run-a79e3517496c41518e1e45930778d64e"
+    ],
+    "drafts": [
+      {
+        "id": "experiment-76884465b847",
+        "name": "浅水六节点 · 60 m 指定链路"
+      },
+      {
+        "id": "experiment-a630dd2e239a",
+        "name": "浅水六节点 · 80 m 指定链路"
+      }
+    ],
+    "unverified": 0
+  },
+  "definition_sha256": "d373fc5ce3e018fb3122bef34b656c82b7610003c1185680470c66bdaefb04fa",
+  "archived": 1,
+  "latest": 2,
+  "edited_seed": "555"
+}

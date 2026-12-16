@@ -1,0 +1,24 @@
+{
+  "run_id": "v31-t01-1019463402",
+  "completed_task_count": 30,
+  "failed_task_count": 0,
+  "minimum_sources": 5,
+  "payload_rate_bps": 60.0,
+  "delivered_frames": 150,
+  "sent_frames": 150,
+  "compared_bits": 18000,
+  "error_bits": 0,
+  "fusion_count": 30,
+  "maximum_task_ns": 11482915697,
+  "source_frozen_sha256": "0b7eb7d1ad8fb24fd8707c40ea1ddf5d58c834c849e7ed12cccfed31fc5fdc5c",
+  "worker_sha256": "bed5ddaa874b67a0f7ec33d973b4cc1702f975f89b2de9ab554c3013615271b1",
+  "reference_events_sha256": "1997a86fd6fb5352d3d92842474a622105ad6ccf3c1117497bd0cc8ca2e127ec",
+  "equal_wire_messages": 12548,
+  "identical_capture_sha256": "7f6f8625f6803507a693d07efc464c32b194bcabbc3e45585044e8d68bb41258",
+  "definition_sha256": "cd006b5645d083b19ba56481fc5386d722880638cdee3537ce96ad2fe7b07abb",
+  "equal_tasks": 30,
+  "cycle_span_ns_range": [
+    11578258462,
+    11582839697
+  ]
+}

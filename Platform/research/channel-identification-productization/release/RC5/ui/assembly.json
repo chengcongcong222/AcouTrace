@@ -1,0 +1,81 @@
+{
+  "browser": "140.0.7339.16",
+  "runs": {
+    "native": "run-03464f7546064c418d82c29154fea417",
+    "repeat": "run-98a57143cd2b4ddda18eec80a784e130",
+    "controlled": "run-a79e3517496c41518e1e45930778d64e"
+  },
+  "errors": [],
+  "log": [
+    [
+      "http://127.0.0.1:8012/channel-bindings/preflight",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/channel-bindings/preflight",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/drafts/scenario/scenario-aa03b0f809ba",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/drafts/experiment/experiment-76884465b847",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/experiments/experiment-76884465b847/runs",
+      201
+    ],
+    [
+      "http://127.0.0.1:8012/runs/run-03464f7546064c418d82c29154fea417/rerun",
+      201
+    ],
+    [
+      "http://127.0.0.1:8012/channel-bindings/preflight",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/channel-bindings/preflight",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/drafts/scenario/scenario-41c426ec80a0",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/drafts/experiment/experiment-a630dd2e239a",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/authoring/experiments/experiment-a630dd2e239a/runs",
+      201
+    ]
+  ],
+  "sizes": [
+    {
+      "width": 1280,
+      "a": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 1440,
+      "a": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 1920,
+      "a": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

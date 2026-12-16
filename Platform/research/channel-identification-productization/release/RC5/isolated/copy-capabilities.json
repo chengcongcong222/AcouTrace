@@ -1,0 +1,16 @@
+{
+  "available": true,
+  "revision": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+  "limits": {
+    "upload": 134217728,
+    "expanded": 536870912,
+    "entries": 64,
+    "manifest": 262144,
+    "file": 33554432,
+    "samples": 2000000,
+    "taps": 4096,
+    "queue": 8,
+    "timeout_s": 120
+  },
+  "schema": "acoutrace.channel_dataset/v1"
+}

@@ -1,0 +1,82 @@
+{
+  "browser": "140.0.7339.16",
+  "revision": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+  "pages": [
+    {
+      "label": "home",
+      "url": "http://127.0.0.1:4182/",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "environments",
+      "url": "http://127.0.0.1:4182/environments",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "cases",
+      "url": "http://127.0.0.1:4182/cases",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "history",
+      "url": "http://127.0.0.1:4182/runs",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "identify",
+      "url": "http://127.0.0.1:4182/workspace/channel-identification",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "version",
+      "url": "http://127.0.0.1:4182/system",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "result",
+      "url": "http://127.0.0.1:4182/runs/run-00afd996501046dc867bcf4574f68359",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "overflow": 0
+    },
+    {
+      "label": "environment-selection",
+      "url": "http://127.0.0.1:4182/workspace/experiment",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "asset": "ci-g6-5m-25k",
+      "mode": "unsaved selection, read-only API",
+      "alerts": [],
+      "blocked_mutations": []
+    }
+  ],
+  "errors": []
+}

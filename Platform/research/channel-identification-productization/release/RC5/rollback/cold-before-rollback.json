@@ -1,0 +1,12 @@
+{
+  "mode": "cold",
+  "release": "DETECTION-V31-20261209",
+  "inventory_sha256": "b203518f6daa41b57bdaf7a749f91269a672946c88d02271d1eb66625928e8f6",
+  "archive_sha256": "122e3d17cd74817c8358bda6b4680d463b0d1b17ffeecbd8065616efd6d4882f",
+  "archive_bytes": 623934131,
+  "entries": 15327,
+  "runs": 40,
+  "sqlite_integrity": "ok",
+  "contents_verified": true,
+  "source_unchanged": true
+}

@@ -1,0 +1,20 @@
+{'stage': 'before', 'release': 'DETECTION-V31-20261209', 'completed': 40, 'environment_builds': Counter({'Completed': 5, 'Failed': 1}), 'active_processes': [], 'channel_jobs': 0, 'file_transfers': 0, 'run_groups': 0}
+stop old 2026-12-16T18:20:34+08:00
+STOP_TIMEOUT: backend process group 422
+waiting for normal shutdown
+PLATFORM_DEMO_STOPPED frontend backend
+stopped old 2026-12-16T18:20:45+08:00
+Cold archive start 2026-12-16T18:20:45+08:00
+{"mode": "cold", "release": "DETECTION-V31-20261209", "inventory_sha256": "b203518f6daa41b57bdaf7a749f91269a672946c88d02271d1eb66625928e8f6", "archive_sha256": "122e3d17cd74817c8358bda6b4680d463b0d1b17ffeecbd8065616efd6d4882f", "archive_bytes": 623934131, "entries": 15327, "runs": 40, "sqlite_integrity": "ok", "contents_verified": true, "source_unchanged": true}
+Cold archive verified 2026-12-16T18:21:34+08:00
+failed at 17 code 1
+ROLLBACK 2026-12-16T18:21:34+08:00
+PLATFORM_DEMO_NOT_RUNNING
+PREFLIGHT_OK
+PLATFORM_DEMO_READY http://127.0.0.1:4182
+rollback 40 576512 {'trajectories': 11, 'authoring/experiment-presets': 2, 'recorded-channels': 4, 'recorded-noise': 2, 'environments': 2, 'authoring/drafts': 33, 'algorithms': 5}
+rollback all historical results and resources checked
+正在启动水声仿真平台，请稍候……
+系统就绪后将自动打开浏览器。
+系统已就绪：http://127.0.0.1:4182
+OLD RESTORED 2026-12-16T18:21:52+08:00

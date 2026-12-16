@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "backend_alive": true,
+  "worker_executable_ready": true,
+  "resource_catalog_ready": true,
+  "acceptance_baseline_ready": true
+}

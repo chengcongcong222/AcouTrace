@@ -1,0 +1,13 @@
+{
+  "stage": "restart",
+  "release": "ACOUTRACE-RC5-978D802",
+  "completed": 40,
+  "environment_builds": {
+    "Completed": 5,
+    "Failed": 1
+  },
+  "active_processes": [],
+  "channel_jobs": 0,
+  "file_transfers": 0,
+  "run_groups": 0
+}

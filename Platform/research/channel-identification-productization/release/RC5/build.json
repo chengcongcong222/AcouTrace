@@ -1,0 +1,53 @@
+{
+  "source_revision": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+  "approved_app_source": "374dad2e2c6802835719e14f474f66f01411ee36",
+  "app_diff": [],
+  "build": {
+    "cmake": "cmake version 3.28.3",
+    "cpp": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "node": "v24.20.0",
+    "python": "Python 3.12.3"
+  },
+  "active_release": {
+    "release": "19f4932c0f4e59e8c4d253b619a732bcb757b18962647727d3edee3f694bcb13"
+  },
+  "sha256": {
+    ".runtime/rc5/build/worker/platform_worker_test_asset_builder": "eb428c61662c0103a7f9974717f4a049f54dcf0ba83966fd1623e1932abd9509",
+    ".runtime/rc5/build/worker/platform_trajectory_generator_bridge": "1d455920ea1612e539141999958f8701460f8ccd05c4301ad3db15200a7a1a51",
+    ".runtime/rc5/build/worker/platform_environment_asset_publisher": "59c8eb128ec814ccde4c0a19181d6b7409a5f441dc29dfd5b6d33d6fc853f9c1",
+    ".runtime/rc5/build/worker/platform_resource_catalog_adapter": "a45996904c6d3e64cfdff1045abeae3962c99c0e70aebd3cb5c1a15e7bc35bb4",
+    ".runtime/rc5/build/worker/platform_sim_worker": "035e7cf54989d91330b38769c4824f002940ae571ae9cb0af77e86ebfc6bfb38",
+    ".runtime/rc5/build/legacy/BEARING_EVIDENCE_WORKER/platform_sim_worker": "66859ab9483493a4cc42772cbe669c32bdf026c03e10237561ca2d174773531a",
+    ".runtime/rc5/build/legacy/DETECTION_V31_WORKER/platform_sim_worker": "bed5ddaa874b67a0f7ec33d973b4cc1702f975f89b2de9ab554c3013615271b1",
+    ".runtime/rc5/build/legacy/DETECTION_V2_WORKER/platform_sim_worker": "6eb311b65be155d5a2bc662a9f66007570e0aa62c9307d637efa6dba975c6551",
+    ".runtime/current-system.env": "4ad785a20e3d69aaa3837f0270bf2fcf1ee344e3fcd95dac0af699701f94a442",
+    "backend/requirements.lock": "98262003c51a89c1f331f63c4a23d630de230f02669790d7de9edc2ee02386a7",
+    "backend/identification-requirements.lock": "63f2effba2916610795772cd779b0bae78e88850d640f42ccc535cc19b092b3c",
+    "backend/ocean-requirements.lock": "c886f051c934d6dda128b27f4e208ad9ceda21163dc92fa522ec0adb57bd9060",
+    "frontend/dist/index.html": "4e63c256dbb3c223b68831841f88c34bc004b32741fb71243e7ac256fc6af0d0",
+    "frontend/dist/assets/index-tCFphdPG.css": "3bf454c2561214b7b280a41edb6294ce649550505206f9bef807074da3fccfee",
+    "frontend/dist/assets/index-1vKL52JQ.js": "c4cd125ce6eb6b5aa228a10311e983c4d68ac1f36427396226f45b53f834240d",
+    ".runtime/rc5/field/ci-g6-5m-25k/field.bin": "6a5e3be1f1d2de4a176043eebdcc8c77fe2b6ee357f9e95672ea5e9c9f30d5f9",
+    ".runtime/rc5/field/ci-g6-5m-25k/manifest.txt": "28baa648fdde6dbad85c56de63feb06691625ab35986a381e29127e868d6e9c3",
+    ".runtime/rc5/packages/package-2/algorithm.xml": "0a6771ab8c6bacb15d81f5a6bb49a68e9dd23e4e005cbb4a2b4b0df89d2fc58b",
+    ".runtime/rc5/packages/package-2/README.md": "728ad7de3540b6c4aa353047399a462733185bbaf5c8abf383b228df60cca9fc",
+    ".runtime/rc5/packages/package-2/algorithm.hpp": "7a48aec494f252ca55a9cb9a521557e7386ba3cee35f9b209b4358d20d7fbbdb",
+    ".runtime/rc5/packages/package-1/algorithm.xml": "78e91615b34050c69c0406190c30933d6888d31d95012c76d0902dae9193898a",
+    ".runtime/rc5/packages/package-1/README.md": "09064f6240096037caaab320762d4cb56800ae47a3a1012eb234b8014bdceda6",
+    ".runtime/rc5/packages/package-1/algorithm.hpp": "dd695659cc9b781a99047953520a06c849af18bef5a1947e4a88d17145d312ba",
+    ".runtime/rc5/packages/package-3/algorithm.xml": "c043e59d3c5187335be14bfce646a8d12db8fb0c2864cefd3631909e02909303",
+    ".runtime/rc5/packages/package-3/README.md": "0090435339363aa449e6eac4953cff07359c3c7232e51abad5f4034dfffa5b75",
+    ".runtime/rc5/packages/package-3/algorithm.hpp": "574eb5af416cc1c651d7d2871e27f32f193a9ac8b651c2691d8690d1c5e2d7e9",
+    ".runtime/rc5/packages/package-0/algorithm.xml": "c13f9db203a94c482f54d8f72fffd852538ae1aae0cd8c853c132e8e79659ed4",
+    ".runtime/rc5/packages/package-0/README.md": "0364393e4ef5a94247a00ea472887a63a99bfeafe80124b8e06e71c2e8ddfec4",
+    ".runtime/rc5/packages/package-0/algorithm.hpp": "d4da0ca09145311025a14e25d660762252f47e4073d36ba7e750c257090087ce",
+    ".runtime/rc5/packages/package-2/tests/ordering.cpp": "c289298fc2d4ace8d54289df94ee51f55ecce7ed33eb2387df6627b0517be9cb",
+    ".runtime/rc5/packages/package-1/tests/round_robin.cpp": "dec3e63da2d2b96a8b6788149268292eef05eade188d7a9b934939146a7577b1",
+    ".runtime/rc5/packages/package-1/src/algorithm.cpp": "ace4024c110a86b937df7f504f5b34f90dafae5ef1a97f42e7155fb78db57ff6",
+    ".runtime/rc5/packages/package-3/tests/determinism.cpp": "67c488be9d486acb041a326f0e12c23f01d068c9d67e79236b38487be7f8a76b",
+    ".runtime/rc5/packages/package-0/tests/determinism.cpp": "184688bcc97057a584f91448f8153d80ef3a121c73386e08c5b031791a913794",
+    ".runtime/rc5/packages/package-0/include/extra_gap.hpp": "b1a32f08fb5c5869de57298e52982bff0694b2124ee3a581b418bec3795fc49c",
+    ".runtime/rc5/packages/package-0/src/extra_gap.cpp": "e0ed410c3f9c2e69c7244e5a860e3276a5c3a5def0ad11bc2e437f80bce59724",
+    ".runtime/rc5/no-plugin-worker": "6a4dfa7a80f85e1c1585c6476c994d36e91eed5d8325007eec9b138abb6717de"
+  }
+}

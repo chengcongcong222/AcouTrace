@@ -1,0 +1,5 @@
+stop copy 2026-12-16T18:16:41+08:00
+STOP_TIMEOUT: backend process group 40668
+waiting for normal shutdown
+PLATFORM_DEMO_STOPPED frontend backend
+stopped copy 2026-12-16T18:16:48+08:00

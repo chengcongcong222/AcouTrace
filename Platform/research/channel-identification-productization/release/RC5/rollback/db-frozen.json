@@ -1,0 +1,23 @@
+{
+  "physical_sha256": "10f4308c7e9c961526c8bc00f5d688f379677def0bb61926b302bd558d369824",
+  "bytes": 188682240,
+  "logical": {
+    "integrity": "ok",
+    "schema_sha256": "2a82a65092f9dd41b4880dad0f8c20d2b302c39ded6c356888470526d90a06e0",
+    "user_version": 0,
+    "tables": {
+      "counters": {
+        "rows": 1,
+        "all_columns_sha256": "dfa1382cab11b69b5b1ea70f03172a6cdd97928550d3a839d3d5c2cb23455a69"
+      },
+      "deleted_groups": {
+        "rows": 0,
+        "all_columns_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "runs": {
+        "rows": 40,
+        "all_columns_sha256": "f51b6521da8bf86c5ae5bf7eae5c70d6a46355cbdf85b9e579b947ce9070b714"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "errors": [],
+  "log": [
+    [
+      "http://127.0.0.1:8012/channel-datasets/imports",
+      202
+    ],
+    [
+      "http://127.0.0.1:8012/channel-identification/jobs",
+      202
+    ],
+    [
+      "http://127.0.0.1:8012/channel-assets/candidates",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/channel-assets/publish",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/channel-datasets/imports",
+      202
+    ],
+    [
+      "http://127.0.0.1:8012/channel-identification/jobs",
+      202
+    ],
+    [
+      "http://127.0.0.1:8012/channel-assets/candidates",
+      200
+    ],
+    [
+      "http://127.0.0.1:8012/channel-assets/publish",
+      200
+    ]
+  ],
+  "sizes": [
+    {
+      "view": "data",
+      "width": 1280,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "data",
+      "width": 1440,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "data",
+      "width": 1920,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "solve",
+      "width": 1280,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "solve",
+      "width": 1440,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "solve",
+      "width": 1920,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "quality",
+      "width": 1280,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "quality",
+      "width": 1440,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "quality",
+      "width": 1920,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "asset",
+      "width": 1280,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "asset",
+      "width": 1440,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "view": "asset",
+      "width": 1920,
+      "a": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

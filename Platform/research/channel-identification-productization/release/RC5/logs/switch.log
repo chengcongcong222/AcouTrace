@@ -1,0 +1,35 @@
+{'stage': 'before', 'release': 'DETECTION-V31-20261209', 'completed': 40, 'environment_builds': Counter({'Completed': 5, 'Failed': 1}), 'active_processes': [], 'channel_jobs': 0, 'file_transfers': 0, 'run_groups': 0}
+stop old 2026-12-16T18:22:59+08:00
+STOP_TIMEOUT: backend process group 43825
+waiting for normal shutdown
+PLATFORM_DEMO_STOPPED frontend backend
+stopped old 2026-12-16T18:23:05+08:00
+Cold archive start 2026-12-16T18:23:05+08:00
+{"mode": "cold", "release": "DETECTION-V31-20261209", "inventory_sha256": "a64f3cc205e3b62a2da0c3cc984d16419b415756a97cce7a776c8bbfe68562ad", "archive_sha256": "6ca1be2337009c4757e495ec8f1afd7a008e0ee4355561c45775b51d5f49b2f0", "archive_bytes": 624066529, "entries": 15327, "runs": 40, "sqlite_integrity": "ok", "contents_verified": true, "source_unchanged": true}
+Cold archive verified 2026-12-16T18:23:50+08:00
+frozen database integrity ok 10f4308c7e9c961526c8bc00f5d688f379677def0bb61926b302bd558d369824 {'counters': 1, 'deleted_groups': 0, 'runs': 40}
+PREFLIGHT_OK
+desktop /home/ccc/work/NS3_Factory/acoutrace-rc5-978d802
+正在启动水声仿真平台，请稍候……
+系统就绪后将自动打开浏览器。
+系统已就绪：http://127.0.0.1:4182
+start identity ok 44755 035e7cf54989d91330b38769c4824f002940ae571ae9cb0af77e86ebfc6bfb38
+start 40 576512 {'trajectories': 11, 'authoring/experiment-presets': 2, 'recorded-channels': 4, 'recorded-noise': 2, 'environments': 2, 'authoring/drafts': 33, 'algorithms': 5}
+start all historical results and resources checked
+FIRST START VERIFIED 2026-12-16T18:24:11+08:00
+{'stage': 'restart', 'release': 'ACOUTRACE-RC5-978D802', 'completed': 40, 'environment_builds': Counter({'Completed': 5, 'Failed': 1}), 'active_processes': [], 'channel_jobs': 0, 'file_transfers': 0, 'run_groups': 0}
+stop prod 2026-12-16T18:24:11+08:00
+PLATFORM_DEMO_STOPPED frontend backend
+stopped prod 2026-12-16T18:24:16+08:00
+正在启动水声仿真平台，请稍候……
+系统就绪后将自动打开浏览器。
+系统已就绪：http://127.0.0.1:4182
+正在启动水声仿真平台，请稍候……
+系统就绪后将自动打开浏览器。
+系统已就绪：http://127.0.0.1:4182
+final identity ok 45052 035e7cf54989d91330b38769c4824f002940ae571ae9cb0af77e86ebfc6bfb38
+final 40 576512 {'trajectories': 11, 'authoring/experiment-presets': 2, 'recorded-channels': 4, 'recorded-noise': 2, 'environments': 2, 'authoring/drafts': 33, 'algorithms': 5}
+final all historical results and resources checked
+{'stage': 'final', 'release': 'ACOUTRACE-RC5-978D802', 'completed': 40, 'environment_builds': Counter({'Completed': 5, 'Failed': 1}), 'active_processes': [], 'channel_jobs': 0, 'file_transfers': 0, 'run_groups': 0}
+final database integrity ok 3b79bfc2d0bad4738fb853b8d6a6b46de2a5aaaed495462d6a516f21c7d63c18 {'counters': 1, 'deleted_groups': 0, 'runs': 40}
+PRIMARY VERIFIED 2026-12-16T18:24:49+08:00

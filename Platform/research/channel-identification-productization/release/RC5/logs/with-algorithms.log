@@ -1,0 +1,21 @@
+-- Found ns-3 3.47 core target: ns3::core
+-- Found Python3: /usr/bin/python3 (found suitable exact version "3.12.3") found components: Interpreter
+-- Found Python3: /usr/bin/python3 (found suitable version "3.12.3", minimum required is "3.12") found components: Interpreter
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter
+-- Platform C++ standard: C++23
+-- Platform tests enabled: ON
+-- Platform ns-3 probe enabled: ON
+-- Platform ns-3 available: TRUE
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/.runtime/rc5/build
+[0/2] Re-checking globbed directories...
+[1/9] Building CXX object planning/CMakeFiles/platform_algorithm_sources.dir/__/.runtime/rc5/packages/package-0/src/extra_gap.cpp.o
+[2/9] Building CXX object planning/CMakeFiles/platform_algorithm_sources.dir/__/.runtime/rc5/packages/package-1/src/algorithm.cpp.o
+[3/9] Linking CXX static library planning/libplatform_algorithm_sources.a
+[4/9] Building CXX object worker/CMakeFiles/platform_resource_catalog_adapter.dir/adapter/resource_catalog_adapter.cpp.o
+[5/9] Linking CXX executable worker/platform_resource_catalog_adapter
+[6/9] Building CXX object worker/CMakeFiles/platform_worker_json_codec.dir/codec/json_codec.cpp.o
+[7/9] Linking CXX static library worker/libplatform_worker_json_codec.a
+[8/9] Building CXX object worker/CMakeFiles/platform_sim_worker.dir/main.cpp.o
+[9/9] Linking CXX executable worker/platform_sim_worker

@@ -1,0 +1,60 @@
+{
+  "source": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+  "errors": [],
+  "views": [
+    {
+      "key": "UI02",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "UI02",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "UI02",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    }
+  ]
+}

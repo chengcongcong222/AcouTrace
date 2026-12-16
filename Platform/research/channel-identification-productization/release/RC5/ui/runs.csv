@@ -1,0 +1,5 @@
+label,run,policy,events,receptions,target_frames,target_errors,target_bits,selected_frames,deliveries,fusions,definition_sha256
+native,run-03464f7546064c418d82c29154fea417,native_geometry,1462,100,20,0,2400,4,20,4,48843bb10b09d537bdd9e3d303bd790be5a71f7e20028c2839fe151cada69b2a
+repeat,run-98a57143cd2b4ddda18eec80a784e130,native_geometry,1462,100,20,0,2400,4,20,4,48843bb10b09d537bdd9e3d303bd790be5a71f7e20028c2839fe151cada69b2a
+controlled,run-a79e3517496c41518e1e45930778d64e,counterfactual_static,1558,100,20,0,2400,4,20,4,d373fc5ce3e018fb3122bef34b656c82b7610003c1185680470c66bdaefb04fa
+archived-repeat,run-3e3eb70226484d8a82318135c570e183,counterfactual_static,1558,100,20,0,2400,4,20,4,d373fc5ce3e018fb3122bef34b656c82b7610003c1185680470c66bdaefb04fa

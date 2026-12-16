@@ -1,0 +1,98 @@
+RUN reopen
+{
+  "source": "978d80216f87b3ed6aaa757cbf43f9953f5bb3d2",
+  "errors": [],
+  "views": [
+    {
+      "key": "UI02",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1280,
+      "height": 800,
+      "overflow": 0
+    },
+    {
+      "key": "UI02",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1440,
+      "height": 900,
+      "overflow": 0
+    },
+    {
+      "key": "UI02",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "key": "UI14",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    },
+    {
+      "key": "replay-result",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0
+    }
+  ]
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+route.fetch: Request context disposed.
+Call log:
+  - → GET http://127.0.0.1:18675/runs/run-a79e3517496c41518e1e45930778d64e/events
+    - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36
+    - accept: text/event-stream
+    - accept-encoding: gzip,deflate,br
+    - accept-language: zh-CN
+    - cache-control: no-cache
+    - origin: http://127.0.0.1:18676
+    - referer: http://127.0.0.1:18676/
+    - sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "HeadlessChrome";v="140"
+    - sec-ch-ua-mobile: ?0
+    - sec-ch-ua-platform: "Linux"
+  - ← 200 OK
+    - date: Wed, 16 Dec 2026 10:17:08 GMT
+    - server: uvicorn
+    - cache-control: no-cache
+    - content-type: text/event-stream; charset=utf-8
+    - access-control-allow-origin: http://127.0.0.1:18676
+    - vary: Origin
+    - transfer-encoding: chunked
+
+    at /home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/.runtime/rc5/verify/reopen.cjs:21:32 {
+  name: 'Error'
+}
+
+Node.js v24.20.0
+Traceback (most recent call last):
+  File "/home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/.runtime/rc5/verify/isolated.py", line 45, in <module>
+    subprocess.run(['node',target],check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['node', PosixPath('/home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/.runtime/rc5/verify/reopen.cjs')]' returned non-zero exit status 1.

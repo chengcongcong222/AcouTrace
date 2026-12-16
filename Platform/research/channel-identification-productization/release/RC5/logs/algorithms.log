@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/backend
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collected 1 item
+
+backend/tests/algorithm_v2_e2e_test.py [
+  {
+    "algorithm": "example.flow-round-robin",
+    "mode": "Channel1Abstract",
+    "run_id": "run-d3b3564260434e9a8aa094b975bd6b5d",
+    "status": "Completed",
+    "evidence": "/tmp/pytest-of-ccc/pytest-9/test_flow_planning_channel1_ch0/workspace/planning-evidence/run-d3b3564260434e9a8aa094b975bd6b5d",
+    "grants": 8,
+    "replay": "Matched"
+  },
+  {
+    "algorithm": "example.flow-round-robin",
+    "mode": "Channel2Waveform",
+    "run_id": "run-393b6ff00fc644ccb2daf5e4e27ab95a",
+    "status": "Completed",
+    "evidence": "/tmp/pytest-of-ccc/pytest-9/test_flow_planning_channel1_ch0/workspace/planning-evidence/run-393b6ff00fc644ccb2daf5e4e27ab95a",
+    "grants": 8,
+    "replay": "Matched"
+  }
+]
+.
+
+=============================== warnings summary ===============================
+backend/src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/acoutrace-rc5-978d802/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 1 passed, 1 warning in 4.53s =========================
