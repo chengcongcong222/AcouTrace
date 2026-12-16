@@ -1,6 +1,8 @@
 # 信道辨识证据入口
 
-**审阅结论**　G0 与 G2 完成。G1 已验证 Green，但缺少 SODAC 原始收发波形，G3 依赖的实测配对数为 0。G4 与 G5 完成 BELLHOP 仿真部分，未开放实测复用。详见 [阶段进度](STATUS.md)、[Green 取数与检查](#green-公开估计文件) 和 [运行汇总](../results/reuse/summary.csv)。
+**第二轮 G6**　[运行和复核说明](../../channel-identification-g6/README.md) · [24 次运行](../../channel-identification-g6/results/matrix/index.csv) · [失效及累计窗口](../../channel-identification-g6/figures/accumulation.svg) · [浏览器界面](../../channel-identification-g6/results/platform/binding.png)。见文末各项证据。6 kHz Green 用于回放与反演，25 kHz 平台验证使用经校验的 BELLHOP 参考和反演资产。主服务未变更。
+
+**首轮审阅结论**　G0 与 G2 完成。G1 已验证 Green，但缺少 SODAC 原始收发波形，G3 依赖的实测配对数为 0。G4 与 G5 完成 BELLHOP 仿真部分，未开放实测复用。详见 [阶段进度](STATUS.md)、[Green 取数与检查](#green-公开估计文件) 和 [运行汇总](../results/reuse/summary.csv)。
 
 ## G0 工程基线
 
@@ -96,3 +98,11 @@
 ### G6.3b
 
 [浏览器操作](../../channel-identification-g6/results/platform/browser.json) · [执行身份](../../channel-identification-g6/results/platform/identity.json) · [失败校验](../../channel-identification-g6/results/platform/negative.json)。正式运行 20 次目标交付、4 次融合。原清单 118 项哈希校验通过。
+
+### G6.4
+
+[分组对照](../../channel-identification-g6/results/matrix/groups.csv) · [逐次接收](../../channel-identification-g6/results/matrix/receptions.csv) · [逐周期](../../channel-identification-g6/results/matrix/cycles.csv) · [独立融合](../../channel-identification-g6/results/matrix/fusion.csv) · [原始记录](../../channel-identification-g6/results/matrix/raw) · [数据摘要](../../channel-identification-g6/evidence.sha256)。
+
+- 对同种子、同噪声下的三个常规传播模型，目标交付数在三档分别为 40/40、33/40、3/40，时延和路径数仍有差异。每组的未绑定接收与几何基准合计 1,728 对逐项一致。
+- 612161、37.61 档对照中，反演基线 20/20，N1 → N0 附加 26 dB 损耗后 16/20。4 帧真实 CRC 失败，含一次仅校验位出错。原 14 s 一次的融合改为 28 s 一次。8 条观测来自 N2 至 N5 共 4 个节点。查看[波形](../../channel-identification-g6/results/matrix/estimate_loss_26dB-waveform.png)及[融合](../../channel-identification-g6/results/matrix/estimate_loss_26dB-fusion.png)。
+- 47 次实际融合均按输入报文重新求交。12 次少于五个独立来源，不等同于满足五来源条件。64 档各次均无输出。该结论仅限普通累计策略、给定位置、噪声及种子。没有执行海试录音辨识或设备标定。

@@ -35,7 +35,7 @@ app.mount('/assets',StaticFiles(directory=dist/'assets'),name='assets')
 @app.middleware("http")
 async def spa(request, call_next):
     if request.method == 'GET' and 'text/html' in request.headers.get('accept',''):
-        return FileResponse(dist/'index.html')
+        return FileResponse(dist/'index.html',headers={'Cache-Control':'no-store', 'Vary':'Accept'})
     return await call_next(request)
 
 

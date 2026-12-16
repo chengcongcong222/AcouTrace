@@ -63,3 +63,61 @@ node scripts/browser.cjs
 # 停止并重启上面的隔离 sandbox.py，再执行
 python scripts/platform_checks.py
 ```
+
+## G6.4 系统级复用验证
+
+[运行索引](results/matrix/index.csv) · [分组表](results/matrix/groups.csv) · [逐运行](results/matrix/summary.csv) · [接收](results/matrix/receptions.csv) · [采纳](results/matrix/accepted.csv) · [周期](results/matrix/cycles.csv) · [融合](results/matrix/fusion.csv) · [复核](results/matrix/verified.json)
+
+![两颗种子下的实际通信与融合结果](figures/matrix.svg)
+
+同一进程使用 G6.3 的构建与发布版本 4d6ccd0，未切换主系统。以预登记 1abe163 为准。每一行包含 2 个种子、每次 4 轮、40 个目标帧，共比较 4,800 个有效载荷位。参考声源级 120 dB，固定 5 m 浅水环境，N1 到 N0 相距 60 m。N1 至 N5 各自向 N0 发送。业务沿用普通方位报告。每帧 15 字节载荷及 4 字节 CRC，BFSK 80 bit/s、8 kHz 复基带、频偏参数 30 Hz、理想成帧与相位、无均衡。每帧 15,200 个样点、1.9 秒，净载荷速率约 63.158 bit/s。G5 的 100 baud 仅用于前面的保护预算复算。这里没有重做项目速率验收。
+
+| 噪声谱级 dB re 1 μPa²/Hz | 传播条件 | 错误位 | 载荷 BER | CRC 通过与目标交付 | N1 成功 | 采纳 | 融合次数 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|37.61|几何、参考、反演各自|0|0|40/40|8/8|40|8|
+|37.61|反演加 26 dB 损耗|8|0.001667|34/40|2/8|34|4|
+|54|几何、参考、反演各自|7|0.001458|33/40|8/8|33|5|
+|54|反演加 26 dB 损耗|433|0.090208|25/40|0/8|25|4|
+|64|几何、参考、反演各自|819|0.170625|3/40|2/8|3|0|
+|64|反演加 26 dB 损耗|1,295|0.269792|1/40|0/8|1|0|
+
+表中三种常规配置分别列在 CSV，各自统计值相同。错误位图使用对称对数刻度，零值以短横标记。每个指定方向的实际首达均为 39.059162 ms，几何、参考和反演分别产生 17、23、128 条路径，接收结束相对起发依次为 1.946943307、1.947059162、1.954934162 s。相同交付数不能证明两个传播模型等价。声源、业务、轨迹、目标和发送帧固定，同一噪声条件及种子内比较。只在反演资产的指定方向乘以 10^(−26/20) 复压力比例，保留原噪声。此损耗为受控试验假设。37.61 档 N1 接收信噪比均值从 16.051 降到 −9.949 dB。54 档的常规配置 7 次失败均来自其他方向，64 档所有运行均未融合。仅两个种子，不外推为海上成功率。
+
+### 传递路径
+
+![指定方向受控衰落与累计窗口](figures/accumulation.svg)
+
+固定 612161、37.61 档。原增益 run-9f24c723bd574e95b019b24756a25c2d 每轮收到 5 条，连续 4 次输出。[原增益波形](results/matrix/estimate-waveform.png) · [原增益融合](results/matrix/estimate-fusion.png)。
+
+受控衰落 run-6a1585ca9c9f4c7991df18cf9f3d0250 中，N1 发送 1000、1005、1014、1018 的载荷分别错 1、1、3、0 位，4 帧 CRC 均失败，均无应用交付。1018 的校验字段按线上字节顺序由 372fa367 变为 372fab67。全矩阵共 9 次目标帧只有校验字段受损。解调的 15 字节逐位比较独立于 CRC，以所有可比较目标帧为分母。未将旁听和 CRC 位混入 BER。[受控衰落波形](results/matrix/estimate_loss_26dB-waveform.png) · [受控衰落融合](results/matrix/estimate_loss_26dB-fusion.png)。
+
+N2 至 N5 每轮各贡献 1 条。14 秒时 4 条留存，28 秒时用 8 条生成第 1 次输出，随后清空，56 秒生成第 2 次。**8 条观测只来自 4 个独立节点**。普通累计策略按节点和观测序号去重，阈值为五个观测点。47 个结果中有 35 个来自 5 个节点，11 个来自 4 个节点，1 个来自 3 个节点。后 12 个不能作为五个独立来源的证明。未改用独立任务模式，未人为删除报文或填补未输出窗口。
+
+### 复算与证据边界
+
+- 每个 [原始包](results/matrix/raw) 按 RunId 命名。gzip 中的 JSON 保留原始命令、事件、结果、冻结定义、运行上下文，以及 Worker 原始帧、解调字节、接收路径、功率与采纳记录。未导出每一个中间浮点波形。SHA-256 见 index.csv。history.events 的 sequence 是原序号，时间为 ns。审计表 cycle 从 1 起。
+- [独立复算脚本](scripts/audit.py) 从归档检查 35,039 条事件的次序、身份和提交时刻。2,400 次接收全部复算逐位异或和小端 CRC-32。480 次目标接收中 288 次交付与采纳。对每个实际融合来源按节点和观测序号反查 15 字节，读取有符号坐标与百分之一度方位，用最小二乘法独立求交。最大数值差 4.34×10⁻¹⁴ m，距设定目标的最大差 0.006761 m。两者含义不同。窗口按最早入选观测采样至实际输出计算。空白窗口表示无输出，remaining 记录尚未形成结果的观测。
+- 每个噪声和种子组合内，配置、几何、轨迹、执行参数和实际发送帧计算共同摘要。按发送编号与接收节点比较完整 ChannelOutcome、SignalArrival、Reception、接收诊断及解调字节。每次 100 次接收中，4 次属于 N1 → N0。另 96 次在 18 个非基准运行中逐项相同，共 1,728 对。仅限本批调度与业务未被绑定改变的输入。
+- [浏览器复核](results/matrix/browser.json) 为隔离服务重启后的归档页面。首次直达运行页时遇到同路径页面缓存与 JSON 请求冲突，隔离静态页响应增加 no-store 和 Vary: Accept 后，从原 URL 重新验证。无须重做实验，未修改产品或原始运行。
+- [Green 全部反演结果](results/green/estimates.c128le.gz) 解压后按 metrics.csv 行序排列，18 × 3600 个小端 complex128，先行后延迟。由 CC BY 4.0 数据进行回放、相位处理与估计，[来源与署名](../channel-identification/reference/sources.md)。独立重放全部估计时 18 条预测波形摘要均与原记录一致。不在 Git 复制原始 MAT。
+
+### 操作命令
+
+只读复核无需原始 MAT 或运行中的平台。使用与取证相同的数值环境可以复核二进制摘要。其他 FFT 或线性代数库的末位差异可能影响逐字节比较。取证环境为 Python 3.12.3、NumPy 2.5.5、SciPy 1.18.1、h5py 3.14.0、Matplotlib 3.11.2、Pillow 13.0.0。服务使用 FastAPI 0.141.1、uvicorn 0.52.4、httpx 0.28.1。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+sha256sum -c evidence.sha256
+python -m unittest discover -s tests
+python ../channel-identification/scripts/check_evidence.py
+```
+
+完整复现实验时，使用新的独立检出。先在该副本将已有 results/platform 和 results/matrix 目录改名留存，重新创建空的 results/platform，再执行上节服务与浏览器步骤。matrix.py 只允许新建索引。不要对原始交付目录执行覆盖操作。
+
+```sh
+python scripts/matrix.py
+python scripts/audit.py
+python scripts/plot_matrix.py
+# 重启同一个隔离服务，读取归档
+node scripts/inspect_results.cjs
+```

@@ -1,4 +1,5 @@
 """6 kHz reference study. No sea-trial receive waveform or absolute calibration is inferred."""
+import gzip
 import hashlib
 from pathlib import Path
 import subprocess
@@ -66,6 +67,7 @@ def main():
     D.mkdir(exist_ok=True)
     signals=probe(P['train_samples'],P['probe_hz']),probe(P['holdout_samples'],-P['holdout_hz'])
     rows=[]
+    recovered=[]
     platform=ROOT.parents[1]
     with tempfile.TemporaryDirectory() as tmp, h5py.File(MAT) as src:
         exe=Path(tmp)/'replay'
@@ -85,10 +87,14 @@ def main():
                 for mode in ('snapshot','time_varying'):
                     r,est,ref=experiment(exe,i,taps,phi[:,col],snap,mode,signals)
                     rows.append(r)
+                    recovered.append(est)
                     print(i,snap,mode,round(r['prediction_nmse_db'],3),flush=True)
                     if i==0 and snap==18:
                         np.savetxt(D/(mode+'_taps.csv'),np.c_[ref.real,ref.imag,est.real,est.imag],
                             fmt='%.17g',delimiter=',',header='reference_i,reference_q,estimate_i,estimate_q',comments='')
+        # C-order by metrics.csv row, then delay. Keep original Green file out of Git.
+        blob=np.asarray(recovered,dtype='<c16').tobytes()
+        (D/'estimates.c128le.gz').write_bytes(gzip.compress(blob,mtime=0))
         table(D/'metrics.csv',rows)
         dump(D/'identity.json',info)
 
