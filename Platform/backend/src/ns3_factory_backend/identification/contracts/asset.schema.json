@@ -1,0 +1,616 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcouTrace channel asset V1",
+  "description": "Proposed G7–G9 contract. Structural schema only; authoritative semantic, numerical, provenance, permission and runtime checks are server obligations.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "acoutrace.channel_asset/v1"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "published",
+        "archived",
+        "invalid"
+      ]
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "bellhop_simulation",
+        "measured_cir_replay",
+        "public_raw_measurement",
+        "synthetic_test_fixture"
+      ]
+    },
+    "source_context": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "coordinate_system": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "tx_xyz_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "rx_xyz_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "water_depth_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "environment_identity": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "coordinate_system",
+                "tx_xyz_m",
+                "rx_xyz_m",
+                "water_depth_m",
+                "environment_identity"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_time": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_index": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "geometry",
+        "observation_time",
+        "record_index",
+        "snapshot_index"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "const": "static"
+        },
+        "representation": {
+          "const": "complex_baseband"
+        },
+        "delay_grid_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "center_frequency_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "valid_frequency_interval_hz": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "absolute_first_arrival_ns": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_arrival_basis": {
+          "type": "string",
+          "enum": [
+            "known_simulation",
+            "calibrated_measurement",
+            "modeled_geometry",
+            "unknown"
+          ]
+        },
+        "full_tail_ns": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "phase_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "reference_plane": {
+          "type": "string",
+          "enum": [
+            "propagation",
+            "end_to_end",
+            "unknown"
+          ]
+        },
+        "gain_reference": {
+          "type": "string",
+          "enum": [
+            "absolute_simulated_pressure_ratio",
+            "absolute_calibrated_pressure_ratio",
+            "normalized",
+            "relative",
+            "unknown"
+          ]
+        },
+        "equipment_response": {
+          "type": "string",
+          "enum": [
+            "none",
+            "included",
+            "compensated",
+            "unknown"
+          ]
+        },
+        "receiver_noise_convention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "taps": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "taps.c128le"
+            },
+            "encoding": {
+              "const": "c128le"
+            },
+            "tap_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "encoding",
+            "tap_count",
+            "bytes",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "model",
+        "representation",
+        "delay_grid_hz",
+        "center_frequency_hz",
+        "valid_frequency_interval_hz",
+        "absolute_first_arrival_ns",
+        "first_arrival_basis",
+        "full_tail_ns",
+        "phase_reference",
+        "reference_plane",
+        "gain_reference",
+        "equipment_response",
+        "receiver_noise_convention",
+        "taps"
+      ],
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "capability": {
+          "type": "string",
+          "enum": [
+            "analysis_only",
+            "static_propagation"
+          ]
+        },
+        "profile_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_reuse_duration_ns": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validity_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "capability",
+        "profile_id",
+        "profile_revision",
+        "max_reuse_duration_ns",
+        "validity_basis"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "algorithm_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "quality_report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "transform_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent_asset": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "manifest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "manifest_sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "algorithm_revision",
+        "config_sha256",
+        "quality_report_sha256",
+        "transform_revision",
+        "parent_asset"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "report_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+            },
+            "report_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "approved_capability": {
+              "type": "string",
+              "enum": [
+                "analysis_only",
+                "static_propagation"
+              ]
+            },
+            "rules_revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "report_id",
+            "report_sha256",
+            "approved_capability",
+            "rules_revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "asset_id",
+    "version",
+    "name",
+    "state",
+    "dataset",
+    "job_id",
+    "source_kind",
+    "source_context",
+    "response",
+    "usage",
+    "provenance",
+    "approval"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "capability": {
+                "const": "static_propagation"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "response": {
+            "properties": {
+              "reference_plane": {
+                "const": "propagation"
+              },
+              "gain_reference": {
+                "type": "string",
+                "enum": [
+                  "absolute_simulated_pressure_ratio",
+                  "absolute_calibrated_pressure_ratio"
+                ]
+              },
+              "equipment_response": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "compensated"
+                ]
+              },
+              "absolute_first_arrival_ns": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "first_arrival_basis": {
+                "type": "string",
+                "enum": [
+                  "known_simulation",
+                  "calibrated_measurement",
+                  "modeled_geometry"
+                ]
+              }
+            }
+          },
+          "usage": {
+            "properties": {
+              "profile_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              "profile_revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "max_reuse_duration_ns": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              }
+            }
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "report_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              "report_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "approved_capability": {
+                "const": "static_propagation"
+              },
+              "rules_revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "report_id",
+              "report_sha256",
+              "approved_capability",
+              "rules_revision"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_kind": {
+            "const": "synthetic_test_fixture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "capability": {
+                "const": "analysis_only"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

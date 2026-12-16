@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcouTrace channel preflight result V1",
+  "description": "Proposed G7–G9 contract. Structural schema only; authoritative semantic, numerical, provenance, permission and runtime checks are server obligations.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "acoutrace.channel_preflight/v1"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rules_revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "capability_profile": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "can_run_without_ack": {
+      "type": "boolean"
+    },
+    "can_run_after_ack": {
+      "type": "boolean"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARN",
+              "BLOCK"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "actual": {},
+          "expected": {},
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "suggestion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "ack_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "field",
+          "actual",
+          "expected",
+          "reason",
+          "suggestion",
+          "ack_required"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "severity": {
+                  "enum": [
+                    "INFO",
+                    "BLOCK"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ack_required": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "schema",
+    "fingerprint",
+    "rules_revision",
+    "capability_profile",
+    "can_run_without_ack",
+    "can_run_after_ack",
+    "issues"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcouTrace scene binding V1",
+  "description": "Proposed G7–G9 contract. Structural schema only; authoritative semantic, numerical, provenance, permission and runtime checks are server obligations.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "acoutrace.channel_binding/v1"
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "sender_node_id": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "receiver_node_id": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "policy": {
+      "type": "string",
+      "enum": [
+        "native_geometry",
+        "counterfactual_static"
+      ]
+    },
+    "extra_loss_db": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "schema",
+    "asset",
+    "sender_node_id",
+    "receiver_node_id",
+    "policy",
+    "extra_loss_db"
+  ],
+  "additionalProperties": false
+}

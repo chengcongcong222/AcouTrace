@@ -1,0 +1,1235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcouTrace standard channel dataset V1",
+  "description": "Proposed G7–G9 contract. Structural schema only; authoritative semantic, numerical, provenance, permission and runtime checks are server obligations.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "acoutrace.channel_dataset/v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "bellhop_simulation",
+            "measured_cir_replay",
+            "public_raw_measurement",
+            "synthetic_test_fixture"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "original_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "name",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "conversion_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "provenance_note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "uri",
+        "license",
+        "original_files",
+        "conversion_revision",
+        "provenance_note"
+      ],
+      "additionalProperties": false
+    },
+    "source_context": {
+      "type": "object",
+      "properties": {
+        "geometry": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "coordinate_system": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "tx_xyz_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "rx_xyz_m": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "water_depth_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "environment_identity": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "coordinate_system",
+                "tx_xyz_m",
+                "rx_xyz_m",
+                "water_depth_m",
+                "environment_identity"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observation_time": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_index": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_index": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel_temporal_model": {
+          "type": "string",
+          "enum": [
+            "static",
+            "time_varying",
+            "unknown"
+          ]
+        },
+        "snapshot_rate_hz": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "geometry",
+        "observation_time",
+        "record_index",
+        "snapshot_index",
+        "channel_temporal_model",
+        "snapshot_rate_hz"
+      ],
+      "additionalProperties": false
+    },
+    "amplitude_reference": {
+      "type": "object",
+      "properties": {
+        "reference_plane": {
+          "type": "string",
+          "enum": [
+            "propagation",
+            "end_to_end",
+            "unknown"
+          ]
+        },
+        "gain_reference": {
+          "type": "string",
+          "enum": [
+            "absolute_simulated_pressure_ratio",
+            "absolute_calibrated_pressure_ratio",
+            "normalized",
+            "relative",
+            "unknown"
+          ]
+        },
+        "equipment_response": {
+          "type": "string",
+          "enum": [
+            "none",
+            "included",
+            "compensated",
+            "unknown"
+          ]
+        },
+        "phase_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "noise_convention": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "reference_plane",
+        "gain_reference",
+        "equipment_response",
+        "phase_reference",
+        "noise_convention"
+      ],
+      "additionalProperties": false
+    },
+    "training": {
+      "type": "object",
+      "properties": {
+        "pair_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+        },
+        "tx": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^(waveforms|reference)/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\\.(c128le|wav)$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "bytes"
+              ],
+              "additionalProperties": false
+            },
+            "encoding": {
+              "type": "string",
+              "enum": [
+                "c128le",
+                "wav_pcm"
+              ]
+            },
+            "representation": {
+              "type": "string",
+              "enum": [
+                "complex_baseband",
+                "real_passband"
+              ]
+            },
+            "sample_rate_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sample_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "center_frequency_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "known_frequency_interval_hz": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "dimensionless",
+                "pcm_full_scale_fraction",
+                "V",
+                "Pa",
+                "other_declared",
+                "unknown"
+              ]
+            },
+            "scale_to_unit": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_sample_range": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "encoding",
+            "representation",
+            "sample_rate_hz",
+            "sample_count",
+            "center_frequency_hz",
+            "known_frequency_interval_hz",
+            "unit",
+            "scale_to_unit",
+            "source_sample_range"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "c128le"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "representation": {
+                    "const": "complex_baseband"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "wav_pcm"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "representation": {
+                    "const": "real_passband"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rx": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^(waveforms|reference)/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\\.(c128le|wav)$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "bytes"
+              ],
+              "additionalProperties": false
+            },
+            "encoding": {
+              "type": "string",
+              "enum": [
+                "c128le",
+                "wav_pcm"
+              ]
+            },
+            "representation": {
+              "type": "string",
+              "enum": [
+                "complex_baseband",
+                "real_passband"
+              ]
+            },
+            "sample_rate_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sample_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "center_frequency_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "known_frequency_interval_hz": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "dimensionless",
+                "pcm_full_scale_fraction",
+                "V",
+                "Pa",
+                "other_declared",
+                "unknown"
+              ]
+            },
+            "scale_to_unit": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_sample_range": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "encoding",
+            "representation",
+            "sample_rate_hz",
+            "sample_count",
+            "center_frequency_hz",
+            "known_frequency_interval_hz",
+            "unit",
+            "scale_to_unit",
+            "source_sample_range"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "c128le"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "representation": {
+                    "const": "complex_baseband"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "encoding": {
+                    "const": "wav_pcm"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "representation": {
+                    "const": "real_passband"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "time_reference": {
+          "type": "object",
+          "properties": {
+            "clock_relation": {
+              "type": "string",
+              "enum": [
+                "synchronized",
+                "known_offset",
+                "relative_only",
+                "unknown"
+              ]
+            },
+            "rx_window_origin": {
+              "type": "string",
+              "enum": [
+                "tx_start",
+                "first_arrival",
+                "capture_origin",
+                "unknown"
+              ]
+            },
+            "rx_window_start_relative_to_tx_ns": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^-?(0|[1-9][0-9]*)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "absolute_first_arrival_ns": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "first_arrival_basis": {
+              "type": "string",
+              "enum": [
+                "known_simulation",
+                "calibrated_measurement",
+                "modeled_geometry",
+                "unknown"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "clock_relation",
+            "rx_window_origin",
+            "rx_window_start_relative_to_tx_ns",
+            "absolute_first_arrival_ns",
+            "first_arrival_basis",
+            "basis_note"
+          ],
+          "additionalProperties": false
+        },
+        "pairing_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "pair_id",
+        "tx",
+        "rx",
+        "time_reference",
+        "pairing_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "validation_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "independent_reference_response",
+              "independent_recorded_response"
+            ]
+          },
+          "pair": {
+            "type": "object",
+            "properties": {
+              "pair_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+              },
+              "tx": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(waveforms|reference)/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\\.(c128le|wav)$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256",
+                      "bytes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "c128le",
+                      "wav_pcm"
+                    ]
+                  },
+                  "representation": {
+                    "type": "string",
+                    "enum": [
+                      "complex_baseband",
+                      "real_passband"
+                    ]
+                  },
+                  "sample_rate_hz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "sample_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "center_frequency_hz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "known_frequency_interval_hz": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "dimensionless",
+                      "pcm_full_scale_fraction",
+                      "V",
+                      "Pa",
+                      "other_declared",
+                      "unknown"
+                    ]
+                  },
+                  "scale_to_unit": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source_sample_range": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "file",
+                  "encoding",
+                  "representation",
+                  "sample_rate_hz",
+                  "sample_count",
+                  "center_frequency_hz",
+                  "known_frequency_interval_hz",
+                  "unit",
+                  "scale_to_unit",
+                  "source_sample_range"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "c128le"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "representation": {
+                          "const": "complex_baseband"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "wav_pcm"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "representation": {
+                          "const": "real_passband"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "rx": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^(waveforms|reference)/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\\.(c128le|wav)$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "bytes": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256",
+                      "bytes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "c128le",
+                      "wav_pcm"
+                    ]
+                  },
+                  "representation": {
+                    "type": "string",
+                    "enum": [
+                      "complex_baseband",
+                      "real_passband"
+                    ]
+                  },
+                  "sample_rate_hz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "sample_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "center_frequency_hz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "known_frequency_interval_hz": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "dimensionless",
+                      "pcm_full_scale_fraction",
+                      "V",
+                      "Pa",
+                      "other_declared",
+                      "unknown"
+                    ]
+                  },
+                  "scale_to_unit": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source_sample_range": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "file",
+                  "encoding",
+                  "representation",
+                  "sample_rate_hz",
+                  "sample_count",
+                  "center_frequency_hz",
+                  "known_frequency_interval_hz",
+                  "unit",
+                  "scale_to_unit",
+                  "source_sample_range"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "c128le"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "representation": {
+                          "const": "complex_baseband"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "wav_pcm"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "representation": {
+                          "const": "real_passband"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "time_reference": {
+                "type": "object",
+                "properties": {
+                  "clock_relation": {
+                    "type": "string",
+                    "enum": [
+                      "synchronized",
+                      "known_offset",
+                      "relative_only",
+                      "unknown"
+                    ]
+                  },
+                  "rx_window_origin": {
+                    "type": "string",
+                    "enum": [
+                      "tx_start",
+                      "first_arrival",
+                      "capture_origin",
+                      "unknown"
+                    ]
+                  },
+                  "rx_window_start_relative_to_tx_ns": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^-?(0|[1-9][0-9]*)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "absolute_first_arrival_ns": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]*)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "first_arrival_basis": {
+                    "type": "string",
+                    "enum": [
+                      "known_simulation",
+                      "calibrated_measurement",
+                      "modeled_geometry",
+                      "unknown"
+                    ]
+                  },
+                  "basis_note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "clock_relation",
+                  "rx_window_origin",
+                  "rx_window_start_relative_to_tx_ns",
+                  "absolute_first_arrival_ns",
+                  "first_arrival_basis",
+                  "basis_note"
+                ],
+                "additionalProperties": false
+              },
+              "pairing_evidence": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "pair_id",
+              "tx",
+              "rx",
+              "time_reference",
+              "pairing_evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "kind",
+          "pair"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "reference_cir": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^(waveforms|reference)/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\\.(c128le|wav)$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "path",
+                "sha256",
+                "bytes"
+              ],
+              "additionalProperties": false
+            },
+            "encoding": {
+              "const": "c128le"
+            },
+            "tap_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "delay_grid_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "center_frequency_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "valid_frequency_interval_hz": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "reference_kind": {
+              "type": "string",
+              "enum": [
+                "known_simulation",
+                "published_cir",
+                "same_recording_official_estimate",
+                "synthetic_test_fixture"
+              ]
+            },
+            "pairing_evidence": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "phase_reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "first_arrival_ns": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gain_reference": {
+              "type": "string",
+              "enum": [
+                "absolute_simulated_pressure_ratio",
+                "absolute_calibrated_pressure_ratio",
+                "normalized",
+                "relative",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "file",
+            "encoding",
+            "tap_count",
+            "delay_grid_hz",
+            "center_frequency_hz",
+            "valid_frequency_interval_hz",
+            "reference_kind",
+            "pairing_evidence",
+            "phase_reference",
+            "first_arrival_ns",
+            "gain_reference"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "schema",
+    "name",
+    "source",
+    "source_context",
+    "amplitude_reference",
+    "training",
+    "validation_pairs",
+    "reference_cir",
+    "notes"
+  ],
+  "additionalProperties": false
+}
