@@ -49,12 +49,14 @@ export function Graph({
   lines,
   title,
   axis,
+  nonnegative = false,
   raw,
   identity,
 }: {
   lines: Trace[];
   title: string;
   axis: string;
+  nonnegative?: boolean;
   raw?: () => Promise<Trace[]>;
   identity: string;
 }) {
@@ -85,7 +87,7 @@ export function Graph({
     max = 1;
   }
   const pad = (max - min || 1) * 0.08;
-  min -= pad;
+  min = nonnegative ? 0 : min - pad;
   max += pad;
   const X = (x: number) => 91 + (635 * (x - lo)) / span,
     Y = (y: number) => 239 - (190 * (y - min)) / (max - min);
@@ -219,7 +221,7 @@ export function Graph({
               stroke="#e4edf3"
             />
             <text x="84" y={54 + i * 38} textAnchor="end">
-              {num(max - ((max - min) * i) / 5)}
+              {num(i === 5 ? min : max - ((max - min) * i) / 5)}
             </text>
             <text x={91 + i * 127} y="261" textAnchor="middle">
               {num(lo + (span * i) / 5)}

@@ -68,3 +68,7 @@
 RC1 通过现阶段核心功能，A09 原始数据延期。RC2 完成本次限定科学复核与核心回归。RC3 隔离候选已验证。[候选合并树](../evidence/regression/merge.txt) 与受测树相同。远端 main 为 `65405f204f71ad8b05eb4bedfe7feb691925767a`，是受测提交的祖先。[冷恢复演练](../evidence/rc/restore.json) 先验证缺轨迹拒绝，再由原轨迹重放 v7 和 v8。审批前不合并、不切换、不改原工作区。
 
 **RC4 等待用户审批。RC5 尚未执行。** 未开展 SODAC 原始波形、项目硬件反演、实时硬件在环或新增融合算法。第七章及原验收报告保持原样。
+
+### 独立审查后的发布准备
+
+[主服务实况](../release/evidence/primary.json) · [原工作树逐文件对照](../release/evidence/working-tree.csv)。新增资料单独保存，以上历史审查证据仍对应 cd9d580 与 e21c2d3。未切换正式服务。

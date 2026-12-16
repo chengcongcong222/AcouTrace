@@ -19,12 +19,19 @@ REVISION = dict(
 )
 
 
-def nmse(x, y):
+def nmse(metric, x, y):
+    """Keep the existing nullable dB value. Exact zero has no finite logarithm."""
     ref = np.linalg.norm(x)
-    e = np.linalg.norm(y - x)
-    if ref == 0 or e == 0:
-        return None
-    return float(20 * np.log10(e / ref))
+    error = np.linalg.norm(y - x)
+    value, state = None, "NotAvailable"
+    if ref > 0 and np.isfinite(ref) and np.isfinite(error):
+        if np.array_equal(x, y):
+            state = "ExactMatch"
+        elif error > 0:
+            ratio = error / ref
+            if np.isfinite(ratio) and ratio > 0:
+                value, state = float(20 * np.log10(ratio)), "Finite"
+    return {metric + "_db": value, metric + "_state": state}
 
 
 def options(m, args):
@@ -209,7 +216,8 @@ def calculate(folder, m, c, dst, step):
     put("frequency", np.fft.fftshift(np.fft.fft(h, nfft)))
     peak = int(abs(fftconvolve(y, x[::-1].conj(), "valid")).argmax())
     resp = m["reference_cir"]
-    ref = dict(state="NotAvailable", reason="未提供参考响应", band_db=None, tap_db=None)
+    ref = dict(state="NotAvailable", reason="未提供参考响应", band_db=None, tap_db=None,
+               band_state="NotAvailable", tap_state="NotAvailable")
     if resp:
         r = read_signal(folder, resp)
         if not (
@@ -232,8 +240,8 @@ def calculate(folder, m, c, dst, step):
             put("referenceF", np.fft.fftshift(np.fft.fft(r, nfft)))
             ref = dict(
                 state="available",
-                band_db=nmse(np.fft.fft(r, nfft)[keep], np.fft.fft(h, nfft)[keep]),
-                tap_db=nmse(r, h),
+                **nmse("band", np.fft.fft(r, nfft)[keep], np.fft.fft(h, nfft)[keep]),
+                **nmse("tap", r, h),
                 bins=int(keep.sum()),
                 band=[float(f[keep].min()), float(f[keep].max())],
             )
@@ -242,7 +250,8 @@ def calculate(folder, m, c, dst, step):
         step()
         p = v["pair"]
         summary = dict(
-            pair=p["pair_id"], kind=v["kind"], state="NotAvailable", prediction_db=None
+            pair=p["pair_id"], kind=v["kind"], state="NotAvailable",
+            prediction_db=None, prediction_state="NotAvailable"
         )
         try:
             require(p["tx"]["center_frequency_hz"] == fc, "留出载频不相容")
@@ -266,7 +275,7 @@ def calculate(folder, m, c, dst, step):
                 put(k + str(i), d)
             summary.update(
                 state="available",
-                prediction_db=nmse(z, predicted),
+                **nmse("prediction", z, predicted),
                 samples=len(z),
                 processing=ops,
             )
@@ -280,7 +289,7 @@ def calculate(folder, m, c, dst, step):
         training=log,
         solver=diag,
         correlation_peak=peak,
-        training_db=nmse(y, pred),
+        **nmse("training", y, pred),
         reference=ref,
         validation=validation,
         holdout_state="available"

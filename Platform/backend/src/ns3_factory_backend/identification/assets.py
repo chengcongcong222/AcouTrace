@@ -39,11 +39,20 @@ def derive(h, pilot):
         origin_ms=-16,
         padding_each=144,
         gain=9 / 8,
-        band_db=nmse(a, b),
+        **nmse("band", a, b),
         phase_max_rad=float(max(abs(np.angle(b / a)))),
         gain_median_db=float(np.median(20 * np.log10(abs(b / a)))),
-        convolution_db=nmse(before, np.pad(after, (0, len(before) - len(after)))),
+        **nmse("convolution", before, np.pad(after, (0, len(before) - len(after)))),
     )
+
+
+def qualifies(row, metric):
+    value = row[metric + "_db"]
+    state = row.get(metric + "_state")
+    if value is None:
+        # Ambiguous nulls in legacy results never receive a new qualification.
+        return state == "ExactMatch"
+    return state in (None, "Finite") and math.isfinite(value) and value <= -20
 
 
 def candidate(db, job, parent=None):
@@ -128,8 +137,8 @@ def candidate(db, job, parent=None):
         or any(c[k + "_stop"] != m["training"][k]["sample_count"] for k in ("tx", "rx"))
     ):
         reasons.append("受检来源必须保留训练全窗及完整卷积拖尾")
-    errors = [q["reference"]["band_db"]] + [v["prediction_db"] for v in q["validation"]]
-    if len(errors) < 2 or any(e is None or e > -20 for e in errors):
+    if not (qualifies(q["reference"], "band") and q["validation"]
+            and all(qualifies(v, "prediction") for v in q["validation"])):
         reasons.append("独立预测或带内评价缺失或超出参考范围")
     native = None
     if not reasons:

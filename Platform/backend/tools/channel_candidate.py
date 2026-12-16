@@ -43,9 +43,21 @@ if not (home / "env/ci-g6-5m-25k/manifest.txt").is_file():
         check=True,
     )
 os.environ.update(PLATFORM_BEARING_EVIDENCE="1", PLATFORM_GEOMETRY_RX_DIAGNOSTICS="1")
+# Optional evidence executables are immutable, hash-pinned by old definitions.
+# The live data directories are never supplied to these child processes.
+def evidence_binary(key):
+    if not os.getenv(key):
+        return None
+    return Path(os.environ[key]).resolve(strict=True)
+
+
 app = create_app(
     BackendSettings(
         worker_executable=worker / "platform_sim_worker",
+        bearing_evidence_worker=evidence_binary("PLATFORM_BEARING_EVIDENCE_WORKER"),
+        detection_v2_worker=evidence_binary("PLATFORM_DETECTION_V2_WORKER"),
+        detection_v31_worker=evidence_binary("PLATFORM_DETECTION_V31_WORKER"),
+        detection_v2_fusion_ns=int(os.getenv("PLATFORM_DETECTION_V2_FUSION_NS", "0")) or None,
         environment_repository_root=home / "env",
         resource_catalog_adapter=worker / "platform_resource_catalog_adapter",
         trajectory_generator_executable=worker / "platform_trajectory_generator_bridge",

@@ -1,0 +1,167 @@
+{
+  "system": {
+    "schema_version": 1,
+    "platform_name": "NS3-BELLHOP Platform",
+    "platform_version": "0.1.0",
+    "product_baseline": "P0-S5-05",
+    "release_id": "DETECTION-V31-20261209",
+    "build_target": "linux-x86_64",
+    "reference_environment_asset_id": "5-m-woa-environment-3b4ebaa39f02-r1",
+    "reference_environment_checksum": "1dc1664b9766dbb1",
+    "build": {
+      "source_revision": "working-tree@f3e05e9bffbda95e66d6cb88684096cdf35fc6e8+detection-v31-20261209",
+      "configuration": "ns3-on-offline-demo",
+      "cxx_standard": "23"
+    },
+    "simulation": {
+      "engine": "ns-3",
+      "version": "3.47",
+      "time_authority": "ns3::Simulator",
+      "scheduler_authority": "ns3::Simulator",
+      "scheduling_gateway": "M1 / Ns3KernelGateway"
+    },
+    "interfaces": {
+      "api_schema_version": "1",
+      "worker_wire_schema_version": "1",
+      "acceptance_evidence_schema_version": "1",
+      "frontend_release": "index-CkUHkG5Z.js"
+    },
+    "runtime_mode": "single-active-run-durable-history"
+  },
+  "processes": {
+    "8012": {
+      "pid": 422,
+      "cwd": "/home/ccc/work/NS3_Factory/c-file-workbench",
+      "command": [
+        "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build/backend/venv/bin/python",
+        "-m",
+        "uvicorn",
+        "ns3_factory_backend.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8012"
+      ]
+    },
+    "4182": {
+      "pid": 442,
+      "cwd": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/frontend",
+      "command": [
+        "node",
+        "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/frontend/node_modules/.bin/vite",
+        "preview",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "4182",
+        "--strictPort",
+        "--outDir",
+        "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/deployment/frontend"
+      ]
+    }
+  },
+  "profile": {
+    "PLATFORM_ACCEPTANCE_BASELINE": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/acceptance/acceptance4_baseline_v1.json",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/acceptance/acceptance4_baseline_v1.json",
+      "sha256": "479cb00ce2a4dba3419432b3c010162d854d338302110032b067b4559ce9bec1"
+    },
+    "PLATFORM_AUTHORING_REFERENCE_ASSET_ROOT": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/environment/assets/reference_shallow_water_v1",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/environment/assets/reference_shallow_water_v1",
+      "sha256": null
+    },
+    "PLATFORM_AUTHORING_WORKSPACE": {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace",
+      "target": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/workspace",
+      "sha256": null
+    },
+    "PLATFORM_BACKEND_SOURCE_ROOT": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/deployment/backend/src",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/deployment/backend/src",
+      "sha256": null
+    },
+    "PLATFORM_BEARING_EVIDENCE_WORKER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/bearing-evidence-20261204/build/worker/platform_sim_worker",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/bearing-evidence-20261204/build/worker/platform_sim_worker",
+      "sha256": "66859ab9483493a4cc42772cbe669c32bdf026c03e10237561ca2d174773531a"
+    },
+    "PLATFORM_BELLHOP_EXECUTABLE": {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/tools/bellhopcxx2d",
+      "target": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/tools/bellhopcxx2d",
+      "sha256": "806ac6a07ae4c9ebecba552243d234d54e486230f088f517228a87a323f5f514"
+    },
+    "PLATFORM_DEMO_BUILD_DIR": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build",
+      "sha256": null
+    },
+    "PLATFORM_DEMO_STATE_DIR": {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/service",
+      "target": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/service",
+      "sha256": null
+    },
+    "PLATFORM_DETECTION_V2_WORKER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v2-20261209/build/worker/platform_sim_worker",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v2-20261209/build/worker/platform_sim_worker",
+      "sha256": "6eb311b65be155d5a2bc662a9f66007570e0aa62c9307d637efa6dba975c6551"
+    },
+    "PLATFORM_DETECTION_V31_WORKER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/build/worker/platform_sim_worker",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/build/worker/platform_sim_worker",
+      "sha256": "bed5ddaa874b67a0f7ec33d973b4cc1702f975f89b2de9ab554c3013615271b1"
+    },
+    "PLATFORM_ENVIRONMENT_ASSET_PUBLISHER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build/worker/platform_environment_asset_publisher",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/build/worker/platform_environment_asset_publisher",
+      "sha256": "55dc765d41bb94ea4163e92e004e9cc2ac99370b869fe8feaf1d450dc3a5635d"
+    },
+    "PLATFORM_ENVIRONMENT_REPOSITORY": {
+      "path": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments",
+      "target": "/home/ccc/work/NS3-BELLHOP-Platform-algorithm-integration-v2/Platform/.runtime/retained-system/data/environments",
+      "sha256": null
+    },
+    "PLATFORM_FRONTEND_DIST_ROOT": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/deployment/frontend",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/acceptance-v31/deployment/frontend",
+      "sha256": null
+    },
+    "PLATFORM_LOCAL_PROFILE": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/current-system.env",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/current-system.env",
+      "sha256": "9f90b51a1613a352227c4f09379ea12979c0c2e324d500a14f7c9532fea5b93e"
+    },
+    "PLATFORM_NS3_PREFIX": {
+      "path": "/home/ccc/.local/ns3/3.47",
+      "target": "/home/ccc/.local/ns3/3.47",
+      "sha256": null
+    },
+    "PLATFORM_RESOURCE_CATALOG_ADAPTER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/platform_resource_catalog_adapter",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/cleanup-20261104/platform_resource_catalog_adapter",
+      "sha256": "e15d1eda1f0980a78390f62a4f4d837fdd689cec58cbc91978bd6d1fde203e7c"
+    },
+    "PLATFORM_SIM_WORKER": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build/worker/platform_sim_worker",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build/worker/platform_sim_worker",
+      "sha256": "49f52569a4805d04962e30724d9955ff913d19b66269653080d6c412b907d030"
+    },
+    "PLATFORM_TRAJECTORY_GENERATOR": {
+      "path": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/channel-analysis-20261021/build/worker/platform_trajectory_generator_bridge",
+      "target": "/home/ccc/work/NS3_Factory/c-file-workbench/Platform/.runtime/c-file-20261021/build/worker/platform_trajectory_generator_bridge",
+      "sha256": "aa408aa7e6993d92d7c48e19a57970697a64e393a1135d53fb38a33b7a215887"
+    }
+  },
+  "frontend_files": {
+    "assets/index-C03y5V0s.css": "ac09eff66166dfd5170eec3bf9ea347dbaf8ef76f98f7ef7e07694d241c1c2c9",
+    "assets/index-CkUHkG5Z.js": "e7d360bcef805df90d4cb57390402164333aaeaffe8a2db9b3094c5a8f96d2d5",
+    "index.html": "b195aa923ba5c90c8995f3a549dc7cfb7c78e0376001e21ad9aea2c53ff8a703"
+  },
+  "rebuilt_identical": true,
+  "installed_backend_matches_3dfbc04": 36,
+  "matching_tracked_edits": 61,
+  "untracked": 62,
+  "fusion_ns": 76000,
+  "local_base": "f3e05e9bffbda95e66d6cb88684096cdf35fc6e8",
+  "checkpoint": "3dfbc0443690b5f62beec4b2e04a31fd80d906ec"
+}

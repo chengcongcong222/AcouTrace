@@ -1,0 +1,12 @@
+{
+  "mode": "online-stable-snapshot",
+  "release": "DETECTION-V31-20261209",
+  "inventory_sha256": "dc752479c4c9c8c9c85a261232a9e870922c8d8b14433e918402b9f32f4ed4b5",
+  "archive_sha256": "f56f481757255c6fe4fc7dda8976c3d672637325944a4b604f34be6c588def92",
+  "archive_bytes": 624070547,
+  "entries": 15327,
+  "runs": 40,
+  "sqlite_integrity": "ok",
+  "contents_verified": true,
+  "source_unchanged": true
+}

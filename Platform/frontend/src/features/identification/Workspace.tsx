@@ -8,6 +8,7 @@ import {
   type Data,
   type Task,
   type Quality,
+  type NmseState,
   type Asset,
   type Candidate,
   type Detail,
@@ -30,8 +31,22 @@ type Samples = {
   spectrum: number[];
 };
 const tabs = ["数据管理", "信道辨识", "一致性与评价", "资源发布"];
-const db = (x: number | null | undefined) =>
-  x == null ? "暂无" : x.toFixed(2) + " dB";
+const db = (x: number | null | undefined, state?: NmseState) =>
+  x != null
+    ? x.toFixed(2) + " dB"
+    : state === "ExactMatch"
+      ? "精确匹配"
+      : "无法评价";
+function predictionName(pair: string) {
+  switch (pair.toLowerCase()) {
+    case "down":
+      return "独立下扫频";
+    case "bfsk":
+      return "独立 BFSK";
+    default:
+      return "独立预测 · " + pair;
+  }
+}
 const methods = { ridge: "正则化最小二乘", ls: "普通最小二乘", mf: "匹配滤波" };
 const status = (t: Task) =>
   t.status === "failed"
@@ -71,7 +86,7 @@ function Raw({ d }: { d: Detail }) {
             ...d.manifest.validation_pairs.map((v) => v.pair),
           ].map((p, i) => (
             <option key={i} value={i}>
-              {i ? "独立留出" : "训练波形"} · {p.pair_id}
+              {i ? predictionName(p.pair_id) : "训练波形"}
             </option>
           ))}
         </select>
@@ -112,6 +127,7 @@ function Raw({ d }: { d: Detail }) {
                 key={pair + field}
                 title={(k === "tx" ? "发送" : "接收") + " · " + field}
                 identity={d.id}
+                nonnegative={field === "幅度" || field === "功率"}
                 axis={fft ? "频率 / Hz" : "时间 / ms"}
                 lines={[trace]}
               />
@@ -132,15 +148,24 @@ function Plots({
   task,
   q,
   version,
+  gain,
 }: {
   task: Task;
   q: Quality;
   version?: Asset;
+  gain: string;
 }) {
   const [kind, set] = useState("冲激响应"),
     [mode, choose] = useState("幅度");
   const path = tasks + "/" + task.id;
   const freq = kind === "频率响应";
+  const response = kind === "冲激响应" || kind === "时延功率谱";
+  const gainLabel =
+    gain === "absolute_simulated_pressure_ratio"
+      ? "声压比"
+      : gain === "normalized"
+        ? "归一化"
+        : "相对幅度";
   const derived = version?.report.transform;
   const fs = version?.report.response.delay_grid_hz ?? task.config.grid;
   const index = q.validation.findIndex((v) => v.pair === kind);
@@ -226,7 +251,7 @@ function Plots({
       <div className="ci-choices">
         {opts.map((o) => (
           <button key={o} aria-pressed={o === kind} onClick={() => set(o)}>
-            {q.validation.some((v) => v.pair === o) ? "独立预测 · " + o : o}
+            {q.validation.some((v) => v.pair === o) ? predictionName(o) : o}
           </button>
         ))}
       </div>
@@ -258,12 +283,25 @@ function Plots({
             <Graph
               key={kind + mode}
               title={
-                (index >= 0 ? "预测与留出" : kind) +
+                (index >= 0 ? predictionName(kind) : kind) +
                 (kind === "时延功率谱"
                   ? " · |h|²"
-                  : " · " + mode + (mode === "相位" ? " / rad" : ""))
+                  : " · " +
+                    mode +
+                    (mode === "相位"
+                      ? " / rad"
+                      : mode === "幅度" && (freq || response)
+                        ? "（" + gainLabel + "）"
+                        : ""))
               }
-              axis={freq ? "绝对频率 / kHz" : "相对时间 / ms"}
+              axis={
+                freq
+                  ? "绝对频率 / kHz"
+                  : response
+                    ? "相对时延 / ms"
+                    : "相对时间 / ms"
+              }
+              nonnegative={kind === "时延功率谱" || mode === "幅度"}
               identity={version ? version.id + "-v" + version.version : task.id}
               lines={data}
               raw={() => load(true)}
@@ -274,17 +312,25 @@ function Plots({
           <div className="ci-metrics">
             {(derived
               ? ([
-                  ["转换频响", derived.band_db],
-                  ["转换卷积", derived.convolution_db],
+                  ["转换频响", derived.band_db, derived.band_state],
+                  [
+                    "转换卷积",
+                    derived.convolution_db,
+                    derived.convolution_state,
+                  ],
                 ] as const)
               : ([
-                  ["训练残差", q.training_db],
-                  ["带内复频响", q.reference.band_db],
-                  ["独立预测", q.validation[Math.max(index, 0)]?.prediction_db],
+                  ["训练残差", q.training_db, q.training_state],
+                  ["带内复频响", q.reference.band_db, q.reference.band_state],
+                  [
+                    "独立预测",
+                    q.validation[Math.max(index, 0)]?.prediction_db,
+                    q.validation[Math.max(index, 0)]?.prediction_state,
+                  ],
                 ] as const)
-            ).map(([name, x]) => (
+            ).map(([name, x, state]) => (
               <div key={name}>
-                {name} NMSE<b>{db(x)}</b>
+                {name} NMSE<b>{db(x, state)}</b>
               </div>
             ))}
           </div>
@@ -462,7 +508,7 @@ export function ChannelWorkspace() {
         force,
       });
       pick(id!, t.id);
-      notify(t.cached ? "相同输入与参数，已复用任务" : "已提交辨识");
+      if (t.cached) notify("已复用相同输入与参数的任务");
     });
   }
   async function evaluate(p?: Asset) {
@@ -490,12 +536,26 @@ export function ChannelWorkspace() {
   const err =
     error ||
     [list, detail, history, out, catalog].find((q) => q.error)?.error?.message;
+  const taskMessage =
+    step === 1 && job
+      ? job.status === "completed"
+        ? "辨识已完成"
+        : job.status === "cancelled"
+          ? "辨识已取消"
+          : job.status === "failed"
+            ? "辨识失败"
+            : job.stage
+      : "";
   const feedback = (
     <>
       {err ? (
         <p role="alert">{err}</p>
       ) : (
-        message && <p role="status">{message}</p>
+        (message || taskMessage) && (
+          <p role="status">
+            {[message, taskMessage].filter(Boolean).join(" · ")}
+          </p>
+        )
       )}
     </>
   );
@@ -723,6 +783,7 @@ export function ChannelWorkspace() {
                       q={out.data}
                       key={selected + ":" + asset?.version}
                       version={asset}
+                      gain={m.amplitude_reference.gain_reference}
                     />
                   ) : (
                     <div className="ci-empty">
@@ -876,12 +937,18 @@ export function ChannelWorkspace() {
                   {out.data ? (
                     <>
                       {facts({
-                        参考抽头误差: db(out.data.reference.tap_db),
-                        带内误差: db(out.data.reference.band_db),
+                        参考抽头误差: db(
+                          out.data.reference.tap_db,
+                          out.data.reference.tap_state,
+                        ),
+                        带内误差: db(
+                          out.data.reference.band_db,
+                          out.data.reference.band_state,
+                        ),
                         ...Object.fromEntries(
                           out.data.validation.map((v) => [
-                            v.pair,
-                            db(v.prediction_db),
+                            predictionName(v.pair),
+                            db(v.prediction_db, v.prediction_state),
                           ]),
                         ),
                       })}

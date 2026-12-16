@@ -78,3 +78,31 @@
   .authoring-layout .unified-scene > .studio-tools { display: block; }
   .authoring-layout .studio-canvas .canvas-toolbar { flex-wrap: wrap; }
 }
+
+/* The heading and tabs occupy their own space. Only the active form scrolls. */
+.authoring-layout .unified-scene > .property-panel:has(> .experiment-inspector) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.authoring-layout .property-panel > .experiment-inspector {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.authoring-layout .experiment-inspector > :is(.studio-pane-title, .inspector-tabs) {
+  position: static;
+  flex: none;
+}
+.authoring-layout .experiment-inspector > section.panel.form-panel {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 10px;
+  padding-inline: 3px;
+}
+@media (max-width: 1050px) {
+  .authoring-layout .unified-scene > .property-panel:has(> .experiment-inspector) {
+    height: min(600px, 76dvh);
+  }
+}

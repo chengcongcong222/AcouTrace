@@ -138,6 +138,43 @@ const drafts = JSON.parse(fs.readFileSync(path.join(out, "drafts.json")));
           .locator("textarea")
           .fill("在 80 m 固定链路复用 60 m 响应，观察几何差异");
         await link.locator("input[type=checkbox]").check();
+        for (const [width, height] of [
+          [1280, 800],
+          [1440, 900],
+          [1920, 1080],
+        ]) {
+          await p.setViewportSize({ width, height });
+          await link.locator(".ci-confirm").scrollIntoViewIfNeeded();
+          const rect = await link.evaluate((e) => {
+            const panel = e.closest("section");
+            const tabs = e
+              .closest(".experiment-inspector")
+              .querySelector(".inspector-tabs");
+            const box = e
+              .querySelector(".ci-confirm input")
+              .getBoundingClientRect();
+            const label = e
+              .querySelector(".ci-confirm")
+              .getBoundingClientRect();
+            return {
+              formTop: panel.getBoundingClientRect().top,
+              tabsBottom: tabs.getBoundingClientRect().bottom,
+              boxWidth: box.width,
+              boxHeight: box.height,
+              offset: box.left - label.left,
+              visible:
+                box.top >= panel.getBoundingClientRect().top - 1 &&
+                box.bottom <= panel.getBoundingClientRect().bottom + 1,
+            };
+          });
+          console.log("controlled", width, JSON.stringify(rect));
+          assert.ok(rect.formTop >= rect.tabsBottom - 1 && rect.visible);
+          assert.ok(
+            rect.boxWidth === 16 &&
+              rect.boxHeight === 16 &&
+              Math.abs(rect.offset) <= 2,
+          );
+        }
         await shot("UI10");
       }
       await run(k);

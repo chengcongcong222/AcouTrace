@@ -122,3 +122,25 @@ def test_jobs(api):
     t = go(api, g).json()
     api.post(base + "/" + t["id"] + "/cancel")
     assert wait(api, t)["status"] == "cancelled"
+
+
+def test_nmse_exact_missing_and_threshold():
+    from ns3_factory_backend.identification.solver import nmse
+    from ns3_factory_backend.identification.assets import qualifies
+
+    x = np.array([1.0 + 0j, 0j])
+    exact = nmse("band", x, x.copy())
+    assert exact == {"band_db": None, "band_state": "ExactMatch"}
+    assert qualifies(exact, "band")
+    zero = np.zeros_like(x)
+    for y in (x, zero):
+        result = nmse("band", zero, y)
+        assert result == {"band_db": None, "band_state": "NotAvailable"}
+        assert not qualifies(result, "band")
+    assert not qualifies({"band_db": None}, "band")
+    assert not qualifies(nmse("band", x, zero), "band")
+    assert qualifies({"band_db": -20.0}, "band")
+    assert not qualifies({"band_db": -19.99}, "band")
+    almost = nmse("band", x, x + [0, 1e-15j])
+    assert almost["band_state"] == "Finite" and almost["band_db"] == -300.0
+    print("exact, unavailable, old null, near-zero and -20 dB threshold", exact, result, almost)

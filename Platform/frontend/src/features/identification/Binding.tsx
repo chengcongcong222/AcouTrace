@@ -324,7 +324,7 @@ export function useOverlay() {
                       onChange={(e) => note(e.target.value)}
                     />
                   </label>
-                  <label>
+                  <label className="ci-confirm">
                     <input
                       type="checkbox"
                       checked={accepted}

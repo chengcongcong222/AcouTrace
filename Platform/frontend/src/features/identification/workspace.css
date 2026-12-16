@@ -339,3 +339,23 @@
   background: #ffefee;
   border-color: #c33636;
 }
+
+/* Override the generic property editor's full-width input rule. */
+.authoring-layout .property-panel .ci-binding .ci-confirm {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.authoring-layout .property-panel .ci-binding .ci-confirm input[type="checkbox"] {
+  flex: 0 0 16px;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  min-height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+}

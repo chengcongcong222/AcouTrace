@@ -83,10 +83,21 @@ fs.mkdirSync(out, { recursive: true });
       }
       await btn("进入信道辨识").click();
       await btn("开始辨识").click();
-      await btn("独立预测 · down").waitFor();
+      await btn("独立下扫频").waitFor();
       await p.locator(".ci-chart svg").first().waitFor();
       if (tag === "bellhop") {
         await widths("solve");
+        await p.getByText("辨识已完成", { exact: true }).first().waitFor();
+        await btn("独立 BFSK").waitFor();
+        const response = p.locator(".ci-chart svg").first();
+        assert.match(await response.textContent(), /声压比/);
+        assert.match(await response.textContent(), /相对时延/);
+        const ticks = (
+          await response.locator("text[x='84']").allTextContents()
+        ).map(Number);
+        assert.equal(ticks.length, 6);
+        assert.equal(Math.min(...ticks), 0);
+        console.log("CIR magnitude ticks", ticks);
         await shot("UI04");
         await btn("时延功率谱").click();
         await shot("UI05-pdp");
@@ -95,7 +106,7 @@ fs.mkdirSync(out, { recursive: true });
         await p.getByLabel("结果分量").selectOption("相位");
         await shot("UI05-phase");
         await p.getByLabel("结果分量").selectOption("幅度");
-        await btn("独立预测 · down").click();
+        await btn("独立下扫频").click();
         await shot("UI06");
         for (const ext of ["CSV", "SVG", "PNG"]) {
           let dl = p.waitForEvent("download");

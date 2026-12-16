@@ -101,16 +101,29 @@ export type Task = {
   updated: number;
   result?: { dataset_id: string; reused: boolean };
 };
+export type NmseState = "Finite" | "ExactMatch" | "NotAvailable";
 export type Quality = {
   hashes: Record<string, string>;
   training_db: number | null;
+  training_state?: NmseState;
   fft: number;
   fc: number;
   band: number[] | null;
   correlation_peak: number;
   solver: { engine: string; regularization: number };
-  reference: { band_db: number | null; tap_db: number | null; reason?: string };
-  validation: { pair: string; prediction_db: number | null; reason?: string }[];
+  reference: {
+    band_db: number | null;
+    tap_db: number | null;
+    band_state?: NmseState;
+    tap_state?: NmseState;
+    reason?: string;
+  };
+  validation: {
+    pair: string;
+    prediction_db: number | null;
+    prediction_state?: NmseState;
+    reason?: string;
+  }[];
 };
 type Report = {
   job_id: string;
@@ -129,8 +142,10 @@ type Report = {
   native: unknown;
   transform: {
     origin_ms: number;
-    band_db: number;
-    convolution_db: number;
+    band_db: number | null;
+    band_state?: NmseState;
+    convolution_db: number | null;
+    convolution_state?: NmseState;
   } | null;
 };
 export type Candidate = { report: Report; report_sha256: string };
