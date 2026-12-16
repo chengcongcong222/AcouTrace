@@ -1,6 +1,6 @@
 """The authority is the evaluated job and approved source, never an upload flag."""
 
-import math, subprocess, tempfile
+import math, subprocess, tempfile, uuid
 import numpy as np
 from scipy.signal import fftconvolve, firwin, resample_poly
 from .data import encode, require, sha, validate, room, parse
@@ -123,6 +123,11 @@ def candidate(db, job, parent=None):
         reasons.append("缺少绝对传播声压比")
     if fs != 8000 or transform or context["channel_temporal_model"] != "static":
         reasons.append("仅支持已验证的原生静态网格")
+    if d["manifest_sha256"] in VERIFIED_INPUTS and (
+        len(h) != 128
+        or any(c[k + "_stop"] != m["training"][k]["sample_count"] for k in ("tx", "rx"))
+    ):
+        reasons.append("受检来源必须保留完整训练记录与 128 点响应")
     errors = [q["reference"]["band_db"]] + [v["prediction_db"] for v in q["validation"]]
     if len(errors) < 2 or any(e is None or e > -20 for e in errors):
         reasons.append("独立预测或带内评价缺失或超出参考范围")
@@ -171,6 +176,7 @@ def checked(db, id, version):
     require(type(version) is int and version >= 1, "版本无效")
     p = db.assets / key(id) / str(version)
     raw = (p / "manifest.json").read_bytes()
+    require(read(p / "integrity.json")["manifest_sha256"] == sha(raw), "版本内容已变化")
     m = parse(raw)
     validate("asset", m)
     require(
@@ -263,11 +269,14 @@ def publish(db, body):
         )
         validate("asset", item)
         room(root, len(data) + 65536)
-        with tempfile.TemporaryDirectory(dir=db.staging) as temp:
+        with tempfile.TemporaryDirectory(
+            dir=db.staging, prefix="publish-" + uuid.uuid4().hex + "-"
+        ) as temp:
             from pathlib import Path
 
             p = Path(temp)
             write(p / "manifest.json", item)
+            write(p / "integrity.json", dict(manifest_sha256=sha(encode(item))))
             write(p / "approval.json", report)
             (p / "taps.c128le").write_bytes(data)
             p.rename(root / str(version))

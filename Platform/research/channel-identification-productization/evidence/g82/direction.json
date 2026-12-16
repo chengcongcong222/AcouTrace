@@ -1,0 +1,66 @@
+{
+  "preflight": {
+    "schema": "acoutrace.channel_preflight/v1",
+    "fingerprint": "881065bbd23eb375d8bdf94c8d2b235cd11db8992b83736ae50f4efb4ba80fd5",
+    "rules_revision": "stationary-pressure-1",
+    "capability_profile": "static-bfsk-8k",
+    "can_run_without_ack": true,
+    "can_run_after_ack": true,
+    "issues": [
+      {
+        "code": "BAND_WITHIN",
+        "field": "occupied_bandwidth_hz",
+        "actual": 3000.0,
+        "expected": [
+          23000,
+          27000
+        ],
+        "reason": "业务频带落在有效范围内",
+        "suggestion": "保持当前带宽",
+        "severity": "INFO",
+        "ack_required": false
+      }
+    ]
+  },
+  "runs": [
+    "run-368ad0012f57428283e882f42f959ac0",
+    "run-8b1412676bb44edaba2566ea5743f5d0"
+  ],
+  "reverse_equal": [
+    [
+      "1000",
+      "1"
+    ],
+    [
+      "1003",
+      "1"
+    ],
+    [
+      "1004",
+      "1"
+    ],
+    [
+      "1006",
+      "1"
+    ]
+  ],
+  "unchanged": 36,
+  "different": [
+    [
+      "1001",
+      "0"
+    ],
+    [
+      "1002",
+      "0"
+    ],
+    [
+      "1005",
+      "0"
+    ],
+    [
+      "1007",
+      "0"
+    ]
+  ]
+}

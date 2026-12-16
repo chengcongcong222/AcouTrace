@@ -7,7 +7,11 @@ from fastapi.testclient import TestClient
 from ns3_factory_backend.identification.routes import install
 from ns3_factory_backend.identification.data import HERE, LIMITS
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = (
+    Path(__file__).resolve().parents[3]
+    / "research"
+    / "channel-identification-productization"
+)
 fixture = next((ROOT / "fixtures").glob("*.zip")).read_bytes()
 
 

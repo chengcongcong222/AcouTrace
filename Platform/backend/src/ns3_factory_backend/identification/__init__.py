@@ -7,6 +7,7 @@ from uuid import uuid4
 
 def attach(app, root, settings):
     try:
+        import scipy  # noqa: F401 - test optional runtime before installing routes
         from .routes import install
     except ModuleNotFoundError as e:
         if e.name not in ("numpy", "scipy", "jsonschema"):

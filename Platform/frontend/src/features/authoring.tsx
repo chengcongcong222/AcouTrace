@@ -1,3 +1,4 @@
+import {useOverlay} from "./identification/Binding";
 import { StaticLink } from "../components/StaticLink";
 import type { StaticBinding } from "../api/types";
 import { AcousticPlots } from "../components/AcousticPlots";
@@ -777,7 +778,9 @@ export function ExperimentAuthoringPage() {
   const environments = useQuery(queries.environments());
   const trajectories = useQuery(queries.trajectories());
   const environmentNames = useQuery(queries.environmentSummaries());
-  const [inspectorSection, setInspectorSection] = useState("basic");
+  const [channelParams] = useSearchParams();
+  const [inspectorSection, setInspectorSection] = useState(channelParams.has("channel") ? "phy" : "basic");
+  const overlay = useOverlay();
   const [targetExpanded, setTargetExpanded] = useState(false);
   const scenarioDrafts = useQuery(queries.drafts("scenario"));
   const experimentDrafts = useQuery({ ...queries.drafts("experiment"), enabled: Boolean(requestedDraftId) });
@@ -890,6 +893,7 @@ export function ExperimentAuthoringPage() {
       updatedAt: selected.updated_at,
     });
     setPhysicalLayer(text("physical_layer", "Channel1Abstract") === "Channel2Waveform" ? "Channel2Waveform" : "Channel1Abstract");
+    overlay.change((source.channel_binding as typeof overlay.link) ?? null);
     setBinding((source.static_channel as StaticBinding | undefined) ?? null);
     const savedModem = text("waveform_modulation", "Bpsk");
     setDetectionPolicy(String(source.detection_task_policy ?? "accumulate"));
@@ -978,6 +982,7 @@ export function ExperimentAuthoringPage() {
     trajectory_bindings: scene.trajectoryBindings ?? [],
     spatial_domain: scene.spatialDomain ?? null,
   };
+  const channel = overlay.prepare(scenePayload, payload, pairedRun);
   const signature = JSON.stringify([scene.name, scenePayload, value.name, payload]);
   useEffect(() => {
     if (server && sceneServer && server.payload.scenario_id === sceneServer.draft_id && loadedExperiment.current !== server.draft_id) {
@@ -1015,6 +1020,7 @@ export function ExperimentAuthoringPage() {
   });
   const run = useMutation({
     mutationFn: async () => {
+      if (!channel.ready) throw new Error("请先检查指定链路相容性。");
       if (binding && staticIssue) throw new Error(staticIssue);
       const positiveIntegers = [value.bitRateBitsPerSecond, value.simulationCycleCount, value.networkUpdateIntervalCycles, ...(value.macMode === "Tdma" ? [slotDurationNs] : [])];
       if (!positiveIntegers.every(text => /^[1-9]\d*$/.test(text))) throw new Error("速率、周期数、网络刷新间隔与时隙时长必须是有效正数。");
@@ -1195,7 +1201,8 @@ export function ExperimentAuthoringPage() {
               {waveformNoise === "Awgn" && <label>噪声功率谱密度（dB re 1 μPa²/Hz）<input type="number" value={waveformNoisePsd} onChange={e => setWaveformNoisePsd(Number(e.target.value))} /><small>每赫兹带宽的噪声功率；数值越大噪声越强。它不是误码率，也不等于接收 SNR。</small></label>}
               <p className="property-help">关闭额外噪声仍保留真实多径影响，不保证所有链路解调成功。</p>
             </div>}
-            {planning && (binding || physicalLayer === "Channel2Waveform" && !pairedRun) &&
+            {!binding && channel.detail}
+            {!overlay.link && planning && (binding || physicalLayer === "Channel2Waveform" && !pairedRun) &&
               <StaticLink key={server?.draft_id ?? "new"} value={binding} onChange={setBinding} issue={staticIssue} />}
             <details className="parameter-detail"><summary>通信设备参数 · 高级设置</summary><dl className="parameter-facts">
               <dt>发送比特率</dt><dd>{value.bitRateBitsPerSecond} bit/s</dd>
@@ -1240,8 +1247,9 @@ export function ExperimentAuthoringPage() {
       <label>实验名称<input value={value.name} onChange={e => set("name", e.target.value)} disabled={save.isPending || run.isPending} /></label>
       <span role="status">{server ? signature === savedSignature ? `已保存${savedIssues.length ? " · 尚有待完善项" : ""}` : "有未保存修改" : "尚未保存"}</span>
       <button type="button" onClick={() => save.mutate()} disabled={save.isPending || run.isPending}>保存实验草稿</button>
-      <button type="button" className="primary-button" onClick={() => run.mutate()} disabled={run.isPending || save.isPending}>{run.isPending ? "正在保存并启动…" : "保存并运行"}</button>
+      <button type="button" className="primary-button" onClick={() => run.mutate()} disabled={!channel.ready || run.isPending || save.isPending}>{run.isPending ? "正在保存并启动…" : "保存并运行"}</button>
     </div>
+    {overlay.link && !channel.ready && <p className="property-help">请在「通信仿真方式」中检查指定链路信道。</p>}
     {(save.error || run.error) && <ErrorState error={save.error || run.error} />}
     {server && <details className="studio-save-note"><summary>保存与版本记录</summary>场景修订 {sceneServer?.revision} / 实验修订 {server.revision}。保存草稿不代表已通过运行检查。</details>}
     {savedIssues.length > 0 && <section className="studio-save-note" aria-label="保存校验" aria-live="polite">
@@ -1256,7 +1264,7 @@ export function ExperimentAuthoringPage() {
     {pendingSceneId !== null && <div className="scene-switch-backdrop"><section role="alertdialog" aria-modal="true" aria-labelledby="scene-switch-title" className="scene-switch-dialog" onKeyDown={event => { if (event.key === "Escape") setPendingSceneId(null); }}><h2 id="scene-switch-title">切换节点场景？</h2><p>未保存的节点修改将丢弃，通信任务和融合处理节点需重新选择。</p><div><button autoFocus onClick={() => setPendingSceneId(null)}>保留当前场景</button><button className="primary-button" onClick={() => switchScene(pendingSceneId)}>确认切换</button></div></section></div>}
     {sceneSwitching && <div className="scene-switch-progress" role="status">正在切换场景…</div>}
     <fieldset className="studio-editing-surface" disabled={save.isPending || run.isPending || sceneSwitching || pendingSceneId !== null}>
-      <ScenarioDesigner draft={scene} onChange={setScene} trajectories={trajectories.data} globalInspector={inspector}
+      <ScenarioDesigner directed={overlay.link} draft={scene} onChange={setScene} trajectories={trajectories.data} globalInspector={inspector}
         target={value.workload === "BearingFusion" ? target : undefined} onTargetChange={setTarget} onTargetSelect={() => { setInspectorSection("network"); setTargetExpanded(true); }}
         applicationReceiverNodeId={planning ? value.workload === "BearingFusion" ? value.fusionReceiverNodeId ?? null : null : undefined}
         workspaceControls={workspaceControls}

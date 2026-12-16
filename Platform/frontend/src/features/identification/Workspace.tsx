@@ -1,3 +1,4 @@
+import { binary } from "../../api/identified";
 import { useEffect, useState, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
@@ -19,7 +20,7 @@ import {
   caption,
   available,
   isActive,
-} from "./channel";
+} from "../../api/identified";
 import "./workspace.css";
 type Samples = {
   index: number[];
@@ -172,7 +173,7 @@ function Plots({
               ).iq,
             );
           else {
-            const r = await fetch(apiClient.url(path + "/samples?name=" + n));
+            const r = await binary(path + "/samples?name=" + n);
             if (!r.ok) throw Error("原始数据不可用");
             a = new Float64Array(await r.arrayBuffer());
           }
@@ -372,6 +373,15 @@ export function ChannelWorkspace() {
     step === 3
       ? catalog.data?.find((a) => a.manifest_sha256 === params.get("version"))
       : undefined;
+  const refs = useRead<{
+    runs: string[];
+    drafts: { id: string; name: string }[];
+    unverified: number;
+  }>(
+    asset
+      ? resource + "/" + asset.id + "/" + asset.version + "/references"
+      : "",
+  );
   const cfg = config ?? job?.config ?? (m ? suggest(m) : undefined);
   const current = asset?.report ?? candidate?.report;
   const selected = job?.id;
@@ -419,11 +429,7 @@ export function ChannelWorkspace() {
       notify("正在上传并校验…");
       const file =
         typeof input === "string"
-          ? await (
-              await fetch(apiClient.url(source + "/demo/" + input), {
-                signal: a.signal,
-              })
-            ).blob()
+          ? await (await binary(source + "/demo/" + input, a.signal)).blob()
           : input;
       let t = await get<Task>(
         source + "/imports",
@@ -905,6 +911,26 @@ export function ChannelWorkspace() {
                             ? "静态传播"
                             : "仅分析",
                       })}
+                      {refs.data ? (
+                        <details>
+                          <summary>
+                            使用记录 · {refs.data.drafts.length} 份草稿 /{" "}
+                            {refs.data.runs.length} 次运行
+                          </summary>
+                          {refs.data.unverified > 0 && (
+                            <p>另有 {refs.data.unverified} 条记录无法核实</p>
+                          )}
+                          {refs.data.drafts.map((d) => (
+                            <p key={d.id}>{d.name}</p>
+                          ))}
+                          {refs.data.runs.map((r) => (
+                            <p key={r}>{r}</p>
+                          ))}
+                          <p>归档后停止新绑定，已有记录仍可按原配置重跑。</p>
+                        </details>
+                      ) : refs.error ? (
+                        <small>无法核对使用记录</small>
+                      ) : null}
                       {available(asset) && (
                         <Link
                           className="ci-main"

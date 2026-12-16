@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -28,6 +29,15 @@ def test_fastapi_stack_is_local_to_backend() -> None:
             BACKEND_ROOT in source.parents
             or "third_party" in relative_parts
             or GENERATED_DIRECTORY_NAMES.intersection(relative_parts)
+        ):
+            continue
+        # G6 shipped one study launcher in the sealed evidence set. This
+        # exception expires on any change (including moves); RC lives under backend/.
+        if (
+            source.relative_to(PLATFORM_ROOT).as_posix()
+            == "research/channel-identification-g6/scripts/sandbox.py"
+            and hashlib.sha256(source.read_bytes()).hexdigest()
+            == "7c80b51a89f53abd5055e0191a07f0cb3fd1bfb9e8d9412091a0cc9d3891e748"
         ):
             continue
         if forbidden.search(source.read_text()):

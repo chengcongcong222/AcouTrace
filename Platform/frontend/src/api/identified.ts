@@ -1,4 +1,4 @@
-import { apiClient } from "../../api/client";
+import { apiClient } from "./client";
 export const resource = "/channel-assets",
   source = "/channel-datasets",
   tasks = "/channel-identification/jobs";
@@ -156,3 +156,8 @@ export const isActive = (t?: Task) =>
   ["queued", "running"].includes(t?.status ?? "");
 export const available = (a: Asset) =>
   !a.archived && a.report.usage.capability === "static_propagation";
+export async function binary(path: string, signal?: AbortSignal) {
+  const response = await fetch(apiClient.url(path), { signal });
+  if (!response.ok) throw Error("原始数据不可用");
+  return response;
+}

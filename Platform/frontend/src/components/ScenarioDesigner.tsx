@@ -10,6 +10,7 @@ import { TrajectoryDialog } from "./TrajectoryDialog";
 import { ErrorState } from "./common";
 
 interface Props {
+  directed?: {sender_node_id:string;receiver_node_id:string}|null;
   draft: ScenarioDraft;
   onChange: (draft: ScenarioDraft) => void;
   trajectories?: readonly TrajectoryAssetDto[];
@@ -30,7 +31,7 @@ interface Props {
 
 // Adapted from legacy StudioCanvas + PropertyInspector's node/scene selection.
 // No legacy store, simulation loop, or generated positions are imported.
-export function ScenarioDesigner({ draft, onChange, trajectories = [], maximumDepthMeters,
+export function ScenarioDesigner({ directed, draft, onChange, trajectories = [], maximumDepthMeters,
   maximumRangeMeters, initialSelectedIds, globalInspector, workspaceControls, onTrajectoryCreated, environmentInputs, surfaceZMeters, allowRelativePlacement = true, applicationReceiverNodeId, target, onTargetChange, onTargetSelect }: Props) {
   const receiverNodeId = applicationReceiverNodeId === undefined ? draft.fusionCenterNodeId : applicationReceiverNodeId;
   const [selectedIds, setSelectedIds] = useState<string[]>(() => (initialSelectedIds ?? [])
@@ -176,6 +177,17 @@ export function ScenarioDesigner({ draft, onChange, trajectories = [], maximumDe
           return <g key={factor} className="studio-axis-label"><text x={50 + (viewWidth - 100) * factor} y={viewHeight - 28} textAnchor="middle">{Math.round(x)}</text>
             <text x="44" y={54 + (viewHeight - 100) * factor} textAnchor="end">{Math.round(y)}</text></g>;
         })}<text x={viewWidth - 50} y="22" textAnchor="end" className="studio-axis-label">X / m</text><text x="25" y="22" className="studio-axis-label">Y / m</text>
+        {directed && (() => {
+          const a = draft.nodes.find(n => n.node_id === directed.sender_node_id);
+          const b = draft.nodes.find(n => n.node_id === directed.receiver_node_id);
+          if (!a || !b || a === b) return null;
+          const p = transform.point(a.initial_position), q = transform.point(b.initial_position);
+          const angle = Math.atan2(q.y-p.y,q.x-p.x);
+          return <g aria-label="指定链路信道" pointerEvents="none">
+            <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#b65b10" strokeWidth="3" />
+            <path transform={`translate(${(p.x+q.x)/2} ${(p.y+q.y)/2}) rotate(${angle*180/Math.PI})`} fill="#b65b10" d="M10 0L-9 -8L-5 0L-9 8Z"/>
+          </g>;
+        })()}
         {selected && peer && <line x1={transform.point(selected.initial_position).x} y1={transform.point(selected.initial_position).y}
           x2={transform.point(peer.initial_position).x} y2={transform.point(peer.initial_position).y} className="geometry-link measured" />}
         {target && Number.isFinite(target.x) && Number.isFinite(target.y) && <g role="button" aria-label="未知目标（拖动或方向键调整）" tabIndex={0} className="scenario-target"

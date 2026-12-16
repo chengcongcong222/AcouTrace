@@ -123,6 +123,7 @@ export interface StaticBinding {
 }
 
 export interface ExperimentDto {
+  identified_channel?: import("../features/identification/Binding").Frozen | null;
   static_channel?: StaticBinding | null;
   execution_mode?: "PlanningV1";
   planning_cycle_duration_ns?: DecimalString;

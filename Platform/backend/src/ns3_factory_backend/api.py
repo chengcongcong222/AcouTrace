@@ -907,6 +907,10 @@ def create_app(
         )
         return _run_resource(snapshot)
 
+    if channels is not None:
+        from .identification import binding as channel_rules
+        channel_rules.attach(app, channels, trajectories, verified_environment, catalog)
+
     async def prepare_authoring_experiment_run(draft_id: str, if_match: str | None,
                                                physical_override: str | None = None):
         """Freeze without starting a Worker; shared by ordinary and grouped runs."""
@@ -919,6 +923,10 @@ def create_app(
         if draft.validation_issues:
             raise CatalogError("DraftValidationFailed", "; ".join(draft.validation_issues))
         payload = dict(draft.payload)
+        if "channel_binding" in payload:
+            if channels is None or "static_channel" in payload:
+                raise CatalogError("InvalidRequest", "信道模块未安装或存在多条覆盖。")
+            static_channels.require_mode(payload, physical_override is not None)
         if "static_channel" in payload:
             static_channels.require_mode(payload, physical_override is not None)
         if physical_override is not None:
@@ -1142,6 +1150,10 @@ def create_app(
                 "maximum_ber": float(payload.get("maximum_ber", 0.0001)),
             },
         }
+        if "channel_binding" in payload:
+            definition["schema"] = "ns3-factory-authored-run-v8"
+            definition["identified_channel"] = await run_in_threadpool(
+                channel_rules.freeze, channels, payload, scenario_payload, environment_checksum, bindings, assets)
         if directed is not None:
             definition["schema"] = "ns3-factory-authored-run-v7"
             definition["static_channel"] = directed

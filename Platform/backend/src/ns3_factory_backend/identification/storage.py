@@ -51,7 +51,9 @@ class Store:
                 self.update(t["id"], status="failed", error="服务重启，任务中断")
         for p in self.staging.iterdir():
             if (
-                re.fullmatch("[0-9a-f]{32}", p.name)
+                re.fullmatch(
+                    "(?:[0-9a-f]{32}|publish-[0-9a-f]{32}-[a-z0-9_]{8})", p.name
+                )
                 and p.is_dir()
                 and not p.is_symlink()
             ):
