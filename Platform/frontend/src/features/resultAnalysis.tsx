@@ -1,3 +1,4 @@
+import { StaticLinkSummary } from "../components/StaticLink";
 import { scientificBer } from "../domain/format";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -194,6 +195,7 @@ export function ResultAnalysis({ result, events = [], experiment: experimentInpu
   }, null);
   return <article className="result-analysis-paper report-v2">
     <header className="analysis-heading"><div><small>实验结果</small><h2>{experiment?.name ?? "本次仿真结果"}</h2></div>{modeControl ?? <div className="analysis-mode">{mode === "A" ? "模式 A · 快速抽象仿真" : mode === "C" ? result.provenance?.recorded_proxy ? "模式 C · 实录样本代理网络" : "模式 C · 实录信道回放" : mode === "B" ? "模式 B · 波形级仿真" : "通信仿真方式未记录"}</div>}</header>
+    {experiment?.static_channel && <StaticLinkSummary value={experiment.static_channel} />}
     <nav className="analysis-nav" role="tablist" aria-label="结果分区">{sections.map(([id, title], index) => <button type="button" role="tab" id={`${reportId}-tab-${id}`} aria-controls={`${reportId}-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} key={id} onClick={() => setTab(id)} onKeyDown={event => {
       const next = event.key === "ArrowRight" ? (index + 1) % sections.length : event.key === "ArrowLeft" ? (index + sections.length - 1) % sections.length : event.key === "Home" ? 0 : event.key === "End" ? sections.length - 1 : null;
       if (next !== null) { event.preventDefault(); setTab(sections[next][0]); event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus(); }

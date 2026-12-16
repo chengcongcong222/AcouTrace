@@ -1,0 +1,22 @@
+.static-link[open] {
+  display: grid;
+  gap: .5rem;
+  padding: .75rem;
+  border-inline-start: 3px solid #0d766d;
+}
+.static-link small { line-height: 1.55; }
+.static-link [role=alert] { color: #9b4019; margin: 0; }
+.static-link-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .9rem;
+  padding: .55rem .75rem;
+  background: #e9f6f4;
+  color: #135c58;
+  font-size: .875rem;
+  border-radius: 5px;
+}
+.static-link[open] > :not(summary) { margin-block-start: .45rem; }
+.static-link[open] > small { display: block; }
+.static-link summary { line-height: 1.5; }

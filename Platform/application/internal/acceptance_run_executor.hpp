@@ -333,11 +333,19 @@ class DeterministicRxPhy final : public IRxPhy {
 
 // Internal composition entry for Channel 2. No default/frontend experiment is
 // silently switched. The observer is optional and must outlive Execute().
+struct DirectedChannelBinding final {
+  std::uint64_t field_checksum;
+  contracts::SimDuration maximum_tail;
+  std::function<std::unique_ptr<contracts::IChannelFieldProvider>(
+      const contracts::IChannelFieldProvider&)> bind;
+};
+
 struct WaveformExecutionOptions final {
   phy::internal::WaveformPhyConfig phy;
   phy::internal::IWaveformReceptionObserver* observer = nullptr;
   std::map<contracts::NodeId,phy::internal::WaveformPhyConfig> node_modems{};
   assembly::internal::IAcceptedFeatureObserver* feature_observer = nullptr;
+  std::optional<DirectedChannelBinding> directed{};
 };
 
 struct ScalarSamplingExecutionOptions final {
@@ -465,6 +473,15 @@ class RunExecutionExecutor final : public IRunExecutor {
     }
     const IChannelFieldProvider* channel=recorded_ ? static_cast<const IChannelFieldProvider*>(recorded_.get())
                                                  : static_cast<const IChannelFieldProvider*>(&*acoustic_channel);
+    std::unique_ptr<IChannelFieldProvider> overlay;
+    if(waveform_ && waveform_->directed) {
+      const auto& binding = *waveform_->directed;
+      if(!planning_execution || recorded_ || binding.field_checksum != asset_record->metadata.payload_checksum)
+        return std::unexpected(Error{ErrorCode::kFailedPrecondition, "Directed CIR field mismatch"});
+      overlay = binding.bind(*channel);
+      if(!overlay) return std::unexpected(Error{ErrorCode::kFailedPrecondition, "Missing CIR overlay"});
+      channel = overlay.get();
+    }
     auto initial_snapshot = planning_execution
         ? WorldSnapshot::Create(SnapshotVersion{0}, SimTime::Zero(),
             {scenario.nodes().begin(), scenario.nodes().end()})
@@ -768,6 +785,8 @@ class RunExecutionExecutor final : public IRunExecutor {
       auto tail = recorded_ ? RecordedPropagationTail(*recorded_,*airtime)
                                   : MaximumAssetPropagationTail(*asset);
       if(!tail) return std::unexpected(tail.error());
+      if(waveform_ && waveform_->directed)
+        tail = std::max(*tail, waveform_->directed->maximum_tail);
       if(detection_tasks_ && detection_tasks_->cycle_end_guard > SimDuration::Zero()) {
         if(recorded_ || !waveform_)
           return std::unexpected(Error{ErrorCode::kFailedPrecondition,"Local TDMA requires geometric waveform execution"});

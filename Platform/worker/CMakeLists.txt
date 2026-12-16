@@ -151,6 +151,7 @@ if(PLATFORM_NS3_AVAILABLE)
     platform_sim_worker
     PRIVATE
       Platform::worker
+      Platform::adapters
       Platform::worker_json_codec
       Platform::assembly
       Platform::environment
@@ -168,7 +169,7 @@ if(PLATFORM_NS3_AVAILABLE)
       "${PROJECT_SOURCE_DIR}/planning" "${PROJECT_SOURCE_DIR}/runtime"
       "${PROJECT_SOURCE_DIR}/structure")
     target_link_libraries(platform_worker_authored_planning_validation_test PRIVATE
-      Platform::worker Platform::assembly Platform::environment Platform::third_party_nlohmann_json)
+      Platform::worker Platform::adapters Platform::assembly Platform::environment Platform::third_party_nlohmann_json)
     add_test(NAME platform_worker_authored_planning_validation_test
       COMMAND platform_worker_authored_planning_validation_test)
 

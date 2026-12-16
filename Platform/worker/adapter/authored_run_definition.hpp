@@ -22,6 +22,7 @@
 #include "internal/simulation_worker.hpp"
 #include "planning_context_json.hpp"
 #include "recorded_run_channel.hpp"
+#include "static_run_channel.hpp"
 #include "internal/file_transfer.hpp"
 
 namespace ns3_factory::worker::adapter {
@@ -65,7 +66,7 @@ inline auto ValidatePlanningV2Document(const nlohmann::json& document,bool flow_
         "version", "environment", "fusion_center_node_id", "nodes", "trajectory_bindings",
         "trajectory_assets", "experiment", "recorded_channel", "recorded_proxy", "bearing_inputs", "file_transfer",
         "bearing_evidence_worker_sha256", "detection_task_v2", "bfsk_receiver",
-        "geometry_channel_diagnostic"}, "document keys");
+        "geometry_channel_diagnostic", "static_channel"}, "document keys");
     if(document.contains("bearing_evidence_worker_sha256")) {
       const auto& checksum = document.at("bearing_evidence_worker_sha256");
       require(checksum.is_string() && checksum.get_ref<const std::string&>().size() == 64U,
@@ -228,7 +229,10 @@ inline auto LoadAuthoredRunDefinition(
       if(document.at("experiment").at("mac_mode")!="RegisteredMac")
         throw std::invalid_argument("Authored v3 requires explicit flow-scoped MAC");
     }
-    const bool planning_v2 = recorded_mode || flow_scoped || document.at("schema") == "ns3-factory-authored-run-v2";
+    const bool directed = document.at("schema") == "ns3-factory-authored-run-v7";
+    if(directed != document.contains("static_channel"))
+      throw std::invalid_argument("Directed CIR requires a complete v7 definition");
+    const bool planning_v2 = directed || recorded_mode || flow_scoped || document.at("schema") == "ns3-factory-authored-run-v2";
     if(planning_v2) {
       const auto valid = ValidatePlanningV2Document(document,flow_scoped);
       if(!valid) return std::unexpected(valid.error());
@@ -461,6 +465,7 @@ inline auto LoadAuthoredRunDefinition(
     internal::RunExecutionDefinition result{
         std::move(*scenario), std::move(*experiment), std::move(*bound), std::move(osdm),
         std::move(recorded),std::move(modulations)};
+    if(directed) result.directed = StaticRunChannel(document, request);
     if(document.contains("geometry_channel_diagnostic")) {
       if(document.at("geometry_channel_diagnostic") != "FirstPathOnly" ||
          request.physical_layer != PhysicalLayerImplementation::kChannel2Waveform ||

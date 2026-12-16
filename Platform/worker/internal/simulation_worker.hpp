@@ -50,6 +50,7 @@ struct RunExecutionDefinition final {
   phy::internal::ChannelEqualizationMode bfsk_equalization =
       phy::internal::ChannelEqualizationMode::kDisabled;
   bool first_path_diagnostic = false;
+  std::optional<application::internal::DirectedChannelBinding> directed{};
 };
 
 struct WorkerExecutionSnapshot final {
@@ -202,6 +203,7 @@ class SimulationWorker final {
               phy::internal::WaveformFrameFormat::kPayloadWithCrc32,
               1'000'000, definitions->first_path_diagnostic},
           nullptr});
+      waveform_options->directed = definitions->directed;
       if(authored && definitions->experiment.planning() &&
          definitions->experiment.fusion().workload == application::ApplicationWorkload::kBearingFusion &&
          request.physical_layer == PhysicalLayerImplementation::kChannel2Waveform) {

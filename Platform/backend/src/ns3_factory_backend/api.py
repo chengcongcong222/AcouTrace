@@ -541,6 +541,17 @@ def create_app(
     app = FastAPI(
         title="NS3-BELLHOP Platform Run API", version="1", lifespan=lifespan
     )
+    from . import static_channels
+    static_root = authoring_root / "static-channels"
+
+    @app.get("/static-channels")
+    async def list_static_channels():
+        return await run_in_threadpool(static_channels.catalog, static_root)
+
+    @app.post("/static-channels/{asset_id}/{version}/publish")
+    async def publish_static_channel(asset_id: str, version: int):
+        return await run_in_threadpool(static_channels.publish, static_root, asset_id, version)
+
     from .file_experiments import attach_file_routes
     attach_file_routes(app, authoring_root, groups, system_info)
     app.add_middleware(
@@ -904,6 +915,8 @@ def create_app(
         if draft.validation_issues:
             raise CatalogError("DraftValidationFailed", "; ".join(draft.validation_issues))
         payload = dict(draft.payload)
+        if "static_channel" in payload:
+            static_channels.require_mode(payload, physical_override is not None)
         if physical_override is not None:
             if (payload.get("execution_mode") != "PlanningV1" or
                     payload.get("workload") not in {"CommunicationOnly", "BearingFusion"} or
@@ -1028,6 +1041,10 @@ def create_app(
             raise CatalogError("InvalidReference", "Trajectory bindings must cover every Scenario node exactly.")
         from .scenario_trajectories import compile_bindings
         bindings, assets = compile_bindings(nodes, bindings, trajectories)
+        directed = None
+        if "static_channel" in payload:
+            directed = await run_in_threadpool(static_channels.freeze, static_root, payload,
+                                                environment_checksum, nodes, bindings, assets)
         recorded_config = None
         proxy_mode = recorded_mode and "recorded_proxy" in payload
         if recorded_mode:
@@ -1121,6 +1138,9 @@ def create_app(
                 "maximum_ber": float(payload.get("maximum_ber", 0.0001)),
             },
         }
+        if directed is not None:
+            definition["schema"] = "ns3-factory-authored-run-v7"
+            definition["static_channel"] = directed
         if modulation == "Osdm":
             definition["experiment"]["osdm"] = dict(payload["osdm"])
         if recorded_config is not None:

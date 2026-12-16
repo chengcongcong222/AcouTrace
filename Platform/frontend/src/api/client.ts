@@ -1,5 +1,5 @@
 import type {
-  AuthoringDraftDto,
+  AuthoringDraftDto, StaticChannel,
   DraftKind,
   EnvironmentBuildDto,
   AcceptanceEvidenceDto,
@@ -136,7 +136,14 @@ function failureKind(code: string, status: number): ApiFailureKind {
   return "ApiFailure";
 }
 
+const staticCatalog = isArrayOf((v: unknown): v is StaticChannel => isObject(v) &&
+  isString(v.asset_id) && v.version === 1 && isString(v.solver) && typeof v.tail_ms === "number" &&
+  (v.state === "Published" || v.state === "Available" || v.state === "Invalid"));
+
 export class ApiClient {
+  staticChannels = () => this.request("/static-channels", staticCatalog);
+  publishStaticChannel = (item: StaticChannel) => this.request(
+    `/static-channels/${encodeURIComponent(item.asset_id)}/${item.version}/publish`, staticCatalog, { method: "POST" });
   constructor(
     private readonly baseUrl = import.meta.env.VITE_API_BASE_URL ?? "",
   ) {}

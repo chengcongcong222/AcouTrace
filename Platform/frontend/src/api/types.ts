@@ -114,7 +114,16 @@ export interface SceneSpatialDomain {
   surface_clearance_m: number; bottom_clearance_m: number;
 }
 
+export interface StaticChannel {
+  asset_id: string; version: number; state: "Published" | "Available" | "Invalid";
+  solver: string; tail_ms: number;
+}
+export interface StaticBinding {
+  asset_id: string; version: number; sender: number; receiver: number; extra_loss_db: number;
+}
+
 export interface ExperimentDto {
+  static_channel?: StaticBinding | null;
   execution_mode?: "PlanningV1";
   planning_cycle_duration_ns?: DecimalString;
   adaptive_tdma?: { safety_margin_ns: DecimalString } | null;

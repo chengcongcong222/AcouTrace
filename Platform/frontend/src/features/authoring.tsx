@@ -1,3 +1,5 @@
+import { StaticLink } from "../components/StaticLink";
+import type { StaticBinding } from "../api/types";
 import { AcousticPlots } from "../components/AcousticPlots";
 import { OsdmSettings } from "../components/OsdmSettings";
 import type { OsdmConfig } from "../domain/experimentPresets";
@@ -820,6 +822,7 @@ export function ExperimentAuthoringPage() {
   const [physicalLayer, setPhysicalLayer] = useState<"Channel1Abstract" | "Channel2Waveform">("Channel1Abstract");
   // New geometric experiments default to paired comparison; opening an existing
   // draft must not silently change its single-run action.
+  const [binding, setBinding] = useState<StaticBinding | null>(null);
   const [pairedRun, setPairedRun] = useState(!requestedDraftId);
   useEffect(() => { if (!planning) setPairedRun(false); }, [planning]);
   const [waveformModulation, setWaveformModulation] = useState<"Bpsk" | "Bfsk" | "Osdm">("Bpsk");
@@ -887,6 +890,7 @@ export function ExperimentAuthoringPage() {
       updatedAt: selected.updated_at,
     });
     setPhysicalLayer(text("physical_layer", "Channel1Abstract") === "Channel2Waveform" ? "Channel2Waveform" : "Channel1Abstract");
+    setBinding((source.static_channel as StaticBinding | undefined) ?? null);
     const savedModem = text("waveform_modulation", "Bpsk");
     setDetectionPolicy(String(source.detection_task_policy ?? "accumulate"));
     setWaveformModulation(savedModem === "Osdm" ? "Osdm" : savedModem === "Bfsk" ? "Bfsk" : "Bpsk");
@@ -926,6 +930,15 @@ export function ExperimentAuthoringPage() {
     target_x_m: target.x,
     target_y_m: target.y,
   };
+  if (binding) payload.static_channel = binding;
+  else delete payload.static_channel;
+  const staticIssue = pairedRun || physicalLayer !== "Channel2Waveform" || waveformModulation !== "Bfsk"
+    || value.macMode !== "AdaptiveTdma" || value.routingMode !== "Direct" || independentDetection
+    ? "请选择单独模式 B、BFSK、直接路由与自适应 TDMA，关闭独立探测。"
+    : value.bitRateBitsPerSecond !== "80" || value.centerFrequencyHz !== 25000 || value.occupiedBandwidthHz !== 4000
+    ? "请在通信设备参数中设置 80 bit/s、25 kHz 中心频率及 4 kHz 带宽。"
+    : Number(value.planningCycleDurationNs) * Number(value.simulationCycleCount) > 60e9
+    ? "静态信道仅覆盖 60 秒，请缩短仿真。" : "";
   delete payload.osdm;
   delete payload.detection_task_policy;
   if (canUseIndependentDetection && independentDetection) {
@@ -1002,6 +1015,7 @@ export function ExperimentAuthoringPage() {
   });
   const run = useMutation({
     mutationFn: async () => {
+      if (binding && staticIssue) throw new Error(staticIssue);
       const positiveIntegers = [value.bitRateBitsPerSecond, value.simulationCycleCount, value.networkUpdateIntervalCycles, ...(value.macMode === "Tdma" ? [slotDurationNs] : [])];
       if (!positiveIntegers.every(text => /^[1-9]\d*$/.test(text))) throw new Error("速率、周期数、网络刷新间隔与时隙时长必须是有效正数。");
       if (value.macMode === "Tdma" && (!/^\d+$/.test(value.guardIntervalNs) || BigInt(value.guardIntervalNs) >= BigInt(slotDurationNs))) throw new Error("保护时间必须非负且小于一个时隙。");
@@ -1181,6 +1195,8 @@ export function ExperimentAuthoringPage() {
               {waveformNoise === "Awgn" && <label>噪声功率谱密度（dB re 1 μPa²/Hz）<input type="number" value={waveformNoisePsd} onChange={e => setWaveformNoisePsd(Number(e.target.value))} /><small>每赫兹带宽的噪声功率；数值越大噪声越强。它不是误码率，也不等于接收 SNR。</small></label>}
               <p className="property-help">关闭额外噪声仍保留真实多径影响，不保证所有链路解调成功。</p>
             </div>}
+            {planning && (binding || physicalLayer === "Channel2Waveform" && !pairedRun) &&
+              <StaticLink key={server?.draft_id ?? "new"} value={binding} onChange={setBinding} issue={staticIssue} />}
             <details className="parameter-detail"><summary>通信设备参数 · 高级设置</summary><dl className="parameter-facts">
               <dt>发送比特率</dt><dd>{value.bitRateBitsPerSecond} bit/s</dd>
               <dt>中心频率</dt><dd>{value.centerFrequencyHz / 1000} kHz</dd>

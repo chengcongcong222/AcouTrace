@@ -88,3 +88,7 @@
 ### G6.2
 
 [方法与数据](../../channel-identification-g6/README.md) · [同步及时窗](../../channel-identification-g6/figures/window-sync.svg)。非整数转换保留复增益，记录同步参照偏差、幅值归一化反例、不同能量窗的预算与波形代价。
+
+### G6.3a
+
+[正式装配约束](../../../docs/adr/ADR-0018-directed-static-cir.md)。现有资源目录和实验接口新增受限发布与 v7。只允许原验证位置，N1 → N0。运行时使用同一 Worker 的内置直达、自适应 TDMA 和既有融合策略。

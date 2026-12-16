@@ -394,6 +394,19 @@ class ExternalCirChannelProvider final
                                       std::move(*samples)};
   }
 
+  [[nodiscard]] static auto FromStaticSamples(
+      ExternalCirDescriptor descriptor, std::vector<std::complex<double>> samples)
+      -> contracts::Result<ExternalCirChannelProvider> {
+    const auto valid = external_cir_detail::ValidateDescriptor(descriptor);
+    if(!valid) return std::unexpected(valid.error());
+    if(descriptor.snapshot_count != 1 || descriptor.receiver_count != 1 ||
+       samples.size() != descriptor.delay_bin_count ||
+       !std::all_of(samples.begin(), samples.end(), [](auto v) {
+         return std::isfinite(v.real()) && std::isfinite(v.imag());
+       })) return std::unexpected(external_cir_detail::Invalid("Invalid frozen CIR samples"));
+    return ExternalCirChannelProvider{std::move(descriptor), std::move(samples)};
+  }
+
   [[nodiscard]] auto Query(const contracts::ChannelQuery& query) const
       -> contracts::Result<contracts::ChannelFieldOutcome> override {
     if(query.sender_node_id() != descriptor_.sender_node_id) {
