@@ -33,3 +33,24 @@
 - 外部描述文件 external.json 与 IQ 小端双精度二进制由原适配器实际读回。静态单快照的 snapshot_rate_hz=1 仅满足 v1 正数要求，fs_time_hz 为空。来源、几何、首达依据、训练区间和版本由 provenance.json 独立核对。全程无设备补偿和归一化。
 - 时延网格由 8 kHz 细化至 16 kHz，离散冲激间插入一格零，保持相同物理延时和系数，不将其用作接收音频插值。在 ±2 kHz 取 1001 点比较复频响。参考和估计相对 L2 均小于 7×10⁻¹⁵。−300 dB 为显示下限。首达一致，参考网格活跃尾 8 ms，估计 15.875 ms，未将前者截给后者。
 - 反向、未绑定接收者、6 kHz 查询和超带宽被单资源拒绝。元数据、参考面、时间、二进制破坏均被拒绝。仅适用于 [本轮冻结条件](../configs/binding.json)，G5 只替换 N1→N0，其余由原几何模型提供。每组一次闭周期，避免跨轮融合。BFSK 是既有接收机的专项复用测试，未改正式 OSDM 案例。
+
+## G5 已知参考的有向复用
+
+[冻结实验](../configs/binding.json) · [运行身份和源码摘要](../results/reuse/identity.json) · [原生装配](../integration/study.cpp) · [有向适配](../../../adapters/internal/directed_static_overlay.hpp) · [运行与重放](../scripts/run_study.py) · [负向测试](../tests/test_study.py)
+
+1. 入口是独立编译的 ns-3.47 试验程序。使用同一平台的 ScenarioRuntime、WaveformTxPhy、WaveformRxPhy、ConfiguredTdmaMacPlanner、AcceptanceFeatureApplication。单链路为 N1 发 N0 收，混合场景为 N1 至 N5 逐个发给 N0。固定星型直达，每个配置一个完整周期。每次启动新的 ns-3 进程，同一条件再执行一次。未接入生产 Worker、主服务或验收数据库。
+2. 使用 G4 预先冻结的 25 kHz 中心频率、4 kHz 业务带宽、8 kHz 复采样、100 Bd BFSK、频偏 ±500 Hz、声源级 120 dB、噪声谱级 37.61 dB 和种子 20261218。接收端加入一次 AWGN，均衡和理想相位同步关闭。每包为 15 B 特征加 4 B CRC32，占用 1.52 s。TDMA 每槽 2 s，保护 250 ms。每个物理接收者均在运行前用同一提供器核对首达、拖尾与保护期。实际到达、接收结束和时隙余量按 ns 复核。
+3. 仅 N1→N0 绑定，端点坐标为 (60,0,−2) 与 (0,0,−2) m。反向和未绑定边走原几何路径。绑定边的频率、位置、持续时间和版本不符均拒绝。6 kHz 资源不可用于此场景。真实的业务帧由平台生成，训练波形只用于估计静态抽头。
+
+| 输入 | 单链路原始记录 | 五发一收原始记录 | N1 首达后拖尾 | N1 接收完成 |
+| --- | --- | --- | ---: | ---: |
+| BELLHOP 原几何 | [1/1](../results/reuse/single-geometry.json) | [5/5](../results/reuse/mixed-geometry.json) | 7.884145 ms | 1.566943307 s |
+| 离散参考 | [1/1](../results/reuse/single-reference.json) | [5/5](../results/reuse/mixed-reference.json) | 8 ms | 1.567059162 s |
+| 正则化反演 | [1/1](../results/reuse/single-estimate.json) | [5/5](../results/reuse/mixed-estimate.json) | 15.875 ms | 1.574934162 s |
+
+- [每组交付、CRC、BER、重跑与摘要](../results/reuse/summary.csv) 和 [全部尝试](../results/reuse/attempts.csv)。一组单链路比较 120 bit，一组混合比较 600 bit。三种输入在本批目标包均未检出错误。60 条旁听记录（disposition=2）与 18 条目标交付（3）分开计数。每份混合记录均有 25 条尝试，改变指定边后，其余 24 条的调度、接收记录与功率均和基线完全相同。不同拖尾会改变接收窗长和窗内功率均值。逐字节重跑和控制组复用不增加独立样本量。
+- [独立复算](../scripts/audit_reuse.py) 按 sender、sequence 找到入选方位，按 packet 关联 CRC 通过且交付记录。将每条方位转换为直线法向量，SVD 最小二乘求交，再与平台和目标分别比较。[三组复算](../results/reuse/fusion_check.csv) 每组均有 5 个来源。首采样 0 s，最后交付 9.591121573 s，周期提交并输出 10 s。平面估计约 (36.00505, 27.00112) m，复算差约 7.1×10⁻¹⁵ m，距设定目标约 0.00517 m。此处为理想几何生成并量化的方位，不能推断实际测向精度。
+- [三项一致性图](../results/figures/consistency.svg) 取 native.csv 两行的 grid_nmse_db、first_ns、tail_ns、relative_l2。[复用图](../results/figures/reuse.svg) 取 attempts.csv 的 N0 目标记录和冻结坐标。17 条连续传播路径、23 个参考非零抽头、128 个估计非零抽头属于不同表示，增多不代表真实反射路径增多。[生成脚本](../scripts/reuse_figures.py) 同步保存同名 900 dpi PNG。
+- [发布](../results/console/publication.png) · [绑定](../results/console/binding.png) · [结果](../results/console/runs.png) · [按钮与截图摘要](../results/console/events.json)。[离线研究工具](../scripts/console.py) 通过 Matplotlib 按钮实际运行临时发布、校验、绑定及对照。在 Agg 画布用鼠标按下和释放事件触发，直接保存 1536×864 原生像素。六份 JSON 均与命令行归档逐字节一致。仅证明专项客户端操作，不代表主站界面或实测功能已上线。
+
+本批覆盖静态仿真参考的最小复用闭环。无同段公开试验 TX/RX，未做 SODAC 实测反演、跨频套用或硬件在环验证。

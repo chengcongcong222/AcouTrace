@@ -58,13 +58,15 @@ def known_figures():
         ax[0].plot(t,abs(data['tx']),color=GREEN)
         ax[0].set(title=title+' · 发射包络',ylabel='相对幅度',xlabel='时间 / ms',ylim=(-.06,1.2))
         ax[0].axvline(t[-length-1],ls=':',color=INK)
-        ax[0].text(.04,.14,f"{len(t)} 个接收采样点",transform=ax[0].transAxes,fontsize=8)
+        ax[0].text(.18,.14,f"{len(t)} 个接收采样点",transform=ax[0].transAxes,fontsize=8)
         select=(t>=20)&(t<=30)
         if 'rx' in data:
             ax[1].plot(t[select],data['rx'][select].real,color=INK,label='加噪训练接收')
             ax[1].legend()
         else:
             lines(ax[1],t[select],data['reference'][select].real,data['prediction'][select].real)
+        ax[1].margins(y=.39)
+        ax[1].legend(loc='upper center',ncol=2,handlelength=1,columnspacing=.7)
         ax[1].set(title=title+' · 接收片段',ylabel='同相分量',xlabel='时间 / ms')
     save(fig,'waveforms')
     fig,a=figure(2,2,111)

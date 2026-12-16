@@ -1,0 +1,715 @@
+{
+  "budget": [
+    {
+      "first_ns": 39059162,
+      "paths": 23,
+      "provider": "reference",
+      "receiver": 0,
+      "sender": 1,
+      "slack_ns": 182940838,
+      "tail_ns": 8000000
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 2,
+      "sender": 1,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 78118324,
+      "paths": 21,
+      "provider": "geometry",
+      "receiver": 3,
+      "sender": 1,
+      "slack_ns": 145371753,
+      "tail_ns": 6509923
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 4,
+      "sender": 1,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 52078880,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 5,
+      "sender": 1,
+      "slack_ns": 170563839,
+      "tail_ns": 7357281
+    },
+    {
+      "first_ns": 52078880,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 0,
+      "sender": 2,
+      "slack_ns": 170563839,
+      "tail_ns": 7357281
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 1,
+      "sender": 2,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 3,
+      "sender": 2,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 104157776,
+      "paths": 25,
+      "provider": "geometry",
+      "receiver": 4,
+      "sender": 2,
+      "slack_ns": 118759360,
+      "tail_ns": 7082864
+    },
+    {
+      "first_ns": 39059162,
+      "paths": 17,
+      "provider": "geometry",
+      "receiver": 5,
+      "sender": 2,
+      "slack_ns": 183056693,
+      "tail_ns": 7884145
+    },
+    {
+      "first_ns": 39059162,
+      "paths": 17,
+      "provider": "geometry",
+      "receiver": 0,
+      "sender": 3,
+      "slack_ns": 183056693,
+      "tail_ns": 7884145
+    },
+    {
+      "first_ns": 78118324,
+      "paths": 21,
+      "provider": "geometry",
+      "receiver": 1,
+      "sender": 3,
+      "slack_ns": 145371753,
+      "tail_ns": 6509923
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 2,
+      "sender": 3,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 4,
+      "sender": 3,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 93886535,
+      "paths": 22,
+      "provider": "geometry",
+      "receiver": 5,
+      "sender": 3,
+      "slack_ns": 129738897,
+      "tail_ns": 6374568
+    },
+    {
+      "first_ns": 52078880,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 0,
+      "sender": 4,
+      "slack_ns": 170563839,
+      "tail_ns": 7357281
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 1,
+      "sender": 4,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 104157776,
+      "paths": 25,
+      "provider": "geometry",
+      "receiver": 2,
+      "sender": 4,
+      "slack_ns": 118759360,
+      "tail_ns": 7082864
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 3,
+      "sender": 4,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 111240541,
+      "paths": 26,
+      "provider": "geometry",
+      "receiver": 5,
+      "sender": 4,
+      "slack_ns": 111218205,
+      "tail_ns": 7541254
+    },
+    {
+      "first_ns": 65098606,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 0,
+      "sender": 5,
+      "slack_ns": 158878427,
+      "tail_ns": 6022967
+    },
+    {
+      "first_ns": 52078880,
+      "paths": 18,
+      "provider": "geometry",
+      "receiver": 1,
+      "sender": 5,
+      "slack_ns": 170563839,
+      "tail_ns": 7357281
+    },
+    {
+      "first_ns": 39059162,
+      "paths": 17,
+      "provider": "geometry",
+      "receiver": 2,
+      "sender": 5,
+      "slack_ns": 183056693,
+      "tail_ns": 7884145
+    },
+    {
+      "first_ns": 93886535,
+      "paths": 22,
+      "provider": "geometry",
+      "receiver": 3,
+      "sender": 5,
+      "slack_ns": 129738897,
+      "tail_ns": 6374568
+    },
+    {
+      "first_ns": 111240541,
+      "paths": 26,
+      "provider": "geometry",
+      "receiver": 4,
+      "sender": 5,
+      "slack_ns": 111218205,
+      "tail_ns": 7541254
+    }
+  ],
+  "commit_ns": 10000000000,
+  "deliveries": 5,
+  "features": [
+    {
+      "bearing_cdeg": 13163,
+      "packet": 1000000,
+      "sample_ns": 0,
+      "sender": 1,
+      "sequence": 1
+    },
+    {
+      "bearing_cdeg": -5581,
+      "packet": 1000001,
+      "sample_ns": 2000000000,
+      "sender": 2,
+      "sequence": 1
+    },
+    {
+      "bearing_cdeg": 1571,
+      "packet": 1000002,
+      "sample_ns": 4000000000,
+      "sender": 3,
+      "sequence": 1
+    },
+    {
+      "bearing_cdeg": 7140,
+      "packet": 1000003,
+      "sample_ns": 6000000000,
+      "sender": 4,
+      "sequence": 1
+    },
+    {
+      "bearing_cdeg": -11436,
+      "packet": 1000004,
+      "sample_ns": 8000000000,
+      "sender": 5,
+      "sequence": 1
+    }
+  ],
+  "fusion": [
+    {
+      "observations": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "output_ns": 10000000000,
+      "rms_m": 0.0026827217605115534,
+      "start_ns": 0,
+      "x_m": 36.00504883799492,
+      "y_m": 27.001121956803114
+    }
+  ],
+  "receivers": [
+    {
+      "arrival_ns": 39059162,
+      "bits": 120,
+      "complete_ns": 1567059162,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 45713451.965094544,
+      "paths": 23,
+      "receiver": 0,
+      "rx": 2000,
+      "samples": 12225,
+      "signal_upa2": 2329211568.3264904,
+      "tx": 1000
+    },
+    {
+      "arrival_ns": 52078880,
+      "bits": 120,
+      "complete_ns": 1579436161,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46744453.65875081,
+      "paths": 18,
+      "receiver": 5,
+      "rx": 2001,
+      "samples": 12219,
+      "signal_upa2": 3210473778.0902553,
+      "tx": 1000
+    },
+    {
+      "arrival_ns": 65098606,
+      "bits": 120,
+      "complete_ns": 1591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 45646814.89652478,
+      "paths": 18,
+      "receiver": 2,
+      "rx": 2002,
+      "samples": 12209,
+      "signal_upa2": 542848117.3080142,
+      "tx": 1000
+    },
+    {
+      "arrival_ns": 65098606,
+      "bits": 120,
+      "complete_ns": 1591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46595166.66146108,
+      "paths": 18,
+      "receiver": 4,
+      "rx": 2003,
+      "samples": 12209,
+      "signal_upa2": 542848117.3080142,
+      "tx": 1000
+    },
+    {
+      "arrival_ns": 78118324,
+      "bits": 120,
+      "complete_ns": 1604628247,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46705521.06358173,
+      "paths": 21,
+      "receiver": 3,
+      "rx": 2004,
+      "samples": 12213,
+      "signal_upa2": 1767437335.9390388,
+      "tx": 1000
+    },
+    {
+      "arrival_ns": 2039059162,
+      "bits": 120,
+      "complete_ns": 3566943307,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46297207.46284866,
+      "paths": 17,
+      "receiver": 5,
+      "rx": 2005,
+      "samples": 12224,
+      "signal_upa2": 2331094294.9301414,
+      "tx": 1001
+    },
+    {
+      "arrival_ns": 2052078880,
+      "bits": 120,
+      "complete_ns": 3579436161,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 45820766.257615924,
+      "paths": 18,
+      "receiver": 0,
+      "rx": 2006,
+      "samples": 12219,
+      "signal_upa2": 3263665705.6301026,
+      "tx": 1001
+    },
+    {
+      "arrival_ns": 2065098606,
+      "bits": 120,
+      "complete_ns": 3591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46364055.46017661,
+      "paths": 18,
+      "receiver": 1,
+      "rx": 2007,
+      "samples": 12209,
+      "signal_upa2": 550666494.3525321,
+      "tx": 1001
+    },
+    {
+      "arrival_ns": 2065098606,
+      "bits": 120,
+      "complete_ns": 3591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46275256.500023566,
+      "paths": 18,
+      "receiver": 3,
+      "rx": 2008,
+      "samples": 12209,
+      "signal_upa2": 550666494.3525321,
+      "tx": 1001
+    },
+    {
+      "arrival_ns": 2104157776,
+      "bits": 120,
+      "complete_ns": 3631240640,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46112634.702224076,
+      "paths": 25,
+      "receiver": 4,
+      "rx": 2009,
+      "samples": 12217,
+      "signal_upa2": 673222061.276581,
+      "tx": 1001
+    },
+    {
+      "arrival_ns": 4039059162,
+      "bits": 120,
+      "complete_ns": 5566943307,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 45776353.56334,
+      "paths": 17,
+      "receiver": 0,
+      "rx": 2010,
+      "samples": 12224,
+      "signal_upa2": 2310170888.531348,
+      "tx": 1002
+    },
+    {
+      "arrival_ns": 4065098606,
+      "bits": 120,
+      "complete_ns": 5591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46654786.408279985,
+      "paths": 18,
+      "receiver": 2,
+      "rx": 2011,
+      "samples": 12209,
+      "signal_upa2": 521735831.0385511,
+      "tx": 1002
+    },
+    {
+      "arrival_ns": 4065098606,
+      "bits": 120,
+      "complete_ns": 5591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46704658.0098049,
+      "paths": 18,
+      "receiver": 4,
+      "rx": 2012,
+      "samples": 12209,
+      "signal_upa2": 521735831.0385511,
+      "tx": 1002
+    },
+    {
+      "arrival_ns": 4078118324,
+      "bits": 120,
+      "complete_ns": 5604628247,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46220847.114306025,
+      "paths": 21,
+      "receiver": 1,
+      "rx": 2013,
+      "samples": 12213,
+      "signal_upa2": 1698177804.964222,
+      "tx": 1002
+    },
+    {
+      "arrival_ns": 4093886535,
+      "bits": 120,
+      "complete_ns": 5620261103,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46345134.83565463,
+      "paths": 22,
+      "receiver": 5,
+      "rx": 2014,
+      "samples": 12211,
+      "signal_upa2": 632187382.5215056,
+      "tx": 1002
+    },
+    {
+      "arrival_ns": 6052078880,
+      "bits": 120,
+      "complete_ns": 7579436161,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 46623586.27963207,
+      "paths": 18,
+      "receiver": 0,
+      "rx": 2015,
+      "samples": 12219,
+      "signal_upa2": 2970805662.1469464,
+      "tx": 1003
+    },
+    {
+      "arrival_ns": 6065098606,
+      "bits": 120,
+      "complete_ns": 7591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46708133.67702693,
+      "paths": 18,
+      "receiver": 1,
+      "rx": 2016,
+      "samples": 12209,
+      "signal_upa2": 510828192.3657221,
+      "tx": 1003
+    },
+    {
+      "arrival_ns": 6065098606,
+      "bits": 120,
+      "complete_ns": 7591121573,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46168181.673104145,
+      "paths": 18,
+      "receiver": 3,
+      "rx": 2017,
+      "samples": 12209,
+      "signal_upa2": 510828192.3657221,
+      "tx": 1003
+    },
+    {
+      "arrival_ns": 6104157776,
+      "bits": 120,
+      "complete_ns": 7631240640,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46738705.40003768,
+      "paths": 25,
+      "receiver": 2,
+      "rx": 2018,
+      "samples": 12217,
+      "signal_upa2": 670788705.3795723,
+      "tx": 1003
+    },
+    {
+      "arrival_ns": 6111240541,
+      "bits": 120,
+      "complete_ns": 7638781795,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46034523.034901574,
+      "paths": 26,
+      "receiver": 5,
+      "rx": 2019,
+      "samples": 12221,
+      "signal_upa2": 408276417.4111638,
+      "tx": 1003
+    },
+    {
+      "arrival_ns": 8039059162,
+      "bits": 120,
+      "complete_ns": 9566943307,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 45965629.006387174,
+      "paths": 17,
+      "receiver": 2,
+      "rx": 2020,
+      "samples": 12224,
+      "signal_upa2": 2304363318.790582,
+      "tx": 1004
+    },
+    {
+      "arrival_ns": 8052078880,
+      "bits": 120,
+      "complete_ns": 9579436161,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 45908754.90925716,
+      "paths": 18,
+      "receiver": 1,
+      "rx": 2021,
+      "samples": 12219,
+      "signal_upa2": 3022883192.832372,
+      "tx": 1004
+    },
+    {
+      "arrival_ns": 8065098606,
+      "bits": 120,
+      "complete_ns": 9591121573,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 46378733.10702658,
+      "paths": 18,
+      "receiver": 0,
+      "rx": 2022,
+      "samples": 12209,
+      "signal_upa2": 518851465.12310004,
+      "tx": 1004
+    },
+    {
+      "arrival_ns": 8093886535,
+      "bits": 120,
+      "complete_ns": 9620261103,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 46439649.02104065,
+      "paths": 22,
+      "receiver": 3,
+      "rx": 2023,
+      "samples": 12211,
+      "signal_upa2": 626260184.8262224,
+      "tx": 1004
+    },
+    {
+      "arrival_ns": 8111240541,
+      "bits": 120,
+      "complete_ns": 9638781795,
+      "crc": true,
+      "disposition": 2,
+      "errors": 0,
+      "noise_upa2": 45882450.793174006,
+      "paths": 26,
+      "receiver": 4,
+      "rx": 2024,
+      "samples": 12221,
+      "signal_upa2": 401318715.94518,
+      "tx": 1004
+    }
+  ],
+  "scenario": "mixed",
+  "transmissions": [
+    {
+      "end_ns": 1520000000,
+      "packet": 1000000,
+      "sender": 1,
+      "start_ns": 0,
+      "tx": 1000
+    },
+    {
+      "end_ns": 3520000000,
+      "packet": 1000001,
+      "sender": 2,
+      "start_ns": 2000000000,
+      "tx": 1001
+    },
+    {
+      "end_ns": 5520000000,
+      "packet": 1000002,
+      "sender": 3,
+      "start_ns": 4000000000,
+      "tx": 1002
+    },
+    {
+      "end_ns": 7520000000,
+      "packet": 1000003,
+      "sender": 4,
+      "start_ns": 6000000000,
+      "tx": 1003
+    },
+    {
+      "end_ns": 9520000000,
+      "packet": 1000004,
+      "sender": 5,
+      "start_ns": 8000000000,
+      "tx": 1004
+    }
+  ],
+  "variant": "reference"
+}

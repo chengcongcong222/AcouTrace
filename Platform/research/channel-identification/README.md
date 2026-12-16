@@ -30,3 +30,20 @@ python -m unittest discover -s tests
 ```
 
 发布仅进入本专题 assets 目录。第一次创建在临时目录验证通过后原子重命名。重复运行验证已发布版本，拒绝覆盖。参考与估计使用平台 ExternalCir v1，不改变既有时变资源。检查旧 Blue 可在已安装后端依赖的 Python 环境执行 python scripts/blue.py /path/to/recorded-channels。
+
+## 指定链路与混合场景
+
+在安装好上述依赖的独立检出目录可用 `bash scripts/reproduce.sh` 复算 G2、G4、G5 仿真部分。命令从已归档的五频到达文件开始，重新写入专题下衍生结果与图，不下载数据，不启动 Web 服务。请使用 Python 3.12、C++23、Ninja、ns-3.47，并设置 CJK_FONT。跨机器做浮点复算时，若依赖导致源表字节不一致，发布校验会失败。请保留差异，使用未改动检出的冻结表验证发布，勿改哈希。
+
+仅重放已发布的静态信道时，完成构建后执行以下命令。
+
+```sh
+python scripts/run_study.py
+python scripts/audit_reuse.py
+python scripts/reuse_figures.py
+python scripts/console.py --capture
+```
+
+交互操作在具备 Tk 或 Qt 后端的桌面上运行 `unset MPLBACKEND && python scripts/console.py`。依次选择发布、绑定、运行。关闭窗口会清除临时会话。命令行的逐包结果保存在 results/reuse。截图模式通过真实按钮事件调用同一组动作并核对六份结果。界面为专项本地工具，与日常平台工作台分开。
+
+原始 SODAC 未取得，G1 与 G3 仍受阻。后续入口见 [来源](reference/sources.md)。本目录不存在已验证的海试收发配对，禁止把 6 kHz 信道直接代入本试验 25 kHz 的冻结配置。

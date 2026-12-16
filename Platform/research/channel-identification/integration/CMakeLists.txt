@@ -7,3 +7,7 @@ get_filename_component(PLATFORM "../../.." ABSOLUTE)
 add_subdirectory("${PLATFORM}" platform EXCLUDE_FROM_ALL)
 add_executable(check_fir check_fir.cpp)
 target_link_libraries(check_fir PRIVATE Platform::adapters Platform::phy)
+add_executable(study study.cpp)
+target_include_directories(study PRIVATE "${PLATFORM}/assembly" "${PLATFORM}/runtime"
+    "${PLATFORM}/structure" "${PLATFORM}/planning" "${PLATFORM}/kernel")
+target_link_libraries(study PRIVATE Platform::adapters Platform::assembly)

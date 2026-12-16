@@ -1,0 +1,16 @@
+{
+  "arrivals_sha256": "0c0cfe93c769502b377a822c13956d3df22df9cb603ce26779efd3350623a080",
+  "attempts": 78,
+  "config_sha256": "6509e72658662c4af70db79f82ee25b48b14fce691ef924eb9219ea5da69b12b",
+  "ns3": "3.47",
+  "platform_base": "65405f204f71ad8b05eb4bedfe7feb691925767a",
+  "program_sha256": "424f8d2d9f0d1afee66c6b74a487b6ce3036d4ea44d1bc1d8a2586445580ab2a",
+  "repeat_runs": 6,
+  "runs": 6,
+  "source_sha256": {
+    "CMakeLists.txt": "1932d0ced077efdad7771b451364396c452d06ebb5e1cbf196b86272dac39f59",
+    "directed_static_overlay.hpp": "a7fa40501909f6fdfac0421e67318de9829db2d2226d456933c4434e5aaa9fcd",
+    "run_study.py": "67bc0c7d098ecde6f29713bba5693cd8dd7ad101cc42ec6512493d2bb2f7ba13",
+    "study.cpp": "342074982e60e43739476e556cbb2b10edf3de15357c9bf5d0dd4ad43d7cacfd"
+  }
+}

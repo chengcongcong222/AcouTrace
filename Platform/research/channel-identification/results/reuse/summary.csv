@@ -1,0 +1,7 @@
+scenario,variant,frames,attempts,unbound_unchanged,crc_pass,no_decision,target_bits,target_errors,target_ber,delivered,fusion_count,cycle_ns,repeat_identical,sha256
+single,geometry,1,1,0,1,0,120,0,0.0,1,0,2000000000,True,546a0fad5b8bbb337c84ec5e0cb36ef5bcba6c69891a52fdec24b7077511e7da
+single,reference,1,1,0,1,0,120,0,0.0,1,0,2000000000,True,a4e7219a1dc4a4eee219a0263189920c13626817caf9f5779803ad2ae4dc6a43
+single,estimate,1,1,0,1,0,120,0,0.0,1,0,2000000000,True,a9356a6e122db260705ee3e23ee993a9d8f4304ccd6bd1f01cb977b1b1530d87
+mixed,geometry,5,25,24,5,0,600,0,0.0,5,1,10000000000,True,b31f737d1481d8e109b5e034376099bffd39a38605ed85687a04c0ac9610edb0
+mixed,reference,5,25,24,5,0,600,0,0.0,5,1,10000000000,True,546f932a7b2e82c0d215fe900830387d149973afc5001911e667876a57e1acca
+mixed,estimate,5,25,24,5,0,600,0,0.0,5,1,10000000000,True,f596dae24a8f683e9c76aaa7b74f66d2b7d704534b9a7ed26a6b398c5d74612a

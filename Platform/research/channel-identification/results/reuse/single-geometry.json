@@ -1,0 +1,53 @@
+{
+  "budget": [
+    {
+      "first_ns": 39059162,
+      "paths": 17,
+      "provider": "geometry",
+      "receiver": 0,
+      "sender": 1,
+      "slack_ns": 183056693,
+      "tail_ns": 7884145
+    }
+  ],
+  "commit_ns": 2000000000,
+  "deliveries": 1,
+  "features": [
+    {
+      "bearing_cdeg": 13163,
+      "packet": 1000000,
+      "sample_ns": 0,
+      "sender": 1,
+      "sequence": 1
+    }
+  ],
+  "fusion": [],
+  "receivers": [
+    {
+      "arrival_ns": 39059162,
+      "bits": 120,
+      "complete_ns": 1566943307,
+      "crc": true,
+      "disposition": 3,
+      "errors": 0,
+      "noise_upa2": 45711135.91602868,
+      "paths": 17,
+      "receiver": 0,
+      "rx": 2000,
+      "samples": 12224,
+      "signal_upa2": 2329412022.3526354,
+      "tx": 1000
+    }
+  ],
+  "scenario": "single",
+  "transmissions": [
+    {
+      "end_ns": 1520000000,
+      "packet": 1000000,
+      "sender": 1,
+      "start_ns": 0,
+      "tx": 1000
+    }
+  ],
+  "variant": "geometry"
+}

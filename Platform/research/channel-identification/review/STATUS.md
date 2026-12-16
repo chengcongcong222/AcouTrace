@@ -21,3 +21,7 @@ G2 已推送 fb25e6991f6676d3034faf0d64e369b0970726e0。执行 python scripts/pa
 ## G4 PARTIAL
 
 G3 已推送 52e606cafbc1e3a7a14c503f9e53e7b38f839b01。执行 bash scripts/build.sh、python scripts/publish.py、python -m unittest discover -s tests，共 6 项通过。原有 Blue 在后端 Python 下通过 scripts/blue.py 复核，科学计算解释器缺 FastAPI。第一次验证发现 128 抽头经浮点秒转换后输出 129 格，额外一格幅度 1.168×10⁻¹⁹。改为保留整个输出，与零补齐原信号比较，未删末格或改解码。仿真资产通过，实测发布仍缺 G3。G5 参数先冻结。
+
+## G5 PARTIAL
+
+G4 已推送 ae41e1baf0bb6c3edbcfc955eba9c53708722089。执行 bash scripts/reproduce.sh，含 9 项专项测试、原生发布、ns-3 单链路/混合链路、独立复算与图件。6 个配置分别重跑一次，每对输出逐字节相同。含旁听共 78 条接收尝试，3 次融合已独立核对。程序输出见 results/reuse。最初浏览器启动受本地套接字限制，未取得主平台浏览器截图。改用可实际执行同一组任务的专项桌面客户端，在离屏画布操作并截图，见 results/console。未部署。公开实测链路依赖 G1、G3，尚未进入复用环节。
