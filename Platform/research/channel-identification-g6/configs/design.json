@@ -1,0 +1,21 @@
+{
+  "baseline": "5523cc9e8f05c98b409fae58d55c107910f65ca5",
+  "green_sha256":"0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd",
+  "green_records_zero_based":[0,31,63],
+  "first_snapshots_zero_based":[18,108,198],
+  "holdout_offset_samples":13500,
+  "carrier_hz":6000, "delay_rate_hz":9000, "snapshot_rate_hz":4.5, "real_passband_hz":36000,
+  "taps":3600, "score_band_hz":[-2000,2000], "probe_hz":4400,
+  "train_samples":7200, "holdout_samples":5400, "holdout_hz":3600,
+  "alpha":0.005, "awgn":"none", "method":"full-convolution ridge LSMR",
+  "mapping_hz":8000, "energy_fractions":[0.99,0.999,0.9999,1.0],
+  "sync_offsets_samples":[0,73,821],"sync_snr_db":[0,10,20],"sync_seed":608142,
+  "worker":{
+    "business":"BearingFusion","cycles":4,"period_s":14,"minimum_observations":5,
+    "binding":[1,0],"sampler_hz":8000,"rate_bps":80,"modem":"Bfsk","source_db":120,
+    "seeds":[612161,612162],"noise_psd_db":[37.61,54,64],
+    "variants":["geometry","reference","estimate","estimate_loss_26dB"],
+    "node_xyz_m":[[0,0,-2],[60,0,-2],[0,80,-2],[-60,0,-2],[0,-80,-2],[60,80,-2]],
+    "target_xy_m":[36,27]
+  }
+}

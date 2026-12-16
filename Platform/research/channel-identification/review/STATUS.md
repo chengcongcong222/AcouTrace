@@ -37,3 +37,7 @@ G5 已推送 e40765ae52ce20a20e122cec3b14a55fb5239e29。初次 SSH 443 连接中
 原始 WAV 缺 8 份，0 个确证配对。G0、G2 DONE，G1、G3 BLOCKED，G4、G5 PARTIAL。以用户后续补入原始文件为恢复点。无需重跑已验证的静态仿真。复核用 python -m unittest discover -s tests -v 与 python scripts/check_evidence.py，判定与运行记录见 REVIEW.md。各阶段提交可按本文件历史追溯。
 
 最终独立复跑已通过。Green 数值扫描与临时读回重复一次，bash scripts/reproduce.sh 从预检到截图再次执行，13 项单测全部通过。摘要清单 118 个文件前后均一致，包含 7 对 SVG 与 900 dpi PNG、3 张原生截图。命令输出节选见 [复现记录](reproduction.log)。日志中的短读为模拟 HTTP 测试，字体回退仅涉及截图标题字重。
+
+## G6 预登记
+
+以 5523cc9 冻结旧成果。核实本地及远端一致。G6 使用并列专题，原始记录和原核验脚本不变。专题配置先提交，四项任务分别验算。服务仅隔离测试。SODAC、硬件标定和实时硬件在环继续暂停。

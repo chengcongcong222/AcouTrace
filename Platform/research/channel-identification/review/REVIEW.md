@@ -76,3 +76,7 @@
 ### 复核顺序
 
 在未改动的专题检出中，先按 [README](../README.md) 执行 python scripts/check_evidence.py 核对 [文件摘要](artifacts.sha256)。然后可在另一独立检出执行 bash scripts/reproduce.sh。补齐 WAV 前，唯一成立的配对数为 0。所有实测估计差和海试复用性能继续留空。
+
+## 第二轮 G6
+
+[预先登记的比较条件](../../channel-identification-g6/configs/design.json) · [设计与运行说明](../../channel-identification-g6/README.md)。本轮按正式平台集成与实测信道驱动的回放分别取证，原 G0 至 G5 的统计范围保持不变。
