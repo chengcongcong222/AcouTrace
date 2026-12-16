@@ -25,3 +25,15 @@ G3 已推送 52e606cafbc1e3a7a14c503f9e53e7b38f839b01。执行 bash scripts/buil
 ## G5 PARTIAL
 
 G4 已推送 ae41e1baf0bb6c3edbcfc955eba9c53708722089。执行 bash scripts/reproduce.sh，含 9 项专项测试、原生发布、ns-3 单链路/混合链路、独立复算与图件。6 个配置分别重跑一次，每对输出逐字节相同。含旁听共 78 条接收尝试，3 次融合已独立核对。程序输出见 results/reuse。最初浏览器启动受本地套接字限制，未取得主平台浏览器截图。改用可实际执行同一组任务的专项桌面客户端，在离屏画布操作并截图，见 results/console。未部署。公开实测链路依赖 G1、G3，尚未进入复用环节。
+
+## 分阶段推送与独立复核
+
+G5 已推送 e40765ae52ce20a20e122cec3b14a55fb5239e29。初次 SSH 443 连接中断，普通重试成功。G0 至 G5 可用 git log --format='%H %s' -- review/STATUS.md 查询。运行 python scripts/training_check.py，仅用已归档示例的上扫频训练采样复核原正则化系数，保持原有结果与资源版本不变。
+
+## G1 参考部分完成，原始配对仍为 BLOCKED
+
+从 Zenodo 官方发布取回一份 green.mat。首轮整文件请求约 800 秒后超时，改用 16 MiB 分段。一次 HTTP 短读缺 24,204 字节，已完成的 38 段留用，续传只补余段。后续一次断连自动重试。最终字节数和 MD5 与官方一致。执行 python3 scripts/fetch_green.py、python scripts/inventory.py、python scripts/green_stats.py、python scripts/inventory.py、python scripts/green_figure.py。64 组全量扫描及第 0 组临时原生导入核对通过。未向主服务发布，未保存临时导入副本。
+
+原始 WAV 缺 8 份，0 个确证配对。G0、G2 DONE，G1、G3 BLOCKED，G4、G5 PARTIAL。以用户后续补入原始文件为恢复点。无需重跑已验证的静态仿真。复核用 python -m unittest discover -s tests -v 与 python scripts/check_evidence.py，判定与运行记录见 REVIEW.md。各阶段提交可按本文件历史追溯。
+
+最终独立复跑已通过。Green 数值扫描与临时读回重复一次，bash scripts/reproduce.sh 从预检到截图再次执行，13 项单测全部通过。摘要清单 118 个文件前后均一致，包含 7 对 SVG 与 900 dpi PNG、3 张原生截图。命令输出节选见 [复现记录](reproduction.log)。日志中的短读为模拟 HTTP 测试，字体回退仅涉及截图标题字重。

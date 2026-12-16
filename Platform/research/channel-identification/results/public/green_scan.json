@@ -1,0 +1,68 @@
+{
+  "shape_h_hat_hdf5": [
+    232,
+    64,
+    3600
+  ],
+  "shape_phi_hat_hdf5": [
+    464000,
+    64
+  ],
+  "order": [
+    "snapshot",
+    "repeated_transmission",
+    "delay"
+  ],
+  "time_diversity": 64,
+  "hydrophone_count": 1,
+  "carrier_hz": 6000.0,
+  "delay_rate_hz": 9000.0,
+  "snapshot_rate_hz": 4.5,
+  "elapsed_snapshot_s": 51.333333333333336,
+  "finite_complex_coefficients": 53452800,
+  "finite_phase_values": 29696000,
+  "window_start_to_physical_transmission_s": "UNKNOWN",
+  "delay_reference": "stored bin 0 only",
+  "confirmed_sodac_pairs": 0,
+  "file_version": 1,
+  "meta_keys": [
+    "Fs",
+    "K_1",
+    "K_2",
+    "Kf_1",
+    "Kf_2",
+    "codename",
+    "delay_tracking",
+    "description",
+    "element_spacing",
+    "fc",
+    "limit",
+    "mu",
+    "nsd",
+    "nslr",
+    "nst",
+    "optim",
+    "vertical"
+  ],
+  "meta": {
+    "Fs": 24000.0,
+    "K_1": 10.0,
+    "K_2": 1790.0,
+    "Kf_1": 1e-05,
+    "Kf_2": 1.0000000000000002e-06,
+    "codename": "green",
+    "delay_tracking": 1,
+    "description": "Norway; dT/dR/dW: 20m/43m/60m; d: 270m; fc: 6kHz/11.52kHz/28kHz",
+    "element_spacing": "NONFINITE",
+    "fc": 6000.0,
+    "limit": -30.0,
+    "mu": 6.944444444444444e-05,
+    "nsd": 2.0,
+    "nslr": 2.0,
+    "nst": 0.001,
+    "optim": 1.0,
+    "vertical": 0
+  },
+  "sha256": "0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd",
+  "stats_code_sha256": "b852b37062edd87e97650844beb3a64b422c768cafcef900b11ce0315826e12e"
+}

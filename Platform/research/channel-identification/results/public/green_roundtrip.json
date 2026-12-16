@@ -1,0 +1,44 @@
+{
+  "adapter_sha256": "f508c50dff0bf20dfc852746aa17a55002cf00336a6aa0623802389f9ba9e6e9",
+  "sample_values_preserved": true,
+  "storage": "temporary, discarded after round-trip",
+  "manifest": {
+    "schema": "ns3-factory-recorded-channel-v1",
+    "asset_id": "green-check",
+    "version": 1,
+    "name": "Green temporal trial 0",
+    "source_sha256": "0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd",
+    "source_name": "green.mat",
+    "citation": "Z. Li et al., https://doi.org/10.5281/zenodo.21287414",
+    "license": "CC-BY-4.0",
+    "element": 0,
+    "axis_kind": "IndependentTrial",
+    "original_axis_count": 64,
+    "fc": 6000.0,
+    "fs_delay": 9000.0,
+    "fs_time": 4.5,
+    "snapshots": 232,
+    "delay_taps": 3600,
+    "phase_count": 464000,
+    "tracking": "phi_hat",
+    "resample_up": 1,
+    "resample_down": 1,
+    "usable_bandwidth_hz": 4500.0,
+    "gain_reference": "Normalized",
+    "geometry": "Unspecified",
+    "duration_s": 51.333333333333336,
+    "reference_revision": "dbf373ca7cd07ac4eb1b24a191d76bea18f73560",
+    "files": {
+      "channel.f64le": {
+        "sha256": "5361c95cfc2aa85fdced808c479e3432f7cb2ce3a07b2d354d9af12a46c35962",
+        "fnv1a64": "2a2c5312d150046e",
+        "bytes": 13363200
+      },
+      "phase.f64le": {
+        "sha256": "d3ac88f3767a3ea4aae4fc0ae014c00e73593d4fbf8e435bc19126bc65bf0e4c",
+        "fnv1a64": "fb2e05a09542904c",
+        "bytes": 3712000
+      }
+    }
+  }
+}

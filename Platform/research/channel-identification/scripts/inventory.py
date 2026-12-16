@@ -52,6 +52,13 @@ def inspect(name):
                 return row
             (ROOT/'reference/green.json').write_text(json.dumps(info, indent=2)+'\n')
             row.update(fs_hz=info['fs_delay'],state='CHECKSUM_AND_HEADER_ONLY')
+            report = ROOT/'results/public/green_scan.json'
+            if report.exists():
+                scan = json.loads(report.read_text())
+                if (scan['sha256']==row['sha256'] and scan['stats_code_sha256']==digest(ROOT/'scripts/green_stats.py')
+                        and scan['finite_complex_coefficients']==f['h_hat'].size
+                        and scan['finite_phase_values']==f['phi_hat'].size):
+                    row['state']='NUMERIC_SCAN_OK_UNPAIRED'
     else:
         try:
             with wave.open(str(path)) as w:

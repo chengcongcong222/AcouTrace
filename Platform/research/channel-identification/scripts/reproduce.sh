@@ -7,6 +7,7 @@ python -c "import sys; sys.exit(0 if __debug__ else 2)"
 if [[ -n "${PYTHONOPTIMIZE:-}" ]]; then echo 'Unset PYTHONOPTIMIZE' >&2; exit 2; fi
 bash scripts/build.sh
 python scripts/known.py
+python scripts/training_check.py
 python scripts/publish.py
 python scripts/run_study.py
 python scripts/audit_reuse.py

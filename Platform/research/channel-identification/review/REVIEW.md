@@ -1,5 +1,7 @@
 # 信道辨识证据入口
 
+**审阅结论**　G0 与 G2 完成。G1 已验证 Green，但缺少 SODAC 原始收发波形，G3 依赖的实测配对数为 0。G4 与 G5 完成 BELLHOP 仿真部分，未开放实测复用。详见 [阶段进度](STATUS.md)、[Green 取数与检查](#green-公开估计文件) 和 [运行汇总](../results/reuse/summary.csv)。
+
 ## G0 工程基线
 
 - [工具与五项原有回归](../environment/baseline.txt) 和 [输入登记](../environment/input.sha256)。本次仅验证独立研究入口。
@@ -54,3 +56,23 @@
 - [发布](../results/console/publication.png) · [绑定](../results/console/binding.png) · [结果](../results/console/runs.png) · [按钮与截图摘要](../results/console/events.json)。[离线研究工具](../scripts/console.py) 通过 Matplotlib 按钮实际运行临时发布、校验、绑定及对照。在 Agg 画布用鼠标按下和释放事件触发，直接保存 1536×864 原生像素。六份 JSON 均与命令行归档逐字节一致。仅证明专项客户端操作，不代表主站界面或实测功能已上线。
 
 本批覆盖静态仿真参考的最小复用闭环。无同段公开试验 TX/RX，未做 SODAC 实测反演、跨频套用或硬件在环验证。
+
+## 补充复核
+
+### 正则化系数
+
+[训练内部验证脚本](../scripts/training_check.py) 只读 configs/known.json 与单次示例的 train.csv，按样点编号模 8 留出接收行，保证每折均覆盖上扫频各频段。拟合矩阵作 SVD，正则项按每折的平均列能量缩放。[五个候选的各折误差](../results/known/training_cv.csv) 中 0.0005 的误差均值最小，0.005 是最低均值加该点一倍折间标准误范围内的最大系数。0.005 沿用交接程序，早于 G2 已冻结。这是后续的独立训练内检查，未改写历史选参过程或依据留出波形重选。折间训练集重叠，标准误仅描述稳定性。
+
+### Green 公开估计文件
+
+[上游目录与许可](../reference/sources.md) · [断点获取](../scripts/fetch_green.py) · [文件身份](../datasets/manifest.csv) · [读取结果](../reference/green.json) · [全量数值检查](../results/public/green_scan.json) · [逐记录统计](../results/public/green.csv) · [统计程序](../scripts/green_stats.py)
+
+- Zenodo 21287414，green.mat 版本 1，1,094,029,080 字节。官方 MD5 为 7300ba02d788a551a3b59e164bfe59fb，实际一致。SHA-256 为 0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd。原件留在本地。
+- h_hat 以 HDF5 读出为 232 个快照 × 64 次重复发射 × 3600 个时延格，phi_hat 为 464000 × 64。全部 53,452,800 个复数与 29,696,000 个相位值均有限。单水听器的 element_spacing 在元数据中为 NaN，未作零间距阵列。标识 IndependentTrial 区分重复发射轴与阵元轴，不保证统计独立。
+- params 指定中心 6 kHz、时延采样 9 kHz、时变采样 4.5 Hz。首末快照间隔为 231/4.5 = 51.333 s。官网标称约 52 s，执行时取可插值边界。meta.Fs 的 24 kHz 是估计文件字段，未代填原始 WAV 采样率。description 提到多个频段，当前文件只按 6 kHz 处理。没有原始轮次、R1 采集起点、共同时间基准或探测样点的逐条索引。
+- 每次发射取 232 个快照的复抽头模平方均值，在完整 400 ms 网格以总能量归一化。未去噪或裁尾。全窗 RMS 时延扩展为 67.415 至 76.681 ms，中位 73.177 ms，累计能量 5% 至 95% 的时延跨度中位 214.889 ms。64 次均在第 19 格（0 基，2.111 ms）达到峰值。这是对齐后存储网格的位置，不能推断为绝对传播时间。统计包含估计噪声底，不能作为净多径长度或 MAC 时隙保证。[图](../results/figures/green.svg) 与同名 PNG 按 green_index_zero_based 绘制 rms_spread_ms、central_90_width_ms，[绘图脚本](../scripts/green_figure.py) 不读取 WAV。
+- [原生导入往返](../results/public/green_roundtrip.json) 仅取预定文件索引 0，用平台 [原导入器](../../../adapters/tools/import_recorded_channel.py) 的 IndependentTrial 模式写入临时目录，逐值复核全部实部、虚部和相位，一致后释放临时文件。只检查格式与采样保真。增益为相对量，未发布到实验库，未作为自主反演结果，未与 25 kHz 业务绑定。
+
+### 复核顺序
+
+在未改动的专题检出中，先按 [README](../README.md) 执行 python scripts/check_evidence.py 核对 [文件摘要](artifacts.sha256)。然后可在另一独立检出执行 bash scripts/reproduce.sh。补齐 WAV 前，唯一成立的配对数为 0。所有实测估计差和海试复用性能继续留空。

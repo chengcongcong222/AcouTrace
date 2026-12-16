@@ -47,3 +47,18 @@ python scripts/console.py --capture
 交互操作在具备 Tk 或 Qt 后端的桌面上运行 `unset MPLBACKEND && python scripts/console.py`。依次选择发布、绑定、运行。关闭窗口会清除临时会话。命令行的逐包结果保存在 results/reuse。截图模式通过真实按钮事件调用同一组动作并核对六份结果。界面为专项本地工具，与日常平台工作台分开。
 
 原始 SODAC 未取得，G1 与 G3 仍受阻。后续入口见 [来源](reference/sources.md)。本目录不存在已验证的海试收发配对，禁止把 6 kHz 信道直接代入本试验 25 kHz 的冻结配置。
+
+## 公开参考与静态证据核查
+
+仓库审阅可在专题根目录运行 `python scripts/check_evidence.py` 核对文件摘要、截图、图件及相对链接。操作前请保持检出目录未修改。运行 `python scripts/audit_reuse.py` 可单独核对 ns-3 逐包记录与融合结果。重新绘制 Green 统计图用 `python scripts/green_figure.py`。三者均不需要原始波形或联网。
+
+完整复查 Green 时，如已有官方文件，请直接放在 datasets/raw/green.mat。缺少文件且有约 1.1 GB 空间时才需另行执行 `python scripts/fetch_green.py`，只获取这一份数据。支持中断后按相同命令继续，校验通过前不使用。按次序执行以下命令。
+
+```sh
+python scripts/inventory.py
+python scripts/green_stats.py
+python scripts/inventory.py  # 根据同一文件的全量扫描刷新清单
+python scripts/green_figure.py
+```
+
+清单反映本机当时的文件状态。请在复核用的独立检出中重建，保留已审阅的清单。真实波形缺失时，`python scripts/pair_lf.py 01` 与 `python scripts/pair_lf.py 14` 返回 2。取得原始材料后再审查波形、轮次、探测类型和共同时间基准，核实前仅保留为候选。

@@ -1,0 +1,18 @@
+{
+  "fc": 6000.0,
+  "fs_delay": 9000.0,
+  "fs_time": 4.5,
+  "h_hat_hdf5_shape": [
+    232,
+    64,
+    3600
+  ],
+  "datasets": [
+    "#refs#",
+    "h_hat",
+    "meta",
+    "params",
+    "phi_hat",
+    "version"
+  ]
+}

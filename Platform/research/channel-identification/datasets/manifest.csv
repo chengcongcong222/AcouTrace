@@ -7,4 +7,4 @@ public_sea_trial,https://doi.org/10.21227/3aa6-4k33,LFM-250-LF.wav,CC-BY-4.0,TX-
 public_sea_trial,https://doi.org/10.21227/3aa6-4k33,LFM-3000-LF.wav,CC-BY-4.0,TX-waveforms.zip,,,,,,,,,MISSING_LOGIN_REQUIRED
 public_sea_trial,https://doi.org/10.21227/3aa6-4k33,LF_R1_cycle01.wav,CC-BY-4.0,RX-LF.zip,,,,,,,,,MISSING_LOGIN_REQUIRED
 public_sea_trial,https://doi.org/10.21227/3aa6-4k33,LF_R1_cycle14.wav,CC-BY-4.0,RX-LF.zip,,,,,,,,,MISSING_LOGIN_REQUIRED
-public_estimated_cir,https://zenodo.org/api/records/21287414/files/green.mat/content,green.mat,CC-BY-4.0,Zenodo 21287414,1094029080,7300ba02d788a551a3b59e164bfe59fb,,,,,,,NOT_VERIFIED
+public_estimated_cir,https://zenodo.org/api/records/21287414/files/green.mat/content,green.mat,CC-BY-4.0,Zenodo 21287414,1094029080,7300ba02d788a551a3b59e164bfe59fb,1094029080,0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd,9000.0,,,,NUMERIC_SCAN_OK_UNPAIRED
