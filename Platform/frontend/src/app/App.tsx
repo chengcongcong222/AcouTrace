@@ -1,3 +1,4 @@
+import { ChannelWorkspace } from "../features/identification/Workspace";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 import { AppShell } from "../components/common";
@@ -76,6 +77,7 @@ export function AppRoutes() {
         <Route path="/workspace/experiment" element={<ExperimentEditorRoute />} />
         <Route path="/workspace/channel-test" element={<FileWorkbench />} />
         <Route path="/workspace/channel-history" element={<FileHistoryPage />} />
+        <Route path="/workspace/channel-identification" element={<ChannelWorkspace />} />
         <Route path="/workspace/channel-analysis" element={<ChannelAnalysisPage />} />
         <Route path="/channel-tests/:groupId" element={<FileResultPage />} />
         <Route path="/runs" element={<RunCatalogPage />} />

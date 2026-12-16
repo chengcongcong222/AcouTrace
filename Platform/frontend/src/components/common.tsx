@@ -12,6 +12,7 @@ export function AppShell({ children }: PropsWithChildren) {
   const links = [
     ["/", "⌂", "工作台"],
     ["/environments", "≈", "环境建设"],
+    ["/workspace/channel-identification", "∿", "信道辨识与重构"],
     ["/workspace/experiment", "⚙", "实验工作台"],
     ["/workspace/channel-test", "⇢", "实录信道测试"],
     ["/runs", "▶", "运行与结果"],
@@ -19,6 +20,7 @@ export function AppShell({ children }: PropsWithChildren) {
     ["/system", "i", "系统信息"],
   ];
   const workspaceSection = location.pathname.startsWith("/workspace/environment") ? "/environments"
+    : location.pathname === "/workspace/channel-identification" ? location.pathname
     : location.pathname.startsWith("/workspace/channel-test") || location.pathname.startsWith("/workspace/channel-analysis") || location.pathname.startsWith("/workspace/channel-history") || location.pathname.startsWith("/channel-tests") ? "/workspace/channel-test"
     : location.pathname.startsWith("/workspace/scenario") ? "/workspace/experiment"
     : location.pathname.startsWith("/workspace/experiment") ? "/workspace/experiment" : null;
@@ -47,13 +49,13 @@ export function AppShell({ children }: PropsWithChildren) {
       </header>
       <nav aria-label="主导航">
         <span className="nav-section">仿真工作流</span>
-        {links.slice(0, 5).map(([to, icon, label]) => (
+        {links.slice(0, 6).map(([to, icon, label]) => (
           <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => isActive || to === workspaceSection ? "active" : undefined}>
             <b>{icon}</b><span>{label}</span>
           </NavLink>
         ))}
         <span className="nav-section nav-secondary">平台</span>
-        {links.slice(5).map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? "active" : undefined}><b>{icon}</b><span>{label}</span></NavLink>)}
+        {links.slice(6).map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? "active" : undefined}><b>{icon}</b><span>{label}</span></NavLink>)}
       </nav>
       <main>{children}</main>
       <footer>

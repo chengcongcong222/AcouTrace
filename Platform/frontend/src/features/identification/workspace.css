@@ -1,0 +1,293 @@
+.app-shell > main:has(> .ci) {
+  padding: 12px;
+}
+.ci {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 560px;
+  font-size: 14px;
+  color: var(--studio-text);
+  font-variant-numeric: tabular-nums;
+}
+.ci .ci-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ci .ci-bar,
+.ci-grid > *,
+.ci dialog {
+  background: var(--studio-surface);
+  border: 1px solid var(--research-border);
+  border-radius: 6px;
+  padding: 14px;
+  min-width: 0;
+}
+.ci .ci-bar {
+  padding: 8px 14px;
+  flex-shrink: 0;
+}
+.ci-bar b {
+  font-size: 18px;
+  color: #143e50;
+}
+.ci .ci-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(202px, 15vw, 250px) minmax(0, 1fr) clamp(
+      260px,
+      20vw,
+      320px
+    );
+  gap: 12px;
+}
+.ci.compact .ci-grid {
+  grid-template-columns: minmax(0, 1fr) 290px;
+}
+.ci.compact .ci-grid > aside:first-child {
+  display: none;
+}
+.ci-grid > * {
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.ci-grid > section > * + *,
+.ci-grid > aside > * + *,
+.ci details > * + * {
+  margin-top: 12px;
+}
+.ci-grid > aside > button,
+.ci-grid > aside > .ci-main,
+.ci-grid > aside > input,
+.ci-grid > aside > select {
+  width: 100%;
+}
+.ci h2,
+.ci h3 {
+  font-weight: 650;
+  padding: 0;
+  margin: 0;
+  color: #1b4159;
+}
+.ci h2 {
+  font-size: 20px;
+}
+.ci h3 {
+  font-size: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--studio-line);
+  margin-bottom: 14px;
+}
+.ci :is(select, input) {
+  padding: 7px;
+  border: 1px solid var(--studio-line);
+  border-radius: 4px;
+  color: #193d59;
+  background: white;
+}
+.ci .ci-row select {
+  width: auto;
+  max-width: 100%;
+}
+.ci button,
+.ci a.ci-main {
+  font-size: 14px;
+  color: #2a4e62;
+  border-radius: 4px;
+  border: 1px solid #beccd9;
+  padding: 7px 10px;
+  background: var(--studio-panel);
+  cursor: pointer;
+  line-height: 1.4;
+  min-height: 32px;
+}
+.ci button + button {
+  margin-left: 4px;
+}
+.ci aside > button + button {
+  margin-left: 0;
+}
+.ci button:hover,
+.ci button[aria-pressed="true"] {
+  background: #e3f2f3;
+  border-color: #609a9d;
+  color: #035962;
+}
+.ci .ci-main,
+.ci a.ci-main {
+  background: #076879;
+  color: white;
+  border-color: #076879;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+}
+.ci button.ci-main:hover {
+  background: #034c59;
+  color: white;
+}
+.ci button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ci :is(button, svg, input, a, select):focus-visible {
+  outline: 2px solid #21889d;
+  outline-offset: 2px;
+}
+.ci .ci-tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.ci .ci-tabs button[aria-pressed="true"] {
+  font-weight: 650;
+  border-bottom-color: #07838a;
+}
+.ci .ci-item {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ci .ci-item small {
+  display: block;
+  margin-top: 5px;
+}
+.ci small,
+.ci dt,
+.ci .ci-read {
+  font-size: 12px;
+  color: var(--studio-muted);
+  line-height: 1.6;
+}
+.ci .ci-tag {
+  color: #136360;
+  background: #e8f6f2;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+.ci .ci-chart {
+  border: 1px solid var(--studio-line);
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 5px;
+}
+.ci .ci-chart svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-height: 44vh;
+}
+.ci .ci-chart button,
+.ci .ci-choices button {
+  font-size: 12px;
+  min-height: 26px;
+  padding: 4px 7px;
+}
+.ci .ci-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ci .ci-checks,
+.ci .ci-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 8px;
+}
+.ci .ci-checks > div,
+.ci .ci-metrics > div {
+  padding: 12px;
+  font-size: 13px;
+  background: #f1f6f9;
+  border-top: 2px solid #87b7bf;
+  line-height: 1.55;
+}
+.ci .ci-metrics b {
+  display: block;
+  font-size: 19px;
+  color: #0a5064;
+}
+.ci dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #e4edf3;
+  padding: 8px 0;
+}
+.ci dd {
+  margin: 0;
+  text-align: right;
+}
+.ci label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.ci summary {
+  cursor: pointer;
+}
+.ci pre {
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ci .ci-empty {
+  text-align: center;
+  margin: 14vh auto;
+  line-height: 2;
+}
+.ci dialog {
+  color: inherit;
+  width: min(520px, 90vw);
+  padding: 24px;
+}
+.ci dialog::backdrop {
+  background: #0a243761;
+}
+.ci dialog input {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+}
+.ci [role="alert"],
+.ci [role="status"] {
+  margin: 0;
+  background: #fafffc;
+  color: #12623c;
+  padding: 8px 12px;
+  border-left: 4px solid;
+}
+.ci [role="alert"] {
+  color: var(--failure);
+  background: #fff3f0;
+}
+@media (max-width: 1120px) {
+  .ci .ci-grid {
+    grid-template-columns: 180px minmax(0, 1fr) 230px;
+  }
+  .ci .ci-bar b {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .ci .ci-grid,
+  .ci.compact .ci-grid {
+    display: block;
+  }
+  .ci-grid > aside {
+    max-height: 380px;
+  }
+  .ci .ci-grid > * {
+    margin-bottom: 10px;
+  }
+  .ci {
+    height: auto;
+  }
+}
+.app-shell > nav a[href="/workspace/channel-identification"] {font-size:13px;letter-spacing:-.5px;gap:2px;grid-template-columns:20px 1fr;padding-inline:4px}
