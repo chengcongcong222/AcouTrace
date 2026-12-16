@@ -124,10 +124,10 @@ def candidate(db, job, parent=None):
     if fs != 8000 or transform or context["channel_temporal_model"] != "static":
         reasons.append("仅支持已验证的原生静态网格")
     if d["manifest_sha256"] in VERIFIED_INPUTS and (
-        len(h) != 128
+        len(h) != m["training"]["rx"]["sample_count"] - m["training"]["tx"]["sample_count"] + 1
         or any(c[k + "_stop"] != m["training"][k]["sample_count"] for k in ("tx", "rx"))
     ):
-        reasons.append("受检来源必须保留完整训练记录与 128 点响应")
+        reasons.append("受检来源必须保留训练全窗及完整卷积拖尾")
     errors = [q["reference"]["band_db"]] + [v["prediction_db"] for v in q["validation"]]
     if len(errors) < 2 or any(e is None or e > -20 for e in errors):
         reasons.append("独立预测或带内评价缺失或超出参考范围")

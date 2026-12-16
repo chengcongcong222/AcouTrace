@@ -93,3 +93,32 @@ def test_fixture(api):
     ):
         t, _ = solve(api, b)
         assert request(api, t)["capability"] == "analysis_only"
+
+
+def test_native_tail_length(api):
+    """A synthetic weak final tap exercises the native reader only, never publication."""
+    import hashlib
+    import struct
+    import subprocess
+
+    task, _ = solve(api, demo("bellhop"))
+    asset = publish(api, request(api, task))
+    response = asset["manifest"]["response"]
+    payload = (api.db.assets / asset["id"] / "1" / "taps.c128le").read_bytes()
+    payload += struct.pack("<dd", 1e-13, -2e-14)
+    n = len(payload) // 16
+    digest = hashlib.sha256(payload).hexdigest()
+    response["taps"].update(tap_count=n, bytes=len(payload), sha256=digest)
+
+    def check():
+        return subprocess.run(
+            [api.db.worker, "--check-identified-cir"],
+            input=json.dumps(dict(response=response, iq=struct.unpack(f"<{2*n}d", payload))) + "\n",
+            text=True, capture_output=True, timeout=10,
+        )
+
+    assert check().returncode != 0  # The old physical tail is inconsistent.
+    response["full_tail_ns"] = str((n - 1) * 125000)
+    loaded = check()
+    assert loaded.returncode == 0 and digest in loaded.stdout, loaded.stderr
+    print("Synthetic adapter readback", n, loaded.stdout)

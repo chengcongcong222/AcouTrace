@@ -19,9 +19,8 @@ inline auto IdentifiedChannel(const nlohmann::json& doc, const internal::RunExec
   const auto& u = m.at("usage");
   const auto& r = m.at("response");
   const auto& src = m.at("source_context").at("geometry");
-  // The only approved input snapshot has a 128-sample linear response.
-  CheckCir(r.at("taps").at("tap_count")==128 &&
-      r.at("receiver_noise_convention")=="20 dB \u590d\u9ad8\u65af\u566a\u58f0\u4ec5\u5728\u8bad\u7ec3\u63a5\u6536\u7aef\u52a0\u5165\u3002\u5b9e\u9a8c\u53e6\u914d\u72ec\u7acb\u566a\u58f0\u3002");
+  // LoadIdentified checks the actual IQ length, byte count, hash and complete delay span.
+  CheckCir(r.at("receiver_noise_convention")=="20 dB \u590d\u9ad8\u65af\u566a\u58f0\u4ec5\u5728\u8bad\u7ec3\u63a5\u6536\u7aef\u52a0\u5165\u3002\u5b9e\u9a8c\u53e6\u914d\u72ec\u7acb\u566a\u58f0\u3002");
   CheckCir(b.size()==6 && b.at("schema")=="acoutrace.channel_binding/v1" &&
       m.at("schema")=="acoutrace.channel_asset/v1" && m.at("state")=="published" &&
       ref.at("id")==m.at("asset_id") && ref.at("version")==m.at("version") &&
