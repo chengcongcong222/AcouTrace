@@ -1,0 +1,47 @@
+{
+  "draft": "experiment-32c50790eb29",
+  "run": "run-346acc6398ce4aae99ca30ed04c36206",
+  "view": {
+    "width": 1760,
+    "height": 1100
+  },
+  "version": "140.0.7339.16",
+  "log": [
+    [
+      "GET",
+      "http://127.0.0.1:18673/static-channels",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/scenario/scenario-70df693a45ef",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/experiment/experiment-32c50790eb29",
+      200
+    ],
+    [
+      "GET",
+      "http://127.0.0.1:18673/static-channels",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/scenario/scenario-70df693a45ef",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/experiment/experiment-32c50790eb29",
+      200
+    ],
+    [
+      "POST",
+      "http://127.0.0.1:18673/authoring/experiments/experiment-32c50790eb29/runs",
+      201
+    ]
+  ],
+  "errors": []
+}

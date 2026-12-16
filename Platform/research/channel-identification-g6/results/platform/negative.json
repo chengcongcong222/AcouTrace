@@ -1,0 +1,249 @@
+[
+  {
+    "case": "wrong-version",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "该信道版本未通过发布验证。"
+    }
+  },
+  {
+    "case": "foreign-band",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "该信道版本未通过发布验证。"
+    }
+  },
+  {
+    "case": "bit_rate_bits_per_second",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "须使用配套 5 m 声场、80 bit/s、25 kHz 中心频率及 4 kHz 带宽，总时长不超过 60 秒。"
+    }
+  },
+  {
+    "case": "center_frequency_hz",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "须使用配套 5 m 声场、80 bit/s、25 kHz 中心频率及 4 kHz 带宽，总时长不超过 60 秒。"
+    }
+  },
+  {
+    "case": "occupied_bandwidth_hz",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "须使用配套 5 m 声场、80 bit/s、25 kHz 中心频率及 4 kHz 带宽，总时长不超过 60 秒。"
+    }
+  },
+  {
+    "case": "simulation_cycle_count",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "须使用配套 5 m 声场、80 bit/s、25 kHz 中心频率及 4 kHz 带宽，总时长不超过 60 秒。"
+    }
+  },
+  {
+    "case": "waveform_modulation",
+    "layer": "API",
+    "status": 400,
+    "error": {
+      "code": "InvalidRequest",
+      "message": "静态信道限模式 B 单独运行、BFSK、直接路由与自适应 TDMA。请关闭独立探测或解除绑定。"
+    }
+  },
+  {
+    "case": "physical_layer",
+    "layer": "API",
+    "status": 400,
+    "error": {
+      "code": "InvalidRequest",
+      "message": "静态信道限模式 B 单独运行、BFSK、直接路由与自适应 TDMA。请关闭独立探测或解除绑定。"
+    }
+  },
+  {
+    "case": "fusion_receiver_node_id",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "业务需包含 N1 发往 N0 的数据。"
+    }
+  },
+  {
+    "case": "sender",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "请选择已验证的信道版本和 N1 → N0 链路。"
+    }
+  },
+  {
+    "case": "receiver",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "请选择已验证的信道版本和 N1 → N0 链路。"
+    }
+  },
+  {
+    "case": "extra_loss_db",
+    "layer": "API",
+    "status": 400,
+    "error": {
+      "code": "InvalidRequest",
+      "message": "附加传播损耗须在 0 至 60 dB 之间。"
+    }
+  },
+  {
+    "case": "asset_id",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "请选择已验证的信道版本和 N1 → N0 链路。"
+    }
+  },
+  {
+    "case": "version",
+    "layer": "API",
+    "status": 409,
+    "error": {
+      "code": "InvalidReference",
+      "message": "请选择已验证的信道版本和 N1 → N0 链路。"
+    }
+  },
+  {
+    "case": "paired",
+    "layer": "API",
+    "status": 400,
+    "error": {
+      "code": "InvalidRequest",
+      "message": "静态信道限模式 B 单独运行、BFSK、直接路由与自适应 TDMA。请关闭独立探测或解除绑定。"
+    }
+  },
+  {
+    "case": "missing-binding",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Directed CIR requires a complete v7 definition"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "legacy-schema",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Directed CIR requires a complete v7 definition"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "altered-iq",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid stationary CIR asset, coverage, geometry or waveform"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "reversed",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid stationary CIR asset, coverage, geometry or waveform"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "moving",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid stationary CIR asset, coverage, geometry or waveform"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "wrong-field",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid stationary CIR asset, coverage, geometry or waveform"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  },
+  {
+    "case": "duplicate-role",
+    "layer": "Worker",
+    "status": 3,
+    "error": {
+      "category": "Composition",
+      "error": {
+        "code": "InvalidArgument",
+        "message": "Invalid authored run definition: Invalid stationary CIR asset, coverage, geometry or waveform"
+      },
+      "run": null,
+      "run_id": "run-ace09cf5db7f41f096ac312876d99ebe",
+      "schema_version": 1,
+      "type": "WorkerFailed"
+    }
+  }
+]

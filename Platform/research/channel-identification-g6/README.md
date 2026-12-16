@@ -33,3 +33,33 @@ python -m unittest discover -s tests
 - sync 以完整导频搜索相关绝对峰，估计器不知道注入偏移。独立复高斯噪声按干净接收段平均功率施加。单径 9 条全部命中，Green 全部晚 19 格（2.111 ms）。相对误差仅在评分时扣除干净峰位置。单向观测无法分离时钟偏差与传播时延。
 - gain 以单位均方根复包络及 10^(SL/20) 微帕缩放。源级增 20 dB 对应均方声压增至百倍。保留相位与完整传播增益。对反演抽头作单位范数归一化会额外增加 29.94 dB。仅仿真传播面使用绝对声压，Green 保持相对量。
 - window 对 G5 原始 128 抽头仅在内存遮挡窗外值。频响、下扫频、BFSK 都分别对完整自身与参考响应计分。按原 100 baud 及 152 bit、首达 39.059162 ms、保护 250 ms 计算预算和 2 s 时隙余量。反演窗取 99.99% 时拖尾从 15.875 ms 缩到 10.875 ms，下扫频相对参考 −38.97 dB。99% 时仅 −22.13 dB。固定时隙不会自动缩短，未改变 MAC 或正式复用资产。
+
+## G6.3 工作台与正式运行
+
+[绑定界面](results/platform/binding.png) · [结果页](results/platform/result.png) · [操作记录](results/platform/browser.json) · [实际版本](results/platform/identity.json) · [负例](results/platform/negative.json) · [接口规范](../../docs/adr/ADR-0018-directed-static-cir.md)
+
+检查了发布目录、authoring 草稿及运行 API、run_context、控制面归档、Worker 装配和原有定向适配器。实录模式 C 使用时变文件及不同传播模型。这里走原有几何工作台和模式 B，单独运行。进入“通信仿真方式”，展开“指定链路信道”，查看参考或反演来源，发布所选版本并明确绑定。选择待发布版本不会更换当前绑定。当前只开放已有证据覆盖的 N1 → N0 和两种 v1 资源。其余方向保持基础场。可解除绑定。
+
+使用提交 4d6ccd0 的真实 SPA、FastAPI、目录适配器和 ns-3.47 Worker。隔离根目录及 127.0.0.1:18673，未使用主服务。系统信息中的默认参考环境是软件默认值，实际环境以归档 definition.environment 和 field.bin 为准。原 .arr 由平台发布器按米导入。执行时仅开启原有观测记录开关。场景及初始实验由脚本调用正式 API 创建，发布、选择、绑定、保存、重开、运行和查看结果由 Chromium 操作。两张截图均为原生 1760×1100。背景回放进度独立于已经结束的仿真。历史命令路径为当时隔离目录的原值，在新机器重建时路径与运行标识会变化。
+
+浏览器运行 run-ace09cf5db7f41f096ac312876d99ebe，重启隔离服务后将实验草稿改为种子 987 和附加损耗 12 dB，再从原配置运行 run-4432f6e161b0475f96b7000dec9215bd。冻结定义、1462 条原始 trace 和 100 次接收解调记录一致。前端按可视类别显示部分事件。预先检查拒绝 15 项无效请求，未创建运行。Worker 对重算外层摘要的 7 份非法定义均拒绝装配。另有 [测试输出](results/platform/tests.log)，含 306 项前端、73 项后端、6 项 C++ 定向回归。保留 FastAPI 弃用提示和 Vite 块大小提示，不影响执行。
+
+[初联记录](results/platform/preliminary) 单列，不计入正式矩阵。开发中修正了 SimTime 返回类型和应用路由初始化顺序，草稿点数改用规定的十进制字符串。第一次浏览器运行 run-c0ba5d3b33244de2901bac0d260d05b1 已完成，脚本等待 URL 忽略回放查询参数而超时。修正后第二次运行成功，但初始 Linux 字库缺中文，故保留数据并舍弃缺字截图。正式取证前补充 Worker 业务方向校验、改进样式，浏览器经 fontconfig 使用现有中文字体，重新构建及验证。两次早期联调的临时二进制未单独存档。
+
+### 隔离重现
+
+以下均从本专题根目录执行。先按平台锁文件准备前端依赖和 Python 后端测试环境，包括 httpx、uvicorn。使用 Node 24、playwright-core 1.55 和已有 Chromium，设置 G6_CHROME 为可执行文件名，必要时设置 NODE_PATH 和中文字体。另为数据分析准备 NumPy、SciPy、Matplotlib、Pillow。每次使用独立工作树和空实验目录，避免覆盖证据。第二个终端沿用相同环境变量。
+
+```sh
+export G6_BUILD=$(mktemp -d) G6_HOME=$(mktemp -d)
+export PYTHONPATH="$PWD/../../backend/src"
+cmake -S ../.. -B "$G6_BUILD" -G Ninja -DPLATFORM_ENABLE_NS3=ON -DBUILD_TESTING=ON -DCMAKE_PREFIX_PATH="$HOME/.local/ns3/3.47"
+cmake --build "$G6_BUILD" -j 3 --target platform_sim_worker platform_resource_catalog_adapter platform_trajectory_generator_bridge platform_environment_asset_publisher
+(cd ../../frontend && npm run build)
+python scripts/sandbox.py
+# 第二个终端，空工作树中的 .local 未保存过场景
+python scripts/client.py
+node scripts/browser.cjs
+# 停止并重启上面的隔离 sandbox.py，再执行
+python scripts/platform_checks.py
+```

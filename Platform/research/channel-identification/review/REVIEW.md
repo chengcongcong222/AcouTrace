@@ -92,3 +92,7 @@
 ### G6.3a
 
 [正式装配约束](../../../docs/adr/ADR-0018-directed-static-cir.md)。现有资源目录和实验接口新增受限发布与 v7。只允许原验证位置，N1 → N0。运行时使用同一 Worker 的内置直达、自适应 TDMA 和既有融合策略。
+
+### G6.3b
+
+[浏览器操作](../../channel-identification-g6/results/platform/browser.json) · [执行身份](../../channel-identification-g6/results/platform/identity.json) · [失败校验](../../channel-identification-g6/results/platform/negative.json)。正式运行 20 次目标交付、4 次融合。原清单 118 项哈希校验通过。

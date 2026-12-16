@@ -1,0 +1,46 @@
+{
+  "system": {
+    "schema_version": 1,
+    "platform_name": "NS3-BELLHOP Platform",
+    "platform_version": "0.1.0",
+    "product_baseline": "P0-S5-05",
+    "release_id": "G6-isolated",
+    "build_target": "linux-x86_64",
+    "reference_environment_asset_id": "reference-shallow-water-v1",
+    "reference_environment_checksum": "fb64e543f9042c52",
+    "build": {
+      "source_revision": "4d6ccd0567be26bb6d8180580c8b34312e694846",
+      "configuration": "ns3-on",
+      "cxx_standard": "23"
+    },
+    "simulation": {
+      "engine": "ns-3",
+      "version": "3.47",
+      "time_authority": "ns3::Simulator",
+      "scheduler_authority": "ns3::Simulator",
+      "scheduling_gateway": "M1 / Ns3KernelGateway"
+    },
+    "interfaces": {
+      "api_schema_version": "1",
+      "worker_wire_schema_version": "1",
+      "acceptance_evidence_schema_version": "1",
+      "frontend_release": "G6"
+    },
+    "runtime_mode": "single-active-run-durable-history"
+  },
+  "sha256": {
+    "platform_sim_worker": "caea8c6eacc83c7b95c879fe3d8a9d37f1698f8501919f8aa962a0f734d72c4b",
+    "platform_resource_catalog_adapter": "42092bd3d32ad7860383d9293d23b8bf8485d6a5ac8c284194505a75d244009e",
+    "platform_environment_asset_publisher": "59c8eb128ec814ccde4c0a19181d6b7409a5f441dc29dfd5b6d33d6fc853f9c1",
+    "field.bin": "6a5e3be1f1d2de4a176043eebdcc8c77fe2b6ee357f9e95672ea5e9c9f30d5f9",
+    "index-BS_tIGVc.css": "8197f58be007aeb9150ab47c209eb525cee4ba353fe432069790784928c32eb5",
+    "index-D27XItQ9.js": "2264dcfa28536efd41391830c1d9d39aeca882e2a9196303c250c5ad6ddd037b"
+  },
+  "browser": "run-ace09cf5db7f41f096ac312876d99ebe",
+  "runtime": "isolated loopback / ns-3 / built SPA / real Worker",
+  "replay": "run-4432f6e161b0475f96b7000dec9215bd",
+  "traces_equal": 1462,
+  "original_sha256": "0994a556f0136ed64ef7716faceaf696ef235c9817d97c0465eef8b2a38636e8",
+  "new_draft_loss_db": 12,
+  "new_draft_seed": 987
+}

@@ -1,0 +1,39 @@
+Internal ctest changing into directory: BUILD
+Test project BUILD
+    Start  52: platform_phy_recorded_waveform_channel_test
+1/6 Test  #52: platform_phy_recorded_waveform_channel_test .....................   Passed    0.01 sec
+    Start  57: platform_phy_waveform_pipeline_test
+2/6 Test  #57: platform_phy_waveform_pipeline_test .............................   Passed    0.00 sec
+    Start  70: platform_adapters_external_cir_channel_provider_test
+3/6 Test  #70: platform_adapters_external_cir_channel_provider_test ............   Passed    0.00 sec
+    Start 109: platform_worker_authored_planning_validation_test
+4/6 Test #109: platform_worker_authored_planning_validation_test ...............   Passed    0.02 sec
+    Start 126: platform_ns3_bellhop_import_scenario_runtime_integration_test
+5/6 Test #126: platform_ns3_bellhop_import_scenario_runtime_integration_test ...   Passed    0.00 sec
+    Start 128: platform_ns3_acceptance_fusion_integration_test
+6/6 Test #128: platform_ns3_acceptance_fusion_integration_test .................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.05 sec
+........................................................................ [ 98%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+backend/src/ns3_factory_backend/__init__.py:3
+  Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+73 passed, 1 warning in 6.15s
+
+> ns3-bellhop-platform-frontend@0.0.0 test
+> vitest run --maxWorkers=3
+
+
+ RUN  v4.1.11 Platform/frontend
+
+
+ Test Files  39 passed (39)
+      Tests  306 passed (306)
+   Start at  11:41:27
+   Duration  21.36s (transform 2.32s, setup 2.72s, import 6.22s, tests 30.24s, environment 20.33s)

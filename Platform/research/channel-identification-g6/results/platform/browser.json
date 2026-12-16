@@ -1,0 +1,57 @@
+{
+  "draft": "experiment-2ed3943fd9b8",
+  "run": "run-ace09cf5db7f41f096ac312876d99ebe",
+  "view": {
+    "width": 1760,
+    "height": 1100
+  },
+  "version": "140.0.7339.16",
+  "log": [
+    [
+      "GET",
+      "http://127.0.0.1:18673/static-channels",
+      200
+    ],
+    [
+      "POST",
+      "http://127.0.0.1:18673/static-channels/ci-5m-60m-reference/1/publish",
+      200
+    ],
+    [
+      "POST",
+      "http://127.0.0.1:18673/static-channels/ci-5m-60m-estimate/1/publish",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/scenario/scenario-1ae1a8a72e1f",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/experiment/experiment-2ed3943fd9b8",
+      200
+    ],
+    [
+      "GET",
+      "http://127.0.0.1:18673/static-channels",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/scenario/scenario-1ae1a8a72e1f",
+      200
+    ],
+    [
+      "PUT",
+      "http://127.0.0.1:18673/authoring/drafts/experiment/experiment-2ed3943fd9b8",
+      200
+    ],
+    [
+      "POST",
+      "http://127.0.0.1:18673/authoring/experiments/experiment-2ed3943fd9b8/runs",
+      201
+    ]
+  ],
+  "errors": []
+}
