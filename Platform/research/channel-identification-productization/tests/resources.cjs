@@ -30,6 +30,10 @@ fs.mkdirSync(out, { recursive: true });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(out, name + ".png") });
+    fs.appendFileSync(
+      path.join(out, "pages.ndjson"),
+      JSON.stringify({ name, url: p.url(), viewport: p.viewportSize() }) + "\n",
+    );
     console.log(name, p.url());
   };
   const widths = async (view) => {
@@ -84,8 +88,13 @@ fs.mkdirSync(out, { recursive: true });
       if (tag === "bellhop") {
         await widths("solve");
         await shot("UI04");
+        await btn("时延功率谱").click();
+        await shot("UI05-pdp");
         await btn("频率响应").click();
         await shot("UI05");
+        await p.getByLabel("结果分量").selectOption("相位");
+        await shot("UI05-phase");
+        await p.getByLabel("结果分量").selectOption("幅度");
         await btn("独立预测 · down").click();
         await shot("UI06");
         for (const ext of ["CSV", "SVG", "PNG"]) {

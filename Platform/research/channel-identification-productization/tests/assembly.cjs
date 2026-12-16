@@ -31,6 +31,10 @@ const drafts = JSON.parse(fs.readFileSync(path.join(out, "drafts.json")));
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(out, name + ".png") });
+    fs.appendFileSync(
+      path.join(out, "pages.ndjson"),
+      JSON.stringify({ name, url: p.url(), viewport: p.viewportSize() }) + "\n",
+    );
     console.log(name, p.url());
   };
   const link = p.locator(".ci-binding");
@@ -64,7 +68,18 @@ const drafts = JSON.parse(fs.readFileSync(path.join(out, "drafts.json")));
       await p.locator(".identified-summary").first().innerText(),
       /N11 → N10/,
     );
-    await shot(key === "native" ? "UI13" : repeat ? "UI14" : "replay-result");
+    if (key === "native") {
+      await shot("UI13-overview");
+      await p.getByRole("tab", { name: "波形通信", exact: true }).click();
+      await p.getByLabel("波形接收范围").selectOption("target");
+      await shot("UI13");
+      await p.getByRole("tab", { name: "探测融合", exact: true }).click();
+      await shot("UI13-fusion");
+    } else {
+      if (repeat)
+        await p.locator(".identified-summary summary").first().click();
+      await shot(repeat ? "UI14" : "replay-result");
+    }
   }
   try {
     for (const k of ["native", "controlled"]) {

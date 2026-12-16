@@ -3,6 +3,7 @@
 from pathlib import Path
 import os
 import gzip
+import fcntl
 import subprocess
 import uvicorn
 from fastapi.responses import FileResponse
@@ -14,9 +15,16 @@ home = Path(os.environ["G6_HOME"]).resolve()
 worker = Path(os.environ["G6_BUILD"]).resolve() / "worker"
 dist = platform / "frontend/dist"
 port = 18673
-if not (home / "env").exists():
+home.mkdir(parents=True, exist_ok=True)
+marker = home / ".channel-rc"
+if not marker.exists() and any(home.iterdir()):
+    raise SystemExit("请选择空的隔离工作区，不能使用已有服务数据目录")
+marker.touch(exist_ok=True)
+owner = marker.open("rb")
+fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+if not (home / "env/ci-g6-5m-25k/manifest.txt").is_file():
     home.mkdir(exist_ok=True, parents=True)
-    (home / "env").mkdir()
+    (home / "env").mkdir(exist_ok=True)
     arrival = home / "25000.arr"
     arrival.write_bytes(
         gzip.decompress(
