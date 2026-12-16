@@ -1,0 +1,7 @@
+locator.waitFor: Timeout 8500ms exceeded.
+Call log:
+  - waiting for locator('.identified-summary').first() to be visible
+
+    at check (/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification-productization/tests/reopen.cjs:36:22) {
+  name: 'TimeoutError'
+}

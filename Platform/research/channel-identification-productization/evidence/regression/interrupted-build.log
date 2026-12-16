@@ -1,0 +1,20 @@
+g2.log:ERROR: test_never_replace_existing_version (test_assets.Assets.test_never_replace_existing_version)
+g2.log:OSError: [Errno 8] Exec format error: PosixPath('/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification/.local/build/check_fir')
+g2.log:ERROR: test_bad_composition_is_not_an_implicit_base_run (test_study.DirectedStudy.test_bad_composition_is_not_an_implicit_base_run)
+g2.log:OSError: [Errno 8] Exec format error: PosixPath('/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification/.local/build/check_fir')
+g2.log:ERROR: test_replay_existing_archive (test_study.DirectedStudy.test_replay_existing_archive)
+g2.log:OSError: [Errno 8] Exec format error: PosixPath('/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification/.local/build/check_fir')
+g2.log:FAILED (errors=3)
+final.log:E                   OSError: [Errno 8] Exec format error: PosixPath('/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/environment/platform_reference_environment_builder')
+final.log:E                   OSError: [Errno 8] Exec format error: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/environment/platform_reference_environment_builder'
+final.log:E                   OSError: [Errno 8] Exec format error: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/environment/platform_reference_environment_builder'
+final.log:E                   OSError: [Errno 8] Exec format error: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/environment/platform_reference_environment_builder'
+final.log:E                   OSError: [Errno 8] Exec format error: '/home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/environment/platform_reference_environment_builder'
+final.log:FAILED ../../../backend/tests/reference_environment_http_integration_test.py::test_acceptance4_uses_reference_bellhop_asset_end_to_end
+final.log:FAILED ../../../backend/tests/run_groups_runtime_test.py::test_paired_workers_and_durable_results[Bpsk-False]
+final.log:FAILED ../../../backend/tests/run_groups_runtime_test.py::test_paired_workers_and_durable_results[Bfsk-False]
+final.log:FAILED ../../../backend/tests/run_groups_runtime_test.py::test_paired_workers_and_durable_results[Osdm-False]
+final.log:FAILED ../../../backend/tests/run_groups_runtime_test.py::test_paired_workers_and_durable_results[Osdm-True]
+final.log:5 failed, 419 passed, 6 skipped, 1 warning in 136.72s (0:02:16)
+    raise RuntimeError((resp.url,resp.status_code,resp.text[:1000]))
+RuntimeError: (URL('http://127.0.0.1:18673/runs/run-6a1585ca9c9f4c7991df18cf9f3d0250/rerun'), 404, '{"error":{"code":"TrajectoryNotFound","message":"原运行绑定的轨迹资源或版本不存在。"}}')

@@ -1,0 +1,25 @@
+1.7.2
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/.runtime/g9build/backend/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collecting ... collected 2 items
+
+backend/tests/ocean_acquisition_test.py::test_existing_truncated_netcdf_is_preserved_and_replaced_by_a_complete_download PASSED [ 50%]
+backend/tests/legacy_trace_identity_test.py::test_historical_a_b_c_trace_identity[3] PASSED [100%]
+
+=============================== warnings summary ===============================
+backend/src/ns3_factory_backend/__init__.py:3
+  /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend/src/ns3_factory_backend/__init__.py:3: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    from .api import BackendSettings, create_app
+
+tests/ocean_acquisition_test.py::test_existing_truncated_netcdf_is_preserved_and_replaced_by_a_complete_download
+tests/ocean_acquisition_test.py::test_existing_truncated_netcdf_is_preserved_and_replaced_by_a_complete_download
+  /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/backend/tests/ocean_acquisition_test.py:127: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    dataset.createVariable(f"{variable}_an", "f8", ("time", "depth", "lat", "lon"))[:] = 20 if variable == "t" else 35
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 3 warnings in 0.50s =========================

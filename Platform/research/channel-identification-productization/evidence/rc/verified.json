@@ -1,0 +1,19 @@
+{
+  "accepted": 76,
+  "crc_only_target_failures": 1,
+  "cycles": 16,
+  "events": 5846,
+  "fusions": 14,
+  "maximum_solver_difference_m": 7.105427357601002e-15,
+  "receptions": 400,
+  "runs": 4,
+  "target": {
+    "attempts": 80,
+    "ber": 0.0005208333333333333,
+    "compared": 9600,
+    "crc_pass": 76,
+    "deliveries": 76,
+    "errors": 5
+  },
+  "unique_nonbaseline_comparisons": 288
+}

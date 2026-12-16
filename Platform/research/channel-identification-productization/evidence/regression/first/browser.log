@@ -1,0 +1,61 @@
+UI01 http://127.0.0.1:18673/workspace/channel-identification
+UI02 http://127.0.0.1:18673/workspace/channel-identification?view=%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8
+UI03 http://127.0.0.1:18673/workspace/channel-identification?view=%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8
+UI04 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI05-pdp http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI05 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI05-phase http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI06 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%BF%A1%E9%81%93%E8%BE%A8%E8%AF%86&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI07 http://127.0.0.1:18673/workspace/channel-identification?view=%E4%B8%80%E8%87%B4%E6%80%A7%E4%B8%8E%E8%AF%84%E4%BB%B7&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def
+UI08 http://127.0.0.1:18673/workspace/channel-identification?view=%E8%B5%84%E6%BA%90%E5%8F%91%E5%B8%83&data=ds-3a3a7c4bf99b7fcae618c0caf819b140b29162afb0444e1f648683448f435ec8&task=f7f140aa7a834a0b8ab9d5f8b9401def&version=424e9c74d1f2700eaa20b970d9899d8a39169a6790f839ae8ece098d336fa4dd
+UI15 http://127.0.0.1:18673/workspace/channel-identification?view=%E8%B5%84%E6%BA%90%E5%8F%91%E5%B8%83&data=ds-0958beae7530fb413fe5d8cad99ed3535a0de4a598c23971931e6985f184022d&task=db485c51870b42adafa9f2edd67b7a62&version=da9dfbac98095b8a0dccbd88edfb4c1a6c89645c40ca347cf2e2ac5a500baa7d
+[ [ 'FC_MISMATCH', '不能跨载频复用' ], [ 'BAND_OUTSIDE', '工作频带超界' ] ]
+UI11 http://127.0.0.1:18673/workspace/experiment?draft=experiment-3226cbbb0a32
+[ [ 'BAND_WITHIN', '业务频带落在有效范围内' ] ]
+UI09 http://127.0.0.1:18673/workspace/experiment?draft=experiment-3226cbbb0a32
+UI12 http://127.0.0.1:18673/runs/run-ec195f5efe6f4362a441dc6642771edc?presentation=live
+UI13-overview http://127.0.0.1:18673/runs/run-ec195f5efe6f4362a441dc6642771edc?presentation=live
+UI13 http://127.0.0.1:18673/runs/run-ec195f5efe6f4362a441dc6642771edc?presentation=live
+UI13-fusion http://127.0.0.1:18673/runs/run-ec195f5efe6f4362a441dc6642771edc?presentation=live
+UI14 http://127.0.0.1:18673/runs/run-c192c327a0b94f66ad3055bd4ebf9815?presentation=live
+[
+  [ 'BAND_WITHIN', '业务频带落在有效范围内' ],
+  [ 'GEOMETRY_NATIVE', '位置与原信道不一致' ]
+]
+[
+  [ 'BAND_WITHIN', '业务频带落在有效范围内' ],
+  [ 'GEOMETRY_REPLAY', '将原响应施加于不同固定位置，保留原时延与增益' ]
+]
+UI10 http://127.0.0.1:18673/workspace/experiment?draft=experiment-35d6b19e0ffe
+replay-result http://127.0.0.1:18673/runs/run-b423618b6d5f404c9ffa6b999a9926b3?presentation=live
+run-ec195f5efe6f4362a441dc6642771edc Completed None
+run-c192c327a0b94f66ad3055bd4ebf9815 Completed None
+run-b423618b6d5f404c9ffa6b999a9926b3 Completed None
+run-2022ed384d7643919bc98a6a7960ac36 Completed None
+run-9d737e5c22534fe59fdae2b0e2d48b8c Completed None
+run-8334c2ed980c4d3fb4052b032a14c9e2 Completed None
+run-a9ef20d6503648ada6f34f6b341de4ea Completed None
+run-72336ae5098d4907ac2efd08fa92f53e Completed None
+run-bc3d0527d9a74c8db3b68f29da3b83c0 Completed None
+run-87c375a6612e4a3bab685f419bce2c61 Completed None
+42 rejections
+run-fde182944b3a49aa87d3b89992e619f6 Completed None
+{
+  "accepted": 76,
+  "crc_only_target_failures": 1,
+  "cycles": 16,
+  "events": 5846,
+  "fusions": 14,
+  "maximum_solver_difference_m": 7.105427357601002e-15,
+  "receptions": 400,
+  "runs": 4,
+  "target": {
+    "attempts": 80,
+    "ber": 0.0005208333333333333,
+    "compared": 9600,
+    "crc_pass": 76,
+    "deliveries": 76,
+    "errors": 5
+  },
+  "unique_nonbaseline_comparisons": 288
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "TrajectoryNotFound",
+    "message": "原运行绑定的轨迹资源或版本不存在。"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "3500dc4b4ce3472181b8bd4ffee996c0",
+    "kind": "solve",
+    "status": "running",
+    "stage": "求解完整响应"
+  },
+  {
+    "id": "9da78cc063b34c9c8667cf70814db74b",
+    "kind": "import",
+    "status": "queued",
+    "stage": "等待处理"
+  }
+]

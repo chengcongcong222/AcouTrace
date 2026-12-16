@@ -16,6 +16,8 @@ def read(name):
         return list(csv.DictReader(f))
 def save(fig,name):
     fig.savefig(root/(name+'.svg'),metadata={'Date':None})
+    svg=root/(name+'.svg')
+    svg.write_text(''.join(line.rstrip()+'\n' for line in svg.read_text().splitlines()))
     fig.savefig(root/(name+'.png'),dpi=900)
     with Image.open(root/(name+'.png')) as image:
         assert image.width in (5952,5953) and abs(image.info['dpi'][0]-900)<.01

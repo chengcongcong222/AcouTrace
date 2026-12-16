@@ -1,0 +1,12 @@
+
+> ns3-bellhop-platform-frontend@0.0.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.11 /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/frontend
+
+
+ Test Files  39 passed (39)
+      Tests  306 passed (306)
+   Start at  15:56:46
+   Duration  38.14s (transform 2.79s, setup 3.64s, import 7.48s, tests 34.05s, environment 25.78s)

@@ -1,0 +1,18 @@
+{
+  "tasks": [
+    {
+      "id": "3500dc4b4ce3472181b8bd4ffee996c0",
+      "kind": "solve",
+      "status": "failed",
+      "error": "服务重启，任务中断"
+    },
+    {
+      "id": "9da78cc063b34c9c8667cf70814db74b",
+      "kind": "import",
+      "status": "failed",
+      "error": "服务重启，任务中断"
+    }
+  ],
+  "identical_files": 71,
+  "staging_empty": true
+}

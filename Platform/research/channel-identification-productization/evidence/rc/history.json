@@ -1,0 +1,66 @@
+{
+  "run": "run-207180c0155a425fb1ef68ba10274ca4",
+  "repeat": "run-a76157613f5247baac6917c591176b1a",
+  "equal_events": 1558,
+  "references": {
+    "runs": [
+      "run-02b14d5f14824698b3b2c19196805c12",
+      "run-38e436d76a3044639e1223850031c04e",
+      "run-207180c0155a425fb1ef68ba10274ca4",
+      "run-4830f74a089845b3bf0a9a73b2e0955e",
+      "run-775af416286f448b8a77290f607266e5",
+      "run-aa7fbecb66d54e95a3d6ae73e180f189"
+    ],
+    "drafts": [
+      {
+        "id": "experiment-1dcc0b339b7c",
+        "name": "负对照 change-after-ack"
+      },
+      {
+        "id": "experiment-341c782d44c7",
+        "name": "浅水六节点 · 80 m 指定链路"
+      },
+      {
+        "id": "experiment-425ede1c3878",
+        "name": "负对照 bypass"
+      },
+      {
+        "id": "experiment-445f79de3fe2",
+        "name": "负对照 blank"
+      },
+      {
+        "id": "experiment-477cec401dbb",
+        "name": "浅水固定站位 · 信道复用对照"
+      },
+      {
+        "id": "experiment-571a5a8c67e6",
+        "name": "浅水固定站位 · 信道复用对照"
+      },
+      {
+        "id": "experiment-740aa4369bcb",
+        "name": "负对照 stale"
+      },
+      {
+        "id": "experiment-8902e6f95d59",
+        "name": "浅水六节点 · 60 m 指定链路"
+      },
+      {
+        "id": "experiment-93f8e9829607",
+        "name": "负对照 no-ack"
+      },
+      {
+        "id": "experiment-ae9dddd07d6d",
+        "name": "负对照 foreign-band"
+      },
+      {
+        "id": "experiment-d401d1a84ea6",
+        "name": "有向链路核验"
+      }
+    ],
+    "unverified": 0
+  },
+  "definition_sha256": "3fb4c4bbbb0043fdbe60f5ab648b6329247c55bc395bea8a7297b7e0a835ac68",
+  "archived": 1,
+  "latest": 2,
+  "edited_seed": "555"
+}

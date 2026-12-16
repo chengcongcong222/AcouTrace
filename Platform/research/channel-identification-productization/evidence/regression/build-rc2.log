@@ -1,0 +1,5 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object worker/CMakeFiles/platform_worker_authored_planning_validation_test.dir/tests/authored_planning_validation_test.cpp.o
+[2/4] Linking CXX executable worker/platform_worker_authored_planning_validation_test
+[3/4] Building CXX object worker/CMakeFiles/platform_sim_worker.dir/main.cpp.o
+[4/4] Linking CXX executable worker/platform_sim_worker

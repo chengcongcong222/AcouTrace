@@ -14,3 +14,16 @@ export SHOTS="$(mktemp -d)"
 cp -r "$R/evidence/rc/raw" "$R/evidence/rc/index.csv" "$SHOTS/"
 python3 "$R/tests/audit_rc.py"
 ```
+
+进一步核验抽头摘要、复频响、直接卷积、时隙和归档一致性，可在上一步得到的临时副本中执行下列命令。运行绘图脚本需安装 Matplotlib、Pillow，并按本机字体位置设置 CJK_FONT。校验脚本不调用仿真器，原始证据不会被覆盖。
+
+```bash
+cp -r "$R/evidence/rc/products" "$SHOTS/"
+python3 "$R/tests/check_archive.py"
+python3 "$R/tests/figures.py"
+for f in summary.csv groups.csv receptions.csv cycles.csv accepted.csv fusion.csv timing.csv independent.csv verified.json; do
+  cmp "$R/evidence/rc/$f" "$SHOTS/$f" || exit 1
+done
+```
+
+执行 `python3 research/channel-identification-productization/tests/inventory.py` 可检查文件清单、链接、验收记录及截图尺寸。受测版本与资料提交分别记录在 [审阅说明](review/REVIEW.md) 和 Git 历史中。[独立副本复算日志](evidence/regression/offline.log) 记录了九个逐项比对结果。

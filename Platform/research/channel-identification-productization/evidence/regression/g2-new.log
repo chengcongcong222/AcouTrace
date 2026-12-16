@@ -1,0 +1,41 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ns-3 3.47 core target: ns3::core
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter
+-- Found Python3: /usr/bin/python3 (found suitable exact version "3.12.3") found components: Interpreter
+-- Platform C++ standard: C++23
+-- Platform tests enabled: OFF
+-- Platform ns-3 probe enabled: ON
+-- Platform ns-3 available: TRUE
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ccc/work/NS3_Factory/acoutrace-channel-workbench/Platform/research/channel-identification/.local/build
+[0/2] Re-checking globbed directories...
+[1/4] Building CXX object CMakeFiles/check_fir.dir/check_fir.cpp.o
+[2/4] Linking CXX executable check_fir
+[3/4] Building CXX object CMakeFiles/study.dir/study.cpp.o
+[4/4] Linking CXX executable study
+118 files verified, links OK, 7 print pairs, 3 native captures, no raw field data
+test_never_replace_existing_version (test_assets.Assets.test_never_replace_existing_version) ... ok
+test_short_read_resumes_only_the_missing_suffix (test_fetch.Download.test_short_read_resumes_only_the_missing_suffix) ... retry 5 ConnectionError 5
+ok
+test_wrong_range_does_not_touch_cache (test_fetch.Download.test_wrong_range_does_not_touch_cache) ... ok
+test_no_profile_is_not_a_zero_delay (test_green.ProfileStatistics.test_no_profile_is_not_a_zero_delay) ... ok
+test_time_offset_preserves_spread (test_green.ProfileStatistics.test_time_offset_preserves_spread) ... ok
+test_every_trial (test_known.Known.test_every_trial) ... ok
+test_fitter_is_training_only (test_known.Known.test_fitter_is_training_only) ... ok
+test_no_post_alignment (test_known.Known.test_no_post_alignment) ... ok
+test_silent_or_incompatible (test_pair.Intake.test_silent_or_incompatible) ... ok
+test_synthetic_offset_not_a_measured_arrival (test_pair.Intake.test_synthetic_offset_not_a_measured_arrival) ... ok
+test_bad_composition_is_not_an_implicit_base_run (test_study.DirectedStudy.test_bad_composition_is_not_an_implicit_base_run) ... ok
+test_replay_existing_archive (test_study.DirectedStudy.test_replay_existing_archive) ... ok
+test_wrong_position_and_source_are_detected (test_study.IndependentAudit.test_wrong_position_and_source_are_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.401s
+
+OK
