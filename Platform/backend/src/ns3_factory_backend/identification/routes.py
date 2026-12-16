@@ -115,5 +115,8 @@ def install(app, root, settings):
     from . import solver
 
     solver.install(router, db)
+    from . import assets
+
+    assets.install(router, db)
     app.include_router(router)
     return db

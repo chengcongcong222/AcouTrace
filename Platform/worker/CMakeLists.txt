@@ -134,6 +134,8 @@ endif()
 
 if(PLATFORM_NS3_AVAILABLE)
   add_executable(platform_sim_worker main.cpp)
+  find_library(PLATFORM_CRYPTO NAMES crypto libcrypto.so.3 REQUIRED)
+  target_link_libraries(platform_sim_worker PRIVATE ${PLATFORM_CRYPTO})
   target_include_directories(
     platform_sim_worker
     PRIVATE
@@ -162,6 +164,7 @@ if(PLATFORM_NS3_AVAILABLE)
   if(BUILD_TESTING)
     add_executable(platform_worker_authored_planning_validation_test
       tests/authored_planning_validation_test.cpp)
+    target_link_libraries(platform_worker_authored_planning_validation_test PRIVATE ${PLATFORM_CRYPTO})
     target_include_directories(platform_worker_authored_planning_validation_test PRIVATE
       "${PROJECT_SOURCE_DIR}/worker" "${PROJECT_SOURCE_DIR}/application"
       "${PROJECT_SOURCE_DIR}/assembly" "${PROJECT_SOURCE_DIR}/environment"

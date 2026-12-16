@@ -8,6 +8,7 @@
 #include <ns3_factory/worker/codec/json_codec.hpp>
 #include <ns3_factory/worker/protocol.hpp>
 
+#include "adapter/identified_samples.hpp"
 #include "adapter/json_line_message_sink.hpp"
 #include "adapter/authored_run_definition.hpp"
 #include "adapter/bearing_evidence_archive.hpp"
@@ -145,6 +146,20 @@ auto RunWireWorker(const std::filesystem::path& repository_root) -> int {
 }  // namespace
 
 auto main(int argc, char** argv) -> int {
+  if (argc == 2 && std::string_view{argv[1]} == "--check-identified-cir") {
+    try {
+      auto input = ReadBoundedCommandLine();
+      if (!input) return ProtocolFailure("missing identified samples");
+      auto doc = nlohmann::json::parse(*input);
+      const auto channel = worker::adapter::LoadIdentified(doc.at("response"), doc.at("iq"),
+          contracts::NodeId{1}, contracts::NodeId{0}, 0);
+      const auto& d = channel.descriptor();
+      std::cout << nlohmann::json{{"delay_grid_hz", d.delay_sample_rate_hz},
+          {"center_frequency_hz", d.center_frequency_hz}, {"bandwidth_hz", d.bandwidth_hz},
+          {"tap_count", d.delay_bin_count}, {"verified_sha256", doc["response"]["taps"]["sha256"]}};
+      return 0;
+    } catch (const std::exception& e) { return ProtocolFailure(e.what()); }
+  }
   if(argc==2 && std::string_view{argv[1]}=="--freeze-bearing-inputs") {
     // Offline source computation: no environment query, Run admission or ns-3
     // scheduler is created. Reuses the exact production report encoder.
