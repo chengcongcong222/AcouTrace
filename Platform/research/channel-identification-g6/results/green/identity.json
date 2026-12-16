@@ -1,0 +1,17 @@
+{
+  "adapter_sha256": "7d4a78918edf44e97e0f5d5343149ce86263d66d2719afe17e651c5554d51bfc",
+  "band_hz": [
+    4000,
+    8000
+  ],
+  "carrier_hz": 6000,
+  "delay": "grid 0, absolute unknown",
+  "engine_sha256": "169b567c4a145030092d51242da54f41a2955c69c495752370255dce370e359f",
+  "gain": "library normalized, no post fit",
+  "mat_sha256": "0d109788bea9ff705f0ff439384f92cfe310ac8fd6ff2e74066a328fad77b6cd",
+  "native_replay_sha256": "c9f3a7964fd8c6749c1aaf0ae130f50bcf36069ebdbb1909e35a99bcf68770f9",
+  "representation": "real 36 kHz, analytic envelope 9 kHz",
+  "sodac_pair": null,
+  "test_tx_sha256": "b6a881d2e4b32dc7b28c07a32502a2ea8b73c2ecfd2b4e0895a044cee4f36d6d",
+  "train_tx_sha256": "20c154dd46721ce5096403ef96ccda2d9a1a944223f6a4bb6fb99ca3b47f2192"
+}

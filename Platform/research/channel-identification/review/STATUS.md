@@ -41,3 +41,7 @@ G5 已推送 e40765ae52ce20a20e122cec3b14a55fb5239e29。初次 SSH 443 连接中
 ## G6 预登记
 
 以 5523cc9 冻结旧成果。核实本地及远端一致。G6 使用并列专题，原始记录和原核验脚本不变。专题配置先提交，四项任务分别验算。服务仅隔离测试。SODAC、硬件标定和实时硬件在环继续暂停。
+
+## G6.1
+
+回放 DONE。沿用 1abe163 预登记，运行 python scripts/green.py、python scripts/plot_base.py 与 unittest，18 条留出验证和 2 项测试完成。无实采 TX/RX 配对。

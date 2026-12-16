@@ -80,3 +80,7 @@
 ## 第二轮 G6
 
 [预先登记的比较条件](../../channel-identification-g6/configs/design.json) · [设计与运行说明](../../channel-identification-g6/README.md)。本轮按正式平台集成与实测信道驱动的回放分别取证，原 G0 至 G5 的统计范围保持不变。
+
+### G6.1
+
+[运行身份](../../channel-identification-g6/results/green/identity.json) · [完整指标](../../channel-identification-g6/results/green/metrics.csv) · [回放图](../../channel-identification-g6/figures/green-replay.svg)。固定快照与平台时变回放的 9 段独立下扫频预测 NMSE 中位数为 −57.071 与 −17.728 dB。后者范围 −19.046 至 −15.169 dB。时变场景用起点快照直接预测的中位数为 −14.447 dB。保留全部记录。结果限于公开 CIR 驱动的回放，未验证原始海试收发反演。
